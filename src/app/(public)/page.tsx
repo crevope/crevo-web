@@ -65,11 +65,6 @@ export default function LandingPage() {
         <section className="w-full flex flex-col lg:flex-row h-200">
           {/* Left Column */}
           <div className="w-full lg:w-1/2 flex flex-col justify-center px-6 sm:px-10 lg:px-16 xl:px-24 pt-28 lg:pt-0 pb-12 lg:pb-0 z-10 relative">
-            {/* Blob light */}
-            <div className="absolute top-[-8%] left-[-8%] w-80 h-80 bg-[#00E5FF] rounded-full mix-blend-multiply filter blur-3xl opacity-15 z-[-1] dark:hidden" />
-            {/* Blob dark */}
-            <div className="absolute top-[-8%] left-[-8%] w-80 h-80 bg-[#00E5FF] rounded-full mix-blend-screen filter blur-3xl opacity-10 z-[-1] hidden dark:block" />
-
             <div className="max-w-2xl mx-auto lg:mx-0">
               {/* Badge light */}
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/25 text-[#0A192F] text-xs font-medium mb-7 dark:hidden">
@@ -84,23 +79,24 @@ export default function LandingPage() {
 
               {/* H1 light */}
               <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-6 text-[#0A192F] dark:hidden">
-                Impulsa tus metas con <span className="text-gradient-gold">Soles</span>
+                Préstamos online en todo el <span className="text-accent-gold">Perú</span>
               </h1>
               {/* H1 dark */}
               <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-6 text-white hidden dark:block">
-                Impulsa tus metas con <span className="text-gradient-gold">Soles</span>
+                Préstamos online en todo el <span className="text-accent-gold">Perú</span>
               </h1>
 
               {/* Subtitle light */}
               <p className="text-lg sm:text-xl text-gray-600 mb-8 leading-relaxed max-w-xl dark:hidden">
-                Obtén liquidez inmediata con <strong>tasas transparentes</strong> y sin
-                complicaciones. Gestiona tu préstamo 100% digital desde cualquier lugar del Perú.
+                Tu primer préstamo va de <strong>S/ 100 a S/ 500</strong>, con la cuota, las fechas
+                y la TCEA a la vista antes de firmar. Si apruebas, el dinero suele llegar a tu
+                cuenta bancaria el mismo día hábil.
               </p>
               {/* Subtitle dark */}
               <p className="text-lg sm:text-xl text-gray-300 mb-8 leading-relaxed max-w-xl hidden dark:block">
-                Obtén liquidez inmediata con{' '}
-                <strong className="text-[#D4AF37]">tasas transparentes</strong> y sin
-                complicaciones. Gestiona tu préstamo 100% digital desde cualquier lugar del Perú.
+                Tu primer préstamo va de <strong className="text-[#D4AF37]">S/ 100 a S/ 500</strong>
+                , con la cuota, las fechas y la TCEA a la vista antes de firmar. Si apruebas, el
+                dinero suele llegar a tu cuenta bancaria el mismo día hábil.
               </p>
 
               {/* Product pills light */}
@@ -428,7 +424,7 @@ export default function LandingPage() {
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-2xl sm:text-3xl font-semibold text-[#0A192F] dark:text-white mb-3">
-                ¿Por qué elegir <span className="text-gradient-gold">Crevo</span>?
+                ¿Por qué elegir <span className="text-accent-gold">Crevo</span>?
               </h2>
               <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto text-sm leading-relaxed">
                 Diseñado para peruanos que valoran su tiempo y buscan soluciones financieras
@@ -491,7 +487,7 @@ export default function LandingPage() {
           <div className="max-w-7xl mx-auto relative z-10">
             <div className="text-center mb-12">
               <h2 className="text-2xl sm:text-3xl font-semibold text-[#0A192F] dark:text-white mb-3">
-                Tu préstamo en <span className="text-gradient-gold">3 simples pasos</span>
+                Tu préstamo en <span className="text-accent-gold">3 simples pasos</span>
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
                 Obtener liquidez nunca fue tan fácil y rápido.
@@ -576,7 +572,7 @@ export default function LandingPage() {
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-2xl sm:text-3xl font-semibold text-[#0A192F] dark:text-white mb-3">
-                Lo que dicen nuestros <span className="text-gradient-gold">clientes</span>
+                Lo que dicen nuestros <span className="text-accent-gold">clientes</span>
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
                 Miles de peruanos ya han impulsado sus metas con Crevo.

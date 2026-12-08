@@ -204,11 +204,17 @@ button,
     -webkit-text-fill-color: transparent;
   }
 
-  .text-gradient-gold {
-    background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+  /* Acento dorado de marca, en color plano. El degradado a #ffd700 se
+     retiró: ninguna financiera de la categoría usa texto con degradado, y
+     el oro #d4af37 sobre fondo claro da 2,0:1 de contraste — por debajo
+     del 3:1 que exige incluso un titular grande. Sobre fondo oscuro ese
+     mismo oro llega a 8,2:1, así que ahí sí se usa tal cual. */
+  .text-accent-gold {
+    color: #8a6d1f;
+  }
+
+  .dark .text-accent-gold {
+    color: #d4af37;
   }
 
   .bg-gradient-brand {
