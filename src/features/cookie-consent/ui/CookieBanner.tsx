@@ -1,8 +1,8 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
-import { Cookie } from 'lucide-react'
 import { Button } from '@/shared/ui/button'
 import { LEGAL_URLS } from '@/features/legal/lib/legalConstants'
 import { useCookieConsent } from '../lib/CookieConsentContext'
@@ -17,13 +17,51 @@ const CookiePreferencesDialog = dynamic(
 )
 
 /**
- * Banner inferior que aparece en la primera visita o cuando sube la versión
- * del aviso. Las tres acciones obligatorias son equivalentes en peso visual,
- * cumpliendo con el principio de "consentimiento libre" (Directiva ANPDP):
- * rechazar debe ser tan fácil como aceptar.
+ * Aviso de cookies de la primera visita (o cuando sube la versión).
+ *
+ * Es una **barra**, no una tarjeta flotante. La tarjeta anterior era un
+ * `max-w-3xl` centrado abajo con cuatro líneas de texto y tres botones
+ * apilados: tapaba la mitad del simulador en escritorio y media pantalla en
+ * móvil, y no había forma de ver lo que había debajo sin decidir primero.
+ *
+ * Dos cambios para que se vea todo:
+ *
+ *  1. La barra es de una sola línea en escritorio —texto a la izquierda,
+ *     acciones a la derecha— y de dos en móvil. El detalle legal completo
+ *     vive en la Política de Cookies, enlazada aquí.
+ *  2. Mientras está visible **reserva su propio alto** en el `body`, así que
+ *     no tapa nada: el final de la página se puede alcanzar con scroll
+ *     aunque no se haya decidido. Eso es lo que no hacía la versión
+ *     anterior, y por eso el simulador quedaba debajo.
+ *
+ * Las tres acciones siguen teniendo el mismo peso y el mismo tamaño:
+ * rechazar debe ser tan fácil como aceptar (principio de consentimiento
+ * libre, Directiva ANPDP).
  */
 export function CookieBanner() {
   const { needsDecision, acceptAll, rejectAll, openPreferences } = useCookieConsent()
+  const barRef = useRef<HTMLDivElement>(null)
+
+  // Reserva el alto de la barra en el documento. Se mide en vivo porque el
+  // texto envuelve distinto según el ancho y el tamaño de letra del
+  // visitante; dar un número fijo dejaría contenido tapado en algún móvil.
+  useEffect(() => {
+    const bar = barRef.current
+    if (!needsDecision || !bar) return
+
+    const reservar = () => {
+      document.body.style.paddingBottom = `${bar.offsetHeight}px`
+    }
+    reservar()
+
+    const observador = new ResizeObserver(reservar)
+    observador.observe(bar)
+
+    return () => {
+      observador.disconnect()
+      document.body.style.paddingBottom = ''
+    }
+  }, [needsDecision])
 
   return (
     <>
@@ -32,50 +70,43 @@ export function CookieBanner() {
 
       {needsDecision && (
         <div
+          ref={barRef}
           role="dialog"
           aria-live="polite"
           aria-label="Aviso de cookies"
-          className="fixed inset-x-0 bottom-0 z-40 px-4 pb-4 sm:px-6 sm:pb-6 pointer-events-none"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 dark:border-white/10 bg-white dark:bg-[#1E293B] shadow-[0_-4px_16px_rgba(10,25,47,0.08)]"
         >
-          <div className="mx-auto max-w-3xl pointer-events-auto rounded-xl border border-gray-200 dark:border-[#334155] bg-white dark:bg-[#1E293B] shadow-xl p-5 sm:p-6">
-            <div className="flex items-start gap-4">
-              <div className="hidden sm:flex w-10 h-10 shrink-0 rounded-lg bg-[#D4AF37]/10 items-center justify-center">
-                <Cookie className="h-5 w-5 text-[#D4AF37]" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <h2 className="text-sm font-semibold text-[#0A192F] dark:text-white mb-1">
-                  Usamos cookies
-                </h2>
-                <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
-                  Las cookies necesarias nos permiten mantener tu sesión y proteger el sitio. Las
-                  analíticas y de marketing son opcionales y nos ayudan a entender cómo usas Crevo.
-                  Puedes aceptarlas todas, rechazarlas todas o elegir por categoría — tu decisión se
-                  guarda para las próximas visitas. Más información en nuestra{' '}
-                  <Link
-                    href={LEGAL_URLS.COOKIES}
-                    className="text-[#0A192F] dark:text-[#D4AF37] hover:underline font-medium"
-                  >
-                    Política de Cookies
-                  </Link>
-                  .
-                </p>
-              </div>
-            </div>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-8">
+            <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed lg:flex-1">
+              <span className="font-semibold text-[#0A192F] dark:text-white">Usamos cookies.</span>{' '}
+              Las necesarias mantienen tu sesión y protegen el sitio. Las analíticas y de marketing
+              son opcionales y puedes rechazarlas sin perder nada.{' '}
+              <Link
+                href={LEGAL_URLS.COOKIES}
+                className="text-[#0A192F] dark:text-[#D4AF37] hover:underline font-medium whitespace-nowrap"
+              >
+                Política de Cookies
+              </Link>
+            </p>
 
-            <div className="flex flex-col sm:flex-row gap-2 sm:justify-end mt-4">
-              <Button variant="outline" onClick={rejectAll} className="sm:order-1 w-full sm:w-auto">
-                Rechazar opcionales
+            {/* Mismo tamaño los tres, y en móvil la misma fila: ninguno es
+                más fácil de pulsar que otro. */}
+            <div className="grid grid-cols-3 lg:flex gap-2 shrink-0">
+              <Button variant="outline" size="sm" onClick={rejectAll} className="w-full lg:w-auto">
+                Rechazar
               </Button>
               <Button
                 variant="outline"
+                size="sm"
                 onClick={openPreferences}
-                className="sm:order-2 w-full sm:w-auto"
+                className="w-full lg:w-auto"
               >
                 Personalizar
               </Button>
               <Button
+                size="sm"
                 onClick={acceptAll}
-                className="sm:order-3 w-full sm:w-auto bg-[#0A192F] hover:bg-[#112240] text-white dark:bg-[#D4AF37] dark:hover:bg-[#B8932D] dark:text-[#0A192F]"
+                className="w-full lg:w-auto bg-[#0A192F] hover:bg-[#112240] text-white dark:bg-[#D4AF37] dark:hover:bg-[#B8932D] dark:text-[#0A192F]"
               >
                 Aceptar todo
               </Button>
