@@ -45,8 +45,11 @@ const NORMAS = [
   {
     norma: 'Ley 27598',
     materia: 'Horario de cobranza',
+    // La ley permite desde las 7:00, pero la política de cobranza publicada
+    // de Crevo se compromete a las 08:00. Manda la propia política, que es
+    // la que el cliente puede reclamar.
     texto:
-      'Si te atrasas, la gestión de cobranza se hace de lunes a sábado, entre las 7 y las 20 horas.',
+      'Si te atrasas, la gestión de cobranza se hace de lunes a sábado, entre las 08:00 y las 20:00.',
   },
   {
     norma: 'Ley 29571',
