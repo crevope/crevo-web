@@ -42,6 +42,20 @@ export const metadata = buildMetadata({
   ],
 })
 
+/**
+ * La portada se resuelve al servir, no en el build.
+ *
+ * `Products` y `CostsBand` leen el tarifario del backend, y el build no
+ * puede: `BACKEND_UPSTREAM_URL` es el host interno de Docker y el build
+ * corre en un runner de GitHub. Prerenderizada, la portada salía sin esas
+ * dos secciones hasta que ISR la regeneraba diez minutos después.
+ *
+ * El coste de resolverla por petición lo absorbe el memo de
+ * `fetchPublicTariff`: una llamada al backend cada diez minutos, no una
+ * por visita.
+ */
+export const dynamic = 'force-dynamic'
+
 export default function LandingPage() {
   return (
     <div className="bg-[#F8FAFC] dark:bg-[#0F172A] w-full min-h-screen m-0 p-0 text-gray-800 dark:text-[#F1F5F9] antialiased overflow-x-hidden flex flex-col transition-colors duration-300 ease-in-out">
