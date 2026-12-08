@@ -64,7 +64,16 @@ function range(min: number, max: number): number[] {
 
 // ─── Component ───────────────────────────────────────────────────────────────
 
-export function LoanSimulator() {
+interface LoanSimulatorProps {
+  /**
+   * Apila los controles sobre el resumen en vez de ponerlos uno al lado del
+   * otro. Para cuando el simulador vive en una columna estrecha —el héroe de
+   * la portada—, donde dos columnas quedarían en unos 310px cada una.
+   */
+  stacked?: boolean
+}
+
+export function LoanSimulator({ stacked = false }: LoanSimulatorProps = {}) {
   const [product, setProduct] = useState<LoanProductType>('EXPRESS')
   const [amount, setAmount] = useState<number>(PRODUCT_CONFIG.EXPRESS.defaultAmount)
   const [frequency, setFrequency] = useState<PaymentFrequency>(
@@ -151,7 +160,7 @@ export function LoanSimulator() {
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <div className={`grid gap-12 ${stacked ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'}`}>
         {/* ── Controls ───────────────────────────────────────────────── */}
         <div className="space-y-8">
           {/* Producto */}
@@ -321,10 +330,7 @@ export function LoanSimulator() {
         </div>
 
         {/* ── Summary Card (navy) ────────────────────────────────────── */}
-        <div className="bg-linear-to-br from-[#0A192F] to-[#0A192F]/90 dark:bg-[#0F172A] rounded-2xl p-6 sm:p-7 text-white flex flex-col justify-between shadow-lg relative overflow-hidden border border-gray-700/30">
-          {/* Decorative corner */}
-          <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-br from-[#00E5FF]/20 to-transparent rounded-bl-full z-0" />
-
+        <div className="bg-[#0A192F] dark:bg-[#0F172A] rounded-2xl p-6 sm:p-7 text-white flex flex-col justify-between shadow-lg relative overflow-hidden border border-gray-700/30">
           <div className="relative z-10 flex-1">
             <h3 className="text-lg font-semibold text-gray-300 mb-6 border-b border-gray-700 pb-4">
               Resumen de tu préstamo
