@@ -70,7 +70,7 @@ export default function LandingPage() {
         >
           {/* ── Texto ─────────────────────────────────────────────────────── */}
           <div className="w-full lg:w-[42%] max-w-2xl mx-auto lg:mx-0">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00E5FF]/10 dark:bg-[#00E5FF]/15 border border-[#00E5FF]/25 dark:border-[#00E5FF]/30 text-[#0A192F] dark:text-[#00E5FF] text-xs font-medium mb-7">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xs bg-[#00E5FF]/10 dark:bg-[#00E5FF]/15 border border-[#00E5FF]/25 dark:border-[#00E5FF]/30 text-[#0A192F] dark:text-[#00E5FF] text-xs font-medium mb-7">
               <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF]" />
               Préstamos 100% digitales • Empresa peruana
             </div>
@@ -87,15 +87,15 @@ export default function LandingPage() {
             </p>
 
             <div className="flex flex-wrap gap-2 mb-9">
-              <div className="px-3 py-1.5 bg-white dark:bg-[#1E293B] border border-gray-200 dark:border-[#334155] rounded-full text-xs font-medium text-gray-600 dark:text-gray-300">
+              <div className="px-3 py-1.5 bg-white dark:bg-[#1E293B] border border-gray-200 dark:border-[#334155] rounded-xs text-xs font-medium text-gray-600 dark:text-gray-300">
                 <Zap className="inline h-3 w-3 text-[#00E5FF] mr-1" aria-hidden="true" /> Crevo
                 Express
               </div>
-              <div className="px-3 py-1.5 bg-white dark:bg-[#1E293B] border border-gray-200 dark:border-[#334155] rounded-full text-xs font-medium text-gray-600 dark:text-gray-300">
+              <div className="px-3 py-1.5 bg-white dark:bg-[#1E293B] border border-gray-200 dark:border-[#334155] rounded-xs text-xs font-medium text-gray-600 dark:text-gray-300">
                 <LineChart className="inline h-3 w-3 text-[#D4AF37] mr-1" aria-hidden="true" />{' '}
                 Crevo Flex
               </div>
-              <div className="px-3 py-1.5 bg-white dark:bg-[#1E293B] border border-gray-200 dark:border-[#334155] rounded-full text-xs font-medium text-gray-600 dark:text-gray-300">
+              <div className="px-3 py-1.5 bg-white dark:bg-[#1E293B] border border-gray-200 dark:border-[#334155] rounded-xs text-xs font-medium text-gray-600 dark:text-gray-300">
                 <Crown className="inline h-3 w-3 text-[#D4AF37] mr-1" aria-hidden="true" /> Crevo
                 Plus
               </div>
