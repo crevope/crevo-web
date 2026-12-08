@@ -1,15 +1,11 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import {
   Zap,
   LineChart,
   Crown,
   ArrowRight,
-  Star,
-  StarHalf,
   CirclePlay,
   ShieldCheck,
-  Quote,
   Lock,
   Landmark,
   Smartphone,
@@ -278,125 +274,6 @@ export default function LandingPage() {
                   Firma digitalmente tu contrato y recibe los Soles directamente en tu cuenta
                   bancaria en tiempo récord.
                 </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ─── TESTIMONIOS ──────────────────────────────────────────────────── */}
-        <section
-          id="testimonios"
-          className="w-full py-20 px-6 sm:px-10 lg:px-16 xl:px-24 bg-[#F8FAFC] dark:bg-[#1E293B] relative"
-        >
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-2xl sm:text-3xl font-semibold text-[#0A192F] dark:text-white mb-3">
-                Lo que dicen nuestros <span className="text-accent-gold">clientes</span>
-              </h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
-                Miles de peruanos ya han impulsado sus metas con Crevo.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {/* Testimonial 1 */}
-              <div className="bg-white dark:bg-[#0F172A] p-6 rounded-lg border border-gray-100 dark:border-white/6 relative">
-                <Quote
-                  className="absolute top-5 right-5 h-6 w-6 text-gray-100 dark:text-white/5 scale-x-[-1]"
-                  aria-hidden="true"
-                />
-                <div className="flex items-center gap-0.5 text-[#D4AF37] text-xs mb-3">
-                  <Star className="inline h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  <Star className="inline h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  <Star className="inline h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  <Star className="inline h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  <Star className="inline h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                </div>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mb-5 relative z-10 leading-relaxed">
-                  &quot;Necesitaba capital para mi bodega. Con Crevo Flex me aprobaron súper rápido
-                  y pude pagar en 3 meses. El proceso es muy transparente.&quot;
-                </p>
-                <div className="flex items-center gap-3">
-                  <Image
-                    src="/images/avatars/avatar-6.jpg"
-                    className="w-9 h-9 rounded-full border border-gray-100 dark:border-white/10 object-cover"
-                    alt=""
-                    width={36}
-                    height={36}
-                  />
-                  <div>
-                    <h3 className="font-medium text-sm text-[#0A192F] dark:text-white">
-                      Carmen R.
-                    </h3>
-                    <p className="text-xs text-gray-500">Emprendedora, Arequipa</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Testimonial 2 */}
-              <div className="bg-white dark:bg-[#0F172A] p-6 rounded-lg border border-gray-100 dark:border-white/6 relative">
-                <Quote
-                  className="absolute top-5 right-5 h-6 w-6 text-gray-100 dark:text-white/5 scale-x-[-1]"
-                  aria-hidden="true"
-                />
-                <div className="flex items-center gap-0.5 text-[#D4AF37] text-xs mb-3">
-                  <Star className="inline h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  <Star className="inline h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  <Star className="inline h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  <Star className="inline h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  <Star className="inline h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                </div>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mb-5 relative z-10 leading-relaxed">
-                  &quot;Tuve una emergencia médica y necesitaba liquidez urgente. Crevo Express me
-                  salvó. En menos de media hora ya tenía la plata en mi banco.&quot;
-                </p>
-                <div className="flex items-center gap-3">
-                  <Image
-                    src="/images/avatars/avatar-3.jpg"
-                    className="w-9 h-9 rounded-full border border-gray-100 dark:border-white/10 object-cover"
-                    alt=""
-                    width={36}
-                    height={36}
-                  />
-                  <div>
-                    <h3 className="font-medium text-sm text-[#0A192F] dark:text-white">Luis M.</h3>
-                    <p className="text-xs text-gray-500">Ingeniero, Lima</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Testimonial 3 */}
-              <div className="bg-white dark:bg-[#0F172A] p-6 rounded-lg border border-gray-100 dark:border-white/6 relative">
-                <Quote
-                  className="absolute top-5 right-5 h-6 w-6 text-gray-100 dark:text-white/5 scale-x-[-1]"
-                  aria-hidden="true"
-                />
-                <div className="flex items-center gap-0.5 text-[#D4AF37] text-xs mb-3">
-                  <Star className="inline h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  <Star className="inline h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  <Star className="inline h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  <Star className="inline h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  <StarHalf className="inline h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                </div>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mb-5 relative z-10 leading-relaxed">
-                  &quot;La app es muy fácil de usar. Puedo ver exactamente cuánto voy a pagar desde
-                  el principio, sin sorpresas al final de mes.&quot;
-                </p>
-                <div className="flex items-center gap-3">
-                  <Image
-                    src="/images/avatars/avatar-7.jpg"
-                    className="w-9 h-9 rounded-full border border-gray-100 dark:border-white/10 object-cover"
-                    alt=""
-                    width={36}
-                    height={36}
-                  />
-                  <div>
-                    <h3 className="font-medium text-sm text-[#0A192F] dark:text-white">
-                      Andrea V.
-                    </h3>
-                    <p className="text-xs text-gray-500">Diseñadora, Trujillo</p>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
