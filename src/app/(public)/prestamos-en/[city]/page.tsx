@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props) {
   }
   return buildMetadata({
     title: `Préstamos online ${data.locativeName}`,
-    description: `Solicita un préstamo online ${data.locativeName} con Crevo. De S/ 200 a S/ 2 000, aprobación en minutos y desembolso el mismo día a tu cuenta bancaria.`,
+    description: `Solicita un préstamo online ${data.locativeName} con Crevo. Tu primer préstamo va de S/ 100 a S/ 500, con la cuota y la TCEA a la vista, y el desembolso llega a tu cuenta bancaria.`,
     path: `/prestamos-en/${data.slug}`,
     keywords: [
       `préstamos ${data.name.toLowerCase()}`,
@@ -78,7 +78,7 @@ export default async function CityLandingPage({ params }: Props) {
             Préstamos {data.locativeName}
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#0A192F] dark:text-white tracking-tight mb-5">
-            Préstamos online {data.locativeName}: de S/ 200 a S/ 2 000, el mismo día.
+            Préstamos online {data.locativeName}: de S/ 100 a S/ 500, el mismo día.
           </h1>
           <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl">
             {data.intro}

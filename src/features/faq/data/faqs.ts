@@ -36,7 +36,7 @@ export const FAQS: readonly Faq[] = [
     id: 'monto-disponible',
     question: '¿Qué montos puedo solicitar en Crevo?',
     answer:
-      'Puedes pedir desde S/. 200 hasta S/. 2,000. El monto exacto que apruebes depende de tu evaluación crediticia: si es tu primer préstamo con nosotros, partirás con un límite menor que se va ampliando a medida que pagas a tiempo.',
+      'Tu primer préstamo va de S/ 100 a S/ 500, en una sola cuota con Crevo Express o de dos a seis cuotas con Crevo Flex. Crevo Plus presta de S/ 550 a S/ 2.000 en siete a doce cuotas, y se abre cuando llevas diez préstamos pagados. Dentro de esos rangos, el monto que apruebes depende de tu evaluación crediticia.',
   },
   {
     id: 'tiempo-aprobacion',
@@ -54,13 +54,13 @@ export const FAQS: readonly Faq[] = [
     id: 'tea-tasa',
     question: '¿Cuál es la TEA y cuánto pagaré en total?',
     answer:
-      'Tu TEA depende del producto que elijas (Crevo Express, Flex o Plus) y de tu perfil. Antes de firmar te mostramos la TEA, la TCEA y el monto total a pagar — sin letra chica. Puedes ver el tarifario completo en la sección Tarifas.',
+      'Tu TEA no depende del préstamo que elijas, sino de tu evaluación crediticia: los tres productos usan la misma escala de tasas. Antes de firmar te mostramos la TEA, la TCEA y el monto total a pagar. En la portada tienes la lista completa de cargos, y el detalle con cifras en la sección Tarifas.',
   },
   {
     id: 'desembolso',
     question: '¿Cómo recibo el dinero del préstamo?',
     answer:
-      'Depositamos directamente en la cuenta bancaria que registraste, sea BCP, Interbank, BBVA, Scotiabank u otro banco peruano. Si tu cuenta es CCI también funciona. El depósito es por transferencia interbancaria, sin cobros adicionales por el desembolso.',
+      'Depositamos directamente en la cuenta bancaria que registraste, sea BCP, Interbank, BBVA, Scotiabank u otro banco peruano. Si tu cuenta es CCI también funciona. El depósito es por transferencia interbancaria y no te cobramos nada por hacerla, pero el préstamo sí lleva una comisión de desembolso que se descuenta del monto: por eso recibes algo menos de lo que pediste. El simulador te dice la cifra exacta antes de solicitar.',
   },
   {
     id: 'seguridad',
@@ -90,6 +90,6 @@ export const FAQS: readonly Faq[] = [
     id: 'regulacion',
     question: '¿Crevo está regulado en Perú?',
     answer:
-      'Crevo opera bajo el marco peruano para empresas fintech de préstamos: cumplimos las tasas máximas establecidas por el BCRP, las reglas de transparencia de la SBS (Res. 3274-2017), las normas PLAFT de la UIF (Decreto Legislativo 1531) y las obligaciones ante INDECOPI y la ANPD.',
+      'Crevo no es una empresa supervisada por la SBS, como lo son los bancos y las financieras, y por eso no verás un número de registro en esta web. Sí está sujeta al marco peruano que le corresponde: el tope de tasas del BCRP (Ley 31143), las normas PLAFT de la UIF-Perú, la protección de datos de la Ley 29733 y las obligaciones ante INDECOPI. Además aplicamos de forma voluntaria las reglas de transparencia de la SBS, como la Hoja Resumen (Res. 8181-2012) y mostrar la TEA y la TCEA con igual prominencia (Res. 3274-2017).',
   },
 ] as const

@@ -321,10 +321,7 @@ export function LoanSimulator() {
         </div>
 
         {/* ── Summary Card (navy) ────────────────────────────────────── */}
-        <div className="bg-linear-to-br from-[#0A192F] to-[#0A192F]/90 dark:bg-[#0F172A] rounded-2xl p-6 sm:p-7 text-white flex flex-col justify-between shadow-lg relative overflow-hidden border border-gray-700/30">
-          {/* Decorative corner */}
-          <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-br from-[#00E5FF]/20 to-transparent rounded-bl-full z-0" />
-
+        <div className="bg-[#0A192F] dark:bg-[#0F172A] rounded-2xl p-6 sm:p-7 text-white flex flex-col justify-between shadow-lg relative overflow-hidden border border-gray-700/30">
           <div className="relative z-10 flex-1">
             <h3 className="text-lg font-semibold text-gray-300 mb-6 border-b border-gray-700 pb-4">
               Resumen de tu préstamo

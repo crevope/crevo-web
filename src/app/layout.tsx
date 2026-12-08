@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import localFont from 'next/font/local'
+import { Chivo } from 'next/font/google'
 import { ThemeProvider } from 'next-themes'
 import { Toaster } from '@/shared/ui/sonner'
 import './globals.css'
@@ -26,28 +26,20 @@ import {
   FB_APP_ID,
 } from '@/shared/config/seo'
 
-// Plus Jakarta Sans — the brand typeface, served locally for performance
-// (no Google Fonts request, no FOUT) and licensing clarity (OFL.txt shipped
-// alongside the .ttf files in src/app/fonts/).
+// Chivo — la tipografía de marca. Grotesca de rasgos rectos, que es lo que
+// sostiene las esquinas rectas del sitio; Plus Jakarta Sans, la anterior,
+// es redondeada y las peleaba.
 //
-// We use the variable-font files (one per axis: regular + italic) so a
-// single fetch covers every weight from 200 to 800. Variable fonts also
-// give us free intermediate weights (e.g. 650) if we ever want to tune
-// hierarchy more precisely than the standard 400/600/700.
+// `next/font/google` NO pide nada a Google en tiempo de ejecución: descarga
+// los archivos al construir y los sirve desde nuestro propio dominio, así
+// que no hay petición de terceros, no hay que tocar la CSP y la licencia
+// sigue siendo OFL.
 //
-// `display: 'swap'` shows fallback text immediately and swaps in Plus
-// Jakarta Sans once it loads — best CLS / LCP behavior on slow networks.
-const plusJakartaSans = localFont({
-  src: [
-    {
-      path: './fonts/PlusJakartaSans-VariableFont_wght.ttf',
-      style: 'normal',
-    },
-    {
-      path: './fonts/PlusJakartaSans-Italic-VariableFont_wght.ttf',
-      style: 'italic',
-    },
-  ],
+// Variable, de 100 a 900, así que un solo archivo cubre todos los pesos.
+// `display: 'swap'` pinta ya con la de respaldo y cambia al cargar, que es
+// el mejor comportamiento de CLS y LCP en redes lentas.
+const chivo = Chivo({
+  subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
   fallback: ['system-ui', 'sans-serif'],
@@ -188,12 +180,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang={SITE.lang}
-      suppressHydrationWarning
-      className={cn('font-sans', plusJakartaSans.variable)}
-    >
-      <body className={`${plusJakartaSans.variable} font-(family-name:--font-sans)`}>
+    <html lang={SITE.lang} suppressHydrationWarning className={cn('font-sans', chivo.variable)}>
+      <body className={`${chivo.variable} font-(family-name:--font-sans)`}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <CookieConsentProvider>
             {children}

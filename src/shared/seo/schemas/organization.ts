@@ -73,12 +73,16 @@ export function organizationSchema() {
       '@type': 'Offer',
       name: 'Préstamos personales online',
       description:
-        'Mini préstamos digitales de S/. 200 a S/. 2,000, aprobación en minutos, ' +
-        'desembolso a cuenta bancaria.',
+        'Préstamos personales digitales. El primer préstamo va de S/ 100 a S/ 500; ' +
+        'Crevo Plus llega a S/ 2.000 tras diez préstamos pagados. Desembolso a ' +
+        'cuenta bancaria.',
+      // El rango cubre toda la oferta: el mínimo real es S/ 100 (Express y
+      // Flex) y el máximo S/ 2.000 (Plus). Antes decía 200 como mínimo, que
+      // no corresponde a ningún producto.
       priceSpecification: {
         '@type': 'PriceSpecification',
         priceCurrency: 'PEN',
-        minPrice: 200,
+        minPrice: 100,
         maxPrice: 2000,
       },
       areaServed: { '@type': 'Country', name: 'Peru' },

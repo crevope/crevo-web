@@ -1,6 +1,5 @@
 import Link from 'next/link'
-import Image from 'next/image'
-import { Zap, LineChart, Crown, Lock } from 'lucide-react'
+import { Lock, ShieldCheck, Landmark } from 'lucide-react'
 import { LoginForm } from '@/features/auth'
 import { AuthHeader } from '@/shared/ui/auth-header'
 import { CURRENT_YEAR } from '@/shared/lib/constants'
@@ -22,45 +21,52 @@ export default function LoginPage() {
       <AuthHeader />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 flex items-center justify-center min-h-screen">
-        <div className="w-full max-w-[1100px] flex flex-col lg:flex-row bg-white dark:bg-[#1E293B] rounded-lg shadow-sm overflow-hidden border border-gray-100 dark:border-white/6 min-h-[640px]">
+        <div className="w-full max-w-[1100px] flex flex-col lg:flex-row bg-white dark:bg-[#1E293B] shadow-sm overflow-hidden border border-gray-200 dark:border-white/6 min-h-[640px]">
           {/* ── Left Hero ─────────────────────────────────────────────── */}
-          <div className="hidden lg:flex flex-col justify-center items-center w-1/2 p-10 relative overflow-hidden bg-linear-to-br from-[#0A192F] via-[#0A192F] to-[#0A192F]/80">
-            <div className="absolute top-10 left-10 w-32 h-16 bg-[#00E5FF]/15 rounded-full blur-xl" />
-            <div className="absolute bottom-1/4 left-1/4 w-64 h-64 bg-[#00E5FF]/5 rounded-full blur-3xl" />
+          {/* Panel plano, sin manchas difuminadas ni ilustración. La que
+              había era un dibujo de un personaje con monedas de DÓLAR, en
+              una financiera que presta soles.
 
-            <div className="relative z-10 text-center text-white flex flex-col items-center">
-              <div className="w-44 h-44 mb-6">
-                <Image
-                  className="w-full h-full object-contain"
-                  src="/images/landing/login-hero.png"
-                  alt="Ilustración de la app móvil de Crevo"
-                  width={176}
-                  height={176}
-                  priority
-                />
-              </div>
-
-              <h1 className="text-2xl font-semibold mb-3 leading-tight">Bienvenido de nuevo</h1>
-              <p className="text-gray-300 text-sm max-w-sm mb-5 leading-relaxed">
-                Gestiona tus préstamos en Soles y alcanza tus metas financieras con{' '}
-                <span className="text-[#D4AF37] font-medium">Crevo</span>.
+              Lo que ocupa su sitio sirve de algo en una pantalla de acceso:
+              el aviso de que Crevo nunca pide la contraseña por fuera. Es lo
+              que escribe un banco de verdad, y es la defensa real contra el
+              fraude por suplantación. */}
+          <div className="hidden lg:flex flex-col justify-between w-1/2 p-10 bg-[#0A192F] text-white">
+            <div>
+              <h1 className="text-3xl font-semibold mb-3 leading-tight">Bienvenido de nuevo</h1>
+              <p className="text-gray-300 text-base leading-relaxed max-w-sm">
+                Entra para ver tus cuotas, pagar y descargar tu Hoja Resumen.
               </p>
-
-              <div className="flex flex-wrap gap-2 justify-center mt-3">
-                <div className="px-3 py-1 bg-white/8 border border-white/15 rounded-full text-xs font-medium text-white/80">
-                  <Zap className="inline h-3 w-3 text-[#00E5FF] mr-1" aria-hidden="true" /> Crevo
-                  Express
-                </div>
-                <div className="px-3 py-1 bg-white/8 border border-white/15 rounded-full text-xs font-medium text-white/80">
-                  <LineChart className="inline h-3 w-3 text-[#D4AF37] mr-1" aria-hidden="true" />{' '}
-                  Crevo Flex
-                </div>
-                <div className="px-3 py-1 bg-white/8 border border-white/15 rounded-full text-xs font-medium text-white/80">
-                  <Crown className="inline h-3 w-3 text-[#D4AF37] mr-1" aria-hidden="true" /> Crevo
-                  Plus
-                </div>
-              </div>
             </div>
+
+            <ul className="space-y-4 text-sm">
+              <li className="flex items-start gap-3">
+                <Lock className="h-4 w-4 mt-0.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                <span className="text-gray-200 leading-relaxed">
+                  Tus datos viajan cifrados y su tratamiento se rige por la Ley 29733.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <ShieldCheck
+                  className="h-4 w-4 mt-0.5 shrink-0 text-[#D4AF37]"
+                  aria-hidden="true"
+                />
+                <span className="text-gray-200 leading-relaxed">
+                  Crevo <strong className="font-semibold text-white">nunca</strong> te pedirá tu
+                  contraseña por teléfono, correo ni WhatsApp.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Landmark className="h-4 w-4 mt-0.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                <span className="text-gray-200 leading-relaxed">
+                  Sujeto obligado ante la UIF-Perú. Si no reconoces un acceso, escríbenos a{' '}
+                  <a className="underline hover:text-[#D4AF37]" href="mailto:soporte@crevo.pe">
+                    soporte@crevo.pe
+                  </a>
+                  .
+                </span>
+              </li>
+            </ul>
           </div>
 
           {/* ── Right Form ────────────────────────────────────────────── */}
@@ -112,8 +118,8 @@ export default function LoginPage() {
 
       <footer className="w-full py-6 px-4 text-center">
         <p className="text-xs text-gray-400 dark:text-gray-500 flex items-center justify-center gap-2">
-          <Lock className="h-3 w-3" aria-hidden="true" />© {CURRENT_YEAR} Crevo. Conexión segura
-          256-bits • Sujeto Obligado UIF-Perú
+          <Lock className="h-3 w-3" aria-hidden="true" />© {CURRENT_YEAR} Crevo · Sujeto Obligado
+          ante la UIF-Perú
         </p>
       </footer>
     </div>

@@ -234,28 +234,17 @@ export function TariffTable() {
                 Cargo único descontado del monto desembolsado.
               </p>
             </div>
-            <Table>
-              <TableHeader>
-                <TableRow className="bg-gray-50 dark:bg-[#0F172A]/50">
-                  <TableHead className="text-[#0A192F] dark:text-gray-300">Tramo</TableHead>
-                  <TableHead className="text-right text-[#0A192F] dark:text-gray-300">
-                    Comisión
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {tariff.disbursementFees.map((fee) => (
-                  <TableRow key={fee.amountRange}>
-                    <TableCell className="text-sm text-gray-700 dark:text-gray-300">
-                      {fee.amountRange}
-                    </TableCell>
-                    <TableCell className="text-right font-semibold text-[#0A192F] dark:text-white">
-                      {fmtMoney2(fee.fee)}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+            {/* Era una tabla de tramos con comisión fija. No correspondía a
+                lo que se cobra: el motor aplica un porcentaje del monto, y
+                ahora el tarifario publica ese porcentaje. */}
+            <div className="mt-4">
+              <span className="text-xl font-bold text-[#0A192F] dark:text-white">
+                {tariff.disbursementFeeRatePercent.toFixed(2)}%
+              </span>
+              <span className="text-xs text-gray-500 dark:text-gray-400 ml-2">
+                del monto solicitado
+              </span>
+            </div>
           </div>
 
           <div className="rounded-lg border border-gray-200 dark:border-[#334155] bg-white dark:bg-[#1E293B] p-5">

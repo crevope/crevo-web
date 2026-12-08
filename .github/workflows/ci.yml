@@ -81,7 +81,14 @@ jobs:
 
   e2e:
     name: Playwright smoke
-    runs-on: ubuntu-latest
+    # Fijado a propósito. `ubuntu-latest` pasó a Ubuntu 26.04 entre el 10-nov
+    # y el 08-dic, y `playwright install --with-deps` revienta ahí con
+    # «does not support chromium on ubuntu26.04-x64»: Playwright publica la
+    # lista de paquetes del sistema por versión de Ubuntu y 26.04 todavía no
+    # está. Desde entonces el smoke falla en TODAS las ramas, sin relación con
+    # lo que traigan. Se vuelve a `ubuntu-latest` cuando Playwright soporte
+    # 26.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     needs: lint-typecheck
     env:
