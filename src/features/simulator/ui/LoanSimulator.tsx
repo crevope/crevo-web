@@ -64,16 +64,7 @@ function range(min: number, max: number): number[] {
 
 // ─── Component ───────────────────────────────────────────────────────────────
 
-interface LoanSimulatorProps {
-  /**
-   * Apila los controles sobre el resumen en vez de ponerlos uno al lado del
-   * otro. Para cuando el simulador vive en una columna estrecha —el héroe de
-   * la portada—, donde dos columnas quedarían en unos 310px cada una.
-   */
-  stacked?: boolean
-}
-
-export function LoanSimulator({ stacked = false }: LoanSimulatorProps = {}) {
+export function LoanSimulator() {
   const [product, setProduct] = useState<LoanProductType>('EXPRESS')
   const [amount, setAmount] = useState<number>(PRODUCT_CONFIG.EXPRESS.defaultAmount)
   const [frequency, setFrequency] = useState<PaymentFrequency>(
@@ -160,7 +151,7 @@ export function LoanSimulator({ stacked = false }: LoanSimulatorProps = {}) {
 
   return (
     <>
-      <div className={`grid gap-12 ${stacked ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'}`}>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
         {/* ── Controls ───────────────────────────────────────────────── */}
         <div className="space-y-8">
           {/* Producto */}

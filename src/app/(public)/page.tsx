@@ -9,7 +9,7 @@ import {
   Lock,
   Landmark,
 } from 'lucide-react'
-import { LoanSimulator } from '@/features/simulator/ui/LoanSimulator'
+import { HeroSimulator } from '@/widgets/landing-hero'
 import { RepresentativeExample } from '@/features/simulator/ui/RepresentativeExample'
 import { FaqSection, faqJsonLd } from '@/features/faq'
 import { HowItWorks } from '@/widgets/landing-steps'
@@ -69,7 +69,7 @@ export default function LandingPage() {
           className="w-full flex flex-col lg:flex-row lg:items-start gap-12 px-6 sm:px-10 lg:px-16 xl:px-24 pt-28 pb-16 lg:pt-24 lg:pb-20"
         >
           {/* ── Texto ─────────────────────────────────────────────────────── */}
-          <div className="w-full lg:w-[42%] max-w-2xl mx-auto lg:mx-0">
+          <div className="w-full lg:w-[48%] max-w-2xl mx-auto lg:mx-0">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xs bg-[#00E5FF]/10 dark:bg-[#00E5FF]/15 border border-[#00E5FF]/25 dark:border-[#00E5FF]/30 text-[#0A192F] dark:text-[#00E5FF] text-xs font-medium mb-7">
               <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF]" />
               Préstamos 100% digitales • Empresa peruana
@@ -133,20 +133,9 @@ export default function LandingPage() {
           </div>
 
           {/* ── Simulador ─────────────────────────────────────────────────── */}
-          <div className="w-full lg:w-[58%]">
-            <div className="rounded-lg border border-gray-200 dark:border-white/6 bg-white dark:bg-[#1E293B] shadow-sm p-6 md:p-8">
-              <div className="mb-8">
-                <h2 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-1">
-                  Simula tu préstamo
-                </h2>
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                  El costo completo, antes de registrarte.
-                </p>
-              </div>
-              {/* `stacked` apila controles y resumen: dentro de la mitad del
-                  héroe las dos columnas del simulador quedarían en ~310px. */}
-              <LoanSimulator stacked />
-            </div>
+          <div className="w-full lg:w-[52%]">
+            <h2 className="sr-only">Simula tu préstamo</h2>
+            <HeroSimulator />
           </div>
         </section>
 
