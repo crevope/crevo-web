@@ -185,7 +185,7 @@ export default function OpenGraphImage() {
               fontWeight: 500,
             }}
           >
-            Fintech regulada · Lima, Perú
+            Fintech peruana · Lima, Perú
           </span>
         </div>
       </div>

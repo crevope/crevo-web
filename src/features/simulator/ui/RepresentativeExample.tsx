@@ -62,7 +62,7 @@ export function RepresentativeExample() {
   if (error) return null
 
   return (
-    <div className="max-w-4xl mx-auto bg-white dark:bg-[#1E293B] rounded-lg shadow-sm border border-gray-200 dark:border-white/6 p-6 md:p-8">
+    <div className="max-w-7xl mx-auto bg-white dark:bg-[#1E293B] shadow-sm border border-gray-200 dark:border-white/6 p-6 md:p-8">
       <div className="flex items-start gap-3 mb-6 pb-4 border-b border-gray-100 dark:border-white/10">
         <div className="w-10 h-10 shrink-0 rounded-lg bg-[#0A192F]/8 dark:bg-[#D4AF37]/10 flex items-center justify-center">
           <Info className="h-5 w-5 text-[#0A192F] dark:text-[#D4AF37]" />

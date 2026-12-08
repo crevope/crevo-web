@@ -90,6 +90,6 @@ export const FAQS: readonly Faq[] = [
     id: 'regulacion',
     question: '¿Crevo está regulado en Perú?',
     answer:
-      'Crevo opera bajo el marco peruano para empresas fintech de préstamos: cumplimos las tasas máximas establecidas por el BCRP, las reglas de transparencia de la SBS (Res. 3274-2017), las normas PLAFT de la UIF (Decreto Legislativo 1531) y las obligaciones ante INDECOPI y la ANPD.',
+      'Crevo no es una empresa supervisada por la SBS, como lo son los bancos y las financieras, y por eso no verás un número de registro en esta web. Sí está sujeta al marco peruano que le corresponde: el tope de tasas del BCRP (Ley 31143), las normas PLAFT de la UIF-Perú, la protección de datos de la Ley 29733 y las obligaciones ante INDECOPI. Además aplicamos de forma voluntaria las reglas de transparencia de la SBS, como la Hoja Resumen (Res. 8181-2012) y mostrar la TEA y la TCEA con igual prominencia (Res. 3274-2017).',
   },
 ] as const
