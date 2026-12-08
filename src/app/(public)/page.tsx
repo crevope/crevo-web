@@ -3,6 +3,7 @@ import { Check, ArrowRight, Lock, Landmark } from 'lucide-react'
 import { HeroSimulator } from '@/widgets/landing-hero'
 import { RepresentativeExample } from '@/features/simulator/ui/RepresentativeExample'
 import { FaqSection, faqJsonLd } from '@/features/faq'
+import { Products } from '@/widgets/landing-products'
 import { HowItWorks } from '@/widgets/landing-steps'
 import { TrustFacts } from '@/widgets/landing-trust'
 import { LandingHeader } from '@/shared/ui/landing-header'
@@ -143,9 +144,11 @@ export default function LandingPage() {
           <RepresentativeExample />
         </section>
 
-        <TrustFacts />
+        <Products />
 
         <HowItWorks />
+
+        <TrustFacts />
 
         {/* ─── FAQ ──────────────────────────────────────────────────────────── */}
         {/* Single source of truth: same FAQS array drives the visual accordion
