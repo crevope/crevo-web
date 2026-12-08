@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Check, ArrowRight, ShieldCheck, Lock, Landmark } from 'lucide-react'
+import { Check, ArrowRight, Lock, Landmark } from 'lucide-react'
 import { HeroSimulator } from '@/widgets/landing-hero'
 import { RepresentativeExample } from '@/features/simulator/ui/RepresentativeExample'
 import { FaqSection, faqJsonLd } from '@/features/faq'
@@ -151,51 +151,6 @@ export default function LandingPage() {
             AND the FAQPage JSON-LD that Google may render as rich results. */}
         <FaqSection />
         <JsonLd id="ld-faq" data={faqJsonLd()} />
-
-        {/* ─── COMPLIANCE BADGE ─────────────────────────────────────────────── */}
-        <section
-          id="compliance-badge"
-          className="w-full py-12 px-6 sm:px-10 lg:px-16 xl:px-24 bg-white dark:bg-[#0F172A] border-t border-gray-200 dark:border-[#334155]"
-        >
-          <div className="max-w-7xl mx-auto">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-lg bg-[#0A192F]/8 dark:bg-[#D4AF37]/10 flex items-center justify-center">
-                  <ShieldCheck
-                    className="h-5 w-5 text-[#0A192F] dark:text-[#D4AF37]"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-[#0A192F] dark:text-white mb-0.5">
-                    Cumplimiento normativo peruano
-                  </h3>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">
-                    INDECOPI · ANPDP · UIF-Perú · BCRP
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-6 flex-wrap justify-center">
-                <div className="px-4 py-2 bg-[#F8FAFC] dark:bg-[#1E293B] rounded-lg border border-gray-200 dark:border-[#334155]">
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Cifrado SSL</p>
-                  <p className="text-sm font-semibold text-[#0A192F] dark:text-white">256-bit</p>
-                </div>
-                <div className="px-4 py-2 bg-[#F8FAFC] dark:bg-[#1E293B] rounded-lg border border-gray-200 dark:border-[#334155]">
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">PLAFT</p>
-                  <p className="text-sm font-semibold text-[#0A192F] dark:text-white">UIF-Perú</p>
-                </div>
-                <div className="px-4 py-2 bg-[#F8FAFC] dark:bg-[#1E293B] rounded-lg border border-gray-200 dark:border-[#334155]">
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">
-                    Protección de Datos
-                  </p>
-                  <p className="text-sm font-semibold text-[#0A192F] dark:text-white">
-                    Ley N° 29733
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
 
       {/* ═══════════════════════════ FOOTER ═══════════════════════════════════ */}

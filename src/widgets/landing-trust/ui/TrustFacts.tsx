@@ -37,6 +37,12 @@ const NORMAS = [
     texto: 'La TEA y la TCEA se muestran con la misma prominencia, aquí y en el contrato.',
   },
   {
+    norma: 'Ley 31143',
+    materia: 'Tope de tasas',
+    texto:
+      'El BCRP fija cada semestre la tasa máxima que puede cobrarse. La TEA de Crevo se mantiene por debajo de ese tope.',
+  },
+  {
     norma: 'Ley 27598',
     materia: 'Horario de cobranza',
     texto:
