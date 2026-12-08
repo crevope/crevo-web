@@ -1,14 +1,16 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-
 /**
  * `app-frame`: el producto grande, una sola ventana a lo ancho del `.wrap`,
  * la lista al lado del elemento abierto.
  *
  * Izquierda, las cuotas de un Crevo Plus a 12 meses; derecha, la Hoja Resumen
- * con la TCEA marcada. Las dos cosas existen de verdad en el producto, y las
- * cifras salen de /api/loans/simulate, no de una maqueta.
+ * con la TCEA marcada. Las dos cosas existen de verdad en el producto.
+ *
+ * La simulacion se pide EN EL SERVIDOR, no en el navegador, por tres razones:
+ * /api/loans/simulate tiene limite de peticiones y una landing no debe
+ * gastarlo; el HTML sale con las cifras dentro, que es lo que leen los
+ * buscadores; y asi la ventana nunca aparece vacia mientras llega la
+ * respuesta. Si el backend no contesta, el documento se lee igual sin cifras:
+ * nunca se pinta un "S/ —", que es un marcador de posicion.
  */
 
 interface Row {
@@ -33,29 +35,31 @@ const soles = (n: number) =>
 const corto = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('es-PE', { day: '2-digit', month: 'short' })
 
-export function CronogramaFrame() {
-  const [sim, setSim] = useState<Sim | null>(null)
+/** Una hora de cache: el tarifario cambia por version, no por minuto. */
+async function simular(): Promise<Sim | null> {
+  const base = process.env.BACKEND_UPSTREAM_URL?.replace(/\/+$/, '')
+  if (!base) return null
+  try {
+    const res = await fetch(`${base}/api/loans/simulate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        amount: 2000,
+        productType: 'PLUS',
+        paymentFrequency: 'MENSUAL',
+        numInstallments: 12,
+      }),
+      next: { revalidate: 3600 },
+    })
+    const body = await res.json()
+    return body?.success ? (body.data as Sim) : null
+  } catch {
+    return null
+  }
+}
 
-  useEffect(() => {
-    void (async () => {
-      try {
-        const res = await fetch('/api/loans/simulate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            amount: 2000,
-            productType: 'PLUS',
-            paymentFrequency: 'MENSUAL',
-            numInstallments: 12,
-          }),
-        })
-        const body = await res.json()
-        if (body?.success) setSim(body.data as Sim)
-      } catch {
-        /* La seccion se lee igual sin las filas: el documento manda. */
-      }
-    })()
-  }, [])
+export async function CronogramaFrame() {
+  const sim = await simular()
 
   return (
     <section className="section" id="cronograma">
@@ -95,6 +99,11 @@ export function CronogramaFrame() {
                     <span>Vence</span>
                     <span>Estado</span>
                   </div>
+                  {!sim && (
+                    <p className="crv-wait">
+                      Las doce fechas con su importe aparecen aquí en cuanto simulas.
+                    </p>
+                  )}
                   <ul className="ui-win__rows">
                     {sim?.schedule.map((row) => (
                       <li className="ui-win__row" key={row.installmentNumber}>
@@ -117,20 +126,36 @@ export function CronogramaFrame() {
               <article className="ui-doc__page">
                 <div className="ui-doc__label">Hoja Resumen · Crevo Plus</div>
                 <div className="ui-doc__title">Condiciones de tu préstamo</div>
-                <div className="ui-doc__text">
-                  Recibes <b>S/ {sim ? soles(sim.netDisbursed) : '—'}</b> en tu cuenta bancaria, que
-                  es el monto solicitado menos la comisión de desembolso de{' '}
-                  <b>S/ {sim ? soles(sim.disbursementFee) : '—'}</b>.
-                </div>
-                <div className="ui-doc__text">
-                  Devuelves <b>S/ {sim ? soles(sim.totalAmount) : '—'}</b> en doce cuotas mensuales
-                  de <b>S/ {sim ? soles(sim.installmentAmount) : '—'}</b>, con una TEA de{' '}
-                  {sim ? `${sim.teaPercent}%` : '—'} y una{' '}
-                  <mark className="ui-doc__mark is-on">
-                    TCEA de {sim ? `${sim.tceaPercent.toFixed(2)}%` : '—'}
-                  </mark>
-                  .
-                </div>
+                {sim ? (
+                  <>
+                    <div className="ui-doc__text">
+                      Recibes <b>S/ {soles(sim.netDisbursed)}</b> en tu cuenta bancaria, que es el
+                      monto solicitado menos la comisión de desembolso de{' '}
+                      <b>S/ {soles(sim.disbursementFee)}</b>.
+                    </div>
+                    <div className="ui-doc__text">
+                      Devuelves <b>S/ {soles(sim.totalAmount)}</b> en doce cuotas mensuales de{' '}
+                      <b>S/ {soles(sim.installmentAmount)}</b>, con una TEA de {sim.teaPercent}% y
+                      una{' '}
+                      <mark className="ui-doc__mark is-on">
+                        TCEA de {sim.tceaPercent.toFixed(2)}%
+                      </mark>
+                      .
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="ui-doc__text">
+                      Recibes en tu cuenta bancaria el monto solicitado menos la comisión de
+                      desembolso, que va de S/ 8 a S/ 35 según cuánto pidas.
+                    </div>
+                    <div className="ui-doc__text">
+                      Devuelves el total en doce cuotas mensuales iguales, con su TEA y su{' '}
+                      <mark className="ui-doc__mark is-on">TCEA</mark> escritas aquí antes de que
+                      firmes.
+                    </div>
+                  </>
+                )}
                 <div className="ui-doc__text">
                   Puedes adelantar cuotas o cancelar el préstamo cuando quieras: pagas el capital
                   pendiente más los intereses hasta esa fecha, y los intereses futuros se

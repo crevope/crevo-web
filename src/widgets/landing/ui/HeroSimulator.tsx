@@ -85,9 +85,10 @@ export function HeroSimulator() {
     [],
   )
 
-  // Medio segundo de espera: arrastrar el control dispara muchas veces.
+  // 700 ms de espera: /api/loans/simulate tiene limite de peticiones, y
+  // arrastrar el control dispara una por cada paso del monto.
   useEffect(() => {
-    const t = setTimeout(() => void run(amount, term, freq), 400)
+    const t = setTimeout(() => void run(amount, term, freq), 700)
     return () => clearTimeout(t)
   }, [amount, term, freq, run])
 
