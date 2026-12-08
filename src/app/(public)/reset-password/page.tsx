@@ -239,12 +239,9 @@ export default function ResetPasswordPage() {
       <AuthHeader />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 flex items-center justify-center min-h-screen">
-        <div className="w-full max-w-250 flex flex-col lg:flex-row bg-white dark:bg-[#1E293B] rounded-lg shadow-sm overflow-hidden border border-gray-100 dark:border-white/6 min-h-[560px]">
+        <div className="w-full max-w-250 flex flex-col lg:flex-row bg-white dark:bg-[#1E293B] shadow-sm overflow-hidden border border-gray-200 dark:border-white/6 min-h-[560px]">
           {/* ── Left Hero ─────────────────────────────────────────────── */}
           <div className="hidden lg:flex flex-col justify-center items-center w-1/2 p-10 relative overflow-hidden bg-[#0A192F]">
-            <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-[#00E5FF] rounded-full mix-blend-multiply filter blur-3xl opacity-15 z-0" />
-            <div className="absolute bottom-[-10%] right-[-10%] w-80 h-80 bg-[#D4AF37] rounded-full mix-blend-multiply filter blur-3xl opacity-8 z-0" />
-
             <div className="relative z-10 w-full max-w-sm">
               <div className="bg-white/8 backdrop-blur-md rounded-lg p-5 border border-white/15 hover:-translate-y-1 transition-transform duration-500">
                 <div className="flex items-center justify-between mb-5">
