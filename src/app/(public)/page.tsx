@@ -61,7 +61,7 @@ export default function LandingPage() {
           className="w-full flex flex-col lg:flex-row lg:items-start gap-12 px-6 sm:px-10 lg:px-16 xl:px-24 pt-28 pb-16 lg:pt-24 lg:pb-20"
         >
           {/* ── Texto ─────────────────────────────────────────────────────── */}
-          <div className="w-full lg:w-[48%] max-w-2xl mx-auto lg:mx-0">
+          <div className="w-full lg:w-[44%] max-w-2xl mx-auto lg:mx-0">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-[#0A192F] dark:text-white">
               Préstamos online en todo el <span className="text-accent-gold">Perú</span>
             </h1>
@@ -125,7 +125,7 @@ export default function LandingPage() {
           </div>
 
           {/* ── Simulador ─────────────────────────────────────────────────── */}
-          <div className="w-full lg:w-[52%]">
+          <div className="w-full lg:w-[56%]">
             <h2 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-1">
               Simula tu préstamo
             </h2>

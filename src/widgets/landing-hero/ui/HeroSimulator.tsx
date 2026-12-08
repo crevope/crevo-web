@@ -84,177 +84,212 @@ export function HeroSimulator() {
   }, [monto, plazo, frecuencia, calcular])
 
   const relleno = ((monto - MIN) / (MAX - MIN)) * 100
+  const primerPago = sim?.schedule?.[0]?.dueDate
+  const otrosCostos = sim ? sim.techFee + sim.maintenanceFeeTotal + sim.igvAmount : 0
+
+  const botonPlazo = (activo: boolean) =>
+    `py-2.5 text-sm font-semibold border transition-colors ${
+      activo
+        ? 'border-[#00E5FF] bg-[#00E5FF]/10 text-[#0A192F] dark:text-white'
+        : 'border-gray-200 dark:border-[#334155] text-gray-500 dark:text-gray-400 hover:border-[#00E5FF]'
+    }`
 
   return (
-    <div className="border border-gray-200 dark:border-white/10 bg-white dark:bg-[#1E293B] shadow-sm">
-      <div className="p-6 sm:p-7">
-        {/* ── Monto ───────────────────────────────────────────────────── */}
-        <div className="flex items-baseline justify-between mb-3">
+    <div className="@container border border-gray-200 dark:border-white/10 bg-white dark:bg-[#1E293B] shadow-sm">
+      {/* Dos columnas cuando el panel tiene sitio, medido sobre el propio
+          panel y no sobre la ventana: así no depende de en qué columna del
+          héroe lo pongamos. Lo que eliges a la izquierda, lo que te cobran
+          a la derecha. */}
+      <div className="grid grid-cols-1 @xl:grid-cols-2">
+        {/* ── Lo que eliges ─────────────────────────────────────────── */}
+        <div className="p-6 sm:p-7 @xl:border-r border-gray-200 dark:border-white/10">
+          {/* La cifra va bajo su etiqueta, no al lado: en una columna
+              estrecha las dos se tocaban. */}
           <label
             htmlFor="heroe-monto"
-            className="text-sm font-semibold text-gray-700 dark:text-gray-300"
+            className="block text-sm font-semibold text-gray-700 dark:text-gray-300"
           >
             Cuánto necesitas
           </label>
           <output
             htmlFor="heroe-monto"
-            className="text-2xl font-semibold text-[#0A192F] dark:text-white tabular-nums"
+            className="block text-3xl font-semibold text-[#0A192F] dark:text-white tabular-nums mb-3"
           >
             S/ {soles(monto)}
           </output>
-        </div>
 
-        {/* Mismas clases que el simulador completo, para que el control se
-            vea y se comporte igual en los dos sitios. */}
-        <input
-          id="heroe-monto"
-          type="range"
-          min={MIN}
-          max={MAX}
-          step={STEP}
-          value={monto}
-          onChange={(e) => setMonto(Number(e.target.value))}
-          style={{
-            background: `linear-gradient(to right, var(--crv-fill-color) ${relleno}%, var(--crv-track-color) ${relleno}%)`,
-          }}
-          className="w-full h-2 rounded-full appearance-none cursor-pointer
-            [--crv-fill-color:#0A192F] [--crv-track-color:#E5E7EB]
-            dark:[--crv-fill-color:#D4AF37] dark:[--crv-track-color:rgba(255,255,255,0.12)]
-            [&::-webkit-slider-thumb]:appearance-none
-            [&::-webkit-slider-thumb]:w-5
-            [&::-webkit-slider-thumb]:h-5
-            [&::-webkit-slider-thumb]:rounded-full
-            [&::-webkit-slider-thumb]:bg-[#0A192F]
-            dark:[&::-webkit-slider-thumb]:bg-[#D4AF37]
-            [&::-webkit-slider-thumb]:border-2
-            [&::-webkit-slider-thumb]:border-white
-            [&::-webkit-slider-thumb]:shadow-md
-            [&::-moz-range-thumb]:w-5
-            [&::-moz-range-thumb]:h-5
-            [&::-moz-range-thumb]:rounded-full
-            [&::-moz-range-thumb]:bg-[#0A192F]
-            dark:[&::-moz-range-thumb]:bg-[#D4AF37]
-            [&::-moz-range-thumb]:border-2
-            [&::-moz-range-thumb]:border-white
-            [&::-moz-range-thumb]:border-solid"
-        />
-        <div className="flex justify-between text-xs text-gray-400 dark:text-gray-500 mb-6">
-          <span>S/ {MIN}</span>
-          <span>S/ {MAX}</span>
-        </div>
+          {/* Mismas clases que el simulador completo, para que el control se
+              vea y se comporte igual en los dos sitios. */}
+          <input
+            id="heroe-monto"
+            type="range"
+            min={MIN}
+            max={MAX}
+            step={STEP}
+            value={monto}
+            onChange={(e) => setMonto(Number(e.target.value))}
+            style={{
+              background: `linear-gradient(to right, var(--crv-fill-color) ${relleno}%, var(--crv-track-color) ${relleno}%)`,
+            }}
+            className="w-full h-2 rounded-full appearance-none cursor-pointer
+              [--crv-fill-color:#0A192F] [--crv-track-color:#E5E7EB]
+              dark:[--crv-fill-color:#D4AF37] dark:[--crv-track-color:rgba(255,255,255,0.12)]
+              [&::-webkit-slider-thumb]:appearance-none
+              [&::-webkit-slider-thumb]:w-5
+              [&::-webkit-slider-thumb]:h-5
+              [&::-webkit-slider-thumb]:rounded-full
+              [&::-webkit-slider-thumb]:bg-[#0A192F]
+              dark:[&::-webkit-slider-thumb]:bg-[#D4AF37]
+              [&::-webkit-slider-thumb]:border-2
+              [&::-webkit-slider-thumb]:border-white
+              [&::-webkit-slider-thumb]:shadow-md
+              [&::-moz-range-thumb]:w-5
+              [&::-moz-range-thumb]:h-5
+              [&::-moz-range-thumb]:rounded-full
+              [&::-moz-range-thumb]:bg-[#0A192F]
+              dark:[&::-moz-range-thumb]:bg-[#D4AF37]
+              [&::-moz-range-thumb]:border-2
+              [&::-moz-range-thumb]:border-white
+              [&::-moz-range-thumb]:border-solid"
+          />
+          <div className="flex justify-between text-xs text-gray-400 dark:text-gray-500 mb-6">
+            <span>S/ {MIN}</span>
+            <span>S/ {MAX}</span>
+          </div>
 
-        {/* ── Cuotas ──────────────────────────────────────────────────── */}
-        <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">En cuántas</p>
-        <div className="grid grid-cols-3 gap-2 mb-5" role="group" aria-label="Número de cuotas">
-          {PLAZOS.map((p) => {
-            const activo = p.cuotas === plazo.cuotas
-            return (
+          <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">En cuántas</p>
+          <div className="grid grid-cols-3 gap-2 mb-5" role="group" aria-label="Número de cuotas">
+            {PLAZOS.map((p) => (
               <button
                 key={p.cuotas}
                 type="button"
-                aria-pressed={activo}
+                aria-pressed={p.cuotas === plazo.cuotas}
                 onClick={() => setPlazo(p)}
-                className={`py-2.5 text-sm font-semibold border transition-colors ${
-                  activo
-                    ? 'border-[#00E5FF] bg-[#00E5FF]/10 text-[#0A192F] dark:text-white'
-                    : 'border-gray-200 dark:border-[#334155] text-gray-500 dark:text-gray-400 hover:border-[#00E5FF]'
-                }`}
+                className={botonPlazo(p.cuotas === plazo.cuotas)}
               >
                 {p.cuotas} {p.cuotas === 1 ? 'cuota' : 'cuotas'}
               </button>
-            )
-          })}
-        </div>
+            ))}
+          </div>
 
-        {/* ── Frecuencia ──────────────────────────────────────────────── */}
-        <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Cada cuánto</p>
-        <div className="grid grid-cols-2 gap-2 mb-6" role="group" aria-label="Frecuencia de pago">
-          {FRECUENCIAS.map((f) => {
-            const activo = f.id === frecuencia
-            return (
+          <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Cada cuánto</p>
+          <div className="grid grid-cols-2 gap-2" role="group" aria-label="Frecuencia de pago">
+            {FRECUENCIAS.map((f) => (
               <button
                 key={f.id}
                 type="button"
-                aria-pressed={activo}
+                aria-pressed={f.id === frecuencia}
                 onClick={() => setFrecuencia(f.id)}
-                className={`py-2.5 text-sm font-semibold border transition-colors ${
-                  activo
-                    ? 'border-[#00E5FF] bg-[#00E5FF]/10 text-[#0A192F] dark:text-white'
-                    : 'border-gray-200 dark:border-[#334155] text-gray-500 dark:text-gray-400 hover:border-[#00E5FF]'
-                }`}
+                className={botonPlazo(f.id === frecuencia)}
               >
                 {f.etiqueta}
               </button>
-            )
-          })}
+            ))}
+          </div>
         </div>
 
-        {/* ── Cronograma ──────────────────────────────────────────────── */}
-        <div aria-live="polite">
+        {/* ── Lo que te cobran ──────────────────────────────────────── */}
+        <div
+          className="p-6 sm:p-7 border-t @xl:border-t-0 border-gray-200 dark:border-white/10 bg-[#F8FAFC] dark:bg-[#0F172A]"
+          aria-live="polite"
+        >
           {sim ? (
             <>
-              <ul className="border-t border-gray-200 dark:border-white/10">
-                {sim.schedule.map((c) => (
-                  <li
-                    key={c.installmentNumber}
-                    className="flex items-center justify-between py-2.5 border-b border-gray-100 dark:border-white/6 text-sm"
-                  >
-                    <span className="text-gray-400 dark:text-gray-500 tabular-nums w-8">
-                      #{c.installmentNumber}
-                    </span>
-                    <span className="font-semibold text-[#0A192F] dark:text-white tabular-nums">
-                      S/ {soles(c.amount)}
-                    </span>
-                    <span className="text-gray-500 dark:text-gray-400 w-20 text-right">
-                      {fecha(c.dueDate)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <dl className="text-sm">
+                <div className="flex items-baseline justify-between py-2">
+                  <dt className="text-gray-500 dark:text-gray-400 pr-3">Monto solicitado</dt>
+                  <dd className="tabular-nums whitespace-nowrap text-[#0A192F] dark:text-white">
+                    S/ {soles(sim.amount)}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between py-2">
+                  <dt className="text-gray-500 dark:text-gray-400 pr-3">Comisión de desembolso</dt>
+                  <dd className="tabular-nums whitespace-nowrap text-[#0A192F] dark:text-white">
+                    −S/ {soles(sim.disbursementFee)}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between py-2.5 border-y border-gray-200 dark:border-white/10 mb-2">
+                  <dt className="font-semibold text-[#0A192F] dark:text-white pr-3">Recibes</dt>
+                  <dd className="tabular-nums whitespace-nowrap font-semibold text-[#0A192F] dark:text-white">
+                    S/ {soles(sim.netDisbursed)}
+                  </dd>
+                </div>
 
-              {/* Resumen. TEA y TCEA con el mismo tamaño y peso. */}
-              {/* En oscuro el #0F172A es casi el fondo de página, así que el
-                  bloque necesita borde para leerse como bloque. */}
-              <div className="mt-6 bg-[#0A192F] dark:bg-[#0F172A] dark:border dark:border-white/10 text-white p-5">
-                <div className="flex items-baseline justify-between mb-4">
-                  <span className="text-sm text-gray-300">Devuelves en total</span>
-                  <span className="text-2xl font-semibold tabular-nums">
+                <div className="flex items-baseline justify-between py-2">
+                  <dt className="text-gray-500 dark:text-gray-400 pr-3">Interés</dt>
+                  <dd className="tabular-nums whitespace-nowrap text-[#0A192F] dark:text-white">
+                    S/ {soles(sim.totalInterest)}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between py-2">
+                  <dt className="text-gray-500 dark:text-gray-400 pr-3">
+                    Mantenimiento, tecnología e IGV
+                  </dt>
+                  <dd className="tabular-nums whitespace-nowrap text-[#0A192F] dark:text-white">
+                    S/ {soles(otrosCostos)}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between py-2.5 border-t border-gray-200 dark:border-white/10">
+                  <dt className="font-semibold text-[#0A192F] dark:text-white pr-3">Devuelves</dt>
+                  <dd className="tabular-nums whitespace-nowrap font-semibold text-[#0A192F] dark:text-white">
                     S/ {soles(sim.totalAmount)}
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="mt-4 pt-4 border-t border-gray-200 dark:border-white/10 text-sm">
+                <div className="flex items-baseline justify-between py-1">
+                  <span className="text-gray-500 dark:text-gray-400">
+                    {plazo.cuotas === 1 ? 'Pago único' : `Cuota (${plazo.cuotas})`}
+                  </span>
+                  <span className="tabular-nums font-semibold text-[#0A192F] dark:text-white">
+                    S/ {soles(sim.installmentAmount)}
                   </span>
                 </div>
-                <div className="flex items-baseline justify-between text-sm border-t border-white/15 pt-3 mb-5">
-                  <span className="text-gray-300">
-                    TEA <b className="font-semibold text-white tabular-nums">{sim.teaPercent}%</b>
-                  </span>
-                  <span className="text-gray-300">
-                    TCEA{' '}
-                    <b className="font-semibold text-white tabular-nums">
-                      {sim.tceaPercent.toFixed(2)}%
-                    </b>
+                {primerPago && (
+                  <div className="flex items-baseline justify-between py-1">
+                    <span className="text-gray-500 dark:text-gray-400">Primer pago</span>
+                    <span className="tabular-nums text-[#0A192F] dark:text-white">
+                      {fecha(primerPago)}
+                    </span>
+                  </div>
+                )}
+                {/* TEA y TCEA con el mismo tamaño y peso: Res. SBS 3274-2017. */}
+                <div className="flex items-baseline justify-between py-1">
+                  <span className="text-gray-500 dark:text-gray-400">TEA</span>
+                  <span className="tabular-nums font-semibold text-[#0A192F] dark:text-white">
+                    {sim.teaPercent}%
                   </span>
                 </div>
-                <Link
-                  href="/register"
-                  className="w-full py-3 bg-[#D4AF37] text-[#0A192F] font-semibold text-base flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
-                >
-                  Solicitar este préstamo
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                <div className="flex items-baseline justify-between py-1">
+                  <span className="text-gray-500 dark:text-gray-400">TCEA</span>
+                  <span className="tabular-nums font-semibold text-[#0A192F] dark:text-white">
+                    {sim.tceaPercent.toFixed(2)}%
+                  </span>
+                </div>
               </div>
+
+              <Link
+                href="/register"
+                className="mt-5 w-full py-3 bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] font-semibold text-base flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+              >
+                Solicitar este préstamo
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+
+              <p className="mt-4 text-xs text-gray-400 dark:text-gray-500 leading-relaxed">
+                Simulación referencial. La TEA definitiva depende de tu evaluación crediticia y se
+                confirma en la Hoja Resumen antes de firmar.
+              </p>
             </>
           ) : (
             <p className="py-10 text-center text-sm text-gray-500 dark:text-gray-400">
               {fallo
                 ? 'No pudimos calcular ahora mismo. Mueve el monto para reintentar.'
-                : 'Calculando tu cronograma…'}
+                : 'Calculando…'}
             </p>
           )}
         </div>
-
-        <p className="mt-4 text-xs text-gray-400 dark:text-gray-500 leading-relaxed">
-          Simulación referencial. La TEA definitiva depende de tu evaluación crediticia y se
-          confirma en la Hoja Resumen antes de firmar.
-        </p>
       </div>
     </div>
   )
