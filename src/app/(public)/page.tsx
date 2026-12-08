@@ -10,20 +10,21 @@ import { LandingFooter } from '@/shared/ui/landing-footer'
 import { buildMetadata } from '@/shared/seo/buildMetadata'
 import { JsonLd } from '@/shared/seo/JsonLd'
 
-// SEO money page. Title leads with "Crevo" (brand awareness) + the head
-// keyword "préstamos online en Perú" + qualifiers ("rápidos", "100% digital")
-// that Spanish-speaking borrowers use in long-tail searches.
+// Página SEO principal. El título lleva la marca y la frase que la gente
+// busca de verdad, y además el monto: quien busca «préstamo de 300 soles»
+// ve el rango en el resultado y no entra para descubrir que no encaja.
 //
-// Description is engineered for the SERP snippet (~155 chars): leads with
-// the value prop (S/. 200–S/. 2,000), reinforces speed (aprobación en
-// minutos) and the digital-native angle (sin papeleo).
+// La descripción cabe en el fragmento de Google (~155 caracteres) y dice el
+// rango REAL del primer préstamo. El «S/. 200 a S/. 2,000» que había aquí
+// era falso: Express y Flex prestan de S/ 100 a S/ 500, y sólo Plus llega a
+// S/ 2.000, con diez préstamos pagados detrás.
 export const metadata = buildMetadata({
-  title: 'Crevo — Préstamos online rápidos y seguros en Perú',
+  title: 'Crevo — Préstamos online de S/ 100 a S/ 500 en Perú',
   titleAbsolute: true, // skip "%s | Crevo" template — brand already in title
   description:
-    'Mini préstamos online de S/. 200 a S/. 2,000 en Perú. 100% digital, ' +
-    'aprobación en minutos, sin papeleo. Solicita tu préstamo personal ' +
-    'con Crevo y recíbelo en tu cuenta bancaria el mismo día.',
+    'Tu primer préstamo va de S/ 100 a S/ 500, con la cuota y la TCEA a la vista ' +
+    'antes de firmar. 100% digital, evaluación en minutos y desembolso a tu ' +
+    'cuenta bancaria. Crevo Plus llega a S/ 2.000.',
   path: '/',
   keywords: [
     'préstamos online perú',

@@ -24,7 +24,7 @@ import { breadcrumbSchema } from '@/shared/seo/schemas/breadcrumb'
 export const metadata = buildMetadata({
   title: 'Simulador de préstamos',
   description:
-    'Calcula tu préstamo Crevo al instante: monto de S/ 200 a S/ 2 000, número de cuotas, TEA y TCEA transparentes. Sin registrarte, sin afectar tu historial crediticio.',
+    'Calcula tu préstamo Crevo al instante: de S/ 100 a S/ 500 en Express y Flex, hasta S/ 2.000 en Plus, con el cronograma, la TEA y la TCEA a la vista. Sin registrarte y sin afectar tu historial crediticio.',
   path: '/simulador',
   keywords: [
     'simulador de préstamos',
