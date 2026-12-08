@@ -63,6 +63,14 @@
   border-radius: 0;
   box-shadow: none;
 }
+/* El cuerpo de la ventana reserva por defecto una columna para su barra
+   lateral. Este panel no la lleva (la lista de cuotas no necesita navegacion),
+   asi que sin esto el contenido se quedaba en los 160px de esa columna: de ahi
+   salian las filas con el monto y la fecha recortados. */
+.app .ui-win__body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .app > .app__pane::after {
   content: '';
   position: absolute;

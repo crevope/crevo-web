@@ -35,7 +35,9 @@ const soles = (n: number) =>
 const corto = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('es-PE', { day: '2-digit', month: 'short' })
 
-/** Una hora de cache: el tarifario cambia por version, no por minuto. */
+/* Diez minutos de cache. El tarifario cambia por version, no por minuto, pero
+   Next cachea tambien una respuesta fallida: con una hora, un fallo pasajero
+   del backend dejaria la Hoja Resumen sin cifras durante una hora entera. */
 async function simular(): Promise<Sim | null> {
   const base = process.env.BACKEND_UPSTREAM_URL?.replace(/\/+$/, '')
   if (!base) return null
@@ -49,7 +51,7 @@ async function simular(): Promise<Sim | null> {
         paymentFrequency: 'MENSUAL',
         numInstallments: 12,
       }),
-      next: { revalidate: 3600 },
+      next: { revalidate: 600 },
     })
     const body = await res.json()
     return body?.success ? (body.data as Sim) : null
@@ -99,23 +101,24 @@ export async function CronogramaFrame() {
                     <span>Vence</span>
                     <span>Estado</span>
                   </div>
-                  {!sim && (
+                  {sim ? (
+                    <ul className="ui-win__rows">
+                      {sim.schedule.map((row) => (
+                        <li className="ui-win__row" key={row.installmentNumber}>
+                          <span className="ui-avatar" data-tone="2" aria-hidden="true">
+                            {row.installmentNumber}
+                          </span>
+                          <span className="ui-win__who">S/ {soles(row.amount)}</span>
+                          <span className="ui-win__sub">{corto(row.dueDate)}</span>
+                          <span className="ui-win__st">Por pagar</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
                     <p className="crv-wait">
                       Las doce fechas con su importe aparecen aquí en cuanto simulas.
                     </p>
                   )}
-                  <ul className="ui-win__rows">
-                    {sim?.schedule.map((row) => (
-                      <li className="ui-win__row" key={row.installmentNumber}>
-                        <span className="ui-avatar" data-tone="2" aria-hidden="true">
-                          {row.installmentNumber}
-                        </span>
-                        <span className="ui-win__who">S/ {soles(row.amount)}</span>
-                        <span className="ui-win__sub">{corto(row.dueDate)}</span>
-                        <span className="ui-win__st">Por pagar</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               </div>
             </div>
