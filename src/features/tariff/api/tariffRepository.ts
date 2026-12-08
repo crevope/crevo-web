@@ -24,11 +24,6 @@ export interface TariffProduct {
   rates: TariffTierRate[]
 }
 
-export interface TariffCommission {
-  amountRange: string
-  fee: number
-}
-
 export interface TariffCollectionFee {
   level: number
   description: string
@@ -44,7 +39,8 @@ export interface PublicTariff {
   bcrpMaxMoraAdditionalPercent: number
   igvRate: number
   igvRatePercent: number
-  disbursementFees: TariffCommission[]
+  disbursementFeeRate: number
+  disbursementFeeRatePercent: number
   techFeeRate: number
   techFeeRatePercent: number
   maintenanceFeeRate: number

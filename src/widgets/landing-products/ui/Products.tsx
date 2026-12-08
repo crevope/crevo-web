@@ -6,9 +6,11 @@
  * verdad: montos, cuotas, frecuencias y cuántos préstamos pagados hacen
  * falta para abrir Plus salen todos de /api/tariff.
  *
- * Si el backend no contesta se usa la copia de abajo, tomada del propio
- * endpoint el 2026-12-08. Es preferible a no enseñar la sección: estos
- * rangos cambian por versión del tarifario, no por minuto.
+ * Aquí no hay copia de respaldo a propósito. Una constante con los montos
+ * escritos a mano es exactamente lo que tenía el backend en el tarifario
+ * —una tabla de tramos que dejó de coincidir con lo que se cobraba— y el
+ * frontend solo pinta lo que el backend le da. Si no hay datos, no hay
+ * sección: es mejor que enseñar cifras que nadie garantiza.
  */
 
 interface Producto {
@@ -23,52 +25,16 @@ interface Producto {
   requiresPaidLoans: number
 }
 
-const RESPALDO: Producto[] = [
-  {
-    type: 'EXPRESS',
-    displayName: 'Crevo Express',
-    description: 'Préstamo a 1 cuota, ideal para liquidez inmediata.',
-    minAmount: 100,
-    maxAmount: 500,
-    minInstallments: 1,
-    maxInstallments: 1,
-    allowedFrequencies: ['QUINCENAL', 'MENSUAL'],
-    requiresPaidLoans: 0,
-  },
-  {
-    type: 'FLEX',
-    displayName: 'Crevo Flex',
-    description: 'Préstamo a 2–6 cuotas para gastos que prefieres pagar en partes.',
-    minAmount: 100,
-    maxAmount: 500,
-    minInstallments: 2,
-    maxInstallments: 6,
-    allowedFrequencies: ['QUINCENAL', 'MENSUAL'],
-    requiresPaidLoans: 0,
-  },
-  {
-    type: 'PLUS',
-    displayName: 'Crevo Plus',
-    description: 'Préstamo a 7–12 cuotas con mayor monto.',
-    minAmount: 550,
-    maxAmount: 2000,
-    minInstallments: 7,
-    maxInstallments: 12,
-    allowedFrequencies: ['MENSUAL'],
-    requiresPaidLoans: 10,
-  },
-]
-
 async function tarifario(): Promise<Producto[]> {
   const base = process.env.BACKEND_UPSTREAM_URL?.replace(/\/+$/, '')
-  if (!base) return RESPALDO
+  if (!base) return []
   try {
     const res = await fetch(`${base}/api/tariff`, { next: { revalidate: 600 } })
     const body = await res.json()
     const productos = body?.data?.products
-    return Array.isArray(productos) && productos.length ? (productos as Producto[]) : RESPALDO
+    return Array.isArray(productos) ? (productos as Producto[]) : []
   } catch {
-    return RESPALDO
+    return []
   }
 }
 
@@ -102,6 +68,7 @@ const acceso = (p: Producto) =>
 
 export async function Products() {
   const productos = await tarifario()
+  if (!productos.length) return null
 
   return (
     <section
