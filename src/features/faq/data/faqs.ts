@@ -54,13 +54,13 @@ export const FAQS: readonly Faq[] = [
     id: 'tea-tasa',
     question: '¿Cuál es la TEA y cuánto pagaré en total?',
     answer:
-      'Tu TEA depende del producto que elijas (Crevo Express, Flex o Plus) y de tu perfil. Antes de firmar te mostramos la TEA, la TCEA y el monto total a pagar — sin letra chica. Puedes ver el tarifario completo en la sección Tarifas.',
+      'Tu TEA no depende del préstamo que elijas, sino de tu evaluación crediticia: los tres productos usan la misma escala de tasas. Antes de firmar te mostramos la TEA, la TCEA y el monto total a pagar. En la portada tienes la lista completa de cargos, y el detalle con cifras en la sección Tarifas.',
   },
   {
     id: 'desembolso',
     question: '¿Cómo recibo el dinero del préstamo?',
     answer:
-      'Depositamos directamente en la cuenta bancaria que registraste, sea BCP, Interbank, BBVA, Scotiabank u otro banco peruano. Si tu cuenta es CCI también funciona. El depósito es por transferencia interbancaria, sin cobros adicionales por el desembolso.',
+      'Depositamos directamente en la cuenta bancaria que registraste, sea BCP, Interbank, BBVA, Scotiabank u otro banco peruano. Si tu cuenta es CCI también funciona. El depósito es por transferencia interbancaria y no te cobramos nada por hacerla, pero el préstamo sí lleva una comisión de desembolso que se descuenta del monto: por eso recibes algo menos de lo que pediste. El simulador te dice la cifra exacta antes de solicitar.',
   },
   {
     id: 'seguridad',

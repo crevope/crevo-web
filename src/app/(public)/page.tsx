@@ -3,6 +3,7 @@ import { Check, ArrowRight, Lock, Landmark } from 'lucide-react'
 import { HeroSimulator } from '@/widgets/landing-hero'
 import { RepresentativeExample } from '@/features/simulator/ui/RepresentativeExample'
 import { FaqSection, faqJsonLd } from '@/features/faq'
+import { CostsBand } from '@/widgets/landing-costs'
 import { Products } from '@/widgets/landing-products'
 import { HowItWorks } from '@/widgets/landing-steps'
 import { TrustFacts } from '@/widgets/landing-trust'
@@ -143,6 +144,11 @@ export default function LandingPage() {
         <section className="w-full px-6 sm:px-10 lg:px-16 xl:px-24 pb-16">
           <RepresentativeExample />
         </section>
+
+        {/* La lista completa de cargos, en banda oscura, antes de hablar de
+            productos: quien llegó por el costo lo tiene en la segunda
+            pantalla y no tiene que buscarlo en /tarifas. */}
+        <CostsBand />
 
         <Products />
 

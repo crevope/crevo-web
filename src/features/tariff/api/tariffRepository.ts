@@ -45,6 +45,8 @@ export interface PublicTariff {
   techFeeRatePercent: number
   maintenanceFeeRate: number
   maintenanceFeeRatePercent: number
+  /** Días desde el vencimiento antes de que empiece a correr la mora */
+  moraGraceDays: number
   collectionFees: TariffCollectionFee[]
   products: TariffProduct[]
 }

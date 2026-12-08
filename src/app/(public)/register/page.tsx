@@ -47,7 +47,8 @@ export default function RegisterPage() {
               <li className="flex items-start gap-3">
                 <Check className="h-4 w-4 mt-0.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
                 <span className="text-gray-200 leading-relaxed">
-                  El dinero llega a tu cuenta bancaria o a tu CCI, sin cobro por el desembolso.
+                  El dinero llega a tu cuenta bancaria o a tu CCI, con la comisión de desembolso ya
+                  descontada y a la vista.
                 </span>
               </li>
               <li className="flex items-start gap-3">

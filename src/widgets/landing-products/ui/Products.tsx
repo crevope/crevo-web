@@ -13,32 +13,11 @@
  * sección: es mejor que enseñar cifras que nadie garantiza.
  */
 
-interface Producto {
-  type: string
-  displayName: string
-  description: string
-  minAmount: number
-  maxAmount: number
-  minInstallments: number
-  maxInstallments: number
-  allowedFrequencies: string[]
-  requiresPaidLoans: number
-}
-
-async function tarifario(): Promise<Producto[]> {
-  const base = process.env.BACKEND_UPSTREAM_URL?.replace(/\/+$/, '')
-  if (!base) return []
-  try {
-    const res = await fetch(`${base}/api/tariff`, { next: { revalidate: 600 } })
-    const body = await res.json()
-    const productos = body?.data?.products
-    return Array.isArray(productos) ? (productos as Producto[]) : []
-  } catch {
-    return []
-  }
-}
+import { fetchPublicTariff } from '@/features/tariff/api/publicTariff.server'
+import type { TariffProduct as Producto } from '@/features/tariff/api/tariffRepository'
 
 const soles = (n: number) => n.toLocaleString('es-PE')
+const tea = (n: number) => `${n.toLocaleString('es-PE', { maximumFractionDigits: 2 })}%`
 
 /**
  * Las descripciones del tarifario terminan en «Disponible desde el primer
@@ -67,8 +46,11 @@ const acceso = (p: Producto) =>
     : `Con ${p.requiresPaidLoans} préstamos pagados puntualmente`
 
 export async function Products() {
-  const productos = await tarifario()
+  const tariff = await fetchPublicTariff()
+  const productos = tariff?.products ?? []
   if (!productos.length) return null
+
+  const teas = productos.flatMap((p) => p.rates.map((r) => r.teaPercent))
 
   return (
     <section
@@ -124,11 +106,16 @@ export async function Products() {
           ))}
         </div>
 
-        {/* Sin esto, el lector asume que Plus es más caro o más barato. */}
-        <p className="mt-8 text-sm text-gray-600 dark:text-gray-400 max-w-2xl leading-relaxed">
-          La tasa no depende del producto que elijas, sino de tu evaluación crediticia: va del 95%
-          al 112% de TEA según tu score. Puedes verla, junto con la TCEA, en el simulador.
-        </p>
+        {/* Sin esto, el lector asume que Plus es más caro o más barato.
+            El rango sale del tarifario: escribirlo a mano aquí es el mismo
+            error que tenía el backend con la comisión de desembolso. */}
+        {teas.length > 0 && (
+          <p className="mt-8 text-sm text-gray-600 dark:text-gray-400 max-w-2xl leading-relaxed">
+            La tasa no depende del producto que elijas, sino de tu evaluación crediticia: va del{' '}
+            {tea(Math.min(...teas))} al {tea(Math.max(...teas))} de TEA según tu score. Puedes
+            verla, junto con la TCEA, en el simulador.
+          </p>
+        )}
       </div>
     </section>
   )
