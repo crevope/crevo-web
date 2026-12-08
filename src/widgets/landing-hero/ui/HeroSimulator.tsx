@@ -7,16 +7,21 @@ import {
   simulate,
   type SimulationResult,
   type LoanProductType,
+  type PaymentFrequency,
 } from '@/features/simulator/api/simulatorRepository'
 
 /**
- * Simulador compacto del héroe, dentro de un marco con cromo de aplicación.
+ * Simulador compacto del héroe.
+ *
+ * Es un panel normal, no una ventana falsa: la barra con tres puntos y la
+ * miga «Crevo / Simulador» que tenía antes es un tic de plantilla — finge
+ * una aplicación que no existe y nadie se lo cree.
  *
  * No duplica el cálculo: pide al mismo endpoint que el simulador completo,
- * por el repositorio compartido. Lo que recorta es la interfaz — monto y
- * cuotas, nada más— porque el simulador entero mide casi mil píxeles de alto
- * y aplasta al texto que tiene al lado. El desglose completo vive en
- * /simulador y en el ejemplo representativo de más abajo.
+ * por el repositorio compartido. Lo que recorta es la interfaz, porque el
+ * simulador entero mide casi mil píxeles y aplasta al texto que tiene al
+ * lado; el desglose completo vive en /simulador y en el ejemplo
+ * representativo de más abajo.
  *
  * TEA y TCEA salen con el mismo tamaño y peso: la Res. SBS 3274-2017 pide
  * igual prominencia, y cualquier atajo aquí es justo el que mira el
@@ -34,6 +39,12 @@ const PLAZOS: { cuotas: number; producto: LoanProductType }[] = [
   { cuotas: 6, producto: 'FLEX' },
 ]
 
+/** Express y Flex admiten las dos; el backend valida igual. */
+const FRECUENCIAS: { id: PaymentFrequency; etiqueta: string }[] = [
+  { id: 'QUINCENAL', etiqueta: 'Quincenal' },
+  { id: 'MENSUAL', etiqueta: 'Mensual' },
+]
+
 const soles = (n: number) =>
   n.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
@@ -43,48 +54,39 @@ const fecha = (iso: string) =>
 export function HeroSimulator() {
   const [monto, setMonto] = useState(300)
   const [plazo, setPlazo] = useState(PLAZOS[1])
+  const [frecuencia, setFrecuencia] = useState<PaymentFrequency>('MENSUAL')
   const [sim, setSim] = useState<SimulationResult | null>(null)
   const [fallo, setFallo] = useState(false)
 
-  const calcular = useCallback(async (m: number, p: (typeof PLAZOS)[number]) => {
-    try {
-      const r = await simulate({
-        amount: m,
-        productType: p.producto,
-        paymentFrequency: 'MENSUAL',
-        numInstallments: p.cuotas,
-      })
-      setSim(r)
-      setFallo(false)
-    } catch {
-      setFallo(true)
-    }
-  }, [])
+  const calcular = useCallback(
+    async (m: number, p: (typeof PLAZOS)[number], f: PaymentFrequency) => {
+      try {
+        const r = await simulate({
+          amount: m,
+          productType: p.producto,
+          paymentFrequency: f,
+          numInstallments: p.cuotas,
+        })
+        setSim(r)
+        setFallo(false)
+      } catch {
+        setFallo(true)
+      }
+    },
+    [],
+  )
 
   // 700 ms de espera: el endpoint tiene límite de peticiones y arrastrar el
   // control dispararía una por cada paso del monto.
   useEffect(() => {
-    const t = setTimeout(() => void calcular(monto, plazo), 700)
+    const t = setTimeout(() => void calcular(monto, plazo, frecuencia), 700)
     return () => clearTimeout(t)
-  }, [monto, plazo, calcular])
+  }, [monto, plazo, frecuencia, calcular])
 
   const relleno = ((monto - MIN) / (MAX - MIN)) * 100
 
   return (
-    <div className="border border-gray-200 dark:border-white/10 bg-white dark:bg-[#1E293B] shadow-sm overflow-hidden">
-      {/* ── Barra de ventana ──────────────────────────────────────────── */}
-      <div className="flex items-center gap-3 px-4 py-2.5 border-b border-gray-200 dark:border-white/10 bg-[#F8FAFC] dark:bg-[#0F172A]">
-        <span className="flex gap-1.5" aria-hidden="true">
-          <i className="block w-2.5 h-2.5 rounded-full bg-gray-300 dark:bg-white/20" />
-          <i className="block w-2.5 h-2.5 rounded-full bg-gray-300 dark:bg-white/20" />
-          <i className="block w-2.5 h-2.5 rounded-full bg-gray-300 dark:bg-white/20" />
-        </span>
-        <span className="text-xs text-gray-500 dark:text-gray-400">
-          Crevo <span className="mx-1 opacity-50">/</span>
-          <b className="font-semibold text-[#0A192F] dark:text-white">Simulador</b>
-        </span>
-      </div>
-
+    <div className="border border-gray-200 dark:border-white/10 bg-white dark:bg-[#1E293B] shadow-sm">
       <div className="p-6 sm:p-7">
         {/* ── Monto ───────────────────────────────────────────────────── */}
         <div className="flex items-baseline justify-between mb-3">
@@ -142,11 +144,8 @@ export function HeroSimulator() {
         </div>
 
         {/* ── Cuotas ──────────────────────────────────────────────────── */}
-        <div
-          className="grid grid-cols-3 gap-2 mb-6"
-          role="group"
-          aria-label="Número de cuotas mensuales"
-        >
+        <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">En cuántas</p>
+        <div className="grid grid-cols-3 gap-2 mb-5" role="group" aria-label="Número de cuotas">
           {PLAZOS.map((p) => {
             const activo = p.cuotas === plazo.cuotas
             return (
@@ -162,6 +161,29 @@ export function HeroSimulator() {
                 }`}
               >
                 {p.cuotas} {p.cuotas === 1 ? 'cuota' : 'cuotas'}
+              </button>
+            )
+          })}
+        </div>
+
+        {/* ── Frecuencia ──────────────────────────────────────────────── */}
+        <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Cada cuánto</p>
+        <div className="grid grid-cols-2 gap-2 mb-6" role="group" aria-label="Frecuencia de pago">
+          {FRECUENCIAS.map((f) => {
+            const activo = f.id === frecuencia
+            return (
+              <button
+                key={f.id}
+                type="button"
+                aria-pressed={activo}
+                onClick={() => setFrecuencia(f.id)}
+                className={`py-2.5 text-sm font-semibold border transition-colors ${
+                  activo
+                    ? 'border-[#00E5FF] bg-[#00E5FF]/10 text-[#0A192F] dark:text-white'
+                    : 'border-gray-200 dark:border-[#334155] text-gray-500 dark:text-gray-400 hover:border-[#00E5FF]'
+                }`}
+              >
+                {f.etiqueta}
               </button>
             )
           })}

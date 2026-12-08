@@ -1,43 +1,52 @@
-import { ShieldCheck, Landmark, FileText, Clock } from 'lucide-react'
-
 /**
  * Lo que puedes comprobar.
  *
- * Sustituye a «¿Por qué elegir Crevo?», que eran tres tarjetas de adjetivos
- * («Velocidad Crevo», «Empresa Peruana Confiable»). Aquí cada afirmación
- * lleva el número de la norma que la respalda, que es lo que el visitante
- * puede verificar por su cuenta.
+ * Va como tabla de normas, no como rejilla de tarjetas con iconito: la caja
+ * con icono arriba, título en negrita y párrafo gris, repetida cuatro veces,
+ * es el componente más reconocible de las páginas hechas con IA. Una
+ * financiera seria enseña esto como lo que es — una lista de normas que te
+ * aplican— y el número a la izquierda es lo que el visitante puede buscar.
  *
- * Crevo no está inscrita en la SBS como empresa de crédito —por eso no
- * aparece ninguna resolución de registro, a diferencia de la competencia—,
- * así que la Hoja Resumen se declara como lo que es: aplicación voluntaria
- * del formato.
+ * Crevo no está inscrita en la SBS como empresa de crédito, así que no hay
+ * resolución de registro que exhibir, a diferencia de la competencia. La
+ * Hoja Resumen se declara como aplicación voluntaria, que es lo que es.
  */
 
-const HECHOS = [
+const NORMAS = [
   {
-    icono: ShieldCheck,
-    titulo: 'Tus datos, bajo la Ley 29733',
+    norma: 'Ley 29733',
+    materia: 'Protección de datos personales',
     texto:
-      'Tu DNI y tus datos bancarios se guardan cifrados y su tratamiento se rige por la Ley de Protección de Datos Personales.',
+      'Tu DNI y tus datos bancarios se guardan cifrados, y su tratamiento se rige por esta ley.',
   },
   {
-    icono: Landmark,
-    titulo: 'Sujeto obligado ante la UIF-Perú',
+    norma: 'Ley 27693',
+    materia: 'Prevención de lavado de activos',
     texto:
-      'Conforme a la Ley 27693 y la Resolución SBS 789-2018, Crevo reporta operaciones sospechosas y mantiene un programa de cumplimiento contra el lavado de activos.',
+      'Crevo es sujeto obligado ante la UIF-Perú y mantiene un programa interno de cumplimiento, conforme también a la Res. SBS 789-2018.',
   },
   {
-    icono: FileText,
-    titulo: 'La Hoja Resumen, antes de firmar',
+    norma: 'Res. SBS 8181-2012',
+    materia: 'Hoja Resumen',
     texto:
-      'Aplicamos voluntariamente el formato de la Resolución SBS 8181-2012: todos los costos, tasas y condiciones en lenguaje claro. Puedes descargarla desde el simulador, sin tener cuenta.',
+      'Aplicamos su formato de forma voluntaria: todos los costos, tasas y condiciones en lenguaje claro antes de firmar. Puedes descargarla desde el simulador, sin tener cuenta.',
   },
   {
-    icono: Clock,
-    titulo: 'Cobranza con horario, y pago anticipado',
+    norma: 'Res. SBS 3274-2017',
+    materia: 'Transparencia de tasas',
+    texto: 'La TEA y la TCEA se muestran con la misma prominencia, aquí y en el contrato.',
+  },
+  {
+    norma: 'Ley 27598',
+    materia: 'Horario de cobranza',
     texto:
-      'Si te atrasas, la gestión se hace de lunes a sábado entre las 7 y las 20 horas, como manda la Ley 27598. Y puedes adelantar cuotas cuando quieras: los intereses futuros se descuentan.',
+      'Si te atrasas, la gestión de cobranza se hace de lunes a sábado, entre las 7 y las 20 horas.',
+  },
+  {
+    norma: 'Ley 29571',
+    materia: 'Libro de Reclamaciones',
+    texto:
+      'Puedes dejar tu reclamo en el libro virtual y hacerle seguimiento con el código que te damos.',
   },
 ]
 
@@ -47,34 +56,35 @@ export function TrustFacts() {
       id="por-que-crevo"
       className="w-full py-20 lg:py-24 px-6 sm:px-10 lg:px-16 xl:px-24 bg-white dark:bg-[#0F172A]"
     >
-      <div className="max-w-7xl mx-auto">
-        <div className="max-w-2xl mb-14">
+      <div className="max-w-5xl mx-auto">
+        <div className="max-w-2xl mb-12">
           <h2 className="text-3xl sm:text-4xl font-semibold text-[#0A192F] dark:text-white mb-4 leading-tight">
             Lo que puedes comprobar
           </h2>
           <p className="text-base text-gray-600 dark:text-gray-400 leading-relaxed">
-            Cada línea de aquí abajo se apoya en una norma peruana con número, que puedes buscar sin
-            pedirnos permiso.
+            Cada línea se apoya en una norma peruana con número. Puedes buscarla sin pedirnos
+            permiso.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {HECHOS.map(({ icono: Icono, titulo, texto }) => (
+        <dl className="border-t border-gray-200 dark:border-white/10">
+          {NORMAS.map(({ norma, materia, texto }) => (
             <div
-              key={titulo}
-              className="p-7 rounded-lg bg-[#F8FAFC] dark:bg-[#1E293B] border border-gray-200 dark:border-white/6"
+              key={norma}
+              className="grid grid-cols-1 sm:grid-cols-[13rem_1fr] gap-x-8 gap-y-1 py-6 border-b border-gray-200 dark:border-white/10"
             >
-              <Icono
-                className="h-5 w-5 text-[#0A192F] dark:text-[#D4AF37] mb-5"
-                aria-hidden="true"
-              />
-              <h3 className="text-lg font-semibold text-[#0A192F] dark:text-white mb-2">
-                {titulo}
-              </h3>
-              <p className="text-base text-gray-600 dark:text-gray-400 leading-relaxed">{texto}</p>
+              <dt>
+                <span className="block text-sm font-semibold text-[#0A192F] dark:text-[#D4AF37] tabular-nums">
+                  {norma}
+                </span>
+                <span className="block text-sm text-gray-500 dark:text-gray-500">{materia}</span>
+              </dt>
+              <dd className="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+                {texto}
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   )

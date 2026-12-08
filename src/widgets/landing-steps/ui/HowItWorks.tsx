@@ -42,16 +42,16 @@ export function HowItWorks() {
           </p>
         </div>
 
+        {/* Numeral pequeño y sólido delante del título, no el numerón gris
+            de fondo: ese también es recurso de plantilla. */}
         <ol className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
           {PASOS.map((paso, i) => (
-            <li key={paso.titulo} className="flex flex-col">
-              <span
-                className="text-5xl font-semibold text-[#0A192F]/15 dark:text-white/20 leading-none mb-5 tabular-nums"
-                aria-hidden="true"
-              >
-                {String(i + 1).padStart(2, '0')}
-              </span>
+            <li
+              key={paso.titulo}
+              className="flex flex-col border-t-2 border-[#0A192F] dark:border-[#D4AF37] pt-5"
+            >
               <h3 className="text-lg font-semibold text-[#0A192F] dark:text-white mb-2">
+                <span className="text-gray-400 dark:text-gray-500 tabular-nums mr-2">{i + 1}</span>
                 {paso.titulo}
               </h3>
               <p className="text-base text-gray-600 dark:text-gray-400 leading-relaxed">
