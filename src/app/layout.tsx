@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import localFont from 'next/font/local'
-import { ThemeProvider } from 'next-themes'
+import { AppThemeProvider } from '@/shared/ui/app-theme-provider'
 import { Toaster } from '@/shared/ui/sonner'
 import './globals.css'
 import { cn } from '@/shared/lib/utils'
@@ -178,6 +178,9 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
+  // Sin `cover` el navegador no expone env(safe-area-inset-*), y la barra de
+  // acciones y los altos de pantalla del kit cuentan con ella.
+  viewportFit: 'cover',
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: BRAND_COLORS.white },
     { media: '(prefers-color-scheme: dark)', color: BRAND_COLORS.primary },
@@ -194,14 +197,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={cn('font-sans', plusJakartaSans.variable)}
     >
       <body className={`${plusJakartaSans.variable} font-(family-name:--font-sans)`}>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+        <AppThemeProvider>
           <CookieConsentProvider>
             {children}
             <CookieBanner />
             <Toaster richColors position="top-right" />
             <ServiceWorkerRegister />
           </CookieConsentProvider>
-        </ThemeProvider>
+        </AppThemeProvider>
         {/* Structured data — site-wide identity. Per-page schemas (FAQPage,
             BreadcrumbList) live in their own segments and add to this graph. */}
         <JsonLd id="ld-organization" data={organizationSchema()} />

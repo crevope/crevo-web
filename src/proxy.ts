@@ -141,11 +141,15 @@ function buildCsp(isDev: boolean): string {
     `script-src-elem ${scriptSrc}`,
     // Inline style is unavoidable with Tailwind 4 + next/font critical CSS.
     // style-src-elem needs `https:` so Google fonts fallback CSS (if any) loads.
-    `style-src 'self' 'unsafe-inline'`,
-    `style-src-elem 'self' 'unsafe-inline'`,
+    // Las paginas de marketing cargan Chivo y Chivo Mono desde Google Fonts:
+    // la hoja viene de fonts.googleapis.com y los archivos de fonts.gstatic.com.
+    // Sin estos dos origenes la tipografia del sitio no carga en produccion y
+    // todo se pinta con la de respaldo.
+    `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com`,
+    `style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com`,
     // data: for inline SVG data-uris, blob: for next/image optimization.
     `img-src 'self' data: blob: https:`,
-    `font-src 'self' data:`,
+    `font-src 'self' data: https://fonts.gstatic.com`,
     `connect-src ${CSP_CONNECT_SRC}${apiOrigin}${supabaseOrigins}`,
     // Allow the Firebase + PWA Service Worker we ship.
     `worker-src 'self' blob:`,

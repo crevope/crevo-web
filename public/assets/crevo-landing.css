@@ -1,0 +1,383 @@
+/* CSS de pagina: solo lo que vive DENTRO de un visual y el kit no trae.
+   Aqui es el control del simulador del heroe y la tarjeta de resultado.
+   Nada de esto toca la rejilla, la escala tipografica, los botones ni las
+   tarjetas: eso lo manda el kit. Los tokens son los del kit, no hay colores
+   ni medidas sueltas. */
+
+/* ─── Choque de nombres entre Tailwind y el kit ───────────────────────────── */
+
+/* Tailwind 4 define `.start-N` como `inset-inline-start`; el kit la usa para
+   decir en que columna empieza un bloque. Sobre los elementos que el kit
+   posiciona (el marco del heroe, por ejemplo) el inset los corria 28px a la
+   derecha, fuera de la linea. La columna la sigue dando grid-column-start. */
+:is(
+  .start-1,
+  .start-2,
+  .start-3,
+  .start-4,
+  .start-5,
+  .start-6,
+  .start-7,
+  .start-8,
+  .start-9,
+  .start-10,
+  .start-11,
+  .start-12
+) {
+  inset-inline-start: auto;
+}
+
+/* El marco del heroe es un item flexible por debajo de 1024, y su minimo por
+   defecto es el del contenido: la ventana del kit es ancha y lo empujaba
+   fuera de la linea derecha, lo que hacia rodar la pagina de lado en el
+   telefono. Con min-width 0 el marco vuelve a su columna y el corte queda
+   dentro, que es como lo quiere la receta. */
+.hero--collage .hero__art {
+  min-width: 0;
+}
+
+/* ─── app-frame: la receta entera, tal como la da sections-library ────────── */
+
+.app.ui {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  margin-top: var(--s-7);
+  background: var(--u-bg);
+  border: 1px solid var(--u-border);
+  border-radius: var(--u-r);
+  box-shadow: var(--u-shadow);
+}
+.app > .app__pane {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.app > .app__pane + .app__pane {
+  border-left: 1px solid var(--u-line);
+}
+.app > .app__pane > .ui-panel,
+.app > .app__pane > .ui {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.app > .app__pane::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 64px;
+  background: linear-gradient(transparent, var(--u-bg));
+  pointer-events: none;
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .app.ui {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+@media (max-width: 1023px) {
+  .app.ui {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .app > .app__pane--list {
+    max-height: 252px;
+  }
+  .app > .app__pane--list::after {
+    display: none;
+  }
+  .app .ui-win__side {
+    display: none;
+  }
+  .app .ui-win__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app > .app__pane + .app__pane {
+    border-left: 0;
+    border-top: 1px solid var(--u-line);
+  }
+}
+@media (max-width: 639px) {
+  .app.ui {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .app > .app__pane--list {
+    display: none;
+  }
+  .app > .app__pane + .app__pane {
+    border-top: 0;
+  }
+}
+
+/* ─── Alto del panel de las tarjetas de los tres pasos ────────────────────── */
+
+#pasos .panel {
+  --p-h: 336px;
+}
+
+/* En la tableta las tres tarjetas se apilan y no caben en una pantalla: es la
+   unica regla de pagina que el kit permite sobre una seccion. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #pasos {
+    --h: 2;
+  }
+}
+
+/* En el telefono tambien se apilan: con el panel alto la seccion pasaba de dos
+   pantallas. */
+/* En el telefono las tres tarjetas se apilan: la seccion pasa a dos pantallas
+   y el panel se acorta para que entre sin dejarla medio vacia. */
+@media (max-width: 639px) {
+  #pasos {
+    --hm: 2;
+  }
+  #pasos .panel {
+    --p-h: 176px;
+  }
+  /* Las tres tarjetas de producto tambien se apilan. El diagrama del camino
+     mide 1200 de ancho: a 342 no se lee, y apilado empujaba la seccion por
+     encima de dos pantallas. Las tres tarjetas dicen lo mismo en el telefono. */
+  #prestamos {
+    --hm: 2;
+  }
+  #prestamos > .wrap > .panel {
+    display: none;
+  }
+}
+
+/* Los costos y las preguntas ocupan dos pantallas en el escritorio. En tableta
+   las seis preguntas caben en una: dos la dejaban medio vacia.
+   Va aqui y no en un style en linea, porque el atributo le ganaria a esta
+   regla y la seccion no podria cambiar de alto por ancho. */
+#costos,
+#preguntas {
+  --h: 2;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  #preguntas {
+    --h: 1;
+  }
+}
+
+/* ─── El nombre a lo ancho, en el cierre (`close-word`) ───────────────────── */
+
+/* La receta pide un tamano puesto a mano por ancho, nunca escalado con
+   transform. "Crevo" son cinco letras: estos son los tamanos que lo dejan de
+   linea a linea sin que se corte. */
+.close--word .close__word {
+  font-size: 236px;
+  line-height: 0.92;
+  overflow: visible;
+}
+@media (max-width: 1279px) {
+  .close--word .close__word {
+    font-size: 184px;
+  }
+}
+@media (max-width: 1023px) {
+  .close--word .close__word {
+    font-size: 132px;
+  }
+}
+@media (max-width: 639px) {
+  .close--word .close__word {
+    font-size: 60px;
+  }
+}
+
+/* La fila legal se envuelve por si sola en el telefono, en vez de empujar el
+   ultimo enlace fuera de la linea derecha. */
+.crv-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+/* En el telefono se apilan contra el margen izquierdo, en vez de que el
+   ultimo enlace caiga a mitad de linea, fuera de toda columna. */
+@media (max-width: 639px) {
+  .crv-legal {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+/* ─── El control del monto, dentro de la ventana ──────────────────────────── */
+
+/* El marco corta la ventana por la derecha: el contenido deja libre ese
+   margen (--ly-cut-room) para que el corte caiga en vacio y no sobre una
+   cifra. Lo pide la receta del heroe `collage`. */
+.crv-ctl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 14px var(--ly-cut-room, 48px) 12px 16px;
+  border-bottom: 1px solid var(--u-line);
+}
+
+/* Lo que de verdad llega despues de simular, en la base de la ventana. */
+.crv-foot {
+  margin: 0;
+  padding: 12px 16px;
+  border-top: 1px solid var(--u-line);
+  font-size: 13px;
+  color: var(--u-muted);
+}
+
+.crv-ctl__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--u-muted);
+}
+
+/* La mono con cifras tabulares: el monto no baila al arrastrar. */
+.crv-ctl__value {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  color: var(--u-ink);
+}
+
+.crv-range {
+  grid-column: 1 / -1;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  margin: 2px 0 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.crv-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--u-ink) 0 var(--crv-fill, 50%),
+    color-mix(in oklab, var(--u-ink) 16%, transparent) var(--crv-fill, 50%) 100%
+  );
+}
+.crv-range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--u-ink) 16%, transparent);
+}
+.crv-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--u-ink);
+}
+.crv-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--u-ink);
+}
+.crv-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--u-ink);
+}
+.crv-range:focus-visible {
+  outline: 2px solid var(--p-action);
+  outline-offset: 3px;
+}
+
+.crv-terms {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.crv-terms button {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 12px;
+  border: 1px solid var(--u-line);
+  border-radius: var(--u-r-sm, 4px);
+  background: transparent;
+  color: var(--u-muted);
+  cursor: pointer;
+}
+
+.crv-terms button.is-on {
+  border-color: var(--u-ink);
+  background: var(--u-ink);
+  color: var(--u-bg);
+}
+
+/* ─── Mientras llega el calculo. Nunca por debajo de 13px. ────────────────── */
+
+.crv-wait {
+  margin: 0;
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--u-muted);
+}
+
+/* ─── La tarjeta de resultado sobre la esquina de la ventana ──────────────── */
+
+/* 300 de ancho, 32 desde la esquina inferior izquierda del marco, sobre la
+   ventana: lo pide la receta del heroe `collage`. layout.css solo posiciona la
+   pieza principal, asi que la tarjeta se coloca aqui, dentro del visual. */
+.hero__art > .ly-piece--note {
+  left: 32px;
+  top: auto;
+  bottom: 32px;
+  z-index: 2;
+}
+
+.crv-note {
+  width: 300px;
+  padding: 16px;
+}
+
+.crv-note__head {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--u-muted);
+}
+
+.crv-note__line {
+  margin: 0;
+  font-size: 15px;
+  color: var(--u-ink);
+}
+
+.crv-note__line + .crv-note__line {
+  margin-top: 10px;
+}
+
+.crv-note__line b {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.crv-note__line span {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--u-muted);
+}
+
+/* Por debajo de 1280 la sexta respuesta deja a #preguntas en 2,02 pantallas.
+   Se corta aqui, no en el marcado, porque en escritorio ancho si entra, y el
+   enlace a las diez preguntas sigue al lado. */
+@media (max-width: 1279px) {
+  #preguntas .grid:nth-of-type(2) .faq__item:last-child {
+    display: none;
+  }
+}
