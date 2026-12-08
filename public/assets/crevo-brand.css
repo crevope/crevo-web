@@ -1,0 +1,40 @@
+/* Paleta de Crevo resuelta por start.mjs brand a partir de los colores de la marca.
+   Se enlaza DESPUES de layout.css, que reinicia --ly-scale.
+
+   El reparto que resolvio el kit: navy manda las acciones sobre claro, donde el
+   oro no llega a 3:1; el oro las manda sobre la banda oscura, donde contrasta
+   de sobra. Asi los tres colores de Crevo siguen, cada uno donde funciona. */
+:root {
+  --p-bg: #ffffff;
+  --p-surface: #f8fafc;
+  --p-ink: #0a192f;
+  --p-muted: #646f80;
+  --p-accent: #d4af37;
+  --p-accent-ink: #111111;
+  --p-action: #0a192f;
+  --p-action-ink: #ffffff;
+  --p-inv-bg: #0a192f;
+  --p-inv-surface: #18263c;
+  --p-inv-ink: #ffffff;
+  --p-inv-muted: #989faa;
+  --p-inv-accent: #d4af37;
+  --p-inv-accent-ink: #111111;
+  --p-inv-action: #d4af37;
+  --p-inv-action-ink: #111111;
+  --font-display: 'Chivo', system-ui, sans-serif;
+  --font-text: 'Chivo', system-ui, sans-serif;
+  --font-mono: 'Chivo Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.96;
+}
+
+/* El resto del sitio corre sobre Tailwind 4 + shadcn y define sus propios
+   tokens en globals.css. Aqui solo neutralizamos lo que su capa base impone
+   sobre body, para que el ground del kit sea el que se vea. */
+body {
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font-family: var(--font-text);
+}

@@ -16,3 +16,14 @@ graphify-out/
 # Artefactos de Playwright — se regeneran en cada corrida.
 test-results/
 playwright-report/
+
+# Herramientas de la skill de diseno: perfiles de Chrome, capturas y volcados.
+# El historial de repartos y las exenciones si se versionan: documentan por que
+# la pagina quedo como quedo.
+/shots/
+/test-results/
+/.taste-skill/chrome-*
+/.taste-skill/gate/
+/.taste-skill/build.done.json
+/.taste-skill/rendered.html
+/.taste-skill/cons.txt

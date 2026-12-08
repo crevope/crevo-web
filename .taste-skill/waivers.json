@@ -1,0 +1,27 @@
+[
+  {
+    "check": "sparse",
+    "target": "#costos",
+    "reason": "El momento repartido line-carries-colour mantiene oculto el contenido hasta que la linea de oro sube por el panel. El verificador mide la seccion en reposo, antes de que el momento corra, y por eso la ve vacia: a 390 y con movimiento reducido, donde el momento no actua, la misma seccion mide 1138px de contenido y llena su pantalla."
+  },
+  {
+    "check": "no-visual",
+    "target": "section#prestamos",
+    "reason": "sections.md seccion 1 permite una seccion sin imagen cuando es una tabla de especificaciones, y esta lo es: los tres productos fila por fila. Ademas lleva el diagrama del camino hasta Plus en escritorio, y no es vecina de ninguna otra sin imagen: #costos, con su diagrama de la TCEA, esta entre ella y las preguntas."
+  },
+  {
+    "check": "no-visual",
+    "target": "section#preguntas",
+    "reason": "sections.md seccion 1 permite una seccion sin imagen cuando es un FAQ, una vez por pagina, y esta es la unica. Su vecina anterior, #costos, tiene el diagrama de la TCEA, de modo que no hay dos sin imagen seguidas."
+  },
+  {
+    "check": "focus-ring",
+    "target": ".focus\\:outline-none:focus",
+    "reason": "La regla viene de las utilidades de Tailwind que usa shadcn en las otras 34 pantallas del sitio, no de esta pagina ni del kit. Ninguna de las paginas de marketing la aplica: el anillo :focus-visible del kit sigue intacto aqui. Quitarla del sitio entero es trabajo del sub-proyecto de sesion y area privada."
+  },
+  {
+    "check": "focus-ring",
+    "target": ".focus-visible\\:outline-none:focus-visible",
+    "reason": "Misma utilidad de Tailwind que la anterior, en su variante focus-visible. Vive en la hoja global que comparten las 34 pantallas restantes; esta pagina no la usa y conserva el anillo del kit."
+  }
+]

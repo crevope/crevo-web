@@ -36,7 +36,7 @@ export const FAQS: readonly Faq[] = [
     id: 'monto-disponible',
     question: '¿Qué montos puedo solicitar en Crevo?',
     answer:
-      'Puedes pedir desde S/. 200 hasta S/. 2,000. El monto exacto que apruebes depende de tu evaluación crediticia: si es tu primer préstamo con nosotros, partirás con un límite menor que se va ampliando a medida que pagas a tiempo.',
+      'Tu primer préstamo va de S/ 100 a S/ 500, con Crevo Express (una cuota) o Crevo Flex (de 2 a 6 cuotas). Crevo Plus llega hasta S/ 2,000 en 7 a 12 cuotas, y se abre cuando llevas 10 préstamos pagados. El monto que apruebes depende además de tu evaluación crediticia.',
   },
   {
     id: 'tiempo-aprobacion',
