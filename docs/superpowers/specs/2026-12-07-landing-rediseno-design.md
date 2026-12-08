@@ -104,8 +104,46 @@ el precio sin rodeos. Ninguna sección sin imagen queda junto a otra sin imagen.
 
 La acción principal, idéntica en nav, héroe, cierre y barra de teléfono: **Simular mi préstamo**.
 
+## Lo construido, y en qué se apartó del plan
+
+Siete secciones, no seis: los costos y las preguntas pidieron dos pantallas
+cada una, y la comparación de productos salió de la sección de costos a una
+propia. Alturas finales (1440): héroe 1, cronograma 1, pasos 1, préstamos 1,
+costos 2, preguntas 2, cierre 1.
+
+Cambios de criterio durante la construcción, cada uno con su razón:
+
+- **`nav-mega` se repartió dos veces y salió igual**, así que se construyó,
+  con columnas planas y sin tarjeta de imagen: la receta lo permite para menús
+  cortos, y Crevo no tiene fotografías propias.
+- **El control del simulador va dentro de la ventana del héroe**, que es más
+  de lo que la receta pide (reescribir nombres y cifras). Se hizo porque el
+  simulador real de Crevo tiene ese control, y enseñar el producto haciendo lo
+  que hace vale más que una captura quieta.
+- **El cronograma se simula en el servidor**: `/api/loans/simulate` tiene
+  límite de peticiones, y así el HTML sale con las cifras dentro.
+- **El diagrama del camino hasta Plus se retiró**: el preset `timeline` dibuja
+  un svg vacío y corta sus etiquetas a este ancho. Queda pendiente rehacerlo.
+- **La fila TEA salió de las tarjetas de producto**: estaba repetida en la
+  banda de costos, y el kit prohíbe decir un dato dos veces.
+
+Las exenciones de la verja están en `.taste-skill/waivers.json`, cada una con
+su razón: la sección de costos que el momento mide vacía en reposo, las dos
+secciones sin imagen que el kit sí admite (tabla de especificaciones y FAQ), y
+las dos utilidades de Tailwind que quitan el anillo de foco en las otras 34
+pantallas.
+
 ## Lo que queda abierto
 
-- El cliente debe aportar fotografías propias si más adelante quiere secciones con gente.
+- **El aviso de cookies.** Es un elemento fijo que tapa parte de la primera
+  pantalla y mete una tercera familia de botones. El kit no admite nada fijo
+  fuera de la barra; una notificación de consentimiento sí lo exige. Hay que
+  decidir cómo convive, y la decisión tiene implicaciones legales.
+- **El límite de peticiones de `/api/loans/simulate`.** El héroe simula
+  mientras se mueve el control; con 700 ms de espera sigue siendo mucho para un
+  visitante indeciso. Conviene decidir si la landing merece su propia cuota.
+- El cliente debe aportar fotografías propias si más adelante quiere secciones
+  con gente.
 - Testimonios reales con permiso: hoy la página no los tiene y no los finge.
-- `admin.crevo.pe` y el resto de sub-proyectos siguen su propio ciclo.
+- El diagrama del camino hasta Plus, por rehacer.
+- Las otras siete páginas de marketing, y los sub-proyectos 2 y 3.
