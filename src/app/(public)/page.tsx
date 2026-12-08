@@ -8,11 +8,12 @@ import {
   ShieldCheck,
   Lock,
   Landmark,
-  Smartphone,
 } from 'lucide-react'
 import { LoanSimulator } from '@/features/simulator/ui/LoanSimulator'
 import { RepresentativeExample } from '@/features/simulator/ui/RepresentativeExample'
 import { FaqSection, faqJsonLd } from '@/features/faq'
+import { HowItWorks } from '@/widgets/landing-steps'
+import { TrustFacts } from '@/widgets/landing-trust'
 import { LandingHeader } from '@/shared/ui/landing-header'
 import { LandingFooter } from '@/shared/ui/landing-footer'
 import { buildMetadata } from '@/shared/seo/buildMetadata'
@@ -156,128 +157,9 @@ export default function LandingPage() {
           <RepresentativeExample />
         </section>
 
-        {/* ─── ¿POR QUÉ CREVO? ──────────────────────────────────────────────── */}
-        <section
-          id="por-que-crevo"
-          className="w-full py-20 px-6 sm:px-10 lg:px-16 xl:px-24 bg-white dark:bg-[#0F172A] relative"
-        >
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-2xl sm:text-3xl font-semibold text-[#0A192F] dark:text-white mb-3">
-                ¿Por qué elegir <span className="text-accent-gold">Crevo</span>?
-              </h2>
-              <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto text-sm leading-relaxed">
-                Diseñado para peruanos que valoran su tiempo y buscan soluciones financieras
-                transparentes.
-              </p>
-            </div>
+        <TrustFacts />
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="p-6 rounded-lg bg-[#F8FAFC] dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 hover:border-gray-200 dark:hover:border-white/10 transition-colors">
-                <div className="w-11 h-11 rounded-lg bg-[#00E5FF]/10 flex items-center justify-center mb-5">
-                  <Smartphone className="h-5 w-5 text-[#00E5FF]" aria-hidden="true" />
-                </div>
-                <h3 className="text-base font-semibold text-[#0A192F] dark:text-white mb-2">
-                  100% Digital
-                </h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-                  Olvídate de las colas y el papeleo. Todo el proceso, desde la solicitud hasta el
-                  desembolso, se realiza desde tu celular o computadora.
-                </p>
-              </div>
-
-              <div className="p-6 rounded-lg bg-[#F8FAFC] dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 hover:border-gray-200 dark:hover:border-white/10 transition-colors">
-                <div className="w-11 h-11 rounded-lg bg-[#0A192F]/8 dark:bg-[#D4AF37]/10 flex items-center justify-center mb-5">
-                  <ShieldCheck
-                    className="h-5 w-5 text-[#0A192F] dark:text-[#D4AF37]"
-                    aria-hidden="true"
-                  />
-                </div>
-                <h3 className="text-base font-semibold text-[#0A192F] dark:text-white mb-2">
-                  Empresa Peruana Confiable
-                </h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-                  Tus datos están protegidos con encriptación de nivel bancario. Cumplimos con la
-                  Ley N° 29733 y aplicamos voluntariamente los estándares de transparencia SBS para
-                  tasas y costos.
-                </p>
-              </div>
-
-              <div className="p-6 rounded-lg bg-[#F8FAFC] dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 hover:border-gray-200 dark:hover:border-white/10 transition-colors">
-                <div className="w-11 h-11 rounded-lg bg-[#D4AF37]/10 flex items-center justify-center mb-5">
-                  <Zap className="h-5 w-5 text-[#D4AF37]" aria-hidden="true" />
-                </div>
-                <h3 className="text-base font-semibold text-[#0A192F] dark:text-white mb-2">
-                  Velocidad Crevo
-                </h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-                  Aprobación en minutos. El dinero se transfiere directamente a tu CCI registrado
-                  casi de inmediato.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ─── 3 PASOS ──────────────────────────────────────────────────────── */}
-        <section
-          id="como-funciona"
-          className="w-full py-20 px-6 sm:px-10 lg:px-16 xl:px-24 bg-[#F8FAFC] dark:bg-[#1E293B] relative overflow-hidden"
-        >
-          <div className="max-w-7xl mx-auto relative z-10">
-            <div className="text-center mb-12">
-              <h2 className="text-2xl sm:text-3xl font-semibold text-[#0A192F] dark:text-white mb-3">
-                Tu préstamo en <span className="text-accent-gold">3 simples pasos</span>
-              </h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
-                Obtener liquidez nunca fue tan fácil y rápido.
-              </p>
-            </div>
-
-            <div className="flex flex-col md:flex-row justify-between items-start relative">
-              <div className="hidden md:block absolute top-8 left-[10%] right-[10%] h-1 bg-linear-to-r from-[#00E5FF] via-[#D4AF37] to-[#0A192F] dark:to-white opacity-20 z-[-1]" />
-
-              <div className="flex flex-col items-center text-center w-full md:w-1/3 px-4 mb-10 md:mb-0 relative">
-                <div className="w-16 h-16 rounded-full bg-white dark:bg-[#0F172A] border-2 border-[#00E5FF] flex items-center justify-center mb-5 text-xl font-semibold text-[#0A192F] dark:text-white">
-                  1
-                </div>
-                <h3 className="text-base font-semibold text-[#0A192F] dark:text-white mb-2">
-                  Simula tu préstamo
-                </h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-                  Elige el monto, el plazo y conoce exactamente cuánto pagarás. Sin letras pequeñas
-                  ni comisiones ocultas.
-                </p>
-              </div>
-
-              <div className="flex flex-col items-center text-center w-full md:w-1/3 px-4 mb-10 md:mb-0 relative">
-                <div className="w-16 h-16 rounded-full bg-white dark:bg-[#0F172A] border-2 border-[#D4AF37] flex items-center justify-center mb-5 text-xl font-semibold text-[#0A192F] dark:text-white">
-                  2
-                </div>
-                <h3 className="text-base font-semibold text-[#0A192F] dark:text-white mb-2">
-                  Regístrate
-                </h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-                  Crea tu cuenta, valida tu identidad con tu DNI/CE y vincula tu cuenta bancaria
-                  (CCI).
-                </p>
-              </div>
-
-              <div className="flex flex-col items-center text-center w-full md:w-1/3 px-4 relative">
-                <div className="w-16 h-16 rounded-full bg-white dark:bg-[#0F172A] border-2 border-[#0A192F] dark:border-white flex items-center justify-center mb-5 text-xl font-semibold text-[#0A192F] dark:text-white">
-                  3
-                </div>
-                <h3 className="text-base font-semibold text-[#0A192F] dark:text-white mb-2">
-                  Recibe tu dinero
-                </h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-                  Firma digitalmente tu contrato y recibe los Soles directamente en tu cuenta
-                  bancaria en tiempo récord.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+        <HowItWorks />
 
         {/* ─── FAQ ──────────────────────────────────────────────────────────── */}
         {/* Single source of truth: same FAQS array drives the visual accordion
