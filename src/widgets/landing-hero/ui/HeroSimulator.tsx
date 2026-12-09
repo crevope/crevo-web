@@ -1,14 +1,19 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import {
   simulate,
   type SimulationResult,
-  type LoanProductType,
   type PaymentFrequency,
 } from '@/features/simulator/api/simulatorRepository'
+import {
+  PLAZOS,
+  MONTO_INICIAL,
+  PLAZO_INICIAL,
+  FRECUENCIA_INICIAL,
+} from '@/features/simulator/model/heroDefaults'
 
 /**
  * Simulador compacto del héroe.
@@ -32,13 +37,6 @@ const MIN = 100
 const MAX = 500
 const STEP = 25
 
-/** 1 cuota es Express; 3 y 6, Flex. Son los productos reales del backend. */
-const PLAZOS: { cuotas: number; producto: LoanProductType }[] = [
-  { cuotas: 1, producto: 'EXPRESS' },
-  { cuotas: 3, producto: 'FLEX' },
-  { cuotas: 6, producto: 'FLEX' },
-]
-
 /** Express y Flex admiten las dos; el backend valida igual. */
 const FRECUENCIAS: { id: PaymentFrequency; etiqueta: string }[] = [
   { id: 'QUINCENAL', etiqueta: 'Quincenal' },
@@ -51,11 +49,22 @@ const soles = (n: number) =>
 const fecha = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('es-PE', { day: 'numeric', month: 'short' })
 
-export function HeroSimulator() {
-  const [monto, setMonto] = useState(300)
-  const [plazo, setPlazo] = useState(PLAZOS[1])
-  const [frecuencia, setFrecuencia] = useState<PaymentFrequency>('MENSUAL')
-  const [sim, setSim] = useState<SimulationResult | null>(null)
+interface Props {
+  /**
+   * La simulación de `PARAMS_INICIALES`, ya calculada en el servidor.
+   *
+   * Sin esto el panel abría con «Calculando…» durante los 700 ms del
+   * retardo más la ida y vuelta a la API — en la primera pantalla y en
+   * cada visita— y las cifras no entraban en el HTML.
+   */
+  inicial: SimulationResult | null
+}
+
+export function HeroSimulator({ inicial }: Readonly<Props>) {
+  const [monto, setMonto] = useState(MONTO_INICIAL)
+  const [plazo, setPlazo] = useState(PLAZOS[PLAZO_INICIAL])
+  const [frecuencia, setFrecuencia] = useState<PaymentFrequency>(FRECUENCIA_INICIAL)
+  const [sim, setSim] = useState<SimulationResult | null>(inicial)
   const [fallo, setFallo] = useState(false)
 
   const calcular = useCallback(
@@ -76,9 +85,21 @@ export function HeroSimulator() {
     [],
   )
 
+  /**
+   * El primer cálculo ya viene hecho del servidor, así que este efecto se
+   * salta su primera pasada. Antes no: el retardo se aplicaba también a la
+   * primera vez y el panel pasaba casi un segundo diciendo «Calculando…»
+   * sin que nadie hubiera tocado nada.
+   */
+  const saltarPrimeraPasada = useRef(inicial !== null)
+
   // 700 ms de espera: el endpoint tiene límite de peticiones y arrastrar el
-  // control dispararía una por cada paso del monto.
+  // control disparía una por cada paso del monto.
   useEffect(() => {
+    if (saltarPrimeraPasada.current) {
+      saltarPrimeraPasada.current = false
+      return
+    }
     const t = setTimeout(() => void calcular(monto, plazo, frecuencia), 700)
     return () => clearTimeout(t)
   }, [monto, plazo, frecuencia, calcular])

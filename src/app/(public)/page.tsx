@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { Check, ArrowRight, Lock, Landmark } from 'lucide-react'
 import { HeroSimulator } from '@/widgets/landing-hero'
+import { PARAMS_INICIALES } from '@/features/simulator/model/heroDefaults'
+import { fetchSimulation } from '@/features/simulator/api/simulate.server'
 import { RepresentativeExample } from '@/features/simulator/ui/RepresentativeExample'
 import { FaqSection, faqJsonLd } from '@/features/faq'
 import { CostsBand } from '@/widgets/landing-costs'
@@ -43,20 +45,31 @@ export const metadata = buildMetadata({
 })
 
 /**
- * La portada se resuelve al servir, no en el build.
+ * La portada se prerenderiza y se regenera cada diez minutos (ISR).
  *
- * `Products` y `CostsBand` leen el tarifario del backend, y el build no
- * puede: `BACKEND_UPSTREAM_URL` es el host interno de Docker y el build
- * corre en un runner de GitHub. Prerenderizada, la portada salía sin esas
- * dos secciones hasta que ISR la regeneraba diez minutos después.
+ * Estuvo un día en `force-dynamic`, para arreglar que el build no
+ * alcanzaba al backend y horneaba las secciones de costos vacías. Fue el
+ * arreglo equivocado: `force-dynamic` manda
+ * `Cache-Control: private, no-cache, no-store`, así que ninguna visita se
+ * servía del CDN —`X-Vercel-Cache: MISS` siempre, TTFB ~500 ms— y el
+ * `no-store` además deja la página fuera del bfcache, con lo que volver
+ * atrás la rehace entera.
  *
- * El coste de resolverla por petición lo absorbe el memo de
- * `fetchPublicTariff`: una llamada al backend cada diez minutos, no una
- * por visita.
+ * Lo que fallaba de verdad era el build, y se arregló donde tocaba: ver
+ * `shared/api/backendEndpoint.ts`. Si el tarifario no se puede leer, el
+ * build revienta en vez de publicar una portada sin costos.
+ *
+ * Cuidado al tocar los fetch de esta ruta: un `cache: 'no-store'`
+ * explícito en cualquiera de ellos la vuelve dinámica entera y deshace
+ * todo esto. Por eso leen con `next: { revalidate }`.
  */
-export const dynamic = 'force-dynamic'
+export const revalidate = 600
 
-export default function LandingPage() {
+export default async function LandingPage() {
+  // La simulación con la que abre el héroe, calculada aquí para que las
+  // cifras salgan en el HTML y nadie vea un «Calculando…».
+  const simulacionInicial = await fetchSimulation(PARAMS_INICIALES)
+
   return (
     <div className="bg-[#F8FAFC] dark:bg-[#0F172A] w-full min-h-screen m-0 p-0 text-gray-800 dark:text-[#F1F5F9] antialiased overflow-x-hidden flex flex-col transition-colors duration-300 ease-in-out">
       {/* ═══════════════════════════ HEADER ═══════════════════════════════════ */}
@@ -148,7 +161,7 @@ export default function LandingPage() {
             <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">
               Sin registrarte y sin afectar tu historial crediticio.
             </p>
-            <HeroSimulator />
+            <HeroSimulator inicial={simulacionInicial} />
           </div>
         </section>
 

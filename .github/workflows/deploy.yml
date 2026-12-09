@@ -68,6 +68,7 @@ jobs:
             NEXT_PUBLIC_FB_APP_ID=${{ vars.NEXT_PUBLIC_FB_APP_ID }}
             NEXT_PUBLIC_BING_SITE_VERIFICATION=${{ vars.NEXT_PUBLIC_BING_SITE_VERIFICATION }}
             BACKEND_UPSTREAM_URL=${{ vars.BACKEND_UPSTREAM_URL }}
+            BACKEND_PUBLIC_URL=${{ vars.BACKEND_PUBLIC_URL }}
 
   deploy:
     needs: build

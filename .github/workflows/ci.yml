@@ -61,6 +61,10 @@ jobs:
       NEXT_PUBLIC_API_URL: /api
       NEXT_PUBLIC_SUPABASE_URL: https://ci.placeholder.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
+      # CI compila contra valores de relleno y sin backend alcanzable. En
+      # cualquier otro build, no poder leer el tarifario revienta a
+      # proposito: ver src/shared/api/backendEndpoint.ts.
+      ALLOW_BUILD_WITHOUT_TARIFF: '1'
     steps:
       - uses: actions/checkout@v4
 
@@ -95,6 +99,10 @@ jobs:
       NEXT_PUBLIC_API_URL: /api
       NEXT_PUBLIC_SUPABASE_URL: https://ci.placeholder.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
+      # CI compila contra valores de relleno y sin backend alcanzable. En
+      # cualquier otro build, no poder leer el tarifario revienta a
+      # proposito: ver src/shared/api/backendEndpoint.ts.
+      ALLOW_BUILD_WITHOUT_TARIFF: '1'
     steps:
       - uses: actions/checkout@v4
 
