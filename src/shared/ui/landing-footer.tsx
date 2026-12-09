@@ -34,9 +34,12 @@ export function LandingFooter() {
               {/* Footer is always navy bg → white mark + gold "revo" */}
               <Logo size={36} markColor="#FFFFFF" textColor="#D4AF37" />
             </div>
+            {/* Sin «Regulados»: Crevo no está inscrita en la SBS como empresa
+                de crédito, y en una financiera «regulado» significa
+                supervisado. Lo que sí es cierto va en la línea de abajo. */}
             <p className="text-gray-400 text-sm leading-relaxed mb-4 max-w-sm">
-              Préstamos online rápidos, transparentes y 100% digitales para todos los peruanos.
-              Regulados, seguros y sin papeleo.
+              Préstamos online de S/ 100 a S/ 500, con el costo completo a la vista antes de firmar.
+              100% digitales, en todo el Perú.
             </p>
             <p className="text-xs text-gray-500">
               <ShieldCheck className="inline h-4 w-4 text-[#00E5FF] mr-1.5" aria-hidden="true" />
@@ -85,7 +88,7 @@ export function LandingFooter() {
               <li key={city.slug}>
                 <Link
                   href={`/prestamos-en/${city.slug}`}
-                  className="inline-flex items-center px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300 hover:bg-white/10 hover:text-[#D4AF37] hover:border-[#D4AF37]/30 transition-colors"
+                  className="inline-flex items-center px-3 py-1.5 rounded-xs bg-white/5 border border-white/10 text-xs text-gray-300 hover:bg-white/10 hover:text-[#D4AF37] hover:border-[#D4AF37]/30 transition-colors"
                 >
                   Préstamos en {city.name}
                 </Link>

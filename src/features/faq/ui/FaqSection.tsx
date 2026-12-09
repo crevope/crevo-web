@@ -24,21 +24,18 @@ export function FaqSection() {
       className="w-full bg-white dark:bg-[#0F172A] py-16 lg:py-24"
     >
       <div className="max-w-4xl mx-auto px-6 sm:px-8">
-        {/* Section header */}
-        <div className="text-center mb-12 lg:mb-16">
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/20 text-xs font-semibold tracking-wider uppercase text-[#0A192F] dark:text-[#00E5FF] mb-4">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#00E5FF]" />
-            Preguntas frecuentes
-          </span>
+        {/* Encabezado. Sin la cápsula con puntito encima del título ni el
+            bloque centrado: es el mismo patrón de plantilla que quitamos del
+            héroe, y aquí estaba repetido. */}
+        <div className="mb-12 lg:mb-14 max-w-2xl">
           <h2
             id="faq-heading"
-            className="text-3xl lg:text-4xl font-bold text-[#0A192F] dark:text-white tracking-tight"
+            className="text-3xl sm:text-4xl font-semibold text-[#0A192F] dark:text-white mb-4 leading-tight"
           >
-            Resolvemos tus dudas sobre <span className="text-[#D4AF37]">préstamos online</span>
+            Preguntas frecuentes
           </h2>
-          <p className="mt-4 text-base text-gray-600 dark:text-gray-300 max-w-xl mx-auto">
-            Todo lo que necesitas saber antes de pedir tu primer préstamo con Crevo: montos,
-            requisitos, tiempos y seguridad.
+          <p className="text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+            Montos, requisitos, tiempos y qué pasa si te atrasas.
           </p>
         </div>
 

@@ -62,7 +62,7 @@ export function RepresentativeExample() {
   if (error) return null
 
   return (
-    <div className="max-w-4xl mx-auto bg-white dark:bg-[#1E293B] rounded-lg shadow-sm border border-gray-200 dark:border-white/6 p-6 md:p-8">
+    <div className="max-w-7xl mx-auto bg-white dark:bg-[#1E293B] shadow-sm border border-gray-200 dark:border-white/6 p-6 md:p-8">
       <div className="flex items-start gap-3 mb-6 pb-4 border-b border-gray-100 dark:border-white/10">
         <div className="w-10 h-10 shrink-0 rounded-lg bg-[#0A192F]/8 dark:bg-[#D4AF37]/10 flex items-center justify-center">
           <Info className="h-5 w-5 text-[#0A192F] dark:text-[#D4AF37]" />
@@ -120,7 +120,9 @@ export function RepresentativeExample() {
       <p className="mt-5 text-[11px] text-gray-400 dark:text-gray-500 leading-relaxed">
         La TCEA incluye intereses, comisiones, portes e IGV y es el indicador que permite comparar
         el costo total entre diferentes ofertas de crédito. La TEA compensatoria respeta en todo
-        momento el techo vigente publicado por el BCRP (Circular 0008-2021).
+        momento el techo vigente publicado por el BCRP (Circular 0008-2021). El ejemplo se calcula
+        sobre cuotas de 30 días para que sea comparable; en tu préstamo las fechas se ajustan a tu
+        ciclo de pagos y la TCEA puede variar. La verás en el simulador antes de solicitar.
       </p>
     </div>
   )

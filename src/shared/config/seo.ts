@@ -22,9 +22,13 @@ export const SITE = {
   /** Title-safe descriptor. Goes after the page title in `<title>`. */
   shortDescription: 'Préstamos online en Perú',
   /** Long-form description for OG, meta description fallback. */
+  // El rango es el real del backend: Express y Flex prestan de S/ 100 a
+  // S/ 500, y sólo Plus llega a S/ 2.000, con diez préstamos pagados detrás.
+  // Tampoco decimos «regulado»: Crevo no está inscrita en la SBS como
+  // empresa de crédito, aunque aplique sus formatos de transparencia.
   description:
-    'Mini préstamos online de S/. 200 a S/. 2,000 en Perú. 100% digital, ' +
-    'aprobación en minutos, desembolso a tu cuenta bancaria. Regulado y seguro.',
+    'Préstamos personales online en Perú. Tu primer préstamo va de S/ 100 a S/ 500, ' +
+    'con la cuota y la TCEA a la vista antes de firmar. Desembolso a tu cuenta bancaria.',
   /** Tagline shown in OG cards. Punchy, < 60 chars. */
   tagline: 'Préstamos rápidos, seguros y 100% digitales',
   locale: 'es_PE',

@@ -134,7 +134,7 @@ export default function OpenGraphImage() {
               marginTop: 16,
             }}
           >
-            S/. 200 — S/. 2,000 · 100% digital · Aprobación en minutos
+            S/ 100 — S/ 500 · 100% digital · Evaluación en minutos
           </div>
         </div>
 
@@ -185,7 +185,7 @@ export default function OpenGraphImage() {
               fontWeight: 500,
             }}
           >
-            Fintech regulada · Lima, Perú
+            Fintech peruana · Lima, Perú
           </span>
         </div>
       </div>

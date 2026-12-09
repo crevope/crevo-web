@@ -186,12 +186,9 @@ export default function VerifyEmailPage() {
       <AuthHeader />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 flex items-center justify-center min-h-screen">
-        <div className="w-full max-w-[1000px] flex flex-col lg:flex-row bg-white dark:bg-[#1E293B] rounded-lg shadow-sm overflow-hidden border border-gray-100 dark:border-white/6 min-h-[560px]">
+        <div className="w-full max-w-[1000px] flex flex-col lg:flex-row bg-white dark:bg-[#1E293B] shadow-sm overflow-hidden border border-gray-200 dark:border-white/6 min-h-[560px]">
           {/* ── Left Hero ─────────────────────────────────────────────── */}
           <div className="hidden lg:flex flex-col justify-center items-center w-1/2 p-10 relative overflow-hidden bg-[#0A192F]">
-            <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-[#00E5FF] rounded-full mix-blend-multiply filter blur-3xl opacity-15 z-0" />
-            <div className="absolute bottom-[-10%] right-[-10%] w-80 h-80 bg-[#D4AF37] rounded-full mix-blend-multiply filter blur-3xl opacity-8 z-0" />
-
             <div className="relative z-10 w-full max-w-sm text-center">
               <div className="w-16 h-16 rounded-full bg-[#00E5FF]/15 border border-[#00E5FF]/40 flex items-center justify-center mx-auto mb-5">
                 <MailCheck className="h-6 w-6 text-[#00E5FF]" aria-hidden="true" />
