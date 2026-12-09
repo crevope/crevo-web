@@ -1,9 +1,5 @@
-'use client'
-
-import { useEffect, useState } from 'react'
 import { Info } from 'lucide-react'
-import { Skeleton } from '@/shared/ui/skeleton'
-import { simulate, type SimulationResult } from '../api/simulatorRepository'
+import { fetchSimulation } from '../api/simulate.server'
 
 /**
  * Ejemplo representativo exigido por SBS Res. 3274-2017 (Reglamento de
@@ -11,10 +7,16 @@ import { simulate, type SimulationResult } from '../api/simulatorRepository'
  * debe exponerse un caso concreto con TEA, TCEA, plazo, monto y total a
  * pagar — ambas tasas con igual prominencia visual.
  *
- * Se calcula en vivo contra el endpoint público `/loans/simulate` usando
- * TIER_B (score 650–799, el rango promedio de un cliente nuevo que pasa
- * KYC). Los valores reflejan los parámetros vigentes en `financial_parameters`,
- * así que cualquier actualización del techo BCRP se propaga automáticamente.
+ * Se calcula contra el endpoint público `/loans/simulate` **en el
+ * servidor**, al renderizar. Antes lo hacía en el cliente dentro de un
+ * `useEffect`, así que las cifras no estaban en el HTML: un rastreador
+ * —o cualquiera con el JavaScript caído— no veía la divulgación que la
+ * norma exige, solo unos esqueletos. El componente no tiene ni un gesto
+ * interactivo; era cliente únicamente por la llamada.
+ *
+ * Los valores reflejan los parámetros vigentes en `financial_parameters`,
+ * así que cualquier actualización del techo BCRP se propaga sola en la
+ * siguiente regeneración.
  *
  * Parámetros fijos del ejemplo:
  *   - Producto EXPRESS (el más solicitado por nuevos clientes)
@@ -38,28 +40,12 @@ function fmt(n: number) {
   return n.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 }
 
-export function RepresentativeExample() {
-  const [result, setResult] = useState<SimulationResult | null>(null)
-  const [error, setError] = useState(false)
-
-  useEffect(() => {
-    let cancelled = false
-    simulate(EXAMPLE_PARAMS)
-      .then((r) => {
-        if (!cancelled) setResult(r)
-      })
-      .catch(() => {
-        if (!cancelled) setError(true)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
-  // Si el backend está caído, no rompemos la landing — simplemente ocultamos
-  // el ejemplo. El simulador interactivo de arriba sigue siendo la fuente
-  // principal de transparencia y cubre la obligación regulatoria.
-  if (error) return null
+export async function RepresentativeExample() {
+  // `fetchSimulation` revienta el build si no hay datos y devuelve lo
+  // último bueno si falla al regenerar, así que llegar aquí sin resultado
+  // solo pasa en un build de CI con ALLOW_BUILD_WITHOUT_TARIFF.
+  const result = await fetchSimulation(EXAMPLE_PARAMS)
+  if (!result) return null
 
   return (
     <div className="max-w-7xl mx-auto bg-white dark:bg-[#1E293B] shadow-sm border border-gray-200 dark:border-white/6 p-6 md:p-8">
@@ -78,44 +64,33 @@ export function RepresentativeExample() {
         </div>
       </div>
 
-      {!result ? (
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-          {[1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="space-y-2">
-              <Skeleton className="h-3 w-16" />
-              <Skeleton className="h-5 w-20" />
-            </div>
-          ))}
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+        <div>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Monto</p>
+          <p className="text-lg font-bold text-[#0A192F] dark:text-white">
+            S/ {fmt(result.amount)}
+          </p>
         </div>
-      ) : (
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-          <div>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Monto</p>
-            <p className="text-lg font-bold text-[#0A192F] dark:text-white">
-              S/ {fmt(result.amount)}
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Plazo</p>
-            <p className="text-lg font-bold text-[#0A192F] dark:text-white">
-              {result.numInstallments} cuota{result.numInstallments > 1 ? 's' : ''} mensual
-              {result.numInstallments > 1 ? 'es' : ''}
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">TEA</p>
-            <p className="text-lg font-bold text-[#D4AF37]">{result.teaPercent.toFixed(2)}%</p>
-          </div>
-          <div>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">TCEA</p>
-            <p className="text-lg font-bold text-[#D4AF37]">{result.tceaPercent.toFixed(2)}%</p>
-          </div>
-          <div>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Total a pagar</p>
-            <p className="text-lg font-bold text-[#00E5FF]">S/ {fmt(result.totalAmount)}</p>
-          </div>
+        <div>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Plazo</p>
+          <p className="text-lg font-bold text-[#0A192F] dark:text-white">
+            {result.numInstallments} cuota{result.numInstallments > 1 ? 's' : ''} mensual
+            {result.numInstallments > 1 ? 'es' : ''}
+          </p>
         </div>
-      )}
+        <div>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">TEA</p>
+          <p className="text-lg font-bold text-[#D4AF37]">{result.teaPercent.toFixed(2)}%</p>
+        </div>
+        <div>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">TCEA</p>
+          <p className="text-lg font-bold text-[#D4AF37]">{result.tceaPercent.toFixed(2)}%</p>
+        </div>
+        <div>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Total a pagar</p>
+          <p className="text-lg font-bold text-[#00E5FF]">S/ {fmt(result.totalAmount)}</p>
+        </div>
+      </div>
 
       <p className="mt-5 text-[11px] text-gray-400 dark:text-gray-500 leading-relaxed">
         La TCEA incluye intereses, comisiones, portes e IGV y es el indicador que permite comparar
