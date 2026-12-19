@@ -22,6 +22,17 @@
  *     FAQPage answers; mixing them in the visual section needs the same
  *     restraint or the JSON-LD will diverge from what the user sees,
  *     which Google can flag as "deceptive markup".
+ *   - NO figures that live in `financial_parameters`: rates, fees, grace
+ *     days, score cut-offs, loan caps. An admin can change any of them
+ *     from the panel without a deploy, and this file is static and feeds
+ *     structured data, so a number written here becomes a claim Google
+ *     may still be showing after the real one moved. Name where the
+ *     figure is published — the costs band on the home reads it live —
+ *     instead of repeating it.
+ *   - Any other claim here (hours, age, requirements) must match what the
+ *     backend enforces and what the published policies say. Check before
+ *     editing: this file contradicted the collection policy on the hours
+ *     and the registration gate on the age until 2026-12-19.
  */
 
 export interface Faq {
@@ -48,7 +59,7 @@ export const FAQS: readonly Faq[] = [
     id: 'requisitos',
     question: '¿Qué requisitos necesito para solicitar un préstamo?',
     answer:
-      'Solo necesitas tener entre 18 y 70 años, DNI peruano vigente, una cuenta bancaria a tu nombre en cualquier banco del Perú, y un correo y celular activos. No pedimos boletas, declaraciones de SUNAT ni avales: la evaluación es 100% digital.',
+      'Solo necesitas tener 21 años cumplidos, DNI peruano vigente, una cuenta bancaria a tu nombre en cualquier banco del Perú, y un correo y celular activos. No hay edad máxima. No pedimos boletas, declaraciones de SUNAT ni avales: la evaluación es 100% digital.',
   },
   {
     id: 'tea-tasa',
@@ -78,7 +89,7 @@ export const FAQS: readonly Faq[] = [
     id: 'mora-incumplimiento',
     question: '¿Qué pasa si no pago a tiempo?',
     answer:
-      'Si te atrasas, comenzamos un proceso de cobranza respetando la Ley 27598: contactamos solo en horarios permitidos (lunes a sábado, 7am a 8pm), sin hostigamiento ni amenazas. También aplicamos el interés moratorio establecido en tu Hoja Resumen. Si tienes problemas para pagar, escríbenos antes — siempre es mejor reestructurar a tiempo.',
+      'Si te atrasas, comenzamos un proceso de cobranza respetando la Ley 27598: te contactamos de lunes a sábado entre las 08:00 y las 20:00, sin hostigamiento ni amenazas. Hay unos días de gracia antes de que empiece a correr el interés moratorio — el plazo exacto y el interés están en la portada y en tu Hoja Resumen. Si tienes problemas para pagar, escríbenos antes — siempre es mejor reestructurar a tiempo. El detalle está en nuestra Política de Cobranza.',
   },
   {
     id: 'reclamo',
