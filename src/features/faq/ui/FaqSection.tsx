@@ -67,7 +67,13 @@ export function FaqSection({ variant = 'standalone' }: FaqSectionProps) {
           {FAQS.map((faq) => (
             <AccordionItem key={faq.id} value={faq.id} id={`faq-${faq.id}`}>
               <AccordionTrigger>{faq.question}</AccordionTrigger>
-              <AccordionContent>{faq.answer}</AccordionContent>
+              {/* La respuesta ocupaba el ancho entero de la columna: ~95
+                  caracteres por linea a 14px. Lo legible son 65-75. El
+                  `answer` es texto plano por contrato (ver faqs.ts), asi que
+                  el parrafo no rompe el anidamiento. */}
+              <AccordionContent>
+                <p className="max-w-prose">{faq.answer}</p>
+              </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
