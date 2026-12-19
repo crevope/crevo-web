@@ -33,6 +33,25 @@ export default function OfflinePage() {
             estar en línea.
           </p>
         </div>
+
+        {/* La pagina decia «intenta nuevamente» y no daba con que: el usuario
+            tenia que saber recargar el navegador por su cuenta. Es un enlace
+            normal, NO un boton con onClick, porque el comentario de arriba fija
+            que esta pagina no lleva bundle de cliente para precachearla barata
+            en el Service Worker. Sin JS no se puede recargar la URL que fallo,
+            asi que apunta al inicio: si la red volvio, entra; si no, el SW
+            vuelve a servir esta misma pagina. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages --
+            La regla pide <Link>, que hace transicion de cliente con prefetch.
+            Aqui queremos lo contrario: una recarga completa que reintente la
+            red de verdad. Y el prefetch seria trafico tirado, porque si esta
+            pagina se ve es que no hay conexion. */}
+        <a
+          href="/"
+          className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-[#0A192F] text-[#D4AF37] font-medium text-sm hover:bg-[#112240] transition-colors"
+        >
+          Reintentar
+        </a>
       </div>
     </div>
   )

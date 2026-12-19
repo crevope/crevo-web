@@ -353,7 +353,7 @@ export function RegisterForm({ edadMinima }: RegisterFormProps) {
             </>
           ) : (
             <>
-              Crear Cuenta <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Crear cuenta <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </>
           )}
         </button>

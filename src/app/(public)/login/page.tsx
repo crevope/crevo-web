@@ -31,7 +31,12 @@ export default function LoginPage() {
               el aviso de que Crevo nunca pide la contraseña por fuera. Es lo
               que escribe un banco de verdad, y es la defensa real contra el
               fraude por suplantación. */}
-          <div className="hidden lg:flex flex-col justify-between w-1/2 p-10 bg-[#0A192F] text-white">
+          {/* `justify-center` con separacion, no `justify-between`. La columna del
+              formulario va centrada; esta iba separada a los extremos, asi que
+              entre el titulo y las viñetas quedaba un hueco de ~250px. Esa
+              asimetria entre las dos mitades es lo que hacia que el vacio
+              pareciera un fallo y no una decision. */}
+          <div className="hidden lg:flex flex-col justify-center gap-12 w-1/2 p-10 bg-[#0A192F] text-white">
             <div>
               <h1 className="text-3xl font-semibold mb-3 leading-tight">Bienvenido de nuevo</h1>
               <p className="text-gray-300 text-base leading-relaxed max-w-sm">
@@ -74,7 +79,7 @@ export default function LoginPage() {
             <div className="max-w-md w-full mx-auto">
               <div className="mb-7 mt-4 lg:mt-0">
                 <h2 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-1">
-                  Iniciar Sesión
+                  Iniciar sesión
                 </h2>
                 <p className="text-sm text-gray-400 dark:text-gray-500">
                   Accede a tu cuenta para gestionar tus préstamos.

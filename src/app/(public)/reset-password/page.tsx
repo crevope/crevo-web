@@ -5,7 +5,17 @@ import Link from 'next/link'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Loader2, TriangleAlert, Check, Eye, EyeOff, ArrowLeft, ShieldCheck } from 'lucide-react'
+import {
+  Loader2,
+  TriangleAlert,
+  Check,
+  Eye,
+  EyeOff,
+  ArrowLeft,
+  ShieldCheck,
+  Lock,
+  Landmark,
+} from 'lucide-react'
 import { authRepository } from '@/features/auth'
 import { toast } from 'sonner'
 import { AuthHeader } from '@/shared/ui/auth-header'
@@ -127,7 +137,7 @@ function ResetPasswordContent() {
           onClick={() => router.push('/login')}
           className="w-full py-3 rounded-lg bg-[#0A192F] text-[#D4AF37] font-medium text-sm hover:bg-[#112240] transition-all"
         >
-          Ir a Iniciar Sesión
+          Ir a iniciar sesión
         </button>
       </div>
     )
@@ -136,8 +146,8 @@ function ResetPasswordContent() {
   return (
     <>
       <div className="mb-6">
-        <span className="text-[#00E5FF] text-xs tracking-wider uppercase mb-2 block">
-          Nueva Contraseña
+        <span className="text-[#0A192F] dark:text-[#00E5FF] text-xs tracking-wider uppercase mb-2 block">
+          Nueva contraseña
         </span>
         <h2 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-2">
           Crea una nueva contraseña
@@ -150,7 +160,7 @@ function ResetPasswordContent() {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         <div className="space-y-1.5">
           <label className="block text-xs font-medium text-gray-500 dark:text-gray-400">
-            Nueva Contraseña
+            Nueva contraseña
           </label>
           <div className="relative">
             <input
@@ -241,27 +251,51 @@ export default function ResetPasswordPage() {
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 flex items-center justify-center min-h-screen">
         <div className="w-full max-w-250 flex flex-col lg:flex-row bg-white dark:bg-[#1E293B] shadow-sm overflow-hidden border border-gray-200 dark:border-white/6 min-h-[560px]">
           {/* ── Left Hero ─────────────────────────────────────────────── */}
-          <div className="hidden lg:flex flex-col justify-center items-center w-1/2 p-10 relative overflow-hidden bg-[#0A192F]">
-            <div className="relative z-10 w-full max-w-sm">
-              <div className="bg-white/8 backdrop-blur-md rounded-lg p-5 border border-white/15 hover:-translate-y-1 transition-transform duration-500">
-                <div className="flex items-center justify-between mb-5">
-                  <ShieldCheck className="h-4 w-4 text-[#00E5FF]" aria-hidden="true" />
-                  <span className="text-white/60 text-xs">Seguridad bancaria</span>
-                </div>
-                <h3 className="text-white text-base font-semibold mb-1.5">Protección Avanzada</h3>
-                <p className="text-white/60 text-sm leading-relaxed">
-                  Tu seguridad es nuestra prioridad. Recupera el acceso de forma rápida y segura.
-                </p>
-                <div className="mt-5 space-y-2">
-                  <div className="h-1 w-full bg-white/10 rounded-full overflow-hidden">
-                    <div className="h-full bg-[#00E5FF] w-3/4 rounded-full" />
-                  </div>
-                  <div className="h-1 w-full bg-white/10 rounded-full overflow-hidden">
-                    <div className="h-full bg-[#D4AF37] w-1/2 rounded-full" />
-                  </div>
-                </div>
-              </div>
+          {/* Antes era una tarjeta flotante con DOS BARRAS DE PROGRESO fijas
+              (w-3/4 y w-1/2) que no median nada: interfaz de adorno simulando
+              datos. En reset-password convivian con el medidor de fuerza de
+              contraseña, que SI es real, y le restaban credibilidad. El texto
+              («Proteccion Avanzada», «Tu seguridad es nuestra prioridad») no
+              decia nada. Ahora van los mismos tres hechos concretos que ya
+              afirma /login, para que el flujo entero hable con una sola voz. */}
+          <div className="hidden lg:flex flex-col justify-center gap-12 w-1/2 p-10 bg-[#0A192F] text-white">
+            <div>
+              <h2 className="text-2xl font-semibold mb-3 leading-tight">
+                Tu cuenta sigue protegida
+              </h2>
+              <p className="text-gray-300 text-base leading-relaxed max-w-sm">
+                Recuperar el acceso no cambia nada de tu préstamo ni de tus cuotas.
+              </p>
             </div>
+
+            <ul className="space-y-4 text-sm">
+              <li className="flex items-start gap-3">
+                <Lock className="h-4 w-4 mt-0.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                <span className="text-gray-200 leading-relaxed">
+                  Tus datos viajan cifrados y su tratamiento se rige por la Ley 29733.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <ShieldCheck
+                  className="h-4 w-4 mt-0.5 shrink-0 text-[#D4AF37]"
+                  aria-hidden="true"
+                />
+                <span className="text-gray-200 leading-relaxed">
+                  Crevo <strong className="font-semibold text-white">nunca</strong> te pedirá tu
+                  contraseña por teléfono, correo ni WhatsApp.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Landmark className="h-4 w-4 mt-0.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                <span className="text-gray-200 leading-relaxed">
+                  Si no pediste este cambio, escríbenos a{' '}
+                  <a className="underline hover:text-[#D4AF37]" href="mailto:soporte@crevo.pe">
+                    soporte@crevo.pe
+                  </a>
+                  .
+                </span>
+              </li>
+            </ul>
           </div>
 
           {/* ── Right Content ──────────────────────────────────────────── */}
@@ -275,7 +309,7 @@ export default function ResetPasswordPage() {
                   className="h-3 w-3 mr-2 group-hover:-translate-x-1 transition-transform"
                   aria-hidden="true"
                 />
-                Volver a Iniciar Sesión
+                Volver a iniciar sesión
               </Link>
 
               <Suspense
