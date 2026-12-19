@@ -34,11 +34,15 @@ export const CITIES: CityLanding[] = [
     name: 'Lima',
     locativeName: 'en Lima',
     intro:
-      'Crevo opera en toda Lima Metropolitana y Callao. Desembolsamos a cualquier cuenta bancaria peruana — BCP, Interbank, BBVA, Scotiabank, BanBif — normalmente en menos de 30 minutos en días hábiles. Sin visitas a oficinas, sin filas, sin papeleo físico.',
+      'Crevo opera en toda Lima Metropolitana y Callao. Desembolsamos a cualquier cuenta bancaria peruana — BCP, Interbank, BBVA, Scotiabank, BanBif — normalmente el mismo día hábil. Sin visitas a oficinas, sin filas, sin papeleo físico.',
+    // Lima used to claim "< 30 min" here while the CTA at the foot of this very
+    // page, the FAQ and the other five cities all said "same day" — the page
+    // contradicted itself. Districts said 43 (Lima province only) next to a
+    // hero promising "all of Lima Metropolitana AND Callao", which is 50.
     stats: [
       { label: 'Población', value: '~10.1M' },
-      { label: 'Distritos atendidos', value: '43' },
-      { label: 'Promedio desembolso', value: '< 30 min' },
+      { label: 'Distritos atendidos', value: '50' },
+      { label: 'Desembolso', value: 'Mismo día' },
     ],
     localUseCases: [
       'cuotas de universidad o instituto',
