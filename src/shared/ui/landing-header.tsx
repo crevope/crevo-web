@@ -76,7 +76,11 @@ export function LandingHeader() {
   // La página en la que estás se marca en la navegación. Sin esto los cinco
   // enlaces se ven igual en las cinco páginas y no hay forma de saber dónde
   // estás parado.
-  const esActiva = (href: string) => pathname === href
+  // Coincidencia por seccion, no exacta. Con `pathname === href`, estando en
+  // /blog/mi-articulo la pestana «Blog» se apagaba: el lector pierde de vista
+  // en que seccion esta justo cuando mas abajo ha llegado. Ninguna ruta del
+  // menu es prefijo de otra, asi que startsWith no produce falsos positivos.
+  const esActiva = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
 
   const showAuthedCta = mounted && isAuthenticated && user
 
