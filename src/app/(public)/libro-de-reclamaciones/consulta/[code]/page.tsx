@@ -3,9 +3,9 @@ import Link from 'next/link'
 import { Suspense, useMemo, useState, use } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Loader2, ArrowLeft } from 'lucide-react'
-import { AuthHeader } from '@/shared/ui/auth-header'
+import { LandingHeader } from '@/shared/ui/landing-header'
+import { LandingFooter } from '@/shared/ui/landing-footer'
 import { Button } from '@/shared/ui/button'
-import { CURRENT_YEAR } from '@/shared/lib/constants'
 import {
   ConsultComplaintForm,
   ComplaintDetailCard,
@@ -71,7 +71,7 @@ export default function ConsultaCodePage({ params }: PageProps) {
 
   return (
     <div className="bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased">
-      <AuthHeader />
+      <LandingHeader />
 
       <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-12">
         <div className="mb-8">
@@ -104,22 +104,7 @@ export default function ConsultaCodePage({ params }: PageProps) {
         </Suspense>
       </main>
 
-      <footer className="border-t border-gray-100 dark:border-white/5 py-6 text-center text-xs text-gray-500 dark:text-gray-400">
-        © {CURRENT_YEAR} Crevo ·{' '}
-        <Link
-          href="/terminos-y-condiciones"
-          className="hover:text-brand-primary dark:hover:text-brand-secondary"
-        >
-          Términos
-        </Link>
-        {' · '}
-        <Link
-          href="/politica-de-privacidad"
-          className="hover:text-brand-primary dark:hover:text-brand-secondary"
-        >
-          Privacidad
-        </Link>
-      </footer>
+      <LandingFooter />
     </div>
   )
 }
