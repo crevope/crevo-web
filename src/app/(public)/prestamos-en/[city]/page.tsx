@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowRight, Building2, Clock, MapPin, ShieldCheck, Zap } from 'lucide-react'
+import { ArrowRight, Building2, MapPin, ShieldCheck, Zap } from 'lucide-react'
 import { LandingHeader } from '@/shared/ui/landing-header'
 import { LandingFooter } from '@/shared/ui/landing-footer'
 import { buildMetadata } from '@/shared/seo/buildMetadata'
@@ -162,16 +162,17 @@ export default async function CityLandingPage({ params }: Props) {
             No te pedimos justificar en qué vas a usar el préstamo, pero en {data.name} los usos más
             frecuentes son:
           </p>
-          <ul className="space-y-2">
+          {/* Eran cinco tarjetas con borde, cada una con un RELOJ en un circulo
+              cian. El reloj no dice nada de «cuotas de universidad» ni de
+              «imprevistos medicos»: es decoracion con forma de significado,
+              repetida cinco veces, y en cian sobre blanco daba 1,8:1. Una lista
+              con filete se recorre igual de rapido y no finge informar. */}
+          <ul className="divide-y divide-gray-200 dark:divide-[#334155] border-t border-b border-gray-200 dark:border-[#334155]">
             {data.localUseCases.map((use) => (
-              <li
-                key={use}
-                className="flex items-start gap-3 p-3.5 rounded-lg bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6"
-              >
-                <div className="w-6 h-6 rounded-full bg-[#00E5FF]/10 text-[#00E5FF] flex items-center justify-center shrink-0 mt-0.5">
-                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                </div>
-                <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{use}</p>
+              <li key={use} className="py-3">
+                <p className="max-w-prose text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                  {use}
+                </p>
               </li>
             ))}
           </ul>
