@@ -103,7 +103,7 @@ function VerifyEmailContent() {
           onClick={() => router.push('/dashboard')}
           className="w-full py-3 rounded-lg bg-[#0A192F] text-[#D4AF37] font-medium text-sm hover:bg-[#112240] transition-all"
         >
-          Ir al Dashboard
+          Ir al panel
         </button>
       </div>
     )
@@ -158,7 +158,7 @@ function VerifyEmailContent() {
             </>
           ) : (
             <>
-              <RotateCw className="h-3 w-3" aria-hidden="true" /> Reenviar email de verificación
+              <RotateCw className="h-3 w-3" aria-hidden="true" /> Reenviar correo de verificación
             </>
           )}
         </button>
@@ -193,7 +193,7 @@ export default function VerifyEmailPage() {
               <div className="w-16 h-16 rounded-full bg-[#00E5FF]/15 border border-[#00E5FF]/40 flex items-center justify-center mx-auto mb-5">
                 <MailCheck className="h-6 w-6 text-[#00E5FF]" aria-hidden="true" />
               </div>
-              <h3 className="text-white text-lg font-semibold mb-2">Verifica tu Email</h3>
+              <h3 className="text-white text-lg font-semibold mb-2">Verifica tu correo</h3>
               <p className="text-white/60 text-sm leading-relaxed mb-6">
                 Confirma tu correo para activar tu cuenta y gestionar tus préstamos en Soles.
               </p>
@@ -205,7 +205,7 @@ export default function VerifyEmailPage() {
                 </div>
                 <div className="flex items-center gap-3 bg-white/8 rounded-lg px-3 py-2.5 border border-white/15">
                   <Zap className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
-                  <span className="text-white/70 text-sm">Acceso inmediato al dashboard</span>
+                  <span className="text-white/70 text-sm">Acceso inmediato a tu panel</span>
                 </div>
               </div>
             </div>
