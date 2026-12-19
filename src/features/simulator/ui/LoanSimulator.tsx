@@ -147,7 +147,12 @@ export function LoanSimulator() {
     background: `linear-gradient(to right, ${fillColor} ${fillPct}%, ${trackColor} ${fillPct}%)`,
   }
   const totalFees = result ? result.techFee + result.maintenanceFeeTotal + result.igvAmount : null
+  // «mensual» y «quincenal» acaban en -l, asi que su plural es -es, no -s.
+  // El resumen pegaba una 's' suelta y salia «3 cuotas mensuals» (y lo mismo
+  // «quincenals»), en el bloque mas leido del sitio. RepresentativeExample ya
+  // lo hacia bien; aqui se habia colado.
   const freqLabel = frequency === 'MENSUAL' ? 'mensual' : 'quincenal'
+  const freqLabelPlural = `${freqLabel}es`
 
   return (
     <>
@@ -355,8 +360,7 @@ export function LoanSimulator() {
                     <span className="text-gray-400">Plazo</span>
                     <span className="font-semibold">
                       {result.numInstallments} cuota{result.numInstallments > 1 ? 's' : ''}{' '}
-                      {freqLabel}
-                      {result.numInstallments > 1 ? 's' : ''}
+                      {result.numInstallments > 1 ? freqLabelPlural : freqLabel}
                     </span>
                   </div>
                   <div className="flex justify-between items-center">
