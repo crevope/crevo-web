@@ -48,7 +48,7 @@ export const FAQS: readonly Faq[] = [
     id: 'requisitos',
     question: '¿Qué requisitos necesito para solicitar un préstamo?',
     answer:
-      'Solo necesitas tener entre 18 y 70 años, DNI peruano vigente, una cuenta bancaria a tu nombre en cualquier banco del Perú, y un correo y celular activos. No pedimos boletas, declaraciones de SUNAT ni avales: la evaluación es 100% digital.',
+      'Solo necesitas tener 21 años cumplidos, DNI peruano vigente, una cuenta bancaria a tu nombre en cualquier banco del Perú, y un correo y celular activos. No hay edad máxima. No pedimos boletas, declaraciones de SUNAT ni avales: la evaluación es 100% digital.',
   },
   {
     id: 'tea-tasa',

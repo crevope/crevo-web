@@ -128,8 +128,14 @@ export default function TermsAndConditionsPage() {
       <h2>3. Requisitos para usar la Plataforma</h2>
       <p>Para registrarte y solicitar un préstamo debes cumplir, como mínimo, con lo siguiente:</p>
       <ul>
+        {/* 21, no 18, y sin tope superior: es lo que el backend exige de
+            verdad — MINIMUM_AGE_FOR_LOAN, comprobado en el registro, en el
+            webhook de KYC y al solicitar el préstamo. La cláusula decía
+            «mayor de 18 y menor de 70» y el sistema no cumplía ninguno de
+            los dos extremos. */}
         <li>
-          Ser persona natural, mayor de 18 años y menor de 70 años al momento de la solicitud.
+          Ser persona natural con capacidad civil plena y tener 21 años cumplidos al momento de la
+          solicitud.
         </li>
         <li>Contar con DNI vigente emitido por RENIEC.</li>
         <li>Tener domicilio en el territorio nacional peruano.</li>
