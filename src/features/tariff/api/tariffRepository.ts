@@ -1,5 +1,3 @@
-import { apiClient } from '@/shared/api/client'
-
 export type LoanProductType = 'EXPRESS' | 'FLEX' | 'PLUS'
 export type PaymentFrequency = 'QUINCENAL' | 'MENSUAL'
 export type ScoreTier = 'TIER_A' | 'TIER_B' | 'TIER_C' | 'TIER_D'
@@ -62,13 +60,4 @@ export interface PublicTariff {
   eligibility: TariffEligibility
   collectionFees: TariffCollectionFee[]
   products: TariffProduct[]
-}
-
-/**
- * Trae el tarifario público. Endpoint sin auth — apto para llamar desde
- * componentes de la landing antes del registro.
- */
-export async function getPublicTariff(): Promise<PublicTariff> {
-  const { data } = await apiClient.get('/tariff')
-  return data.data
 }

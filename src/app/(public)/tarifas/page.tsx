@@ -1,6 +1,12 @@
-import { LegalPageLayout } from '@/features/legal/ui/LegalPageLayout'
+import Link from 'next/link'
+import { AlertCircle, ArrowRight, Receipt } from 'lucide-react'
+import { LandingHeader } from '@/shared/ui/landing-header'
+import { LandingFooter } from '@/shared/ui/landing-footer'
 import { TariffTable } from '@/features/tariff/ui/TariffTable'
+import { fetchPublicTariff } from '@/features/tariff/api/publicTariff.server'
 import { buildMetadata } from '@/shared/seo/buildMetadata'
+import { JsonLd } from '@/shared/seo/JsonLd'
+import { breadcrumbSchema } from '@/shared/seo/schemas/breadcrumb'
 
 export const metadata = buildMetadata({
   title: 'Tarifario',
@@ -16,28 +22,105 @@ export const metadata = buildMetadata({
  *   - Ley 28587 (Protección al Consumidor de Servicios Financieros)
  *   - Art. 5 y 6 del Código del Consumidor (Ley 29571)
  *
- * La tabla se hidrata con `/api/tariff` (sin auth). Si el backend no responde
- * muestra un mensaje de fallback pero la página sigue navegable (los enlaces
- * legales del footer no dependen del fetch).
+ * Las cifras se leen EN EL SERVIDOR y salen dentro del HTML. Antes la tabla se
+ * hidrataba con `/api/tariff` desde el navegador, así que lo único que servía
+ * esta página era la palabra «Cargando»: ni una TEA, ni el techo BCRP, ni una
+ * comisión. Una obligación de transparencia que depende de que al visitante le
+ * funcione el JavaScript no está cumplida, y un buscador no indexaba nada.
+ *
+ * `revalidate = 600` como el resto del sitio: los valores viven en la base y
+ * cambian sin desplegar, así que la página se regenera sola. Un `no-store`
+ * explícito en cualquier fetch de esta ruta la volvería dinámica entera.
  */
-export default function TariffPage() {
+export const revalidate = 600
+
+const breadcrumb = breadcrumbSchema([{ name: 'Tarifario', path: '/tarifas' }])
+
+export default async function TariffPage() {
+  const tarifario = await fetchPublicTariff()
+
   return (
-    <LegalPageLayout
-      title="Tarifario"
-      version="2026-04-15"
-      effectiveDate="15 de abril de 2026"
-      currentHref="/tarifas"
-      proseWrap={false}
-      intro={
-        `Este tarifario reúne las tasas de interés (TEA), comisiones, ` +
-        `IGV y gastos de cobranza vigentes en Crevo. Los valores mostrados ` +
-        `corresponden a los máximos publicados; tu tasa y costo real se ` +
-        `calculan en el simulador y quedan detallados en la Hoja Resumen que ` +
-        `recibes antes de firmar el contrato. Publicado en cumplimiento de la ` +
-        `Resolución SBS 3274-2017 y la Ley 28587.`
-      }
-    >
-      <TariffTable />
-    </LegalPageLayout>
+    <div className="bg-[#F8FAFC] dark:bg-[#0F172A] min-h-screen flex flex-col text-gray-800 dark:text-[#F1F5F9] antialiased">
+      <JsonLd id="ld-breadcrumb" data={breadcrumb} />
+
+      <LandingHeader />
+
+      <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-12">
+        <header>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/30 text-xs font-semibold text-[#0A192F] dark:text-[#00E5FF] uppercase tracking-wider mb-5">
+            <Receipt className="h-3.5 w-3.5" aria-hidden="true" />
+            Tarifario
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-semibold text-[#0A192F] dark:text-white tracking-tight mb-4">
+            Todo lo que cuesta un préstamo Crevo
+          </h1>
+          <p className="text-base text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl">
+            Las tasas (TEA), comisiones, IGV y gastos de cobranza vigentes. Lo que ves aquí son los
+            máximos publicados; tu tasa y tu costo real se calculan en el{' '}
+            <Link
+              href="/simulador"
+              className="text-[#0A192F] dark:text-[#D4AF37] font-medium hover:underline"
+            >
+              simulador
+            </Link>{' '}
+            y quedan detallados en la Hoja Resumen que recibes antes de firmar. Publicado en
+            cumplimiento de la Resolución SBS 3274-2017 y la Ley 28587.
+          </p>
+          {/* Esta página NO publica una fecha de vigencia, a propósito.
+              La cabecera decía «Versión 2026-04-15», escrita a mano, y el pie
+              «Tarifario actualizado al…» con el `publishedAt` del backend, que
+              es `new Date()`: la hora de la petición, no la del último cambio.
+              Las dos fechas eran falsas. Para publicar una de verdad hace falta
+              que `financial_parameters` mantenga su `updated_at` (hoy las 51
+              filas siguen con la fecha de la semilla) y que el backend lo
+              exponga; hasta entonces es mejor no afirmar nada. */}
+        </header>
+
+        {tarifario ? (
+          <TariffTable tariff={tarifario} />
+        ) : (
+          /* Solo ocurre en un build de CI sin backend (ALLOW_BUILD_WITHOUT_TARIFF).
+             En producción el build falla antes de publicar una página de tarifas
+             sin tarifas, que es justo lo que pasaba y nadie veía. */
+          <div className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/30 p-4">
+            <AlertCircle
+              className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"
+              aria-hidden="true"
+            />
+            <div>
+              <p className="text-sm font-medium text-amber-900 dark:text-amber-200">
+                No pudimos cargar el tarifario en este momento.
+              </p>
+              <p className="text-xs text-amber-800 dark:text-amber-300 mt-1">
+                Vuelve a intentarlo en unos minutos. Si el problema persiste, escríbenos a{' '}
+                <a href="mailto:soporte@crevo.pe" className="underline">
+                  soporte@crevo.pe
+                </a>
+                .
+              </p>
+            </div>
+          </div>
+        )}
+
+        <section className="bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg p-8 text-center">
+          <h2 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-3 tracking-tight">
+            ¿Cuánto pagarías tú?
+          </h2>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mb-5 max-w-xl mx-auto leading-relaxed">
+            El tarifario publica los máximos. El simulador te da tu número: cuota, fechas, TEA y
+            TCEA, sin registro y sin huella crediticia.
+          </p>
+          <Link
+            href="/simulador"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#0A192F] hover:bg-[#112240] text-[#D4AF37] text-sm font-medium transition-colors"
+          >
+            Abrir simulador
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </section>
+      </main>
+
+      <LandingFooter />
+    </div>
   )
 }

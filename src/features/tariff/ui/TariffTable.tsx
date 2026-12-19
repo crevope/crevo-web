@@ -1,68 +1,18 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-import { AlertCircle } from 'lucide-react'
-import { Skeleton } from '@/shared/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
-import { getPublicTariff, type PublicTariff } from '../api/tariffRepository'
+import type { PublicTariff } from '../api/tariffRepository'
 
 /**
- * Tabla del tarifario público. Se hidrata contra `/api/tariff`, que devuelve
- * los valores vigentes en `financial_parameters`. Cualquier actualización del
- * techo BCRP (BcrpRateSyncJob) se refleja automáticamente sin despliegue.
+ * Tabla del tarifario público. Recibe el tarifario ya leído en el servidor:
+ * las cifras tienen que estar en el HTML que se sirve, no llegar después por
+ * una llamada del navegador. Esta página es la obligación de transparencia
+ * de la Res. SBS 3274-2017 — si el dato no está en el HTML, no está publicado:
+ * no lo ve quien tiene el JavaScript caído ni lo indexa un buscador.
+ *
+ * Los valores salen de los parámetros vigentes, así que una actualización del
+ * techo BCRP (BcrpRateSyncJob) se refleja en la siguiente regeneración de la
+ * página, sin desplegar.
  */
-export function TariffTable() {
-  const [tariff, setTariff] = useState<PublicTariff | null>(null)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    let cancelled = false
-    getPublicTariff()
-      .then((t) => {
-        if (!cancelled) setTariff(t)
-      })
-      .catch((e: Error) => {
-        if (!cancelled) setError(e.message)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
-  if (error) {
-    return (
-      <div className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/30 p-4">
-        <AlertCircle className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-        <div>
-          <p className="text-sm font-medium text-amber-900 dark:text-amber-200">
-            No pudimos cargar el tarifario en este momento.
-          </p>
-          <p className="text-xs text-amber-800 dark:text-amber-300 mt-1">
-            Vuelve a intentarlo en unos minutos. Si el problema persiste, escríbenos a{' '}
-            <a href="mailto:soporte@crevo.pe" className="underline">
-              soporte@crevo.pe
-            </a>
-            .
-          </p>
-        </div>
-      </div>
-    )
-  }
-
-  if (!tariff) {
-    return (
-      <div className="space-y-6">
-        {[1, 2, 3].map((i) => (
-          <div key={i} className="rounded-lg border border-gray-200 dark:border-[#334155] p-6">
-            <Skeleton className="h-5 w-40 mb-4" />
-            <Skeleton className="h-4 w-full mb-2" />
-            <Skeleton className="h-32 w-full" />
-          </div>
-        ))}
-      </div>
-    )
-  }
-
+export function TariffTable({ tariff }: { tariff: PublicTariff }) {
   const fmtMoney = (n: number) =>
     `S/ ${n.toLocaleString('es-PE', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`
 
@@ -342,17 +292,8 @@ export function TariffTable() {
       </section>
 
       <p className="text-[11px] text-gray-400 dark:text-gray-500 leading-relaxed border-t border-gray-100 dark:border-[#334155] pt-6">
-        Tarifario actualizado al{' '}
-        {new Date(tariff.publishedAt).toLocaleString('es-PE', {
-          day: '2-digit',
-          month: 'long',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-        })}
-        . Los valores reflejan los parámetros vigentes publicados por Crevo en
-        `financial_parameters`. El techo BCRP se sincroniza de forma automática con la serie
-        PD38590DD. Para casos particulares que no aparezcan aquí, escríbenos a{' '}
+        El techo BCRP se sincroniza de forma automática con la serie PD38590DD que publica el Banco
+        Central. Para casos particulares que no aparezcan aquí, escríbenos a{' '}
         <a href="mailto:soporte@crevo.pe" className="underline">
           soporte@crevo.pe
         </a>

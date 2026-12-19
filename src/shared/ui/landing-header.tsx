@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import { useAuthStore } from '@/features/auth'
 import { LandingThemeToggle } from './landing-theme-toggle'
@@ -25,6 +26,7 @@ const NAV_LINKS = [
 ] as const
 
 export function LandingHeader() {
+  const pathname = usePathname()
   const { user, isAuthenticated, loadUser } = useAuthStore()
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -43,9 +45,38 @@ export function LandingHeader() {
     loadUser()
   }, [loadUser])
 
-  // Close the mobile menu on route change. We approximate this by closing
-  // whenever the user clicks any link inside the menu (handled per-link).
   const closeMobile = () => setMobileOpen(false)
+
+  // El menú se cierra al cambiar de ruta. Antes se aproximaba cerrándolo en
+  // el onClick de cada enlace; eso deja el panel abierto si la navegación sale
+  // de cualquier otro sitio. El onClick se mantiene porque pulsar el logo
+  // estando ya en la portada no cambia el pathname y no dispararía esto.
+  //
+  // Se ajusta durante el render y no en un efecto: con el efecto, el panel se
+  // pinta una vez abierto sobre la página nueva y se cierra en un segundo
+  // render. React documenta este patrón en «You Might Not Need an Effect», y
+  // el lint del compilador rechaza el setState dentro del efecto.
+  const [rutaPrevia, setRutaPrevia] = useState(pathname)
+  if (rutaPrevia !== pathname) {
+    setRutaPrevia(pathname)
+    setMobileOpen(false)
+  }
+
+  // Escape cierra el panel: es lo que espera cualquiera que lo haya abierto
+  // sin querer, y sin esto la única salida es acertarle a la X.
+  useEffect(() => {
+    if (!mobileOpen) return
+    const alPulsarTecla = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false)
+    }
+    document.addEventListener('keydown', alPulsarTecla)
+    return () => document.removeEventListener('keydown', alPulsarTecla)
+  }, [mobileOpen])
+
+  // La página en la que estás se marca en la navegación. Sin esto los cinco
+  // enlaces se ven igual en las cinco páginas y no hay forma de saber dónde
+  // estás parado.
+  const esActiva = (href: string) => pathname === href
 
   const showAuthedCta = mounted && isAuthenticated && user
 
@@ -70,7 +101,12 @@ export function LandingHeader() {
             <Link
               key={l.href}
               href={l.href}
-              className="text-sm text-gray-600 dark:text-gray-400 hover:text-[#0A192F] dark:hover:text-[#D4AF37] transition-colors"
+              aria-current={esActiva(l.href) ? 'page' : undefined}
+              className={
+                esActiva(l.href)
+                  ? 'text-sm font-medium text-[#0A192F] dark:text-[#D4AF37] border-b-2 border-[#D4AF37] pb-0.5'
+                  : 'text-sm text-gray-600 dark:text-gray-400 hover:text-[#0A192F] dark:hover:text-[#D4AF37] transition-colors'
+              }
             >
               {l.label}
             </Link>
@@ -113,7 +149,7 @@ export function LandingHeader() {
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
-            className="md:hidden w-9 h-9 rounded-lg flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors"
+            className="md:hidden w-11 h-11 rounded-lg flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -138,7 +174,12 @@ export function LandingHeader() {
                 <Link
                   href={l.href}
                   onClick={closeMobile}
-                  className="block py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:text-[#0A192F] dark:hover:text-[#D4AF37] transition-colors"
+                  aria-current={esActiva(l.href) ? 'page' : undefined}
+                  className={
+                    esActiva(l.href)
+                      ? 'flex items-center min-h-[44px] text-sm font-medium text-[#0A192F] dark:text-[#D4AF37]'
+                      : 'flex items-center min-h-[44px] text-sm text-gray-700 dark:text-gray-300 hover:text-[#0A192F] dark:hover:text-[#D4AF37] transition-colors'
+                  }
                 >
                   {l.label}
                 </Link>
