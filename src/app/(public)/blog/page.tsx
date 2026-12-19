@@ -67,7 +67,7 @@ export default async function BlogIndexPage() {
               <li key={post.slug}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group block p-6 rounded-lg bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 hover:border-[#00E5FF]/40 transition-colors"
+                  className="group block p-6 rounded-lg bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 hover:border-[#D4AF37]/50 transition-colors"
                 >
                   <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400 mb-2">
                     <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
@@ -85,10 +85,15 @@ export default async function BlogIndexPage() {
                       </>
                     )}
                   </div>
-                  <h2 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-2 group-hover:text-[#00E5FF] transition-colors">
+                  {/* Al pasar el cursor el titulo se volvia cian (#00E5FF): 1,8:1
+                      sobre blanco. En un indice de blog eso deja ILEGIBLE justo
+                      el titulo que vas a pulsar. El subrayado dorado es el mismo
+                      gesto que marca el enlace activo de la cabecera, y el color
+                      del texto no se toca. */}
+                  <h2 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-2 underline decoration-transparent decoration-2 underline-offset-4 group-hover:decoration-[#D4AF37] transition-colors">
                     {post.title}
                   </h2>
-                  <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+                  <p className="max-w-prose text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
                     {post.description}
                   </p>
                   <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0A192F] dark:text-[#D4AF37]">

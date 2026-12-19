@@ -64,6 +64,11 @@ export async function RepresentativeExample() {
         </div>
       </div>
 
+      {/* TEA, TCEA y Total iban en dorado y cian SIN variante para modo claro:
+          sobre la tarjeta blanca dan 2,2:1 y 1,8:1. Eran las tres cifras que el
+          bloque destaca a proposito -y las que exige la SBS- y eran las tres
+          menos legibles de las cinco. En oscuro esos acentos si funcionan sobre
+          el navy, asi que se conservan tal cual con dark:. */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         <div>
           <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Monto</p>
@@ -80,15 +85,21 @@ export async function RepresentativeExample() {
         </div>
         <div>
           <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">TEA</p>
-          <p className="text-lg font-bold text-[#D4AF37]">{result.teaPercent.toFixed(2)}%</p>
+          <p className="text-lg font-bold text-[#0A192F] dark:text-[#D4AF37]">
+            {result.teaPercent.toFixed(2)}%
+          </p>
         </div>
         <div>
           <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">TCEA</p>
-          <p className="text-lg font-bold text-[#D4AF37]">{result.tceaPercent.toFixed(2)}%</p>
+          <p className="text-lg font-bold text-[#0A192F] dark:text-[#D4AF37]">
+            {result.tceaPercent.toFixed(2)}%
+          </p>
         </div>
         <div>
           <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Total a pagar</p>
-          <p className="text-lg font-bold text-[#00E5FF]">S/ {fmt(result.totalAmount)}</p>
+          <p className="text-lg font-bold text-[#0A192F] dark:text-[#00E5FF]">
+            S/ {fmt(result.totalAmount)}
+          </p>
         </div>
       </div>
 
