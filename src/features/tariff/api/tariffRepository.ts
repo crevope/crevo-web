@@ -1,5 +1,3 @@
-import { apiClient } from '@/shared/api/client'
-
 export type LoanProductType = 'EXPRESS' | 'FLEX' | 'PLUS'
 export type PaymentFrequency = 'QUINCENAL' | 'MENSUAL'
 export type ScoreTier = 'TIER_A' | 'TIER_B' | 'TIER_C' | 'TIER_D'
@@ -39,6 +37,15 @@ export interface TariffEligibility {
 }
 
 export interface PublicTariff {
+  /**
+   * Fecha del último cambio de una cifra publicada, o `null` si ninguna
+   * tiene fecha. Es lo que la página puede afirmar como vigencia.
+   *
+   * Opcional porque backend y web despliegan por separado: mientras el
+   * backend no lo sirva, llega `undefined` y la página no afirma nada.
+   * No confundir con `publishedAt`, que es la hora de la respuesta.
+   */
+  effectiveFrom?: string | null
   publishedAt: string
   bcrpMaxTea: number
   bcrpMaxTeaPercent: number
@@ -62,13 +69,4 @@ export interface PublicTariff {
   eligibility: TariffEligibility
   collectionFees: TariffCollectionFee[]
   products: TariffProduct[]
-}
-
-/**
- * Trae el tarifario público. Endpoint sin auth — apto para llamar desde
- * componentes de la landing antes del registro.
- */
-export async function getPublicTariff(): Promise<PublicTariff> {
-  const { data } = await apiClient.get('/tariff')
-  return data.data
 }
