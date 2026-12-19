@@ -150,7 +150,7 @@ export function LoginForm() {
             </>
           ) : (
             <>
-              <span>Iniciar Sesión</span>
+              <span>Iniciar sesión</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </>
           )}

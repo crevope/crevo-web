@@ -41,7 +41,12 @@ export default async function RegisterPage() {
 
               Lo que queda son hechos del producto, que es lo que necesita
               saber quien está decidiendo si crea la cuenta. */}
-          <div className="hidden lg:flex flex-col justify-between bg-[#0A192F] p-10 text-white">
+          {/* Agrupado arriba, no separado a los extremos. Con `justify-between`
+              quedaba un hueco de ~250px entre el titulo y las viñetas. Aqui NO
+              se centra como en /login: este formulario es mucho mas alto que su
+              panel, y centrarlo hunde el mensaje de bienvenida por debajo del
+              pliegue. */}
+          <div className="hidden lg:flex flex-col justify-start gap-12 bg-[#0A192F] p-10 text-white">
             <div>
               <h1 className="text-3xl font-semibold mb-4 leading-tight">Crea tu cuenta de Crevo</h1>
               <p className="text-gray-300 text-base leading-relaxed max-w-md">
