@@ -16,28 +16,51 @@ import { FAQS } from '../data/faqs'
  *   - Single-open mode (`type="single" collapsible`) reduces cognitive
  *     load — readers see one answer at a time.
  */
-export function FaqSection() {
+interface FaqSectionProps {
+  /**
+   * `standalone` (por defecto): un bloque completo dentro de otra pagina, con
+   * su fondo, su respiro, su titulo y su linea de contacto. Es como entra en
+   * la portada.
+   *
+   * `embedded`: solo el acordeon. Para una pagina que YA es las preguntas
+   * frecuentes y pone su propio encabezado. En /preguntas-frecuentes el
+   * bloque completo se duplicaba con la pagina: «Preguntas frecuentes» dos
+   * veces, dos subtitulos, dos lineas de contacto con correos distintos
+   * (hola@ arriba, soporte@ abajo), dos contenedores anidados con su padding
+   * cada uno, y un h2 del mismo tamano que el h1 — que deja al titulo de la
+   * pagina sin mandar.
+   */
+  variant?: 'standalone' | 'embedded'
+}
+
+export function FaqSection({ variant = 'standalone' }: FaqSectionProps) {
+  const completo = variant === 'standalone'
+
   return (
     <section
       id="faq"
-      aria-labelledby="faq-heading"
-      className="w-full bg-white dark:bg-[#0F172A] py-16 lg:py-24"
+      {...(completo
+        ? { 'aria-labelledby': 'faq-heading' }
+        : { 'aria-label': 'Preguntas frecuentes' })}
+      className={completo ? 'w-full bg-white dark:bg-[#0F172A] py-16 lg:py-24' : 'w-full'}
     >
-      <div className="max-w-4xl mx-auto px-6 sm:px-8">
+      <div className={completo ? 'max-w-4xl mx-auto px-6 sm:px-8' : ''}>
         {/* Encabezado. Sin la cápsula con puntito encima del título ni el
             bloque centrado: es el mismo patrón de plantilla que quitamos del
             héroe, y aquí estaba repetido. */}
-        <div className="mb-12 lg:mb-14 max-w-2xl">
-          <h2
-            id="faq-heading"
-            className="text-3xl sm:text-4xl font-semibold text-[#0A192F] dark:text-white mb-4 leading-tight"
-          >
-            Preguntas frecuentes
-          </h2>
-          <p className="text-base text-gray-600 dark:text-gray-400 leading-relaxed">
-            Montos, requisitos, tiempos y qué pasa si te atrasas.
-          </p>
-        </div>
+        {completo && (
+          <div className="mb-12 lg:mb-14 max-w-2xl">
+            <h2
+              id="faq-heading"
+              className="text-3xl sm:text-4xl font-semibold text-[#0A192F] dark:text-white mb-4 leading-tight"
+            >
+              Preguntas frecuentes
+            </h2>
+            <p className="text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+              Montos, requisitos, tiempos y qué pasa si te atrasas.
+            </p>
+          </div>
+        )}
 
         {/* Accordion */}
         <Accordion type="single" collapsible className="w-full">
@@ -50,15 +73,17 @@ export function FaqSection() {
         </Accordion>
 
         {/* Bottom note */}
-        <p className="mt-12 text-center text-sm text-gray-500 dark:text-gray-400">
-          ¿Tu pregunta no está aquí?{' '}
-          <a
-            href="mailto:soporte@crevo.pe"
-            className="text-[#0A192F] dark:text-[#D4AF37] font-medium hover:underline"
-          >
-            Escríbenos a soporte@crevo.pe
-          </a>
-        </p>
+        {completo && (
+          <p className="mt-12 text-center text-sm text-gray-500 dark:text-gray-400">
+            ¿Tu pregunta no está aquí?{' '}
+            <a
+              href="mailto:soporte@crevo.pe"
+              className="text-[#0A192F] dark:text-[#D4AF37] font-medium hover:underline"
+            >
+              Escríbenos a soporte@crevo.pe
+            </a>
+          </p>
+        )}
       </div>
     </section>
   )

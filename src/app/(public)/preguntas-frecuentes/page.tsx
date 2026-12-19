@@ -70,7 +70,9 @@ export default function FaqPage() {
           </p>
         </header>
 
-        <FaqSection />
+        {/* `embedded`: la pagina ya pone su propio encabezado y su linea de
+            contacto. El bloque completo repetia las dos cosas. */}
+        <FaqSection variant="embedded" />
 
         {/* Post-FAQ CTA — people who read the FAQ and still want more
             should have a direct path to the simulator. */}
