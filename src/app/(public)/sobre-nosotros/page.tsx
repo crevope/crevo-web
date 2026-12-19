@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Zap, ShieldCheck, HandCoins, Landmark, Scale, Rocket } from 'lucide-react'
+import { Zap, ShieldCheck, HandCoins, Landmark, Scale, Rocket, Check } from 'lucide-react'
 import { LandingHeader } from '@/shared/ui/landing-header'
 import { LandingFooter } from '@/shared/ui/landing-footer'
 import { buildMetadata } from '@/shared/seo/buildMetadata'
@@ -46,7 +46,7 @@ const VALUES = [
   {
     icon: ShieldCheck,
     title: 'Transparencia total',
-    body: 'Antes de firmar ves TEA, TCEA, todas las comisiones y el IGV desglosado en la Hoja Resumen. No cobramos nada que no esté en el contrato. Publicamos nuestras tarifas vigentes en /tarifas todo el día.',
+    body: 'Antes de firmar ves TEA, TCEA, todas las comisiones y el IGV desglosado en la Hoja Resumen. No cobramos nada que no esté en el contrato, y el tarifario vigente está publicado y al alcance de cualquiera, seas cliente o no.',
   },
   {
     icon: Scale,
@@ -56,7 +56,7 @@ const VALUES = [
   {
     icon: HandCoins,
     title: 'Educación financiera como default',
-    body: 'Cada préstamo incluye un recordatorio claro del costo total y acceso a /learn con contenido práctico sobre historial crediticio, presupuesto y prepago. El mejor cliente es el que puede decidir con información.',
+    body: 'Cada préstamo incluye un recordatorio claro del costo total, y dentro de tu cuenta tienes contenido práctico sobre historial crediticio, presupuesto y prepago. El mejor cliente es el que puede decidir con información.',
   },
 ]
 
@@ -121,6 +121,19 @@ export default function AboutPage() {
               )
             })}
           </div>
+          {/* La transparencia se afirma arriba; aqui se puede comprobar. La
+              frase decia «publicamos nuestras tarifas en /tarifas», con la
+              ruta escrita dentro del parrafo y sin enlace. */}
+          <p className="text-sm text-gray-600 dark:text-gray-300 mt-5">
+            Puedes comprobarlo tú mismo:{' '}
+            <Link
+              href="/tarifas"
+              className="text-[#0A192F] dark:text-[#D4AF37] font-medium hover:underline"
+            >
+              el tarifario completo
+            </Link>{' '}
+            está publicado, con cada TEA, comisión y gasto de cobranza.
+          </p>
         </section>
 
         {/* Regulatory posture */}
@@ -167,8 +180,11 @@ export default function AboutPage() {
                 key={c}
                 className="flex items-start gap-3 p-4 rounded-lg bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6"
               >
+                {/* Un check, no el escudo: el escudo significa proteccion y
+                    no encaja en «aprobacion en minutos» ni en «sin penalidad
+                    por prepago». Repetido cinco veces solo era adorno. */}
                 <div className="w-6 h-6 rounded-full bg-[#00E5FF]/10 text-[#00E5FF] flex items-center justify-center shrink-0 mt-0.5">
-                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
                 </div>
                 <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{c}</p>
               </li>
