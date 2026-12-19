@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Zap, ShieldCheck, HandCoins, Landmark, Scale, Rocket } from 'lucide-react'
+import { Zap, ShieldCheck, HandCoins, Landmark, Scale, Rocket, Check } from 'lucide-react'
 import { LandingHeader } from '@/shared/ui/landing-header'
 import { LandingFooter } from '@/shared/ui/landing-footer'
 import { buildMetadata } from '@/shared/seo/buildMetadata'
@@ -46,7 +46,7 @@ const VALUES = [
   {
     icon: ShieldCheck,
     title: 'Transparencia total',
-    body: 'Antes de firmar ves TEA, TCEA, todas las comisiones y el IGV desglosado en la Hoja Resumen. No cobramos nada que no esté en el contrato. Publicamos nuestras tarifas vigentes en /tarifas todo el día.',
+    body: 'Antes de firmar ves TEA, TCEA, todas las comisiones y el IGV desglosado en la Hoja Resumen. No cobramos nada que no esté en el contrato, y el tarifario vigente está publicado y al alcance de cualquiera, seas cliente o no.',
   },
   {
     icon: Scale,
@@ -56,7 +56,7 @@ const VALUES = [
   {
     icon: HandCoins,
     title: 'Educación financiera como default',
-    body: 'Cada préstamo incluye un recordatorio claro del costo total y acceso a /learn con contenido práctico sobre historial crediticio, presupuesto y prepago. El mejor cliente es el que puede decidir con información.',
+    body: 'Cada préstamo incluye un recordatorio claro del costo total, y dentro de tu cuenta tienes contenido práctico sobre historial crediticio, presupuesto y prepago. El mejor cliente es el que puede decidir con información.',
   },
 ]
 
@@ -86,7 +86,9 @@ export default function AboutPage() {
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#0A192F] dark:text-white tracking-tight mb-6">
             Crédito justo para el Perú que no entra al banco.
           </h1>
-          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+          {/* max-w-prose: la linea llegaba a ~92 caracteres de ancho, y a
+              partir de 75 el ojo pierde el renglon al volver a la izquierda. */}
+          <p className="max-w-prose text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
             Crevo nace de una convicción sencilla: 7 de cada 10 peruanos no califican para un
             préstamo bancario, y sin embargo tienen la misma urgencia — una emergencia médica, un
             proveedor por pagar, un ciclo universitario que empieza. Construimos la fintech que
@@ -121,6 +123,19 @@ export default function AboutPage() {
               )
             })}
           </div>
+          {/* La transparencia se afirma arriba; aqui se puede comprobar. La
+              frase decia «publicamos nuestras tarifas en /tarifas», con la
+              ruta escrita dentro del parrafo y sin enlace. */}
+          <p className="text-sm text-gray-600 dark:text-gray-300 mt-5">
+            Puedes comprobarlo tú mismo:{' '}
+            <Link
+              href="/tarifas"
+              className="text-[#0A192F] dark:text-[#D4AF37] font-medium hover:underline"
+            >
+              el tarifario completo
+            </Link>{' '}
+            está publicado, con cada TEA, comisión y gasto de cobranza.
+          </p>
         </section>
 
         {/* Regulatory posture */}
@@ -137,7 +152,7 @@ export default function AboutPage() {
                 <h2 className="text-xl sm:text-2xl font-semibold text-white mb-3 tracking-tight">
                   Regulación y compliance
                 </h2>
-                <p className="text-white/75 text-sm sm:text-base leading-relaxed mb-5">
+                <p className="max-w-prose text-white/75 text-sm sm:text-base leading-relaxed mb-5">
                   Crevo opera como empresa peruana sujeto obligado ante la Unidad de Inteligencia
                   Financiera (UIF-Perú) del SBS en materia de prevención del lavado de activos y
                   financiamiento del terrorismo, conforme a la Ley N° 27693 y el D. Leg. 1531.
@@ -146,7 +161,7 @@ export default function AboutPage() {
                   3274-2017 (Hoja Resumen, TEA/TCEA publicadas) y respetamos los topes de tasa de
                   interés compensatoria que publica el BCRP cada semestre.
                 </p>
-                <p className="text-white/60 text-xs sm:text-sm leading-relaxed">
+                <p className="max-w-prose text-white/60 text-xs sm:text-sm leading-relaxed">
                   También cumplimos con el Código de Protección y Defensa del Consumidor (Ley
                   29571), la Ley de Protección de Datos Personales (Ley 29733) y la Ley 27598 sobre
                   gestión de cobranza.
@@ -161,16 +176,35 @@ export default function AboutPage() {
           <h2 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-6 tracking-tight">
             Lo que te prometemos
           </h2>
-          <ul className="space-y-3">
+          {/* Una lista, no cinco tarjetas. Eran cinco cajas con borde propio
+              puestas una encima de otra, cada una con el mismo icono repetido:
+              cinco objetos separados para lo que se lee de un tiron. Con el
+              resto de la pagina en tarjetas, estas cinco no destacaban nada y
+              dejaban todo al mismo peso. Ahora es una sola pieza con filetes,
+              y el texto cabe en la medida de lectura: iba a ~110 caracteres
+              por linea, el doble de lo legible.
+
+              El check sustituye al escudo, que significa proteccion y no
+              encaja en «aprobacion en minutos» ni en «sin penalidad por
+              prepago». */}
+          {/* Los filetes van a todo el ancho y es el TEXTO el que se queda en
+              la medida de lectura. Con la lista entera a `max-w-prose` las
+              rayas cortaban antes que las tarjetas de arriba y de abajo, y ese
+              borde corto se veia como un escalon en la columna.
+
+              El check en marino (dorado en oscuro) y no en cian: #00E5FF sobre
+              blanco da ~1,8:1 de contraste y se leia como un fantasma. Antes
+              se sostenia porque iba dentro de un circulo tenido; suelto, no. */}
+          <ul className="divide-y divide-gray-200 dark:divide-[#334155] border-t border-b border-gray-200 dark:border-[#334155]">
             {COMMITMENTS.map((c) => (
-              <li
-                key={c}
-                className="flex items-start gap-3 p-4 rounded-lg bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6"
-              >
-                <div className="w-6 h-6 rounded-full bg-[#00E5FF]/10 text-[#00E5FF] flex items-center justify-center shrink-0 mt-0.5">
-                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                </div>
-                <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{c}</p>
+              <li key={c} className="flex items-start gap-3 py-4">
+                <Check
+                  className="h-4 w-4 text-[#0A192F] dark:text-[#D4AF37] shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <p className="max-w-prose text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                  {c}
+                </p>
               </li>
             ))}
           </ul>

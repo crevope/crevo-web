@@ -521,6 +521,13 @@ button,
   color: inherit;
 }
 
+.legal-prose p,
+.legal-prose li {
+  /* Tope de medida: el ojo pierde el renglon al volver cuando la linea pasa
+     de ~75 caracteres, y un documento legal es justo donde mas se nota. */
+  max-width: 68ch;
+}
+
 .legal-prose p {
   font-size: 0.9375rem;
   line-height: 1.7;
