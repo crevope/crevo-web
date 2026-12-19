@@ -1,9 +1,8 @@
-import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { ArrowLeft } from 'lucide-react'
-import { LEGAL_LINKS } from '../lib/legalConstants'
 import { JsonLd } from '@/shared/seo/JsonLd'
 import { breadcrumbSchema } from '@/shared/seo/schemas/breadcrumb'
+import { LandingHeader } from '@/shared/ui/landing-header'
+import { LandingFooter } from '@/shared/ui/landing-footer'
 
 interface LegalPageLayoutProps {
   title: string
@@ -11,9 +10,14 @@ interface LegalPageLayoutProps {
   effectiveDate: string // ISO YYYY-MM-DD; rendered as-is in the header
   intro?: string
   /**
-   * Path of the current page (e.g. `/terminos-y-condiciones`). When provided,
-   * it's hidden from the "Otros documentos legales" footer so we don't render
-   * a self-link. Optional — if omitted all links render.
+   * Path of the current page (e.g. `/terminos-y-condiciones`). Only used to
+   * build the breadcrumb JSON-LD; without it the markup is skipped because an
+   * Item URL cannot be formed.
+   *
+   * Hasta ahora tambien filtraba una tira de «Otros documentos legales» al pie
+   * del documento. Se quito: al anadir el pie del sitio, esa tira quedaba
+   * apilada 60px por encima de la columna «Informacion legal», que lista los
+   * mismos enlaces.
    */
   currentHref?: string
   /**
@@ -40,8 +44,6 @@ export function LegalPageLayout({
   proseWrap = true,
   children,
 }: LegalPageLayoutProps) {
-  const otherLinks = currentHref ? LEGAL_LINKS.filter((l) => l.href !== currentHref) : LEGAL_LINKS
-
   // BreadcrumbList JSON-LD: Inicio → {title}. Drives the breadcrumb rich
   // snippet Google shows above the page URL in search results, so users
   // see the hierarchy ("Crevo › Tarifas") instead of the raw path.
@@ -51,17 +53,18 @@ export function LegalPageLayout({
   const breadcrumb = currentHref ? breadcrumbSchema([{ name: title, path: currentHref }]) : null
 
   return (
-    <main className="min-h-screen bg-white dark:bg-[#0F172A] text-[#0A192F] dark:text-[#F1F5F9]">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-[#0F172A] text-[#0A192F] dark:text-[#F1F5F9]">
       {breadcrumb && <JsonLd id="ld-breadcrumb" data={breadcrumb} />}
-      <div className="max-w-5xl mx-auto px-6 sm:px-8 py-12 lg:py-16">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-[#0A192F] dark:hover:text-[#D4AF37] mb-8"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Volver al inicio
-        </Link>
+      <LandingHeader />
 
+      {/* Estas paginas eran un callejon sin salida: ni cabecera ni pie, y como
+          unica salida un «Volver al inicio». Quien llega aqui desde una busqueda
+          no tenia forma de ver el resto del sitio. Ahora llevan el mismo marco
+          que las demas publicas, y ese enlace sobra porque el logo ya lleva a la
+          portada.
+          El contenedor baja de max-w-5xl a max-w-3xl: a 5xl el texto corria a
+          ~105 caracteres por linea, muy por encima de los 65-75 legibles. */}
+      <main className="flex-1 w-full max-w-3xl mx-auto px-6 sm:px-8 pt-28 pb-16">
         <header className="mb-10 pb-6 border-b border-gray-200 dark:border-[#334155]">
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-3">{title}</h1>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500 dark:text-gray-400">
@@ -82,23 +85,9 @@ export function LegalPageLayout({
         </header>
 
         {proseWrap ? <article className="legal-prose">{children}</article> : <div>{children}</div>}
+      </main>
 
-        <footer className="mt-12 pt-8 border-t border-gray-200 dark:border-[#334155]">
-          <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">Otros documentos legales</p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            {otherLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="text-[#0A192F] dark:text-[#D4AF37] hover:underline"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </footer>
-      </div>
-    </main>
+      <LandingFooter />
+    </div>
   )
 }
