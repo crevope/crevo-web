@@ -20,7 +20,7 @@
  * primera funciona y la segunda no se usa nunca.
  *
  * `NEXT_PUBLIC_API_URL` va al final y solo si es absoluta. En el
- * despliegue por dominios separados (Vercel) es la \u00fanica que hay y ya trae
+ * despliegue por dominios separados (Vercel) es la única que hay y ya trae
  * el `/api` dentro; en sandbox es `/api` a secas, relativa, y en el
  * servidor no hay origen al que colgarla.
  */
@@ -42,8 +42,8 @@ export function backendApiBases(): string[] {
 
 /**
  * Un build sin backend alcanzable debe fallar, no publicar una portada sin
- * costos. La \u00fanica excepci\u00f3n es el job de CI, que compila con valores de
- * relleno para comprobar que el c\u00f3digo compila y tira el resultado.
+ * costos. La única excepción es el job de CI, que compila con valores de
+ * relleno para comprobar que el código compila y tira el resultado.
  */
 export function seToleraBuildSinBackend(): boolean {
   return process.env.ALLOW_BUILD_WITHOUT_TARIFF === '1'

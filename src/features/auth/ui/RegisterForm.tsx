@@ -3,7 +3,7 @@ import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
   Loader2,
   User,
@@ -18,17 +18,28 @@ import {
   ArrowRight,
 } from 'lucide-react'
 import { Checkbox } from '@/shared/ui/checkbox'
-import { registerSchema, type RegisterInput } from '../lib/authSchemas'
+import { buildRegisterSchema, type RegisterInput } from '../lib/authSchemas'
 import { useAuthStore } from '../model/useAuthStore'
 import { legalRepository, LEGAL_DOCUMENT_TYPES, LEGAL_VERSIONS, LEGAL_URLS } from '@/features/legal'
 
 const inputCls =
   'w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#1E293B] text-[#0A192F] dark:text-[#F1F5F9] text-sm placeholder-gray-400 dark:placeholder-[#64748B] focus:outline-none focus:border-[#0A192F] dark:focus:border-[#D4AF37] focus:ring-2 focus:ring-[#0A192F]/20 dark:focus:ring-[#D4AF37]/20 focus:bg-white dark:focus:bg-[#0F172A] transition-all'
 
-export function RegisterForm() {
+interface RegisterFormProps {
+  /**
+   * Edad mínima publicada por el tarifario. Llega desde la página, que la lee
+   * en el servidor; `null` solo en un build sin backend (el CI), y entonces la
+   * regla la aplica el backend al enviar.
+   */
+  edadMinima: number | null
+}
+
+export function RegisterForm({ edadMinima }: RegisterFormProps) {
   const router = useRouter()
   const { register: registerUser } = useAuthStore()
   const [showPass, setShowPass] = useState(false)
+  // Rearmar el esquema en cada render reinicia el resolver del formulario.
+  const schema = useMemo(() => buildRegisterSchema(edadMinima), [edadMinima])
 
   const {
     register,
@@ -37,7 +48,7 @@ export function RegisterForm() {
     setError,
     formState: { errors, isSubmitting },
   } = useForm<RegisterInput>({
-    resolver: zodResolver(registerSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
       firstName: '',
       lastName: '',

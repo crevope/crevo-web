@@ -31,6 +31,13 @@ export interface TariffCollectionFee {
   fee: number
 }
 
+export interface TariffEligibility {
+  /** Edad mínima para pedir un préstamo, en años cumplidos */
+  minimumAge: number
+  /** Edad máxima, o `null` cuando no hay tope — hoy no lo hay */
+  maximumAge: number | null
+}
+
 export interface PublicTariff {
   publishedAt: string
   bcrpMaxTea: number
@@ -47,6 +54,12 @@ export interface PublicTariff {
   maintenanceFeeRatePercent: number
   /** Días desde el vencimiento antes de que empiece a correr la mora */
   moraGraceDays: number
+  /**
+   * Quién puede pedir. El sitio guardaba su propia copia de la edad mínima y
+   * se desvió: los T&C y el FAQ decían «18 a 70» mientras el backend exigía 21
+   * sin tope. Esto es ahora la única fuente para ese dato.
+   */
+  eligibility: TariffEligibility
   collectionFees: TariffCollectionFee[]
   products: TariffProduct[]
 }
