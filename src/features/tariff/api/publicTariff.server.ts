@@ -33,7 +33,7 @@ import type { PublicTariff } from './tariffRepository'
 const REVALIDADO_S = 600
 const TIMEOUT_MS = 4000
 
-/** Lo último que se ley\u00f3 bien, para sobrevivir a un backend intermitente. */
+/** Lo último que se leyó bien, para sobrevivir a un backend intermitente. */
 let ultimoBueno: PublicTariff | null = null
 
 async function leer(url: string): Promise<PublicTariff | null> {
