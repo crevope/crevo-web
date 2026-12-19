@@ -39,6 +39,17 @@ const breadcrumb = breadcrumbSchema([{ name: 'Tarifario', path: '/tarifas' }])
 export default async function TariffPage() {
   const tarifario = await fetchPublicTariff()
 
+  // `effectiveFrom?` y no `effectiveFrom.`: backend y web despliegan por
+  // separado, así que hasta que el backend lo sirva llega `undefined` y la
+  // página no afirma ninguna vigencia, que es el comportamiento correcto.
+  const vigenteDesde = tarifario?.effectiveFrom
+    ? new Date(tarifario.effectiveFrom).toLocaleDateString('es-PE', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric',
+      })
+    : null
+
   return (
     <div className="bg-[#F8FAFC] dark:bg-[#0F172A] min-h-screen flex flex-col text-gray-800 dark:text-[#F1F5F9] antialiased">
       <JsonLd id="ld-breadcrumb" data={breadcrumb} />
@@ -66,14 +77,20 @@ export default async function TariffPage() {
             y quedan detallados en la Hoja Resumen que recibes antes de firmar. Publicado en
             cumplimiento de la Resolución SBS 3274-2017 y la Ley 28587.
           </p>
-          {/* Esta página NO publica una fecha de vigencia, a propósito.
-              La cabecera decía «Versión 2026-04-15», escrita a mano, y el pie
-              «Tarifario actualizado al…» con el `publishedAt` del backend, que
-              es `new Date()`: la hora de la petición, no la del último cambio.
-              Las dos fechas eran falsas. Para publicar una de verdad hace falta
-              que `financial_parameters` mantenga su `updated_at` (hoy las 51
-              filas siguen con la fecha de la semilla) y que el backend lo
-              exponga; hasta entonces es mejor no afirmar nada. */}
+          {/* La fecha sale de `effectiveFrom`: el último cambio de una cifra
+              publicada. Antes la cabecera decía «Versión 2026-04-15», escrita
+              a mano, y el pie «Tarifario actualizado al…» con `publishedAt`,
+              que es `new Date()` —la hora de la petición—. Las dos eran
+              falsas y encima se contradecían. Si el backend no sirve la
+              fecha, no se afirma nada. */}
+          {vigenteDesde && (
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-5 pt-5 border-t border-gray-200 dark:border-[#334155]">
+              Cifras vigentes desde el{' '}
+              <strong className="font-semibold text-[#0A192F] dark:text-[#D4AF37]">
+                {vigenteDesde}
+              </strong>
+            </p>
+          )}
         </header>
 
         {tarifario ? (

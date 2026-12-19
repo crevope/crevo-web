@@ -37,6 +37,15 @@ export interface TariffEligibility {
 }
 
 export interface PublicTariff {
+  /**
+   * Fecha del último cambio de una cifra publicada, o `null` si ninguna
+   * tiene fecha. Es lo que la página puede afirmar como vigencia.
+   *
+   * Opcional porque backend y web despliegan por separado: mientras el
+   * backend no lo sirva, llega `undefined` y la página no afirma nada.
+   * No confundir con `publishedAt`, que es la hora de la respuesta.
+   */
+  effectiveFrom?: string | null
   publishedAt: string
   bcrpMaxTea: number
   bcrpMaxTeaPercent: number
