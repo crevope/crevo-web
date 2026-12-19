@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Check, Landmark, Lock } from 'lucide-react'
 import { RegisterForm } from '@/features/auth'
+import { fetchPublicTariff } from '@/features/tariff/api/publicTariff.server'
 import { AuthHeader } from '@/shared/ui/auth-header'
 import { CURRENT_YEAR } from '@/shared/lib/constants'
 import { buildMetadata } from '@/shared/seo/buildMetadata'
@@ -13,7 +14,19 @@ export const metadata = buildMetadata({
   index: false,
 })
 
-export default function RegisterPage() {
+// La edad se lee del tarifario al prerenderizar. Diez minutos como el resto
+// del sitio: el dato solo cambia con un despliegue, pero así la página no
+// queda congelada en el build para siempre.
+export const revalidate = 600
+
+export default async function RegisterPage() {
+  const tarifario = await fetchPublicTariff()
+  // `eligibility?` y no `eligibility.`: web y backend despliegan por separado,
+  // así que hay una ventana en la que esta página habla con un backend que
+  // todavía no publica el bloque. Sin el encadenamiento, /register revienta
+  // al prerenderizar durante esa ventana.
+  const edadMinima = tarifario?.eligibility?.minimumAge ?? null
+
   return (
     <div className="bg-[#F8FAFC] dark:bg-[#0F172A] min-h-screen flex flex-col text-gray-800 dark:text-[#F1F5F9] antialiased overflow-x-hidden relative transition-colors duration-300">
       <AuthHeader cta={{ label: 'Iniciar sesión', href: '/login' }} />
@@ -76,7 +89,7 @@ export default function RegisterPage() {
               </p>
             </div>
 
-            <RegisterForm />
+            <RegisterForm edadMinima={edadMinima} />
 
             <div className="mt-5 text-center">
               <p className="text-sm text-gray-500 dark:text-gray-400">
