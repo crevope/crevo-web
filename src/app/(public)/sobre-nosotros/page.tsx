@@ -187,11 +187,24 @@ export default function AboutPage() {
               El check sustituye al escudo, que significa proteccion y no
               encaja en «aprobacion en minutos» ni en «sin penalidad por
               prepago». */}
-          <ul className="max-w-prose divide-y divide-gray-200 dark:divide-[#334155] border-t border-b border-gray-200 dark:border-[#334155]">
+          {/* Los filetes van a todo el ancho y es el TEXTO el que se queda en
+              la medida de lectura. Con la lista entera a `max-w-prose` las
+              rayas cortaban antes que las tarjetas de arriba y de abajo, y ese
+              borde corto se veia como un escalon en la columna.
+
+              El check en marino (dorado en oscuro) y no en cian: #00E5FF sobre
+              blanco da ~1,8:1 de contraste y se leia como un fantasma. Antes
+              se sostenia porque iba dentro de un circulo tenido; suelto, no. */}
+          <ul className="divide-y divide-gray-200 dark:divide-[#334155] border-t border-b border-gray-200 dark:border-[#334155]">
             {COMMITMENTS.map((c) => (
               <li key={c} className="flex items-start gap-3 py-4">
-                <Check className="h-4 w-4 text-[#00E5FF] shrink-0 mt-0.5" aria-hidden="true" />
-                <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{c}</p>
+                <Check
+                  className="h-4 w-4 text-[#0A192F] dark:text-[#D4AF37] shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <p className="max-w-prose text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                  {c}
+                </p>
               </li>
             ))}
           </ul>
