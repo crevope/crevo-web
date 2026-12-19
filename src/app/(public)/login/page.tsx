@@ -88,7 +88,7 @@ export default function LoginPage() {
                   ¿No tienes cuenta?{' '}
                   <Link
                     href="/register"
-                    className="text-[#00E5FF] font-medium hover:underline ml-1"
+                    className="text-[#0A192F] dark:text-[#00E5FF] font-medium hover:underline ml-1"
                   >
                     Regístrate
                   </Link>
