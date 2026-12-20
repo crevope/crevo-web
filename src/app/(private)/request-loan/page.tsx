@@ -122,7 +122,10 @@ function range(min: number, max: number): number[] {
 
 const requestSchema = z.object({
   amount: z
-    .number({ invalid_type_error: 'Ingresa un monto válido' })
+    // zod 4 quita `invalid_type_error`. Un `error` plano cubre los dos casos
+    // —no es un número y no hay nada— donde antes el campo vacío caía en el
+    // "Required" en inglés de zod.
+    .number({ error: 'Ingresa un monto válido' })
     .min(100, 'El monto mínimo es S/ 100')
     .max(2000, 'El monto máximo es S/ 2,000'),
   productType: z.enum(['EXPRESS', 'FLEX', 'PLUS']),

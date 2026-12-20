@@ -83,11 +83,10 @@ export const buildRegisterSchema = (edadMinima: number | null) =>
       email: z.string().email('Email inválido'),
       password: z.string().min(8, 'Mínimo 8 caracteres'),
       confirmPassword: z.string(),
+      // zod 4 quita `errorMap`: `error` recibe el texto sin el objeto envuelto.
       acceptTerms: z.literal(true, {
-        errorMap: () => ({
-          message:
-            'Debes aceptar los Términos, la Política de Privacidad y la consulta a centrales de riesgo para crear tu cuenta',
-        }),
+        error:
+          'Debes aceptar los Términos, la Política de Privacidad y la consulta a centrales de riesgo para crear tu cuenta',
       }),
     })
     .refine((d) => d.password === d.confirmPassword, {
