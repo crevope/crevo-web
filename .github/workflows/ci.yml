@@ -20,7 +20,7 @@ env:
   # warning when you pin to it. Vercel's production build runs on the
   # same major (configurable in Project Settings → General → Node.js
   # Version), so keep these in lockstep.
-  NODE_VERSION: '22'
+  NODE_VERSION: '24'
 
 jobs:
   lint-typecheck:
