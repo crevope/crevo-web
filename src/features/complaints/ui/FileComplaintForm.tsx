@@ -12,7 +12,11 @@ import { Label } from '@/shared/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 import { Textarea } from '@/shared/ui/textarea'
 import { sanitizeUserText } from '@/shared/lib/sanitize'
-import { fileComplaintSchema, type FileComplaintInput } from '../lib/complaintsSchemas'
+import {
+  fileComplaintSchema,
+  type FileComplaintInput,
+  type FileComplaintFormValues,
+} from '../lib/complaintsSchemas'
 import {
   CLAIM_TYPES,
   CLAIM_TYPE_DESCRIPTIONS,
@@ -49,13 +53,18 @@ interface Props {
 export function FileComplaintForm({ onFiled }: Props) {
   const [submitting, setSubmitting] = useState(false)
 
+  // Three generics, not one: the form holds the schema's INPUT (checkbox still
+  // undefined because of its `.default()`, amount still the string the user
+  // typed) while `onSubmit` receives its OUTPUT. A single generic pins both to
+  // the same shape, which @hookform/resolvers v5+ no longer accepts since it
+  // infers input and output separately.
   const {
     register,
     handleSubmit,
     control,
     watch,
     formState: { errors },
-  } = useForm<FileComplaintInput>({
+  } = useForm<FileComplaintFormValues, unknown, FileComplaintInput>({
     resolver: zodResolver(fileComplaintSchema),
     defaultValues: {
       consumerFirstName: '',

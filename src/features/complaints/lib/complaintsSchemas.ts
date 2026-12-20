@@ -87,7 +87,23 @@ export const fileComplaintSchema = z
     }
   })
 
+/**
+ * What the backend receives: `consumerIsMinor` is always a boolean and
+ * `claimedAmount` is already a number or undefined.
+ */
 export type FileComplaintInput = z.infer<typeof fileComplaintSchema>
+
+/**
+ * What the form holds while the user types, which is NOT the same shape.
+ * `consumerIsMinor` has a `.default()` and so is optional on the way in, and
+ * `claimedAmount` arrives as the string from the input before `.transform()`
+ * turns it into a number.
+ *
+ * Both types existed all along; what changed is that @hookform/resolvers v5+
+ * infers input and output separately, so a single `useForm<T>` generic can no
+ * longer stand for both. See the three-generic form in FileComplaintForm.
+ */
+export type FileComplaintFormValues = z.input<typeof fileComplaintSchema>
 
 /** Small schema for the public consulta form — code + document number. */
 export const consultComplaintSchema = z.object({
