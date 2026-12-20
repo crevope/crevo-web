@@ -1,6 +1,6 @@
 {
   "name": "crevo-web",
-  "version": "1.2.14",
+  "version": "1.2.15",
   "private": true,
   "type": "module",
   "scripts": {
@@ -101,8 +101,11 @@
     "not IE 11"
   ],
   "resolutions": {
+    "@grpc/grpc-js": "^1.14.7",
     "cross-spawn": "^7.1.0",
+    "protobufjs": "^7.6.6",
     "proxy-addr": "^2.0.8",
-    "websocket-driver": "^0.8.0"
+    "websocket-driver": "^0.8.0",
+    "ws": "^8.23.4"
   }
 }
