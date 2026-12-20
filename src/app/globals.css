@@ -713,11 +713,42 @@ button,
   font-style: italic;
 }
 
+/* Scroll container for post tables (emitted by the loader's marked renderer).
+   The `min-inline-size` is the point of all this: with `width: 100%` alone a
+   six-column table doesn't overflow, it SHRINKS, and the columns end up
+   stacking one letter per line. Forcing a minimum width is what turns an
+   unreadable table into a scrollable one. */
+.blog-prose .table-scroll {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  margin: 1.5rem 0;
+  /* Flattens the momentum-scroll jump on iOS when the container is nested. */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* The container is focusable (see loader.ts), so it needs a visible focus
+   ring — otherwise keyboard users land on it with nothing to show for it. */
+.blog-prose .table-scroll:focus-visible {
+  outline: 2px solid #0a192f;
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+.dark .blog-prose .table-scroll:focus-visible {
+  outline-color: #00e5ff;
+}
+
 .blog-prose table {
   width: 100%;
   border-collapse: collapse;
   margin: 1.5rem 0;
   font-size: 0.9rem;
+}
+
+.blog-prose .table-scroll table {
+  /* The vertical rhythm belongs to the container now. */
+  margin: 0;
+  min-inline-size: 34rem;
 }
 
 .blog-prose th,

@@ -1,7 +1,37 @@
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
-import { marked } from 'marked'
+import { Marked, Renderer } from 'marked'
+
+/**
+ * Markdown tables get wrapped in a scroll container.
+ *
+ * The TEA/TCEA post has a six-column table; on a 360px phone that leaves
+ * ~60px per column and headings like "Comisión mensual" turn into a
+ * letter-per-line stack. `marked` emits a bare `<table>` and the HTML is
+ * injected with `dangerouslySetInnerHTML`, so there is nowhere to wrap it
+ * from React — it has to happen here.
+ *
+ * `tabindex="0"` is not decoration: a scroll container that isn't focusable
+ * cannot be scrolled by someone navigating with a keyboard, so the columns
+ * past the fold become unreachable for them. `role="region"` plus the label
+ * is what makes that focus stop announce itself as something meaningful
+ * instead of an unnamed group.
+ *
+ * Uses its OWN `Marked` instance rather than the global `marked.use()`:
+ * the global registry stacks overrides on every call, and under dev hot
+ * reload this module re-executes and would wrap each table twice.
+ */
+const markdown = new Marked({ gfm: true })
+
+markdown.use({
+  renderer: {
+    table(token) {
+      const html = Renderer.prototype.table.call(this, token)
+      return `<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de datos, desplazable en horizontal">\n${html}</div>\n`
+    },
+  },
+})
 
 /**
  * Server-only loader for blog posts.
@@ -83,7 +113,7 @@ async function readPost(file: string): Promise<Post> {
 
   // marked is synchronous + safe-by-default; we don't accept HTML-in-MD
   // from anonymous contributors, so XSS via raw HTML isn't a concern.
-  const contentHtml = await marked.parse(parsed.content, { gfm: true })
+  const contentHtml = await markdown.parse(parsed.content)
 
   return {
     ...fm,
