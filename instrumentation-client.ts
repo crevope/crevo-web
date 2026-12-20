@@ -1,4 +1,5 @@
 import * as Sentry from '@sentry/nextjs'
+import { sentryDataCollection } from '@/shared/config/sentryDataCollection'
 
 /**
  * Next.js client-side instrumentation hook (Next 15+ convention).
@@ -18,7 +19,7 @@ Sentry.init({
   replaysSessionSampleRate: 0.01,
   replaysOnErrorSampleRate: 0.1,
   integrations: [Sentry.replayIntegration()],
-  sendDefaultPii: false,
+  dataCollection: sentryDataCollection,
 })
 
 // Client-side navigation instrumentation (Sentry v9+ / Next 15+ convention):
