@@ -7,8 +7,19 @@ import { CLAIM_TYPES, CONSUMER_DOCUMENT_TYPES, PRODUCT_TYPES } from './complaint
  * that enforces the guardian block.
  */
 
-const trimmed = (min: number, max: number, label: string) =>
-  z.string().trim().min(min, `${label} es requerido`).max(max, `${label} es demasiado largo`)
+/**
+ * El mensaje de campo vacío se pasa entero, no se arma con una plantilla.
+ *
+ * `${label} es requerido` producía «Los nombres es requerido» y «La
+ * dirección es requerido»: el español concuerda en número y en género, así
+ * que no hay una frase que valga para todas las etiquetas. Escribirla es
+ * más corto que cualquier regla que intente deducirla.
+ *
+ * El tope usa «Máximo N caracteres», que no concuerda con nada y además
+ * dice el número, que es lo que la persona necesita saber.
+ */
+const trimmed = (min: number, max: number, requerido: string) =>
+  z.string().trim().min(min, requerido).max(max, `Máximo ${max} caracteres`)
 
 // Document number: loose by design — DNI is 8 digits, CE/Passport vary, RUC
 // is 11. A stricter per-type rule forces us to pick a doc type before typing,
@@ -31,8 +42,8 @@ const phone = z
 
 export const fileComplaintSchema = z
   .object({
-    consumerFirstName: trimmed(2, 80, 'Los nombres'),
-    consumerLastName: trimmed(2, 80, 'Los apellidos'),
+    consumerFirstName: trimmed(2, 80, 'Los nombres son requeridos'),
+    consumerLastName: trimmed(2, 80, 'Los apellidos son requeridos'),
 
     consumerDocumentType: z.nativeEnum(CONSUMER_DOCUMENT_TYPES),
     consumerDocumentNumber: documentNumber,
@@ -44,14 +55,14 @@ export const fileComplaintSchema = z
       .email('Correo inválido')
       .max(120, 'El correo es demasiado largo'),
     consumerPhone: phone,
-    consumerAddress: trimmed(5, 250, 'La dirección'),
+    consumerAddress: trimmed(5, 250, 'La dirección es requerida'),
 
     consumerIsMinor: z.boolean().default(false),
     guardianFullName: z.string().trim().max(160).optional().or(z.literal('')),
     guardianDocumentNumber: z.string().trim().max(20).optional().or(z.literal('')),
 
     productType: z.nativeEnum(PRODUCT_TYPES),
-    productDescription: trimmed(5, 250, 'La descripción del producto o servicio'),
+    productDescription: trimmed(5, 250, 'La descripción del producto o servicio es requerida'),
     // Allow empty string in the UI, convert to undefined before sending.
     claimedAmount: z
       .union([z.string(), z.number()])
@@ -65,8 +76,8 @@ export const fileComplaintSchema = z
     loanId: z.string().trim().uuid().optional().or(z.literal('')),
 
     claimType: z.nativeEnum(CLAIM_TYPES),
-    claimDetail: trimmed(20, 2000, 'El detalle del reclamo'),
-    consumerRequest: trimmed(10, 1000, 'El pedido del consumidor'),
+    claimDetail: trimmed(20, 2000, 'El detalle del reclamo es requerido'),
+    consumerRequest: trimmed(10, 1000, 'El pedido del consumidor es requerido'),
   })
   .superRefine((data, ctx) => {
     if (data.consumerIsMinor) {
