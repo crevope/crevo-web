@@ -68,7 +68,9 @@ const envSchema = z.object({
   NEXT_PUBLIC_FIREBASE_APP_ID: optionalString,
   NEXT_PUBLIC_FIREBASE_VAPID_KEY: optionalString,
 
-  // Sentry (recommended in production — soft warning if absent).
+  // Sentry. Optional in the schema because dev and CI legitimately run
+  // without it; production is enforced separately by `assertSentryUsable`,
+  // which also rejects the .env.example placeholder.
   NEXT_PUBLIC_SENTRY_DSN: optionalString,
 })
 
@@ -117,7 +119,53 @@ function parseEnv(): EnvSchema {
   return result.data
 }
 
+/**
+ * A production build without a usable Sentry DSN must fail loudly.
+ *
+ * This exists because of a real incident: `crevo.pe` and `sandbox.crevo.pe`
+ * were both shipping with `dsn: undefined`, so the SDK loaded, reported
+ * `environment: "production"`, and built no transport at all — it could not
+ * send a single event. Nothing failed, no test went red, and the only
+ * symptom was an empty Sentry dashboard, which looks exactly like "no errors
+ * happened". The DSN had never been set in Vercel, and the value in
+ * `.env.local` was the `xxxx` placeholder copied from `.env.example`.
+ *
+ * So the placeholder is rejected too: having it present was precisely what
+ * made the gap invisible locally.
+ *
+ * Only runs server-side. In the browser the DSN is already inlined (or not)
+ * and throwing there would take the site down for a monitoring problem,
+ * which is the wrong trade: the build is where this must be caught.
+ *
+ * `ALLOW_BUILD_WITHOUT_SENTRY=1` is the escape hatch for CI, mirroring
+ * `ALLOW_BUILD_WITHOUT_TARIFF`. Deploy environments must NOT set it.
+ */
+function assertSentryUsable(dsn: string | undefined): void {
+  if (typeof window !== 'undefined') return
+  if (process.env.NODE_ENV !== 'production') return
+  if (process.env.ALLOW_BUILD_WITHOUT_SENTRY === '1') return
+
+  const esPlaceholder = dsn !== undefined && /xxxx/.test(dsn)
+  if (dsn && !esPlaceholder) return
+
+  const motivo = esPlaceholder
+    ? 'NEXT_PUBLIC_SENTRY_DSN is still the .env.example placeholder (contains "xxxx")'
+    : 'NEXT_PUBLIC_SENTRY_DSN is not set'
+
+  throw new Error(
+    `\n[env] ${motivo}.\n\n` +
+      'A production build without it ships an app that cannot report a single\n' +
+      'error: the SDK loads but builds no transport, and the Sentry dashboard\n' +
+      'stays empty in a way that is indistinguishable from having no errors.\n\n' +
+      'Set the real DSN in the hosting provider (Vercel project settings for\n' +
+      'crevo.pe, repository secret for the sandbox deploy workflow).\n' +
+      'For a CI build that only checks compilation, set ALLOW_BUILD_WITHOUT_SENTRY=1.\n',
+  )
+}
+
 const parsed = parseEnv()
+
+assertSentryUsable(parsed.NEXT_PUBLIC_SENTRY_DSN)
 
 // ─── Public env shape ────────────────────────────────────────────────────────
 
