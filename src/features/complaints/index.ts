@@ -37,4 +37,8 @@ export type {
 
 // Schemas
 export { fileComplaintSchema, consultComplaintSchema } from './lib/complaintsSchemas'
-export type { FileComplaintInput, ConsultComplaintInput } from './lib/complaintsSchemas'
+export type {
+  FileComplaintInput,
+  FileComplaintFormValues,
+  ConsultComplaintInput,
+} from './lib/complaintsSchemas'
