@@ -65,6 +65,9 @@ jobs:
       # cualquier otro build, no poder leer el tarifario revienta a
       # proposito: ver src/shared/api/backendEndpoint.ts.
       ALLOW_BUILD_WITHOUT_TARIFF: '1'
+      # El CI solo comprueba que compila y tira el resultado: no tiene DSN
+      # ni debe tenerlo. Los entornos desplegados NO llevan este flag.
+      ALLOW_BUILD_WITHOUT_SENTRY: '1'
     steps:
       - uses: actions/checkout@v4
 
@@ -103,6 +106,9 @@ jobs:
       # cualquier otro build, no poder leer el tarifario revienta a
       # proposito: ver src/shared/api/backendEndpoint.ts.
       ALLOW_BUILD_WITHOUT_TARIFF: '1'
+      # El CI solo comprueba que compila y tira el resultado: no tiene DSN
+      # ni debe tenerlo. Los entornos desplegados NO llevan este flag.
+      ALLOW_BUILD_WITHOUT_SENTRY: '1'
     steps:
       - uses: actions/checkout@v4
 
