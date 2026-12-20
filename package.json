@@ -1,7 +1,10 @@
 {
   "name": "crevo-web",
-  "version": "1.2.17",
+  "version": "1.2.18",
   "private": true,
+  "engines": {
+    "node": ">=24.12.0 <25"
+  },
   "type": "module",
   "scripts": {
     "dev": "next dev --port 3001 --turbopack",
@@ -46,7 +49,7 @@
     "axios": "^1.20.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "firebase": "^12.12.0",
+    "firebase": "^13.5.1",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.7.0",
     "marked": "^18.4.2",
@@ -70,7 +73,7 @@
     "@playwright/test": "^1.49",
     "@tailwindcss/postcss": "^4.0.0",
     "@types/mdx": "^2.0.13",
-    "@types/node": "^22.0.0",
+    "@types/node": "^24.0.0",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
