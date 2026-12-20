@@ -1,4 +1,5 @@
 import * as Sentry from '@sentry/nextjs'
+import { sentryDataCollection } from '@/shared/config/sentryDataCollection'
 
 /**
  * Next.js server-side instrumentation hook.
@@ -23,7 +24,7 @@ export async function register() {
       // 10% sampling in production keeps costs predictable; 100% in dev so
       // we see every trace while iterating locally.
       tracesSampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1,
-      sendDefaultPii: false,
+      dataCollection: sentryDataCollection,
     })
   }
 
@@ -32,7 +33,7 @@ export async function register() {
       dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
       environment: process.env.NODE_ENV,
       tracesSampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1,
-      sendDefaultPii: false,
+      dataCollection: sentryDataCollection,
     })
   }
 }
