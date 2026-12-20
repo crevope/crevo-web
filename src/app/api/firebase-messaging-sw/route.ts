@@ -1,3 +1,5 @@
+import { version as firebaseVersion } from 'firebase/package.json'
+
 import { env } from '@/shared/config/env'
 
 /**
@@ -22,6 +24,15 @@ import { env } from '@/shared/config/env'
  *
  * Bumping `CACHE_VERSION` invalidates all previous caches on activation, so
  * bump it whenever the caching logic below changes.
+ *
+ * The Firebase compat SDK is loaded from gstatic's CDN, and its version is
+ * derived from the installed `firebase` package instead of being hardcoded.
+ * It drifted to three majors behind npm (10.12.2 vs 13.x) precisely because
+ * a literal here is invisible to every dependency update.
+ *
+ * It must be the `firebase` package's version, NOT `SDK_VERSION` from
+ * `firebase/app`: the CDN publishes the bundle's version and the two can
+ * differ (13.5.1 vs 13.5.0 at the time of writing).
  */
 export async function GET() {
   const config = {
@@ -35,23 +46,30 @@ export async function GET() {
 
   const sw = `
     // ─── Firebase Messaging ────────────────────────────────────────────
-    importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
-    importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
+    // Envuelto a proposito: importScripts es sincrono y, si falla (CDN caido,
+    // red del usuario, una version retirada del CDN), tira ABAJO EL SERVICE
+    // WORKER ENTERO. Sin esto, un fallo de Firebase se lleva por delante
+    // tambien el cacheo y la pagina offline de mas abajo, que no tienen nada
+    // que ver. Si esto falla se pierden las push, y solo las push.
+    try {
+      importScripts('https://www.gstatic.com/firebasejs/${firebaseVersion}/firebase-app-compat.js');
+      importScripts('https://www.gstatic.com/firebasejs/${firebaseVersion}/firebase-messaging-compat.js');
 
-    firebase.initializeApp(${JSON.stringify(config)});
+      firebase.initializeApp(${JSON.stringify(config)});
 
-    const messaging = firebase.messaging();
-
-    messaging.onBackgroundMessage(function(payload) {
-      const title = payload.notification?.title || 'Crevo';
-      const body  = payload.notification?.body  || '';
-      self.registration.showNotification(title, {
-        body,
-        icon: '/icon1',
-        badge: '/icon0',
-        data: payload.data,
+      firebase.messaging().onBackgroundMessage(function(payload) {
+        const title = payload.notification?.title || 'Crevo';
+        const body  = payload.notification?.body  || '';
+        self.registration.showNotification(title, {
+          body,
+          icon: '/icon1',
+          badge: '/icon0',
+          data: payload.data,
+        });
       });
-    });
+    } catch (e) {
+      console.error('[sw] Firebase Messaging no cargo; el cacheo sigue activo:', e);
+    }
 
     // Open the URL from the notification payload (if any) when the user
     // taps the notification. Falls back to the app root otherwise.
