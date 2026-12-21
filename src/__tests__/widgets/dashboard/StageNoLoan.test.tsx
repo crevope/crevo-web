@@ -6,6 +6,7 @@ import { StageNoLoan } from '@/widgets/dashboard'
 const base = {
   firstName: 'Eros',
   availableAmount: 500,
+  limitsLoading: false,
   emailVerified: true,
   kycVerified: true,
   onRequest: () => {},
@@ -27,8 +28,16 @@ describe('StageNoLoan', () => {
   })
 
   it('no escribe un monto mientras el limite no ha llegado', () => {
-    render(<StageNoLoan {...base} availableAmount={null} />)
+    render(<StageNoLoan {...base} availableAmount={null} limitsLoading />)
     expect(screen.queryByText(/S\/|500/)).not.toBeInTheDocument()
+  })
+
+  // Si /my-limits falla, un hueco eterno es peor que no decir nada: cae la
+  // etiqueta entera y el cliente sigue pudiendo pedir.
+  it('esconde el bloque del monto si el limite no se pudo saber', () => {
+    render(<StageNoLoan {...base} availableAmount={null} limitsLoading={false} />)
+    expect(screen.queryByText('Tienes disponible')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Pedir mi préstamo' })).toBeInTheDocument()
   })
 
   it('avisa al pedir el prestamo', async () => {

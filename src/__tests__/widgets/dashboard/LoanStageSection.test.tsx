@@ -83,6 +83,7 @@ const base: LoanStageSectionProps = {
   isLoading: false,
   firstName: 'Ana',
   availableAmount: 500,
+  limitsLoading: false,
   emailVerified: true,
   kycApproved: true,
   onVerifyEmail: vi.fn(),

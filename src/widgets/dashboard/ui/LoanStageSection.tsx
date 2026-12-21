@@ -17,6 +17,7 @@ export interface LoanStageSectionProps {
   isLoading: boolean
   firstName: string
   availableAmount: number | null
+  limitsLoading: boolean
   emailVerified: boolean
   kycApproved: boolean
   onVerifyEmail: () => void
@@ -33,6 +34,7 @@ export function LoanStageSection({
   isLoading,
   firstName,
   availableAmount,
+  limitsLoading,
   emailVerified,
   kycApproved,
   onVerifyEmail,
@@ -46,6 +48,7 @@ export function LoanStageSection({
       <StageNoLoan
         firstName={firstName}
         availableAmount={availableAmount}
+        limitsLoading={limitsLoading}
         emailVerified={emailVerified}
         kycVerified={kycApproved}
         onRequest={() => router.push('/request-loan')}

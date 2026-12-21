@@ -41,7 +41,8 @@ export default function DashboardPage() {
         installments={d.installments}
         isLoading={d.isLoading}
         firstName={d.user?.firstName ?? ''}
-        availableAmount={null}
+        availableAmount={d.availableAmount}
+        limitsLoading={d.limitsLoading}
         emailVerified={d.emailVerified}
         kycApproved={d.kycApproved}
         onVerifyEmail={d.onResendEmail}

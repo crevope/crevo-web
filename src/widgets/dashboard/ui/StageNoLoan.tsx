@@ -8,8 +8,9 @@ import { dashboardTexts } from '../lib/texts'
 
 export interface StageNoLoanProps {
   firstName: string
-  /** null mientras /my-limits no ha respondido: no se inventa un monto. */
+  /** El tope de EXPRESS/FLEX. null = no se pudo saber: no se inventa nada. */
   availableAmount: number | null
+  limitsLoading: boolean
   emailVerified: boolean
   kycVerified: boolean
   onRequest: () => void
@@ -22,6 +23,7 @@ export interface StageNoLoanProps {
 export function StageNoLoan({
   firstName,
   availableAmount,
+  limitsLoading,
   emailVerified,
   kycVerified,
   onRequest,
@@ -41,16 +43,18 @@ export function StageNoLoan({
       </div>
 
       <Card className="border-brand-accent/40 bg-white dark:bg-brand-card p-5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-brand-text-muted">
-          {t.availableLabel}
-        </p>
-        {availableAmount === null ? (
+        {limitsLoading || availableAmount !== null ? (
+          <p className="text-xs font-semibold uppercase tracking-wide text-brand-text-muted">
+            {t.availableLabel}
+          </p>
+        ) : null}
+        {limitsLoading ? (
           <Skeleton className="mt-2 h-9 w-32" />
-        ) : (
+        ) : availableAmount !== null ? (
           <p className="mt-1 text-4xl font-bold tracking-tight text-foreground">
             {formatCurrency(availableAmount)}
           </p>
-        )}
+        ) : null}
         <p className="mt-2 text-sm text-brand-text-muted">{t.explainer}</p>
 
         {!emailVerified ? (
