@@ -3,6 +3,7 @@ import type { LoanStatus } from '../model/types'
 
 const STATUS_CLASSES: Record<LoanStatus, string> = {
   PENDING: 'bg-muted/60 text-muted-foreground border border-border',
+  EVALUATING: 'bg-blue-500/10 text-blue-400 border border-blue-500/30',
   APPROVED: 'bg-accent/10 text-accent border border-accent/30',
   REJECTED: 'bg-destructive/10 text-destructive border border-destructive/30',
   SIGNED: 'bg-blue-500/10 text-blue-400 border border-blue-500/30',

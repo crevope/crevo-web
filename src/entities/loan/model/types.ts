@@ -38,6 +38,7 @@ export interface Loan {
 
 export type LoanStatus =
   | 'PENDING'
+  | 'EVALUATING'
   | 'APPROVED'
   | 'REJECTED'
   | 'SIGNED'

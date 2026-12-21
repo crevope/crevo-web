@@ -1,5 +1,6 @@
 export const LOAN_STATUS_LABELS: Record<string, string> = {
   PENDING: 'Pendiente',
+  EVALUATING: 'En evaluación',
   APPROVED: 'Aprobado',
   REJECTED: 'Rechazado',
   SIGNED: 'Firmado',
