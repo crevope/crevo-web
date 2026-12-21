@@ -69,7 +69,7 @@ function KycVerified() {
         ¡Identidad Verificada!
       </h2>
       <p className="text-gray-500 dark:text-gray-400 max-w-sm mx-auto">
-        Tu cuenta está completamente verificada. Ya puedes solicitar préstamos de hasta S/ 2,000.
+        Tu cuenta está completamente verificada. Ya puedes solicitar préstamos de S/ 100 a S/ 500.
       </p>
       <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
         <a

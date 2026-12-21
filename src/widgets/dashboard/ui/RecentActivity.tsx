@@ -125,8 +125,10 @@ export function RecentActivity({
                   Solicita tu préstamo
                 </h3>
                 <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
-                  Estás verificado. Obtén hasta{' '}
-                  <strong className="text-brand-primary dark:text-brand-secondary">S/ 2,000</strong>{' '}
+                  Estás verificado. Pide desde{' '}
+                  <strong className="text-brand-primary dark:text-brand-secondary">S/ 100</strong>{' '}
+                  hasta{' '}
+                  <strong className="text-brand-primary dark:text-brand-secondary">S/ 500</strong>{' '}
                   con aprobación en minutos.
                 </p>
                 <Link

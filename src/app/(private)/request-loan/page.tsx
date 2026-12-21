@@ -520,7 +520,7 @@ export default function RequestLoanPage() {
             Solicitar Préstamo
           </h1>
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            De S/ 100 a S/ 2,000 · Aprobación en minutos
+            De S/ 100 a S/ 500 · Aprobación en minutos
           </p>
         </div>
         {user && (
