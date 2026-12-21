@@ -16,6 +16,8 @@ const balance = {
   moraAccrued: 4.7,
   collectionFeesAccrued: 0,
   daysOverdue: 1,
+  amountToCatchUp: 123.2,
+  paidOnTime: false,
 } as LoanBalance
 
 const overdueInstallment = {
@@ -58,6 +60,15 @@ describe('StageOverdue', () => {
     const withFees = { ...balance, collectionFeesAccrued: 10 } as LoanBalance
     render(<StageOverdue {...base} balance={withFees} />)
     expect(screen.getByText('Gastos de cobranza')).toBeInTheDocument()
+  })
+
+  it('pinta el importe que manda el backend, sin sumarlo', () => {
+    // 123.20 no es la suma de los campos del fixture (118.50 + 4.70 = 123.20 por
+    // casualidad aqui): se cambia a proposito para que un componente que sumara
+    // en vez de leer amountToCatchUp fallara este test.
+    const otro = { ...balance, amountToCatchUp: 999.99 } as LoanBalance
+    render(<StageOverdue {...base} balance={otro} />)
+    expect(screen.getByText(/999[.,]99/)).toBeInTheDocument()
   })
 
   it('ofrece una salida a soporte', async () => {

@@ -1558,8 +1558,9 @@ export interface StageOverdueProps {
   onContactSupport: () => void
 }
 
-/** Cuota vencida. Muestra el número exacto y una salida; sin tono de cobranza:
- *  la fórmula de la mora la calcula el backend, aquí solo se desglosa. */
+/** Cuota vencida. Muestra el número exacto y una salida; sin tono de cobranza.
+ *  El importe para ponerse al día lo da el backend en `amountToCatchUp`: aquí
+ *  no se suma nada que luego se vaya a cobrar. */
 export function StageOverdue({
   balance,
   overdueInstallment,
@@ -1567,12 +1568,6 @@ export function StageOverdue({
   onContactSupport,
 }: StageOverdueProps) {
   const t = dashboardTexts.overdue
-  const toCatchUp =
-    overdueInstallment.amount -
-    overdueInstallment.paidAmount +
-    balance.moraAccrued +
-    balance.collectionFeesAccrued
-
   return (
     <div className="space-y-4">
       <div>
@@ -1581,7 +1576,7 @@ export function StageOverdue({
       </div>
 
       <InstallmentAlert
-        amount={toCatchUp}
+        amount={balance.amountToCatchUp}
         dueDate={overdueInstallment.dueDate}
         daysUntilDue={-balance.daysOverdue}
         onPay={onPay}
@@ -1943,7 +1938,7 @@ export default function DashboardPage() {
         <StageFinished
           totalPaid={balance?.totalPaid ?? activeLoan!.totalAmount}
           numInstallments={activeLoan!.numInstallments}
-          paidOnTime={installments.every((i) => i.status === 'PAID')}
+          paidOnTime={balance?.paidOnTime ?? false}
           availableAmount={availableAmount}
           certificateUrl={activeLoan!.summaryUrl}
           onRequest={() => router.push('/request-loan')}
