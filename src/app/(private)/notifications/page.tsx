@@ -177,14 +177,22 @@ export default function NotificationsPage() {
                 >
                   {/* Icon */}
                   <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0
                     ${
                       !n.isRead
                         ? 'bg-brand-primary/5 dark:bg-brand-secondary/10'
                         : 'bg-gray-50 dark:bg-white/5'
                     }`}
                   >
-                    {NOTIFICATION_ICONS[n.type]}
+                    {(() => {
+                      // Un tipo que el backend aniada y aqui falte no deja el
+                      // hueco gris de antes: cae en la campana.
+                      const { icon: Icon, tone } = NOTIFICATION_ICONS[n.type] ?? {
+                        icon: Bell,
+                        tone: 'text-brand-text-muted',
+                      }
+                      return <Icon className={`h-5 w-5 ${tone}`} aria-hidden="true" />
+                    })()}
                   </div>
 
                   {/* Content */}
