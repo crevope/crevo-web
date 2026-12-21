@@ -73,7 +73,7 @@ export function RecoveryCodesModal({ open, codes, onClose }: Readonly<RecoveryCo
             app autenticadora. Solo se muestran <strong>ahora</strong>: no podrás volver a verlos.
           </p>
 
-          <div className="grid grid-cols-2 gap-2 bg-gray-50 dark:bg-brand-surface border border-gray-200 dark:border-white/10 rounded-xl p-4 font-mono text-sm text-brand-primary dark:text-white">
+          <div className="grid grid-cols-2 gap-2 bg-gray-50 dark:bg-brand-surface border border-brand-border rounded-xl p-4 font-mono text-sm text-brand-primary dark:text-white">
             {codes.map((c) => (
               <span key={c} className="tracking-wider">
                 {c}
@@ -85,14 +85,14 @@ export function RecoveryCodesModal({ open, codes, onClose }: Readonly<RecoveryCo
             <button
               type="button"
               onClick={handleCopy}
-              className="flex-1 py-2.5 rounded-xl border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-2"
+              className="flex-1 py-2.5 rounded-xl border border-brand-border text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-2"
             >
               <Copy className="h-4 w-4" aria-hidden="true" /> Copiar
             </button>
             <button
               type="button"
               onClick={handleDownload}
-              className="flex-1 py-2.5 rounded-xl border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-2"
+              className="flex-1 py-2.5 rounded-xl border border-brand-border text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-2"
             >
               <Download className="h-4 w-4" aria-hidden="true" /> Descargar
             </button>

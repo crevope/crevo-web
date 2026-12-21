@@ -116,14 +116,14 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
     }`
 
   return (
-    <div className="@container border border-gray-200 dark:border-white/10 bg-brand-card shadow-sm">
+    <div className="@container border border-brand-border bg-brand-card shadow-sm">
       {/* Dos columnas cuando el panel tiene sitio, medido sobre el propio
           panel y no sobre la ventana: así no depende de en qué columna del
           héroe lo pongamos. Lo que eliges a la izquierda, lo que te cobran
           a la derecha. */}
       <div className="grid grid-cols-1 @xl:grid-cols-2">
         {/* ── Lo que eliges ─────────────────────────────────────────── */}
-        <div className="p-6 sm:p-7 @xl:border-r border-gray-200 dark:border-white/10">
+        <div className="p-6 sm:p-7 @xl:border-r border-brand-border">
           {/* La cifra va bajo su etiqueta, no al lado: en una columna
               estrecha las dos se tocaban. */}
           <label
@@ -211,7 +211,7 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
 
         {/* ── Lo que te cobran ──────────────────────────────────────── */}
         <div
-          className="p-6 sm:p-7 border-t @xl:border-t-0 border-gray-200 dark:border-white/10 bg-brand-surface"
+          className="p-6 sm:p-7 border-t @xl:border-t-0 border-brand-border bg-brand-surface"
           aria-live="polite"
         >
           {sim ? (
@@ -229,7 +229,7 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
                     −S/ {soles(sim.disbursementFee)}
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between py-2.5 border-y border-gray-200 dark:border-white/10 mb-2">
+                <div className="flex items-baseline justify-between py-2.5 border-y border-brand-border mb-2">
                   <dt className="font-semibold text-brand-primary dark:text-white pr-3">Recibes</dt>
                   <dd className="tabular-nums whitespace-nowrap font-semibold text-brand-primary dark:text-white">
                     S/ {soles(sim.netDisbursed)}
@@ -250,7 +250,7 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
                     S/ {soles(otrosCostos)}
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between py-2.5 border-t border-gray-200 dark:border-white/10">
+                <div className="flex items-baseline justify-between py-2.5 border-t border-brand-border">
                   <dt className="font-semibold text-brand-primary dark:text-white pr-3">
                     Devuelves
                   </dt>
@@ -260,7 +260,7 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
                 </div>
               </dl>
 
-              <div className="mt-4 pt-4 border-t border-gray-200 dark:border-white/10 text-sm">
+              <div className="mt-4 pt-4 border-t border-brand-border text-sm">
                 <div className="flex items-baseline justify-between py-1">
                   <span className="text-gray-500 dark:text-gray-400">
                     {plazo.cuotas === 1 ? 'Pago único' : `Cuota (${plazo.cuotas})`}

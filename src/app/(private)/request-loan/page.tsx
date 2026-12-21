@@ -47,9 +47,9 @@ import { useIsClient } from '@/shared/hooks/useIsClient'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 import Link from 'next/link'
 
-const cardCls = 'bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg'
+const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
 const inputCls =
-  'w-full px-3.5 py-2.5 rounded-lg border border-gray-100 dark:border-white/6 bg-[#F9FAFB] dark:bg-[#0F172A] text-gray-800 dark:text-gray-200 focus:outline-none focus:border-[#00E5FF] focus:ring-2 focus:ring-[#00E5FF]/20 transition-all text-sm placeholder-gray-400 dark:placeholder-gray-500'
+  'w-full px-3.5 py-2.5 rounded-lg border border-brand-border bg-[#F9FAFB] dark:bg-brand-surface text-gray-800 dark:text-gray-200 focus:outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 transition-all text-sm placeholder-gray-400 dark:placeholder-gray-500'
 
 const TOOLTIPS = {
   techFee:
@@ -74,9 +74,9 @@ const PRODUCT_CONFIG = {
     icon: Zap,
     label: 'Express',
     sublabel: '1 cuota',
-    accentBg: 'bg-[#00E5FF]/10',
-    borderActive: 'border-[#00E5FF]',
-    textActive: 'text-[#00E5FF]',
+    accentBg: 'bg-brand-accent/10',
+    borderActive: 'border-brand-accent',
+    textActive: 'text-brand-accent',
   },
   FLEX: {
     minAmount: 100,
@@ -90,9 +90,9 @@ const PRODUCT_CONFIG = {
     icon: Layers,
     label: 'Flex',
     sublabel: '2–6 cuotas',
-    accentBg: 'bg-[#D4AF37]/10',
-    borderActive: 'border-[#D4AF37]',
-    textActive: 'text-[#D4AF37]',
+    accentBg: 'bg-brand-secondary/10',
+    borderActive: 'border-brand-secondary',
+    textActive: 'text-brand-secondary',
   },
   PLUS: {
     minAmount: 550,
@@ -153,13 +153,13 @@ function StepHeader({
   subtitle,
 }: Readonly<{ step: number; title: string; subtitle: string }>) {
   return (
-    <div className="p-6 border-b border-gray-100 dark:border-white/6">
+    <div className="p-6 border-b border-brand-border">
       <div className="flex items-center gap-3">
-        <div className="w-7 h-7 rounded-full bg-[#00E5FF]/15 dark:bg-[#00E5FF]/10 flex items-center justify-center text-xs font-bold text-[#0A192F] dark:text-[#00E5FF] shrink-0">
+        <div className="w-7 h-7 rounded-full bg-brand-accent/15 dark:bg-brand-accent/10 flex items-center justify-center text-xs font-bold text-brand-primary dark:text-brand-accent shrink-0">
           {step}
         </div>
         <div>
-          <h2 className="text-base font-semibold text-[#0A192F] dark:text-white">{title}</h2>
+          <h2 className="text-base font-semibold text-brand-primary dark:text-white">{title}</h2>
           <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">{subtitle}</p>
         </div>
       </div>
@@ -420,15 +420,17 @@ export default function RequestLoanPage() {
     form.formState.isValid && !!simulation && kycApproved === true && safeAmount <= currentMax
 
   // Slider fill style
-  const fillColor = mounted && resolvedTheme === 'dark' ? '#D4AF37' : '#0A192F'
-  const trackColor = mounted && resolvedTheme === 'dark' ? 'rgba(255,255,255,0.12)' : '#E5E7EB'
+  const fillColor =
+    mounted && resolvedTheme === 'dark' ? 'var(--brand-secondary)' : 'var(--brand-primary)'
+  const trackColor =
+    mounted && resolvedTheme === 'dark' ? 'rgba(255,255,255,0.12)' : 'var(--brand-border)'
 
   // Email not verified
   if (user && !user.emailVerified) {
     return (
       <div className="space-y-6 max-w-xl">
         <div>
-          <h1 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-1">
+          <h1 className="text-2xl font-semibold text-brand-primary dark:text-white mb-1">
             Solicitar Préstamo
           </h1>
           <p className="text-gray-500 dark:text-gray-400 text-sm">
@@ -439,12 +441,12 @@ export default function RequestLoanPage() {
           <div className="w-16 h-16 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center mx-auto mb-5">
             <Mail className="h-7 w-7 text-blue-500" aria-hidden="true" />
           </div>
-          <h2 className="text-base font-semibold text-[#0A192F] dark:text-white mb-2">
+          <h2 className="text-base font-semibold text-brand-primary dark:text-white mb-2">
             Verifica tu correo electrónico
           </h2>
           <p className="text-gray-500 dark:text-gray-400 text-sm mb-2">
             Te enviamos un enlace de verificación a{' '}
-            <strong className="text-[#0A192F] dark:text-white">{user.email}</strong>. Revisa tu
+            <strong className="text-brand-primary dark:text-white">{user.email}</strong>. Revisa tu
             bandeja de entrada (y spam) y haz clic en el enlace.
           </p>
           <p className="text-gray-400 dark:text-gray-500 text-xs mb-6">
@@ -460,7 +462,7 @@ export default function RequestLoanPage() {
               type="button"
               disabled={resendLoading}
               onClick={handleResendEmail}
-              className="inline-flex items-center gap-2 bg-[#0A192F] dark:bg-[#00E5FF] text-white dark:text-[#0A192F] font-medium px-6 py-2.5 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 text-sm"
+              className="inline-flex items-center gap-2 bg-brand-primary dark:bg-brand-accent text-white dark:text-brand-primary font-medium px-6 py-2.5 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 text-sm"
             >
               {resendLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -480,7 +482,7 @@ export default function RequestLoanPage() {
     return (
       <div className="space-y-6 max-w-xl">
         <div>
-          <h1 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-1">
+          <h1 className="text-2xl font-semibold text-brand-primary dark:text-white mb-1">
             Solicitar Préstamo
           </h1>
           <p className="text-gray-500 dark:text-gray-400 text-sm">
@@ -491,7 +493,7 @@ export default function RequestLoanPage() {
           <div className="w-16 h-16 rounded-full bg-amber-50 dark:bg-amber-900/30 flex items-center justify-center mx-auto mb-5">
             <IdCard className="h-7 w-7 text-amber-500" aria-hidden="true" />
           </div>
-          <h2 className="text-base font-semibold text-[#0A192F] dark:text-white mb-2">
+          <h2 className="text-base font-semibold text-brand-primary dark:text-white mb-2">
             Verifica tu identidad
           </h2>
           <p className="text-gray-500 dark:text-gray-400 text-sm mb-6">
@@ -500,7 +502,7 @@ export default function RequestLoanPage() {
           </p>
           <Link
             href="/kyc"
-            className="inline-flex items-center gap-2 bg-[#D4AF37] text-[#0A192F] font-medium px-6 py-2.5 rounded-lg hover:bg-[#B8941F] transition-colors text-sm"
+            className="inline-flex items-center gap-2 bg-brand-secondary text-brand-primary font-medium px-6 py-2.5 rounded-lg hover:bg-brand-secondary-hover transition-colors text-sm"
           >
             <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Verificar identidad ahora
           </Link>
@@ -514,7 +516,7 @@ export default function RequestLoanPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-1">
+          <h1 className="text-2xl font-semibold text-brand-primary dark:text-white mb-1">
             Solicitar Préstamo
           </h1>
           <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -579,10 +581,10 @@ export default function RequestLoanPage() {
                           }
                           className={`flex-1 py-2.5 px-3 rounded-xl border-2 font-semibold text-sm transition-all flex flex-col items-center justify-center gap-1 ${
                             locked
-                              ? 'border-gray-200 dark:border-white/6 opacity-50 cursor-not-allowed bg-gray-50 dark:bg-white/3'
+                              ? 'border-brand-border opacity-50 cursor-not-allowed bg-gray-50 dark:bg-white/3'
                               : selected
-                                ? `${p.borderActive} ${p.accentBg} text-[#0A192F] dark:text-white`
-                                : 'border-gray-200 dark:border-white/10 text-gray-500 dark:text-gray-400 hover:border-gray-300 dark:hover:border-white/20'
+                                ? `${p.borderActive} ${p.accentBg} text-brand-primary dark:text-white`
+                                : 'border-brand-border text-gray-500 dark:text-gray-400 hover:border-gray-300 dark:hover:border-white/20'
                           }`}
                         >
                           {(() => {
@@ -638,7 +640,7 @@ export default function RequestLoanPage() {
                           form.setValue('frequency', v as 'QUINCENAL' | 'MENSUAL')
                         }
                       >
-                        <SelectTrigger className="w-full h-11.5 rounded-lg border-gray-100 dark:border-white/6 bg-[#F9FAFB] dark:bg-[#0F172A] text-gray-800 dark:text-gray-200 px-4 text-sm">
+                        <SelectTrigger className="w-full h-11.5 rounded-lg border-brand-border bg-[#F9FAFB] dark:bg-brand-surface text-gray-800 dark:text-gray-200 px-4 text-sm">
                           <SelectValue>
                             {{ MENSUAL: 'Mensual', QUINCENAL: 'Quincenal' }[frequency]}
                           </SelectValue>
@@ -669,7 +671,7 @@ export default function RequestLoanPage() {
                         value={String(installments)}
                         onValueChange={(v) => form.setValue('installments', Number(v))}
                       >
-                        <SelectTrigger className="w-full h-11.5 rounded-lg border-gray-100 dark:border-white/6 bg-[#F9FAFB] dark:bg-[#0F172A] text-gray-800 dark:text-gray-200 px-4 text-sm">
+                        <SelectTrigger className="w-full h-11.5 rounded-lg border-brand-border bg-[#F9FAFB] dark:bg-brand-surface text-gray-800 dark:text-gray-200 px-4 text-sm">
                           <SelectValue>
                             {installments} cuota{installments > 1 ? 's' : ''}
                           </SelectValue>
@@ -714,37 +716,37 @@ export default function RequestLoanPage() {
                         }}
                         className={`w-full flex items-center gap-4 p-4 rounded-lg border transition-all text-left ${
                           selectedAccountId === account.id
-                            ? 'border-[#0A192F] dark:border-[#D4AF37] bg-[#0A192F]/4 dark:bg-[#D4AF37]/8'
-                            : 'border-gray-100 dark:border-white/8 hover:border-gray-200 dark:hover:border-white/15'
+                            ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/4 dark:bg-brand-secondary/8'
+                            : 'border-brand-border hover:border-gray-200 dark:hover:border-white/15'
                         }`}
                       >
                         {/* Radio dot */}
                         <div
                           className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
                             selectedAccountId === account.id
-                              ? 'border-[#0A192F] dark:border-[#D4AF37]'
+                              ? 'border-brand-primary dark:border-brand-secondary'
                               : 'border-gray-300 dark:border-white/25'
                           }`}
                         >
                           {selectedAccountId === account.id && (
-                            <div className="w-2 h-2 rounded-full bg-[#0A192F] dark:bg-[#D4AF37]" />
+                            <div className="w-2 h-2 rounded-full bg-brand-primary dark:bg-brand-secondary" />
                           )}
                         </div>
                         {/* Bank icon */}
-                        <div className="w-9 h-9 rounded-lg bg-[#0A192F]/8 dark:bg-white/6 flex items-center justify-center shrink-0">
+                        <div className="w-9 h-9 rounded-lg bg-brand-primary/8 dark:bg-white/6 flex items-center justify-center shrink-0">
                           <Landmark
-                            className="h-4 w-4 text-[#0A192F] dark:text-gray-300"
+                            className="h-4 w-4 text-brand-primary dark:text-gray-300"
                             aria-hidden="true"
                           />
                         </div>
                         {/* Info */}
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <p className="text-sm font-medium text-[#0A192F] dark:text-white">
+                            <p className="text-sm font-medium text-brand-primary dark:text-white">
                               {account.bankName}
                             </p>
                             {account.isDefault && (
-                              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#D4AF37]/20 text-yellow-700 dark:text-[#D4AF37]">
+                              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-brand-secondary/20 text-yellow-700 dark:text-brand-secondary">
                                 Principal
                               </span>
                             )}
@@ -795,7 +797,7 @@ export default function RequestLoanPage() {
                             setShowAddForm(true)
                             form.setValue('bankAccountId', '')
                           }}
-                          className="w-full flex items-center gap-3 p-4 rounded-lg border border-dashed border-gray-200 dark:border-white/12 text-gray-500 dark:text-gray-400 hover:border-gray-300 dark:hover:border-white/25 hover:text-gray-700 dark:hover:text-gray-200 transition-all text-sm"
+                          className="w-full flex items-center gap-3 p-4 rounded-lg border border-dashed border-brand-border text-gray-500 dark:text-gray-400 hover:border-gray-300 dark:hover:border-white/25 hover:text-gray-700 dark:hover:text-gray-200 transition-all text-sm"
                         >
                           <Plus className="h-3 w-3" aria-hidden="true" />
                           {bankAccounts.length === 0
@@ -806,9 +808,9 @@ export default function RequestLoanPage() {
 
                     {/* Inline add form */}
                     {showAddForm && (
-                      <div className="border border-gray-100 dark:border-white/8 rounded-lg p-4 space-y-4 bg-gray-50 dark:bg-[#0F172A]">
+                      <div className="border border-brand-border rounded-lg p-4 space-y-4 bg-gray-50 dark:bg-brand-surface">
                         <div className="flex items-center justify-between">
-                          <p className="text-sm font-medium text-[#0A192F] dark:text-white">
+                          <p className="text-sm font-medium text-brand-primary dark:text-white">
                             Nueva cuenta bancaria
                           </p>
                           {bankAccounts.length > 0 && (
@@ -889,7 +891,7 @@ export default function RequestLoanPage() {
                           type="button"
                           onClick={handleAddAccount}
                           disabled={addingAccount}
-                          className="w-full py-2.5 rounded-lg bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] text-sm font-semibold hover:bg-[#0A192F]/90 dark:hover:bg-[#B8941F] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                          className="w-full py-2.5 rounded-lg bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary text-sm font-semibold hover:bg-brand-primary/90 dark:hover:bg-brand-secondary-hover transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                         >
                           {addingAccount ? (
                             <>
@@ -958,7 +960,7 @@ export default function RequestLoanPage() {
                         href={LEGAL_URLS.TERMS}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#0A192F] dark:text-[#D4AF37] font-medium hover:underline"
+                        className="text-brand-primary dark:text-brand-secondary font-medium hover:underline"
                       >
                         Términos y Condiciones
                       </Link>{' '}
@@ -967,7 +969,7 @@ export default function RequestLoanPage() {
                         href={LEGAL_URLS.PRIVACY}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#0A192F] dark:text-[#D4AF37] font-medium hover:underline"
+                        className="text-brand-primary dark:text-brand-secondary font-medium hover:underline"
                       >
                         Política de Privacidad
                       </Link>{' '}
@@ -982,10 +984,10 @@ export default function RequestLoanPage() {
                   )}
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-gray-100 dark:border-white/6 pt-5">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-brand-border pt-5">
                   <p className="text-xs text-gray-400 dark:text-gray-500 flex items-center gap-1.5">
                     <Lock
-                      className="h-4 w-4 text-[#0A192F] dark:text-[#D4AF37]"
+                      className="h-4 w-4 text-brand-primary dark:text-brand-secondary"
                       aria-hidden="true"
                     />
                     Protegido por Ley N° 29733 · Sujeto Obligado UIF-Perú
@@ -993,7 +995,7 @@ export default function RequestLoanPage() {
                   <button
                     type="submit"
                     disabled={!canSubmit}
-                    className="w-full sm:w-auto bg-[#D4AF37] text-[#0A192F] font-medium px-6 py-2.5 cursor-pointer rounded-lg flex items-center justify-center gap-2 hover:bg-[#B8941F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                    className="w-full sm:w-auto bg-brand-secondary text-brand-primary font-medium px-6 py-2.5 cursor-pointer rounded-lg flex items-center justify-center gap-2 hover:bg-brand-secondary-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
                   >
                     {form.formState.isSubmitting ? (
                       <>
@@ -1015,8 +1017,8 @@ export default function RequestLoanPage() {
           {/* ── Right: simulation summary ─────────────────────────────── */}
           <div className="lg:col-span-2">
             <div className={`${cardCls} sticky top-8`}>
-              <div className="p-5 border-b border-gray-100 dark:border-white/6">
-                <h2 className="text-base font-semibold text-[#0A192F] dark:text-white">
+              <div className="p-5 border-b border-brand-border">
+                <h2 className="text-base font-semibold text-brand-primary dark:text-white">
                   Resumen del préstamo
                 </h2>
               </div>
@@ -1029,7 +1031,7 @@ export default function RequestLoanPage() {
                         <Skeleton className="h-4 w-20" />
                       </div>
                     ))}
-                    <div className="flex justify-between items-center border-t border-gray-100 dark:border-white/6 pt-3">
+                    <div className="flex justify-between items-center border-t border-brand-border pt-3">
                       <Skeleton className="h-5 w-32" />
                       <Skeleton className="h-5 w-24" />
                     </div>
@@ -1072,9 +1074,9 @@ export default function RequestLoanPage() {
                       </span>
                     </div>
 
-                    <div className="flex justify-between font-bold border-t border-gray-100 dark:border-white/6 pt-3">
-                      <span className="text-[#0A192F] dark:text-white">Total a devolver</span>
-                      <span className="text-[#0A192F] dark:text-[#D4AF37] text-base">
+                    <div className="flex justify-between font-bold border-t border-brand-border pt-3">
+                      <span className="text-brand-primary dark:text-white">Total a devolver</span>
+                      <span className="text-brand-primary dark:text-brand-secondary text-base">
                         {formatCurrency(simulation.totalAmount)}
                       </span>
                     </div>
@@ -1097,17 +1099,17 @@ export default function RequestLoanPage() {
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between rounded-lg bg-[#0A192F] dark:bg-[#D4AF37]/10 border border-[#0A192F]/20 dark:border-[#D4AF37]/30 px-4 py-3 mt-1">
-                      <span className="text-xs font-medium text-white dark:text-[#D4AF37] flex items-center gap-1">
+                    <div className="flex items-center justify-between rounded-lg bg-brand-primary dark:bg-brand-secondary/10 border border-brand-primary/20 dark:border-brand-secondary/30 px-4 py-3 mt-1">
+                      <span className="text-xs font-medium text-white dark:text-brand-secondary flex items-center gap-1">
                         <ArrowRight className="h-3 w-3" />
                         Recibes en tu cuenta
                       </span>
-                      <span className="text-base font-bold text-white dark:text-[#D4AF37]">
+                      <span className="text-base font-bold text-white dark:text-brand-secondary">
                         {formatCurrency(simulation.netDisbursed)}
                       </span>
                     </div>
 
-                    <div className="rounded-lg bg-gray-50 dark:bg-[#0F172A] px-3 py-3 space-y-1.5 text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    <div className="rounded-lg bg-gray-50 dark:bg-brand-surface px-3 py-3 space-y-1.5 text-xs text-gray-500 dark:text-gray-400 mt-1">
                       <p className="font-semibold text-[10px] uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-2">
                         Comisiones distribuidas
                       </p>
@@ -1123,7 +1125,7 @@ export default function RequestLoanPage() {
                         </span>
                         <span>{formatCurrency(simulation.igvAmount)}</span>
                       </div>
-                      <div className="flex justify-between border-t border-gray-100 dark:border-white/6 pt-1.5 font-medium text-gray-600 dark:text-gray-300">
+                      <div className="flex justify-between border-t border-brand-border pt-1.5 font-medium text-gray-600 dark:text-gray-300">
                         <span className="flex items-center gap-1">
                           TCEA <InfoTooltip text={TOOLTIPS.tcea} />
                         </span>
@@ -1134,7 +1136,7 @@ export default function RequestLoanPage() {
                     <button
                       type="submit"
                       disabled={!canSubmit}
-                      className="w-full mt-2 bg-[#D4AF37] text-[#0A192F] font-medium py-3 cursor-pointer rounded-lg flex items-center justify-center gap-2 hover:bg-[#B8941F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                      className="w-full mt-2 bg-brand-secondary text-brand-primary font-medium py-3 cursor-pointer rounded-lg flex items-center justify-center gap-2 hover:bg-brand-secondary-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
                     >
                       {form.formState.isSubmitting ? (
                         <>

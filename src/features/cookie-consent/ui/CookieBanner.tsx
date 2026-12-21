@@ -74,7 +74,7 @@ export function CookieBanner() {
           role="dialog"
           aria-live="polite"
           aria-label="Aviso de cookies"
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 dark:border-white/10 bg-brand-card shadow-[0_-4px_16px_rgba(10,25,47,0.08)]"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-brand-border bg-brand-card shadow-[0_-4px_16px_rgba(10,25,47,0.08)]"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-8">
             <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed lg:flex-1">
@@ -108,7 +108,7 @@ export function CookieBanner() {
               <Button
                 size="sm"
                 onClick={acceptAll}
-                className="w-full lg:w-auto bg-brand-primary hover:bg-brand-primary-hover text-white dark:bg-brand-secondary dark:hover:bg-[#B8932D] dark:text-brand-primary"
+                className="w-full lg:w-auto bg-brand-primary hover:bg-brand-primary-hover text-white dark:bg-brand-secondary dark:hover:bg-brand-secondary-hover dark:text-brand-primary"
               >
                 Aceptar todo
               </Button>

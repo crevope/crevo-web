@@ -52,7 +52,7 @@ export default function PublicError({
           </button>
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 font-medium text-sm transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 font-medium text-sm transition-colors"
           >
             <Home className="h-4 w-4" aria-hidden="true" />
             Volver al inicio

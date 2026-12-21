@@ -10,4 +10,4 @@
  * part of any cycle.
  */
 export const inputCls =
-  'w-full px-5 py-3 rounded-lg border border-brand-border bg-white dark:bg-brand-surface text-brand-text text-[0.95rem] placeholder-gray-400 dark:placeholder-[#64748B] focus:outline-none focus:border-brand-primary dark:focus:border-brand-secondary focus:ring-[3px] focus:ring-brand-primary/10 dark:focus:ring-brand-secondary/15 transition-all'
+  'w-full px-5 py-3 rounded-lg border border-brand-border bg-white dark:bg-brand-surface text-brand-text text-[0.95rem] placeholder-gray-400 dark:placeholder-brand-text-muted focus:outline-none focus:border-brand-primary dark:focus:border-brand-secondary focus:ring-[3px] focus:ring-brand-primary/10 dark:focus:ring-brand-secondary/15 transition-all'

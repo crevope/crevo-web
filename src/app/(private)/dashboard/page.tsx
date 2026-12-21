@@ -36,7 +36,7 @@ import { kycRepository } from '@/features/upload-kyc'
 import { formatCurrency, formatDate, loanRef } from '@/shared/lib/utils'
 import { Skeleton } from '@/shared/ui/skeleton'
 
-const cardCls = 'bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg'
+const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
 
 const ONBOARDING_STEPS = [
   {
@@ -109,7 +109,7 @@ export default function DashboardPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-1 tracking-tight">
+          <h1 className="text-2xl font-semibold text-brand-primary dark:text-white mb-1 tracking-tight">
             Resumen de tu cuenta
           </h1>
           <p className="text-gray-500 dark:text-gray-400">
@@ -119,17 +119,17 @@ export default function DashboardPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/notifications"
-            className="w-10 h-10 rounded-xl bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors relative"
+            className="w-10 h-10 rounded-xl bg-white dark:bg-brand-card border border-brand-border flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors relative"
           >
             <Bell className="h-4 w-4" aria-hidden="true" />
             {unreadCount > 0 && (
-              <span className="absolute top-2.5 right-2.5 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white dark:border-[#1E293B]" />
+              <span className="absolute top-2.5 right-2.5 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-brand-card" />
             )}
           </Link>
           {kycApproved && !activeLoan && (
             <Link
               href="/request-loan"
-              className="bg-[#D4AF37] text-[#0A192F] font-medium px-6 py-2 rounded-lg cursor-pointer flex items-center gap-2 hover:bg-[#B8941F] transition-colors"
+              className="bg-brand-secondary text-brand-primary font-medium px-6 py-2 rounded-lg cursor-pointer flex items-center gap-2 hover:bg-brand-secondary-hover transition-colors"
             >
               <Plus className="h-3 w-3" aria-hidden="true" /> Nuevo Préstamo
             </Link>
@@ -141,7 +141,7 @@ export default function DashboardPage() {
       {kycLoading || isLoading ? (
         <div className="space-y-4">
           <div
-            className={`${cardCls} p-4 flex items-center justify-between border-l-2 border-l-gray-200 dark:border-l-white/10`}
+            className={`${cardCls} p-4 flex items-center justify-between border-l-2 border-l-brand-border`}
           >
             <div className="flex items-center gap-4">
               <Skeleton className="w-10 h-10 rounded-full shrink-0" />
@@ -176,14 +176,14 @@ export default function DashboardPage() {
         <div className="space-y-4">
           {/* Security Banner */}
           <div
-            className={`${cardCls} p-4 flex items-center justify-between border-l-2 border-l-[#00E5FF]`}
+            className={`${cardCls} p-4 flex items-center justify-between border-l-2 border-l-brand-accent`}
           >
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-[#00E5FF]/10 flex items-center justify-center text-[#00E5FF]">
+              <div className="w-10 h-10 rounded-full bg-brand-accent/10 flex items-center justify-center text-brand-accent">
                 <ShieldCheck className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="text-[#0A192F] dark:text-white font-medium text-sm">
+                <h3 className="text-brand-primary dark:text-white font-medium text-sm">
                   Protección de cuenta activada
                 </h3>
                 <p className="text-gray-500 dark:text-gray-400 text-xs">
@@ -193,7 +193,7 @@ export default function DashboardPage() {
             </div>
             <Link
               href="/security-info"
-              className="text-sm text-[#00E5FF] font-medium hover:text-[#0A192F] dark:hover:text-[#D4AF37] transition-colors shrink-0 whitespace-nowrap"
+              className="text-sm text-brand-accent font-medium hover:text-brand-primary dark:hover:text-brand-secondary transition-colors shrink-0 whitespace-nowrap"
             >
               Ver detalles
             </Link>
@@ -205,11 +205,11 @@ export default function DashboardPage() {
               {/* Header */}
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#00E5FF]/10 flex items-center justify-center">
-                    <Rocket className="h-4 w-4 text-[#00E5FF]" aria-hidden="true" />
+                  <div className="w-9 h-9 rounded-xl bg-brand-accent/10 flex items-center justify-center">
+                    <Rocket className="h-4 w-4 text-brand-accent" aria-hidden="true" />
                   </div>
                   <div>
-                    <h3 className="text-base font-semibold text-[#0A192F] dark:text-white">
+                    <h3 className="text-base font-semibold text-brand-primary dark:text-white">
                       Primeros pasos
                     </h3>
                     <p className="text-xs text-gray-400 dark:text-gray-500">
@@ -218,9 +218,9 @@ export default function DashboardPage() {
                   </div>
                 </div>
                 <div className="hidden sm:flex items-center gap-2">
-                  <div className="w-28 h-1.5 bg-gray-100 dark:bg-[#0F172A] rounded-full overflow-hidden">
+                  <div className="w-28 h-1.5 bg-gray-100 dark:bg-brand-surface rounded-full overflow-hidden">
                     <div
-                      className="h-1.5 bg-[#00E5FF] rounded-full transition-all duration-500"
+                      className="h-1.5 bg-brand-accent rounded-full transition-all duration-500"
                       style={{ width: `${(completedSteps / 3) * 100}%` }}
                     />
                   </div>
@@ -245,7 +245,7 @@ export default function DashboardPage() {
                       key={step.id}
                       className={`relative z-10 flex flex-col items-center text-center gap-2.5 p-4 rounded-xl transition-all ${
                         isActive
-                          ? 'bg-[#00E5FF]/5 dark:bg-[#00E5FF]/5 border border-[#00E5FF]/20'
+                          ? 'bg-brand-accent/5 dark:bg-brand-accent/5 border border-brand-accent/20'
                           : ''
                       }`}
                     >
@@ -255,8 +255,8 @@ export default function DashboardPage() {
                           isComplete
                             ? 'bg-green-500 text-white ring-green-100 dark:ring-green-900/30'
                             : isActive
-                              ? 'bg-[#00E5FF] text-[#0A192F] ring-[#00E5FF]/20'
-                              : 'bg-gray-100 dark:bg-[#0F172A] text-gray-400 dark:text-gray-500 ring-transparent'
+                              ? 'bg-brand-accent text-brand-primary ring-brand-accent/20'
+                              : 'bg-gray-100 dark:bg-brand-surface text-gray-400 dark:text-gray-500 ring-transparent'
                         }`}
                       >
                         {isComplete ? (
@@ -276,7 +276,7 @@ export default function DashboardPage() {
                             isComplete
                               ? 'text-green-600 dark:text-green-400'
                               : isActive
-                                ? 'text-[#0A192F] dark:text-white'
+                                ? 'text-brand-primary dark:text-white'
                                 : 'text-gray-400 dark:text-gray-500'
                           }`}
                         >
@@ -313,7 +313,7 @@ export default function DashboardPage() {
                             type="button"
                             disabled={resendLoading}
                             onClick={handleResendEmail}
-                            className="text-xs font-semibold bg-[#0A192F] dark:bg-[#00E5FF] text-white dark:text-[#0A192F] px-4 py-1.5 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-1.5"
+                            className="text-xs font-semibold bg-brand-primary dark:bg-brand-accent text-white dark:text-brand-primary px-4 py-1.5 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-1.5"
                           >
                             {resendLoading ? (
                               <Loader2 className="h-3 w-3 animate-spin" />
@@ -327,7 +327,7 @@ export default function DashboardPage() {
                       {isActive && step.id === 'kyc' && (
                         <Link
                           href="/kyc"
-                          className="text-xs font-semibold bg-[#0A192F] dark:bg-[#00E5FF] text-white dark:text-[#0A192F] px-4 py-1.5 rounded-lg hover:opacity-90 transition-opacity"
+                          className="text-xs font-semibold bg-brand-primary dark:bg-brand-accent text-white dark:text-brand-primary px-4 py-1.5 rounded-lg hover:opacity-90 transition-opacity"
                         >
                           Verificar ahora
                         </Link>
@@ -336,7 +336,7 @@ export default function DashboardPage() {
                       {isActive && step.id === 'loan' && (
                         <Link
                           href="/request-loan"
-                          className="text-xs font-semibold bg-[#D4AF37] text-[#0A192F] px-4 py-1.5 rounded-lg hover:bg-[#B8941F] transition-colors"
+                          className="text-xs font-semibold bg-brand-secondary text-brand-primary px-4 py-1.5 rounded-lg hover:bg-brand-secondary-hover transition-colors"
                         >
                           Solicitar préstamo
                         </Link>
@@ -355,10 +355,10 @@ export default function DashboardPage() {
         {/* Hero card — total pending balance */}
         <div
           className="col-span-1 md:col-span-2 lg:col-span-1 rounded-lg p-8 relative overflow-hidden shadow-xl"
-          style={{ background: 'linear-gradient(135deg, #0A192F 0%, #1A365D 100%)' }}
+          style={{ background: 'linear-gradient(135deg, var(--brand-primary) 0%, #1A365D 100%)' }}
         >
-          <div className="absolute -right-10 -top-10 w-40 h-40 bg-[#00E5FF]/20 rounded-full blur-2xl" />
-          <div className="absolute -left-10 -bottom-10 w-32 h-32 bg-[#D4AF37]/10 rounded-full blur-xl" />
+          <div className="absolute -right-10 -top-10 w-40 h-40 bg-brand-accent/20 rounded-full blur-2xl" />
+          <div className="absolute -left-10 -bottom-10 w-32 h-32 bg-brand-secondary/10 rounded-full blur-xl" />
           <div className="relative z-10 flex flex-col h-full gap-8">
             <div className="flex justify-between items-start">
               <div>
@@ -371,7 +371,7 @@ export default function DashboardPage() {
                   </h2>
                 )}
               </div>
-              <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-[#D4AF37]">
+              <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-brand-secondary">
                 <Wallet className="h-6 w-6" aria-hidden="true" />
               </div>
             </div>
@@ -381,7 +381,9 @@ export default function DashboardPage() {
                   {activeLoan ? 'Préstamo activo' : 'Sin préstamos activos'}
                 </span>
                 {activeLoan && (
-                  <span className="text-[#D4AF37] font-bold text-sm">{activeLoan.status}</span>
+                  <span className="text-brand-secondary font-bold text-sm">
+                    {activeLoan.status}
+                  </span>
                 )}
               </div>
               {/* ── Tasas del préstamo activo (transparencia SBS Res. 3274-2017)
@@ -407,7 +409,7 @@ export default function DashboardPage() {
                 <div className="flex gap-2.5">
                   <Link
                     href={`/loans/${activeLoan.id}/pay`}
-                    className="flex-1 bg-[#D4AF37] text-[#0A192F] py-3 rounded-lg font-medium hover:bg-opacity-90 transition-colors text-center text-sm"
+                    className="flex-1 bg-brand-secondary text-brand-primary py-3 rounded-lg font-medium hover:bg-opacity-90 transition-colors text-center text-sm"
                   >
                     Pagar Ahora
                   </Link>
@@ -423,7 +425,7 @@ export default function DashboardPage() {
                   type="button"
                   onClick={() => kycApproved && router.push('/request-loan')}
                   disabled={!kycApproved}
-                  className="w-full bg-[#D4AF37] text-[#0A192F] py-3 rounded-xl font-medium hover:bg-opacity-90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                  className="w-full bg-brand-secondary text-brand-primary py-3 rounded-xl font-medium hover:bg-opacity-90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
                 >
                   {kycApproved ? 'Solicitar Préstamo' : 'Verificar Identidad Primero'}
                 </button>
@@ -449,7 +451,7 @@ export default function DashboardPage() {
             {isLoading ? (
               <Skeleton className="h-8 w-12 mb-2" />
             ) : (
-              <h3 className="text-2xl font-bold text-[#0A192F] dark:text-white mb-2">
+              <h3 className="text-2xl font-bold text-brand-primary dark:text-white mb-2">
                 {activeLoans.length}
               </h3>
             )}
@@ -467,9 +469,9 @@ export default function DashboardPage() {
           </div>
           {activeLoans.length > 0 && (
             <div className="mt-4">
-              <div className="w-full bg-gray-100 dark:bg-[#0F172A] rounded-full h-2 mb-2">
+              <div className="w-full bg-gray-100 dark:bg-brand-surface rounded-full h-2 mb-2">
                 <div
-                  className="bg-[#D4AF37] h-2 rounded-full"
+                  className="bg-brand-secondary h-2 rounded-full"
                   style={{
                     width: `${Math.min(100, (activeLoans.length / Math.max(loans.length, 1)) * 100)}%`,
                   }}
@@ -502,7 +504,7 @@ export default function DashboardPage() {
             {isLoading ? (
               <Skeleton className="h-7 w-10 mb-2" />
             ) : (
-              <h3 className="text-xl font-bold text-[#0A192F] dark:text-white mb-2">
+              <h3 className="text-xl font-bold text-brand-primary dark:text-white mb-2">
                 {pendingLoans.length}
               </h3>
             )}
@@ -517,7 +519,7 @@ export default function DashboardPage() {
           {kycApproved && !activeLoan && (
             <Link
               href="/request-loan"
-              className="w-full mt-4 py-3 rounded-xl border border-gray-100 dark:border-white/6 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-[#0F172A] hover:border-[#0A192F] dark:hover:border-[#D4AF37] hover:text-[#0A192F] dark:hover:text-[#D4AF37] transition-colors text-sm flex items-center justify-center"
+              className="w-full mt-4 py-3 rounded-xl border border-brand-border text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-brand-surface hover:border-brand-primary dark:hover:border-brand-secondary hover:text-brand-primary dark:hover:text-brand-secondary transition-colors text-sm flex items-center justify-center"
             >
               Ver estado detallado
             </Link>
@@ -527,7 +529,7 @@ export default function DashboardPage() {
 
       {/* Quick access */}
       <div>
-        <h3 className="text-lg font-semibold text-[#0A192F] dark:text-white mb-4">
+        <h3 className="text-lg font-semibold text-brand-primary dark:text-white mb-4">
           Accesos Rápidos
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -535,34 +537,34 @@ export default function DashboardPage() {
             {
               icon: HandCoins,
               label: 'Solicitar Préstamo',
-              color: 'text-[#00E5FF]',
-              bg: 'bg-[#00E5FF]/10',
+              color: 'text-brand-accent',
+              bg: 'bg-brand-accent/10',
               href: '/request-loan',
-              hoverBorder: 'hover:border-[#00E5FF]',
+              hoverBorder: 'hover:border-brand-accent',
             },
             {
               icon: Wallet,
               label: 'Mis Préstamos',
-              color: 'text-[#0A192F] dark:text-[#D4AF37]',
-              bg: 'bg-[#0A192F]/5 dark:bg-[#D4AF37]/10',
+              color: 'text-brand-primary dark:text-brand-secondary',
+              bg: 'bg-brand-primary/5 dark:bg-brand-secondary/10',
               href: '/loans',
-              hoverBorder: 'hover:border-[#0A192F] dark:hover:border-[#D4AF37]',
+              hoverBorder: 'hover:border-brand-primary dark:hover:border-brand-secondary',
             },
             {
               icon: ArrowLeftRight,
               label: 'Hacer Pago',
-              color: 'text-[#0A192F] dark:text-[#D4AF37]',
-              bg: 'bg-[#0A192F]/5 dark:bg-[#D4AF37]/10',
+              color: 'text-brand-primary dark:text-brand-secondary',
+              bg: 'bg-brand-primary/5 dark:bg-brand-secondary/10',
               href: activeLoan ? `/loans/${activeLoan.id}/pay` : '/loans',
-              hoverBorder: 'hover:border-[#0A192F] dark:hover:border-[#D4AF37]',
+              hoverBorder: 'hover:border-brand-primary dark:hover:border-brand-secondary',
             },
             {
               icon: Headphones,
               label: 'Ayuda',
-              color: 'text-[#0A192F] dark:text-[#D4AF37]',
-              bg: 'bg-[#0A192F]/5 dark:bg-[#D4AF37]/10',
+              color: 'text-brand-primary dark:text-brand-secondary',
+              bg: 'bg-brand-primary/5 dark:bg-brand-secondary/10',
               href: '#',
-              hoverBorder: 'hover:border-[#0A192F] dark:hover:border-[#D4AF37]',
+              hoverBorder: 'hover:border-brand-primary dark:hover:border-brand-secondary',
             },
           ].map((item) => {
             const ItemIcon = item.icon
@@ -577,7 +579,7 @@ export default function DashboardPage() {
                 >
                   <ItemIcon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-[#0A192F] dark:group-hover:text-white text-center">
+                <span className="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-brand-primary dark:group-hover:text-white text-center">
                   {item.label}
                 </span>
               </Link>
@@ -590,14 +592,14 @@ export default function DashboardPage() {
       <div className={`${cardCls} p-6`}>
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#00E5FF]/10 flex items-center justify-center text-[#00E5FF]">
+            <div className="w-10 h-10 rounded-xl bg-brand-accent/10 flex items-center justify-center text-brand-accent">
               <GraduationCap className="h-6 w-6" aria-hidden="true" />
             </div>
-            <h3 className="text-lg font-semibold text-[#0A192F] dark:text-white">
+            <h3 className="text-lg font-semibold text-brand-primary dark:text-white">
               Educación Financiera
             </h3>
           </div>
-          <Link href="/learn" className="text-sm text-[#00E5FF] font-medium hover:underline">
+          <Link href="/learn" className="text-sm text-brand-accent font-medium hover:underline">
             Ver más consejos
           </Link>
         </div>
@@ -644,7 +646,7 @@ export default function DashboardPage() {
                     <CardIcon className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div>
-                    <h3 className="font-medium text-[#0A192F] dark:text-white text-sm mb-1.5">
+                    <h3 className="font-medium text-brand-primary dark:text-white text-sm mb-1.5">
                       {card.title}
                     </h3>
                     <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
@@ -663,10 +665,10 @@ export default function DashboardPage() {
         {/* Recent activity */}
         <div className={`lg:col-span-2 ${cardCls} p-6`}>
           <div className="flex justify-between items-center mb-6">
-            <h3 className="text-lg font-semibold text-[#0A192F] dark:text-white">
+            <h3 className="text-lg font-semibold text-brand-primary dark:text-white">
               Actividad Reciente
             </h3>
-            <Link href="/loans" className="text-sm text-[#00E5FF] font-medium hover:underline">
+            <Link href="/loans" className="text-sm text-brand-accent font-medium hover:underline">
               Ver todo
             </Link>
           </div>
@@ -700,7 +702,7 @@ export default function DashboardPage() {
                 <Link
                   key={loan.id}
                   href={`/loans/${loan.id}`}
-                  className="flex items-center justify-between p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors border border-transparent hover:border-[#E2E8F0] dark:hover:border-[#334155]"
+                  className="flex items-center justify-between p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors border border-transparent hover:border-[#E2E8F0] dark:hover:border-brand-border"
                 >
                   <div className="flex items-center gap-4">
                     <div
@@ -722,7 +724,7 @@ export default function DashboardPage() {
                       )}
                     </div>
                     <div>
-                      <h3 className="text-[#0A192F] dark:text-white font-medium text-sm">
+                      <h3 className="text-brand-primary dark:text-white font-medium text-sm">
                         Préstamo #{loanRef(loan.id)}
                       </h3>
                       <p className="text-xs text-gray-500 dark:text-gray-400">
@@ -731,7 +733,7 @@ export default function DashboardPage() {
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="font-semibold text-sm text-[#0A192F] dark:text-white">
+                    <p className="font-semibold text-sm text-brand-primary dark:text-white">
                       {formatCurrency(loan.amount)}
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">{loan.status}</p>
@@ -747,24 +749,24 @@ export default function DashboardPage() {
           {/* Pre-approval promo */}
           {kycApproved && !activeLoan && (
             <div
-              className={`${cardCls} p-6 border border-[#D4AF37]/50 relative overflow-hidden bg-linear-to-br from-white dark:from-[#1E293B] to-yellow-50 dark:to-yellow-900/10`}
+              className={`${cardCls} p-6 border border-brand-secondary/50 relative overflow-hidden bg-linear-to-br from-white dark:from-brand-card to-yellow-50 dark:to-yellow-900/10`}
             >
-              <div className="absolute -right-4 -top-4 w-24 h-24 bg-[#D4AF37]/20 rounded-full blur-xl" />
+              <div className="absolute -right-4 -top-4 w-24 h-24 bg-brand-secondary/20 rounded-full blur-xl" />
               <div className="relative z-10">
-                <span className="inline-block px-2 py-0.5 bg-[#D4AF37]/10 text-yellow-800 dark:text-[#D4AF37] text-xs font-medium rounded mb-3 uppercase tracking-wider">
+                <span className="inline-block px-2 py-0.5 bg-brand-secondary/10 text-yellow-800 dark:text-brand-secondary text-xs font-medium rounded mb-3 uppercase tracking-wider">
                   Disponible
                 </span>
-                <h3 className="text-xl font-bold text-[#0A192F] dark:text-white mb-2">
+                <h3 className="text-xl font-bold text-brand-primary dark:text-white mb-2">
                   Solicita tu préstamo
                 </h3>
                 <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
                   Estás verificado. Obtén hasta{' '}
-                  <strong className="text-[#0A192F] dark:text-[#D4AF37]">S/ 2,000</strong> con
-                  aprobación en minutos.
+                  <strong className="text-brand-primary dark:text-brand-secondary">S/ 2,000</strong>{' '}
+                  con aprobación en minutos.
                 </p>
                 <Link
                   href="/request-loan"
-                  className="w-full bg-[#D4AF37] text-[#0A192F] font-medium py-3 rounded-lg text-sm cursor-pointer hover:bg-[#B8941F] transition-colors flex items-center justify-center"
+                  className="w-full bg-brand-secondary text-brand-primary font-medium py-3 rounded-lg text-sm cursor-pointer hover:bg-brand-secondary-hover transition-colors flex items-center justify-center"
                 >
                   Ver Oferta
                 </Link>
@@ -774,7 +776,7 @@ export default function DashboardPage() {
 
           {/* Account summary */}
           <div className={`${cardCls} p-6`}>
-            <h3 className="text-base font-semibold text-[#0A192F] dark:text-white mb-4">
+            <h3 className="text-base font-semibold text-brand-primary dark:text-white mb-4">
               Datos de Cuenta
             </h3>
             {isLoading ? (
@@ -782,7 +784,7 @@ export default function DashboardPage() {
                 {[1, 2, 3, 4].map((i, idx, arr) => (
                   <div
                     key={i}
-                    className={`flex justify-between items-center ${idx < arr.length - 1 ? 'pb-3 border-b border-gray-100 dark:border-white/6' : ''}`}
+                    className={`flex justify-between items-center ${idx < arr.length - 1 ? 'pb-3 border-b border-brand-border' : ''}`}
                   >
                     <Skeleton className="h-4 w-20" />
                     <Skeleton className="h-4 w-32" />
@@ -807,7 +809,7 @@ export default function DashboardPage() {
                 ].map((item, i, arr) => (
                   <div
                     key={`${item.label}-${i}`}
-                    className={`flex justify-between items-center ${i < arr.length - 1 ? 'pb-3 border-b border-gray-100 dark:border-white/6' : ''}`}
+                    className={`flex justify-between items-center ${i < arr.length - 1 ? 'pb-3 border-b border-brand-border' : ''}`}
                   >
                     <span className="text-sm text-gray-500 dark:text-gray-400">{item.label}</span>
                     <span

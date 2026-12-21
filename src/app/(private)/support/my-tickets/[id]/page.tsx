@@ -62,7 +62,7 @@ export default function TicketDetailPage({ params }: Props) {
           />
         </div>
       ) : notFound || !ticket ? (
-        <div className="p-10 text-center rounded-lg bg-brand-card border border-gray-100 dark:border-white/6">
+        <div className="p-10 text-center rounded-lg bg-brand-card border border-brand-border">
           <h2 className="text-lg font-semibold text-brand-text mb-2">Ticket no encontrado</h2>
           <p className="text-sm text-gray-500 dark:text-gray-400">
             No pudimos mostrar este ticket. Puede que el enlace sea incorrecto o que ya no tengas

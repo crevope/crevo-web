@@ -99,8 +99,8 @@ export function EmojiPicker({ onSelect, onClose }: Readonly<Props>) {
       aria-label="Selector de emojis"
       className="
         absolute bottom-full left-0 mb-2 z-50
-        w-[280px] bg-white dark:bg-[#0F172A]
-        border border-gray-200 dark:border-[#334155] rounded-md shadow-xl
+        w-[280px] bg-white dark:bg-brand-surface
+        border border-brand-border rounded-md shadow-xl
         overflow-hidden
         animate-in fade-in slide-in-from-bottom-2 duration-150
       "
@@ -109,7 +109,7 @@ export function EmojiPicker({ onSelect, onClose }: Readonly<Props>) {
           Matches the iOS / Android keyboard pattern (each tab is a
           representative glyph) and avoids the cramped-text problem
           a 280px popover has with 5 Spanish category names. */}
-      <div className="flex border-b border-gray-200 dark:border-[#334155] bg-gray-50 dark:bg-[#1E293B]">
+      <div className="flex border-b border-brand-border bg-gray-50 dark:bg-brand-card">
         {EMOJI_GROUPS.map((g) => (
           <button
             key={g.id}
@@ -121,8 +121,8 @@ export function EmojiPicker({ onSelect, onClose }: Readonly<Props>) {
               flex-1 py-2 text-base flex items-center justify-center transition-colors
               ${
                 activeCategoryId === g.id
-                  ? 'bg-white dark:bg-[#0F172A] border-b-2 border-[#0A192F] dark:border-[#D4AF37] -mb-px'
-                  : 'opacity-60 hover:opacity-100 hover:bg-white/50 dark:hover:bg-[#0F172A]/50'
+                  ? 'bg-white dark:bg-brand-surface border-b-2 border-brand-primary dark:border-brand-secondary -mb-px'
+                  : 'opacity-60 hover:opacity-100 hover:bg-white/50 dark:hover:bg-brand-surface/50'
               }
             `}
           >
@@ -139,7 +139,7 @@ export function EmojiPicker({ onSelect, onClose }: Readonly<Props>) {
             type="button"
             onClick={() => onSelect(e)}
             aria-label={`Insertar ${e}`}
-            className="h-8 w-8 flex items-center justify-center rounded-md text-xl hover:bg-gray-100 dark:hover:bg-[#1E293B] transition-colors"
+            className="h-8 w-8 flex items-center justify-center rounded-md text-xl hover:bg-gray-100 dark:hover:bg-brand-card transition-colors"
           >
             {e}
           </button>

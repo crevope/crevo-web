@@ -30,7 +30,11 @@ button,
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* ─── Crevo brand tokens (stable, do NOT invert between themes) ──────────── */
+  /* ─── Tokens de marca de Crevo ───────────────────────────────────────────
+     Fijos en los dos temas: primary, primary-hover, secondary y accent.
+     Los otros seis SI cambian de valor en .dark (secondary-hover, surface,
+     card, text, text-muted y border); el valor de cada uno esta abajo, en
+     :root y en .dark, no aqui. */
   --color-brand-primary: var(--brand-primary); /* #0A192F navy */
   --color-brand-primary-hover: var(--brand-primary-hover);
   --color-brand-secondary: var(--brand-secondary); /* #D4AF37 gold */

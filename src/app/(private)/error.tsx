@@ -37,7 +37,7 @@ export default function PrivateError({
           <TriangleAlert className="h-8 w-8 text-red-600 dark:text-red-400" aria-hidden="true" />
         </div>
         <div>
-          <h2 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-2">
+          <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-2">
             Algo salió mal
           </h2>
           <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
@@ -48,7 +48,7 @@ export default function PrivateError({
         <button
           type="button"
           onClick={reset}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#0A192F] hover:bg-[#112240] text-[#D4AF37] font-medium text-sm transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary font-medium text-sm transition-colors"
         >
           <RotateCw className="h-4 w-4" aria-hidden="true" />
           Intentar de nuevo

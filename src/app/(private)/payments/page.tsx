@@ -57,7 +57,7 @@ interface HistoryEntry {
 
 type AmountType = 'full' | 'custom'
 
-const cardCls = 'bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg'
+const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
 
 export default function PaymentsPage() {
   const { loans, isLoading, loadMyLoans } = useLoanStore()
@@ -168,14 +168,14 @@ export default function PaymentsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-1">Pagos</h1>
+          <h1 className="text-2xl font-semibold text-brand-primary dark:text-white mb-1">Pagos</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400">
             Realiza pagos y consulta tu historial de transacciones.
           </p>
         </div>
         <Link
           href="/notifications"
-          className="w-9 h-9 rounded-lg bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors"
+          className="w-9 h-9 rounded-lg bg-white dark:bg-brand-card border border-brand-border flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
         >
           <Bell className="h-4 w-4" aria-hidden="true" />
         </Link>
@@ -194,7 +194,7 @@ export default function PaymentsPage() {
               onClick={() => setPageTab(tab.id)}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                 pageTab === tab.id
-                  ? 'bg-white dark:bg-[#1E293B] text-[#0A192F] dark:text-white shadow-sm'
+                  ? 'bg-white dark:bg-brand-card text-brand-primary dark:text-white shadow-sm'
                   : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
               }`}
             >
@@ -209,8 +209,8 @@ export default function PaymentsPage() {
       {pageTab === 'history' && (
         <div className={`${cardCls}`}>
           {/* Filters */}
-          <div className="flex flex-wrap items-center justify-between gap-3 p-5 border-b border-gray-100 dark:border-white/6">
-            <h2 className="text-base font-semibold text-[#0A192F] dark:text-white">
+          <div className="flex flex-wrap items-center justify-between gap-3 p-5 border-b border-brand-border">
+            <h2 className="text-base font-semibold text-brand-primary dark:text-white">
               Historial de Transacciones
             </h2>
             {loans.length > 1 && (
@@ -267,7 +267,7 @@ export default function PaymentsPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-gray-100 dark:border-white/6">
+                  <tr className="border-b border-brand-border">
                     <th className="px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                       Fecha
                     </th>
@@ -296,7 +296,7 @@ export default function PaymentsPage() {
                     return (
                       <tr
                         key={p.id}
-                        className="border-b border-gray-100 dark:border-white/6 last:border-0 hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors"
+                        className="border-b border-brand-border last:border-0 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
                       >
                         <td className="px-5 py-3.5 text-gray-600 dark:text-gray-300 whitespace-nowrap">
                           {formatDateTime(p.paidAt)}
@@ -307,7 +307,7 @@ export default function PaymentsPage() {
                         <td className="px-5 py-3.5">
                           <Link
                             href={`/loans/${p.loanId}`}
-                            className="text-[#0A192F] dark:text-[#D4AF37] hover:underline text-xs font-medium"
+                            className="text-brand-primary dark:text-brand-secondary hover:underline text-xs font-medium"
                           >
                             #{ref}
                           </Link>
@@ -337,7 +337,7 @@ export default function PaymentsPage() {
                         </td>
                         <td className="px-5 py-3.5 text-right">
                           <span
-                            className={`font-semibold ${isFailed ? 'text-red-500 dark:text-red-400 line-through' : 'text-[#0A192F] dark:text-white'}`}
+                            className={`font-semibold ${isFailed ? 'text-red-500 dark:text-red-400 line-through' : 'text-brand-primary dark:text-white'}`}
                           >
                             {formatCurrency(p.amount)}
                           </span>
@@ -351,7 +351,7 @@ export default function PaymentsPage() {
                                   .catch(() => toast.error('No se pudo descargar el comprobante'))
                               }
                               title="Descargar comprobante PDF"
-                              className="text-gray-400 hover:text-[#0A192F] dark:hover:text-white transition-colors"
+                              className="text-gray-400 hover:text-brand-primary dark:hover:text-white transition-colors"
                             >
                               <FileDown className="h-4 w-4" aria-hidden="true" />
                             </button>
@@ -365,14 +365,14 @@ export default function PaymentsPage() {
 
               {/* Summary row */}
               {filteredHistory.length > 0 && (
-                <div className="px-5 py-3 bg-gray-50 dark:bg-[#0F172A] border-t border-gray-100 dark:border-white/6 flex justify-between items-center">
+                <div className="px-5 py-3 bg-gray-50 dark:bg-brand-surface border-t border-brand-border flex justify-between items-center">
                   <span className="text-xs text-gray-500 dark:text-gray-400">
                     {filteredHistory.length} transacción{filteredHistory.length !== 1 ? 'es' : ''}
                     {' · '}
                     {filteredHistory.filter((e) => e.payment.status === 'CONFIRMED').length}{' '}
                     exitosas
                   </span>
-                  <span className="text-sm font-bold text-[#0A192F] dark:text-white">
+                  <span className="text-sm font-bold text-brand-primary dark:text-white">
                     Total pagado:{' '}
                     {formatCurrency(
                       filteredHistory
@@ -394,8 +394,8 @@ export default function PaymentsPage() {
           <div className="lg:col-span-2 space-y-5">
             {/* Step 1 – Select loan */}
             <section className={`${cardCls} p-5`}>
-              <h2 className="text-sm font-semibold text-[#0A192F] dark:text-white flex items-center gap-2.5 mb-4">
-                <span className="w-5 h-5 rounded-full bg-[#0A192F]/10 dark:bg-[#D4AF37]/20 text-[#0A192F] dark:text-[#D4AF37] flex items-center justify-center text-[10px] font-semibold shrink-0">
+              <h2 className="text-sm font-semibold text-brand-primary dark:text-white flex items-center gap-2.5 mb-4">
+                <span className="w-5 h-5 rounded-full bg-brand-primary/10 dark:bg-brand-secondary/20 text-brand-primary dark:text-brand-secondary flex items-center justify-center text-[10px] font-semibold shrink-0">
                   1
                 </span>
                 Seleccionar Préstamo
@@ -406,7 +406,7 @@ export default function PaymentsPage() {
                   {[1, 2].map((i) => (
                     <div
                       key={i}
-                      className="p-4 rounded-lg border border-gray-100 dark:border-white/6 flex items-center justify-between"
+                      className="p-4 rounded-lg border border-brand-border flex items-center justify-between"
                     >
                       <div className="flex items-center gap-3">
                         <Skeleton className="w-9 h-9 rounded-lg shrink-0" />
@@ -433,7 +433,7 @@ export default function PaymentsPage() {
                   </p>
                   <Link
                     href="/request-loan"
-                    className="mt-4 inline-block text-sm font-medium text-[#0A192F] dark:text-[#D4AF37] underline"
+                    className="mt-4 inline-block text-sm font-medium text-brand-primary dark:text-brand-secondary underline"
                   >
                     Solicitar un préstamo
                   </Link>
@@ -457,16 +457,16 @@ export default function PaymentsPage() {
                         className={`p-4 rounded-lg border-2 transition-all flex items-center justify-between
                       ${
                         selectedLoanId === loan.id
-                          ? 'border-[#0A192F] dark:border-[#D4AF37] bg-[#0A192F]/5 dark:bg-[#D4AF37]/5'
-                          : 'border-gray-100 dark:border-white/6 bg-white dark:bg-[#0F172A] hover:bg-gray-50 dark:hover:bg-[#334155]/30'
+                          ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/5 dark:bg-brand-secondary/5'
+                          : 'border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
                       }`}
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-lg bg-[#00E5FF]/15 text-[#00E5FF] flex items-center justify-center shrink-0">
+                          <div className="w-9 h-9 rounded-lg bg-brand-accent/15 text-brand-accent flex items-center justify-center shrink-0">
                             <Zap className="h-4 w-4" aria-hidden="true" />
                           </div>
                           <div>
-                            <h3 className="text-[#0A192F] dark:text-white font-medium">
+                            <h3 className="text-brand-primary dark:text-white font-medium">
                               Préstamo Crevo
                             </h3>
                             <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -479,7 +479,7 @@ export default function PaymentsPage() {
                             <p className="text-xs text-gray-500 dark:text-gray-400 mb-0.5">
                               Cuota actual
                             </p>
-                            <p className="text-[#0A192F] dark:text-white font-bold">
+                            <p className="text-brand-primary dark:text-white font-bold">
                               {formatCurrency(loan.installmentAmount)}
                             </p>
                           </div>
@@ -487,12 +487,12 @@ export default function PaymentsPage() {
                             className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors
                           ${
                             selectedLoanId === loan.id
-                              ? 'border-[#0A192F] dark:border-[#D4AF37]'
+                              ? 'border-brand-primary dark:border-brand-secondary'
                               : 'border-gray-300 dark:border-gray-500'
                           }`}
                           >
                             {selectedLoanId === loan.id && (
-                              <div className="w-2.5 h-2.5 rounded-full bg-[#0A192F] dark:bg-[#D4AF37]" />
+                              <div className="w-2.5 h-2.5 rounded-full bg-brand-primary dark:bg-brand-secondary" />
                             )}
                           </div>
                         </div>
@@ -505,8 +505,8 @@ export default function PaymentsPage() {
 
             {/* Step 2 – Amount */}
             <section className={`${cardCls} p-5`}>
-              <h2 className="text-sm font-semibold text-[#0A192F] dark:text-white flex items-center gap-2.5 mb-4">
-                <span className="w-5 h-5 rounded-full bg-[#0A192F]/10 dark:bg-[#D4AF37]/20 text-[#0A192F] dark:text-[#D4AF37] flex items-center justify-center text-[10px] font-semibold shrink-0">
+              <h2 className="text-sm font-semibold text-brand-primary dark:text-white flex items-center gap-2.5 mb-4">
+                <span className="w-5 h-5 rounded-full bg-brand-primary/10 dark:bg-brand-secondary/20 text-brand-primary dark:text-brand-secondary flex items-center justify-center text-[10px] font-semibold shrink-0">
                   2
                 </span>
                 Monto a Pagar
@@ -517,7 +517,7 @@ export default function PaymentsPage() {
                   {[1, 2].map((i) => (
                     <div
                       key={i}
-                      className="p-4 rounded-lg border border-gray-100 dark:border-white/6 flex items-center justify-between"
+                      className="p-4 rounded-lg border border-brand-border flex items-center justify-between"
                     >
                       <div className="space-y-2">
                         <Skeleton className="h-4 w-32" />
@@ -543,24 +543,24 @@ export default function PaymentsPage() {
                         className={`p-4 rounded-lg border-2 transition-all flex items-center justify-between
                       ${
                         amountType === 'full'
-                          ? 'border-[#0A192F] dark:border-[#D4AF37] bg-[#0A192F]/5 dark:bg-[#D4AF37]/5'
-                          : 'border-gray-100 dark:border-white/6 bg-white dark:bg-[#0F172A] hover:bg-gray-50 dark:hover:bg-[#334155]/30'
+                          ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/5 dark:bg-brand-secondary/5'
+                          : 'border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
                       }`}
                       >
                         <div>
-                          <h3 className="text-sm font-medium text-[#0A192F] dark:text-white">
+                          <h3 className="text-sm font-medium text-brand-primary dark:text-white">
                             Pagar cuota
                           </h3>
-                          <p className="text-sm font-semibold text-[#0A192F] dark:text-[#D4AF37] mt-0.5">
+                          <p className="text-sm font-semibold text-brand-primary dark:text-brand-secondary mt-0.5">
                             {formatCurrency(selectedLoan!.installmentAmount)}
                           </p>
                         </div>
                         <div
                           className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors
-                        ${amountType === 'full' ? 'border-[#0A192F] dark:border-[#D4AF37]' : 'border-gray-300 dark:border-gray-500'}`}
+                        ${amountType === 'full' ? 'border-brand-primary dark:border-brand-secondary' : 'border-gray-300 dark:border-gray-500'}`}
                         >
                           {amountType === 'full' && (
-                            <div className="w-2.5 h-2.5 rounded-full bg-[#0A192F] dark:bg-[#D4AF37]" />
+                            <div className="w-2.5 h-2.5 rounded-full bg-brand-primary dark:bg-brand-secondary" />
                           )}
                         </div>
                       </div>
@@ -579,12 +579,12 @@ export default function PaymentsPage() {
                         className={`p-4 rounded-lg border-2 transition-all flex items-center justify-between
                       ${
                         amountType === 'custom'
-                          ? 'border-[#0A192F] dark:border-[#D4AF37] bg-[#0A192F]/5 dark:bg-[#D4AF37]/5'
-                          : 'border-gray-100 dark:border-white/6 bg-white dark:bg-[#0F172A] hover:bg-gray-50 dark:hover:bg-[#334155]/30'
+                          ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/5 dark:bg-brand-secondary/5'
+                          : 'border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
                       }`}
                       >
                         <div>
-                          <h3 className="text-sm font-medium text-[#0A192F] dark:text-white">
+                          <h3 className="text-sm font-medium text-brand-primary dark:text-white">
                             Otro monto
                           </h3>
                           <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
@@ -593,10 +593,10 @@ export default function PaymentsPage() {
                         </div>
                         <div
                           className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors
-                        ${amountType === 'custom' ? 'border-[#0A192F] dark:border-[#D4AF37]' : 'border-gray-300 dark:border-gray-500'}`}
+                        ${amountType === 'custom' ? 'border-brand-primary dark:border-brand-secondary' : 'border-gray-300 dark:border-gray-500'}`}
                         >
                           {amountType === 'custom' && (
-                            <div className="w-2.5 h-2.5 rounded-full bg-[#0A192F] dark:bg-[#D4AF37]" />
+                            <div className="w-2.5 h-2.5 rounded-full bg-brand-primary dark:bg-brand-secondary" />
                           )}
                         </div>
                       </div>
@@ -636,7 +636,7 @@ export default function PaymentsPage() {
           <div className="space-y-5">
             {/* Payment summary */}
             <section className={`${cardCls} p-5`}>
-              <h3 className="text-base font-semibold text-[#0A192F] dark:text-white mb-4 border-b border-gray-100 dark:border-white/6 pb-4">
+              <h3 className="text-base font-semibold text-brand-primary dark:text-white mb-4 border-b border-brand-border pb-4">
                 Resumen de Pago
               </h3>
 
@@ -648,7 +648,7 @@ export default function PaymentsPage() {
                       <Skeleton className="h-4 w-20" />
                     </div>
                   ))}
-                  <div className="flex justify-between items-center border-t border-gray-100 dark:border-white/6 pt-3">
+                  <div className="flex justify-between items-center border-t border-brand-border pt-3">
                     <Skeleton className="h-5 w-24" />
                     <Skeleton className="h-6 w-24" />
                   </div>
@@ -660,7 +660,7 @@ export default function PaymentsPage() {
                   <div className="space-y-3 mb-4">
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-500 dark:text-gray-400">Préstamo</span>
-                      <span className="text-[#0A192F] dark:text-white font-medium text-right">
+                      <span className="text-brand-primary dark:text-white font-medium text-right">
                         <>
                           Préstamo Crevo
                           <br />
@@ -672,24 +672,24 @@ export default function PaymentsPage() {
                     </div>
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-500 dark:text-gray-400">Saldo pendiente</span>
-                      <span className="text-[#0A192F] dark:text-white font-medium">
+                      <span className="text-brand-primary dark:text-white font-medium">
                         {formatCurrency(balance.remaining)}
                       </span>
                     </div>
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-500 dark:text-gray-400">Monto a pagar</span>
-                      <span className="text-[#0A192F] dark:text-white font-medium">
+                      <span className="text-brand-primary dark:text-white font-medium">
                         {paymentAmount > 0 ? formatCurrency(paymentAmount) : '—'}
                       </span>
                     </div>
                   </div>
 
-                  <div className="border-t border-gray-100 dark:border-white/6 pt-3 mb-5">
+                  <div className="border-t border-brand-border pt-3 mb-5">
                     <div className="flex justify-between items-center">
-                      <span className="text-sm font-semibold text-[#0A192F] dark:text-white">
+                      <span className="text-sm font-semibold text-brand-primary dark:text-white">
                         Total a Pagar
                       </span>
-                      <span className="text-xl font-semibold text-[#0A192F] dark:text-[#D4AF37]">
+                      <span className="text-xl font-semibold text-brand-primary dark:text-brand-secondary">
                         {paymentAmount > 0 ? formatCurrency(paymentAmount) : '—'}
                       </span>
                     </div>
@@ -707,7 +707,7 @@ export default function PaymentsPage() {
                     disabled={
                       isProcessing || !selectedLoanId || paymentAmount <= 0 || isCustomTooLow
                     }
-                    className="w-full bg-[#0A192F] dark:bg-[#D4AF37] hover:opacity-90 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-white dark:text-[#0A192F] py-2.5 rounded-lg flex justify-center items-center gap-2 mb-3 font-semibold transition-all text-sm"
+                    className="w-full bg-brand-primary dark:bg-brand-secondary hover:opacity-90 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-white dark:text-brand-primary py-2.5 rounded-lg flex justify-center items-center gap-2 mb-3 font-semibold transition-all text-sm"
                   >
                     {isProcessing ? (
                       <>
@@ -744,13 +744,13 @@ export default function PaymentsPage() {
             {/* Recent payments */}
             <section className={`${cardCls} p-5`}>
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-base font-semibold text-[#0A192F] dark:text-white">
+                <h3 className="text-base font-semibold text-brand-primary dark:text-white">
                   Últimos Pagos
                 </h3>
                 {selectedLoanId && (
                   <Link
                     href={`/loans/${selectedLoanId}`}
-                    className="text-[#0A192F] dark:text-[#D4AF37] hover:underline text-sm transition-colors"
+                    className="text-brand-primary dark:text-brand-secondary hover:underline text-sm transition-colors"
                   >
                     Ver todos
                   </Link>
@@ -762,7 +762,7 @@ export default function PaymentsPage() {
                   {[1, 2, 3].map((i) => (
                     <div
                       key={i}
-                      className="flex items-center justify-between p-3 rounded-lg border border-gray-100 dark:border-white/6"
+                      className="flex items-center justify-between p-3 rounded-lg border border-brand-border"
                     >
                       <div className="flex items-center gap-3">
                         <Skeleton className="w-8 h-8 rounded-lg shrink-0" />
@@ -791,7 +791,7 @@ export default function PaymentsPage() {
                         ${
                           isFailed
                             ? 'bg-red-50 dark:bg-red-900/20 border-red-100 dark:border-red-800/30'
-                            : 'bg-gray-50 dark:bg-[#0F172A] border-gray-100 dark:border-white/6'
+                            : 'bg-gray-50 dark:bg-brand-surface border-brand-border'
                         }`}
                       >
                         <div className="flex items-center gap-3">
@@ -810,7 +810,7 @@ export default function PaymentsPage() {
                             )}
                           </div>
                           <div>
-                            <p className="text-[#0A192F] dark:text-white font-medium text-sm">
+                            <p className="text-brand-primary dark:text-white font-medium text-sm">
                               {isFailed ? 'Pago Fallido' : 'Pago Exitoso'}
                             </p>
                             <p
@@ -821,11 +821,11 @@ export default function PaymentsPage() {
                           </div>
                         </div>
                         <div className="text-right">
-                          <p className="text-[#0A192F] dark:text-white font-bold text-sm">
+                          <p className="text-brand-primary dark:text-white font-bold text-sm">
                             {formatCurrency(payment.amount)}
                           </p>
                           {isOk && (
-                            <button className="text-xs text-[#0A192F] dark:text-[#D4AF37] hover:underline flex items-center gap-1 justify-end mt-1">
+                            <button className="text-xs text-brand-primary dark:text-brand-secondary hover:underline flex items-center gap-1 justify-end mt-1">
                               <Download className="h-4 w-4" aria-hidden="true" /> Recibo
                             </button>
                           )}

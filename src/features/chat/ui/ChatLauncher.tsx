@@ -77,13 +77,13 @@ function ChatLauncherButton() {
       className="
         fixed bottom-5 right-5 z-40
         h-14 w-14 rounded-full
-        bg-[#0A192F] text-[#D4AF37]
+        bg-brand-primary text-brand-secondary
         flex items-center justify-center
-        shadow-xl shadow-[#0A192F]/30
-        hover:bg-[#112240] hover:scale-105
+        shadow-xl shadow-brand-primary/30
+        hover:bg-brand-primary-hover hover:scale-105
         active:scale-95
         transition-all duration-150
-        focus:outline-none focus-visible:ring-4 focus-visible:ring-[#D4AF37]/40
+        focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-secondary/40
       "
     >
       <MessageCircle className="h-6 w-6" aria-hidden="true" />
@@ -93,10 +93,10 @@ function ChatLauncherButton() {
           className="
             absolute -top-1 -right-1
             min-w-[22px] h-[22px] px-1.5
-            rounded-full bg-[#00E5FF] text-[#0A192F]
+            rounded-full bg-brand-accent text-brand-primary
             text-[11px] font-bold
             flex items-center justify-center
-            border-2 border-white dark:border-[#0F172A]
+            border-2 border-brand-card dark:border-brand-surface
           "
         >
           {unreadInPanel > 9 ? '9+' : unreadInPanel}

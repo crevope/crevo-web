@@ -272,7 +272,7 @@ export function LoanSimulator() {
               </label>
               {/* PLUS: solo mensual — mostrar como texto fijo */}
               {product === 'PLUS' ? (
-                <div className="w-full h-10 rounded-md border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-brand-surface flex items-center px-3 text-sm text-gray-500 dark:text-gray-400 opacity-70">
+                <div className="w-full h-10 rounded-md border border-brand-border bg-gray-50 dark:bg-brand-surface flex items-center px-3 text-sm text-gray-500 dark:text-gray-400 opacity-70">
                   Mensual
                 </div>
               ) : (
@@ -280,7 +280,7 @@ export function LoanSimulator() {
                   value={frequency}
                   onValueChange={(val) => setFrequency(val as PaymentFrequency)}
                 >
-                  <SelectTrigger className="w-full h-10 rounded-md border-gray-200 dark:border-white/10 bg-white dark:bg-brand-surface text-gray-700 dark:text-white px-3 text-sm">
+                  <SelectTrigger className="w-full h-10 rounded-md border-brand-border bg-white dark:bg-brand-surface text-gray-700 dark:text-white px-3 text-sm">
                     <SelectValue>
                       {{ MENSUAL: 'Mensual', QUINCENAL: 'Quincenal' }[frequency]}
                     </SelectValue>
@@ -301,7 +301,7 @@ export function LoanSimulator() {
               </label>
               {/* EXPRESS: solo 1 cuota, sin selector */}
               {product === 'EXPRESS' ? (
-                <div className="w-full h-10 rounded-md border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-brand-surface flex items-center px-3 text-sm text-gray-500 dark:text-gray-400 opacity-70">
+                <div className="w-full h-10 rounded-md border border-brand-border bg-gray-50 dark:bg-brand-surface flex items-center px-3 text-sm text-gray-500 dark:text-gray-400 opacity-70">
                   1 cuota
                 </div>
               ) : (
@@ -309,7 +309,7 @@ export function LoanSimulator() {
                   value={String(installments)}
                   onValueChange={(val) => setInstallments(Number(val))}
                 >
-                  <SelectTrigger className="w-full h-10 rounded-md border-gray-200 dark:border-white/10 bg-white dark:bg-brand-surface text-gray-700 dark:text-white px-3 text-sm">
+                  <SelectTrigger className="w-full h-10 rounded-md border-brand-border bg-white dark:bg-brand-surface text-gray-700 dark:text-white px-3 text-sm">
                     <SelectValue>
                       {installments} cuota{installments > 1 ? 's' : ''}
                     </SelectValue>
