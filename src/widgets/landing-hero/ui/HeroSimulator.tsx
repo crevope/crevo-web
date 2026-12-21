@@ -294,7 +294,7 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
 
               <Link
                 href="/register"
-                className="mt-5 w-full py-3 bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary font-semibold text-base flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+                className="mt-5 w-full py-3 bg-brand-secondary text-brand-on-secondary font-semibold text-base flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
               >
                 Solicitar este préstamo
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

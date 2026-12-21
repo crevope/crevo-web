@@ -92,7 +92,7 @@ export function TwoFactorChallenge({
       <button
         type="submit"
         disabled={submitting || code.length < 6}
-        className="w-full py-3 cursor-pointer rounded-lg bg-brand-primary text-brand-secondary font-bold text-base hover:bg-brand-primary-hover disabled:opacity-60 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
+        className="w-full py-3 cursor-pointer rounded-lg bg-brand-secondary text-brand-on-secondary font-bold text-base hover:bg-brand-secondary-hover disabled:opacity-60 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
       >
         {submitting ? (
           <>

@@ -271,7 +271,7 @@ export default function PayLoanPage() {
         <button
           onClick={() => pay(loanId, paymentAmount, 'regular')}
           disabled={isProcessing || !user || paymentAmount <= 0 || isCustomTooLow}
-          className="w-full bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary font-semibold py-3 rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full bg-brand-secondary text-brand-on-secondary font-semibold py-3 rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isProcessing ? (
             <>

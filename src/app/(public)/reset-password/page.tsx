@@ -111,7 +111,7 @@ function ResetPasswordContent() {
         <p className="text-brand-text-muted text-sm">Enlace inválido o expirado.</p>
         <Link
           href="/forgot-password"
-          className="inline-flex items-center justify-center w-full py-3 rounded-lg bg-brand-primary text-brand-secondary font-medium text-sm hover:bg-brand-primary-hover transition-all"
+          className="inline-flex items-center justify-center w-full py-3 rounded-lg bg-brand-secondary text-brand-on-secondary font-medium text-sm hover:bg-brand-secondary-hover transition-all"
         >
           Solicitar nuevo enlace
         </Link>
@@ -135,7 +135,7 @@ function ResetPasswordContent() {
         </div>
         <button
           onClick={() => router.push('/login')}
-          className="w-full py-3 rounded-lg bg-brand-primary text-brand-secondary font-medium text-sm hover:bg-brand-primary-hover transition-all"
+          className="w-full py-3 rounded-lg bg-brand-secondary text-brand-on-secondary font-medium text-sm hover:bg-brand-secondary-hover transition-all"
         >
           Ir a iniciar sesión
         </button>
@@ -228,7 +228,7 @@ function ResetPasswordContent() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3 rounded-lg bg-brand-primary text-brand-secondary font-medium text-sm hover:bg-brand-primary-hover disabled:opacity-60 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 mt-2"
+          className="w-full py-3 rounded-lg bg-brand-secondary text-brand-on-secondary font-medium text-sm hover:bg-brand-secondary-hover disabled:opacity-60 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 mt-2"
         >
           {isSubmitting ? (
             <>
@@ -270,14 +270,17 @@ export default function ResetPasswordPage() {
 
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
-                <Lock className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary" aria-hidden="true" />
+                <Lock
+                  className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400"
+                  aria-hidden="true"
+                />
                 <span className="text-gray-200 leading-relaxed">
                   Tus datos viajan cifrados y su tratamiento se rige por la Ley 29733.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <ShieldCheck
-                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
+                  className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400"
                   aria-hidden="true"
                 />
                 <span className="text-gray-200 leading-relaxed">
@@ -287,7 +290,7 @@ export default function ResetPasswordPage() {
               </li>
               <li className="flex items-start gap-3">
                 <Landmark
-                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
+                  className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400"
                   aria-hidden="true"
                 />
                 <span className="text-gray-200 leading-relaxed">

@@ -146,7 +146,10 @@ export default function AboutPage() {
           <div className="p-8 sm:p-10">
             <div className="flex items-start gap-5">
               <div className="w-12 h-12 rounded-lg bg-brand-secondary/15 border border-brand-secondary/30 flex items-center justify-center shrink-0">
-                <Landmark className="h-6 w-6 text-brand-secondary" aria-hidden="true" />
+                <Landmark
+                  className="h-6 w-6 text-green-600 dark:text-green-400"
+                  aria-hidden="true"
+                />
               </div>
               <div>
                 <h2 className="text-xl sm:text-2xl font-semibold text-white mb-3 tracking-tight">
@@ -199,7 +202,7 @@ export default function AboutPage() {
             {COMMITMENTS.map((c) => (
               <li key={c} className="flex items-start gap-3 py-4">
                 <Check
-                  className="h-4 w-4 text-brand-primary dark:text-brand-secondary shrink-0 mt-0.5"
+                  className="h-4 w-4 text-brand-primary dark:text-green-600 dark:text-green-400 shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <p className="max-w-prose text-sm text-gray-700 dark:text-gray-300 leading-relaxed">

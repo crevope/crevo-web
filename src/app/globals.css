@@ -39,6 +39,8 @@ button,
   --color-brand-primary-hover: var(--brand-primary-hover);
   --color-brand-secondary: var(--brand-secondary); /* #D4AF37 gold */
   --color-brand-secondary-hover: var(--brand-secondary-hover);
+  --color-brand-secondary-soft: var(--brand-secondary-soft);
+  --color-brand-on-secondary: var(--brand-on-secondary);
   --color-brand-accent: var(--brand-accent); /* #00E5FF cyan */
   --color-brand-surface: var(--brand-surface); /* page background */
   --color-brand-card: var(--brand-card); /* card background */
@@ -75,107 +77,127 @@ button,
 
 /* ─── Light mode ──────────────────────────────────────────────────────────── */
 :root {
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.18 0.05 248); /* navy aproximado: #001226, NO es #0A192F */
-  --primary-foreground: oklch(1 0 0); /* white */
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.94 0.025 198); /* cyan-tinted hover */
-  --accent-foreground: oklch(0.18 0.05 248); /* navy aproximado, ver --primary */
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.87 0.14 198); /* cian aproximado: #33F0F5, NO es #00E5FF */
+  /* ══════════════ PALETA DE MARCA CREVO ══════════════
+     Estos son los unicos colores del producto. Todo lo que viene despues
+     —roles y tokens de shadcn— los referencia: no vuelve a declarar ninguno.
+     Para cambiar un color de la marca se toca aqui y en ningun otro sitio.
+
+     PRINCIPALES    navy      estructura, texto, barra lateral
+                    jade      la marca y la accion
+     SECUNDARIOS    ambar · terracota · bosque · carmesi
+                    acompanan: estados, graficos, ilustracion. Nunca mandan.  */
+
+  --crevo-navy: #0a192f;
+  --crevo-navy-soft: #112240;
+  --crevo-jade: #0f766e;
+  --crevo-jade-deep: #0d5f59;
+  --crevo-jade-live: #14b8a6;
+
+  --crevo-amber: #f59e0b;
+  --crevo-amber-ink: #b45309;
+  --crevo-terracotta: #dc6238;
+  --crevo-forest: #15803d;
+  --crevo-crimson: #be123c;
+
+  --crevo-white: #ffffff;
+  --crevo-mist: #f8fafc;
+  --crevo-line: #e5e7eb;
+  --crevo-slate: #64748b;
+
+  /* ── Roles de marca ───────────────────────────────────────────────────── */
+  --brand-primary: var(--crevo-navy);
+  --brand-primary-hover: var(--crevo-navy-soft);
+  --brand-secondary: var(--crevo-jade);
+  --brand-secondary-hover: var(--crevo-jade-deep);
+  --brand-secondary-soft: var(--crevo-jade-live);
+  --brand-on-secondary: var(--crevo-white);
+  --brand-accent: var(--crevo-jade);
+  --brand-surface: var(--crevo-mist);
+  --brand-card: var(--crevo-white);
+  --brand-text: var(--crevo-navy);
+  --brand-text-muted: var(--crevo-slate);
+  --brand-border: var(--crevo-line);
+
+  /* ── shadcn: deriva de la paleta, ya no aproxima en oklch ─────────────── */
+  --background: var(--crevo-white);
+  --foreground: var(--crevo-navy);
+  --card: var(--crevo-white);
+  --card-foreground: var(--crevo-navy);
+  --popover: var(--crevo-white);
+  --popover-foreground: var(--crevo-navy);
+  --primary: var(--crevo-jade);
+  --primary-foreground: var(--crevo-white);
+  --secondary: var(--crevo-mist);
+  --secondary-foreground: var(--crevo-navy);
+  --muted: var(--crevo-mist);
+  --muted-foreground: var(--crevo-slate);
+  --accent: var(--crevo-mist);
+  --accent-foreground: var(--crevo-navy);
+  --destructive: var(--crevo-crimson);
+  --destructive-foreground: var(--crevo-white);
+  --border: var(--crevo-line);
+  --input: var(--crevo-line);
+  --ring: var(--crevo-jade);
+  --chart-1: var(--crevo-jade);
+  --chart-2: var(--crevo-navy);
+  --chart-3: var(--crevo-amber);
+  --chart-4: var(--crevo-terracotta);
+  --chart-5: var(--crevo-forest);
+  --sidebar: var(--crevo-navy);
+  --sidebar-foreground: var(--crevo-white);
+  --sidebar-primary: var(--crevo-jade);
+  --sidebar-primary-foreground: var(--crevo-white);
+  --sidebar-accent: var(--crevo-navy-soft);
+  --sidebar-accent-foreground: var(--crevo-white);
+  --sidebar-border: var(--crevo-navy-soft);
+  --sidebar-ring: var(--crevo-jade);
+
   /* Esquinas rectas. Este token manda sobre --radius-sm/md/lg/xl/2xl/3xl/4xl
-     y, por tanto, sobre las utilidades rounded-* de Tailwind: cambiarlo aquí
+     y, por tanto, sobre las utilidades rounded-* de Tailwind: cambiarlo aqui
      endereza el sitio entero. 2px en vez de 0 para que el borde de 1px no
      deje un diente visible en la esquina. */
   --radius: 0.125rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-
-  /* Crevo brand — light */
-  --brand-primary: #0a192f;
-  --brand-primary-hover: #112240;
-  --brand-secondary: #d4af37;
-  --brand-secondary-hover: #b8932d;
-  --brand-accent: #00e5ff;
-  --brand-surface: #f8fafc;
-  --brand-card: #ffffff;
-  --brand-text: #0a192f;
-  --brand-text-muted: #64748b;
-  /* El valor declarado antes aqui (#e2e8f0) no lo consumia ni un componente:
-     el sitio entero escribia el borde a mano como `border-gray-200` con
-     `dark:border-[#334155]` al lado. El token recoge ahora esa pareja real,
-     de modo que el borde se cambia en un sitio y no en 75 archivos. */
-  --brand-border: #e5e7eb;
 }
 
 /* ─── Dark mode — Oscuro Premium ─────────────────────────────────────────── */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.76 0.13 83); /* dorado aproximado: #D9A942, NO es #D4AF37 */
-  --primary-foreground: oklch(0.18 0.05 248); /* navy aproximado, ver --primary */
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.19 0.03 248); /* dark navy hover */
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.97 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.76 0.13 83); /* dorado aproximado, ver --primary */
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* El oscuro no trae colores propios: mueve los pesos de la misma paleta.
+     El jade sube de peso porque sobre fondo oscuro el #0f766e se apaga. */
+  --crevo-jade: #2dd4bf;
+  --crevo-jade-deep: #5eead4;
+  --crevo-jade-live: #5eead4;
+  --crevo-amber: #fbbf24;
+  --crevo-amber-ink: #fbbf24;
+  --crevo-terracotta: #fb923c;
+  --crevo-forest: #4ade80;
+  --crevo-crimson: #fb7185;
+  --crevo-mist: #0f172a;
+  --crevo-line: #334155;
+  --crevo-slate: #94a3b8;
+  --crevo-card: #1e293b;
 
-  /* Crevo brand — dark (los tres de marca NO invierten; sólo surface/card/text se adaptan) */
-  --brand-primary: #0a192f;
-  --brand-primary-hover: #112240;
-  --brand-secondary: #d4af37;
-  --brand-secondary-hover: #e6c24a;
-  --brand-accent: #00e5ff;
-  --brand-surface: #0f172a;
-  --brand-card: #1e293b;
+  --brand-on-secondary: var(--crevo-navy);
+  --brand-card: var(--crevo-card);
   --brand-text: #f1f5f9;
-  --brand-text-muted: #94a3b8;
-  --brand-border: #334155;
+
+  --background: var(--crevo-mist);
+  --foreground: #f1f5f9;
+  --card: var(--crevo-card);
+  --card-foreground: #f1f5f9;
+  --popover: var(--crevo-card);
+  --popover-foreground: #f1f5f9;
+  --primary-foreground: var(--crevo-navy);
+  --secondary: var(--crevo-card);
+  --secondary-foreground: #f1f5f9;
+  --muted: var(--crevo-card);
+  --muted-foreground: var(--crevo-slate);
+  --accent: var(--crevo-navy-soft);
+  --accent-foreground: #f1f5f9;
+  --destructive-foreground: var(--crevo-navy);
+  --input: var(--crevo-line);
+  --sidebar: var(--crevo-navy);
+  --sidebar-accent: var(--crevo-navy-soft);
+  --sidebar-border: var(--crevo-navy-soft);
 }
 
 /* ─── Base ────────────────────────────────────────────────────────────────── */
@@ -222,19 +244,18 @@ button,
 
   /* Acento dorado de marca, en color plano. El degradado a #ffd700 se
      retiró: ninguna financiera de la categoría usa texto con degradado, y
-     el oro #d4af37 sobre fondo claro da 2,0:1 de contraste — por debajo
+     el oro var(--brand-secondary) sobre fondo claro da 2,0:1 de contraste — por debajo
      del 3:1 que exige incluso un titular grande. Sobre fondo oscuro ese
      mismo oro llega a 8,2:1, así que ahí sí se usa tal cual. */
-  .text-accent-gold {
-    color: #8a6d1f;
-  }
-
-  .dark .text-accent-gold {
-    color: #d4af37;
+  /* El acento calido del titular. Es el ambar de la paleta en su peso
+     legible: el #f59e0b puro da 2,1:1 sobre blanco y no pasa ni como texto
+     grande. En claro pesa; en oscuro alumbra. */
+  .text-accent-warm {
+    color: var(--crevo-amber-ink);
   }
 
   .bg-gradient-brand {
-    background: linear-gradient(135deg, oklch(0.68 0.13 68) 0%, oklch(0.8 0.13 198) 100%);
+    background: linear-gradient(135deg, var(--crevo-jade) 0%, var(--crevo-jade-live) 100%);
   }
 
   .bg-grid-dark {
@@ -368,7 +389,7 @@ button,
 
 .input-field:focus {
   outline: none;
-  border-color: #0a192f;
+  border-color: var(--brand-primary);
   box-shadow: 0 0 0 3px rgba(10, 25, 47, 0.1);
 }
 
@@ -383,7 +404,7 @@ button,
 }
 
 .dark .input-field:focus {
-  border-color: #d4af37;
+  border-color: var(--brand-secondary);
   box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
 }
 
@@ -392,8 +413,8 @@ button,
 }
 
 .btn-primary {
-  background-color: #0a192f;
-  color: #d4af37;
+  background-color: var(--brand-secondary);
+  color: var(--brand-on-secondary);
   padding: 1rem;
   border-radius: var(--radius);
   font-weight: 700;
@@ -405,13 +426,13 @@ button,
 }
 
 .btn-primary:hover {
-  background-color: #112240;
+  background-color: var(--brand-secondary-hover);
   transform: translateY(-1px);
   box-shadow: 0 8px 20px rgba(10, 25, 47, 0.2);
 }
 
 .dark .btn-primary {
-  background: linear-gradient(135deg, #0a192f 0%, #112240 100%);
+  background-color: var(--brand-secondary);
 }
 
 .dark .btn-primary:hover {
@@ -433,8 +454,8 @@ button,
 }
 
 .custom-checkbox:checked {
-  background-color: #0a192f;
-  border-color: #0a192f;
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
   background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%23D4AF37' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
   background-size: 100% 100%;
   background-repeat: no-repeat;
@@ -446,8 +467,8 @@ button,
 }
 
 .dark .custom-checkbox:checked {
-  background-color: #d4af37;
-  border-color: #d4af37;
+  background-color: var(--brand-secondary);
+  border-color: var(--brand-secondary);
   background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%230A192F' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
 }
 
@@ -461,12 +482,12 @@ button,
   border: 1.5px solid #e2e8f0;
   background-color: #ffffff;
   transition: all 0.3s ease;
-  color: #0a192f;
+  color: var(--brand-primary);
 }
 
 .otp-input:focus {
   outline: none;
-  border-color: #0a192f;
+  border-color: var(--brand-primary);
   box-shadow: 0 0 0 3px rgba(10, 25, 47, 0.1);
 }
 
@@ -477,7 +498,7 @@ button,
 }
 
 .dark .otp-input:focus {
-  border-color: #d4af37;
+  border-color: var(--brand-secondary);
   box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
 }
 
@@ -499,7 +520,7 @@ button,
 
 .strength-medium .bar-1,
 .strength-medium .bar-2 {
-  background-color: #d4af37;
+  background-color: var(--brand-secondary);
 }
 
 .strength-strong .bar-1,
@@ -594,13 +615,13 @@ button,
 }
 
 .legal-prose a {
-  color: #0a192f;
+  color: var(--brand-primary);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .dark .legal-prose a {
-  color: #d4af37;
+  color: var(--brand-secondary);
 }
 
 .legal-prose .callout {
@@ -753,7 +774,7 @@ button,
 /* The container is focusable (see loader.ts), so it needs a visible focus
    ring — otherwise keyboard users land on it with nothing to show for it. */
 .blog-prose .table-scroll:focus-visible {
-  outline: 2px solid #0a192f;
+  outline: 2px solid var(--brand-primary);
   outline-offset: 2px;
   border-radius: var(--radius);
 }

@@ -48,7 +48,7 @@ export default function OfflinePage() {
             pagina se ve es que no hay conexion. */}
         <a
           href="/"
-          className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-brand-primary text-brand-secondary font-medium text-sm hover:bg-brand-primary-hover transition-colors"
+          className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-brand-secondary text-brand-on-secondary font-medium text-sm hover:bg-brand-secondary-hover transition-colors"
         >
           Reintentar
         </a>

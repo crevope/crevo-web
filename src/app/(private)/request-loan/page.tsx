@@ -466,7 +466,7 @@ export default function RequestLoanPage() {
               type="button"
               disabled={resendLoading}
               onClick={handleResendEmail}
-              className="inline-flex items-center gap-2 bg-brand-primary dark:bg-brand-accent text-white dark:text-brand-primary font-medium px-6 py-2.5 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 text-sm"
+              className="inline-flex items-center gap-2 bg-brand-secondary text-brand-on-secondary dark:text-brand-primary font-medium px-6 py-2.5 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 text-sm"
             >
               {resendLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -895,7 +895,7 @@ export default function RequestLoanPage() {
                           type="button"
                           onClick={handleAddAccount}
                           disabled={addingAccount}
-                          className="w-full py-2.5 rounded-lg bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary text-sm font-semibold hover:bg-brand-primary/90 dark:hover:bg-brand-secondary-hover transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                          className="w-full py-2.5 rounded-lg bg-brand-secondary text-brand-on-secondary text-sm font-semibold hover:bg-brand-primary/90 dark:hover:bg-brand-secondary-hover transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                         >
                           {addingAccount ? (
                             <>
