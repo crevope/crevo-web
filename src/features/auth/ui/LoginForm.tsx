@@ -10,6 +10,7 @@ import { Checkbox } from '@/shared/ui/checkbox'
 import { loginSchema, type LoginInput } from '../lib/authSchemas'
 import { inputCls } from '../lib/authStyles'
 import { useAuthStore } from '../model/useAuthStore'
+import { getAdminPanelUrl } from '../lib/adminPanel'
 import { TwoFactorChallenge } from './TwoFactorChallenge'
 
 export function LoginForm() {
@@ -35,13 +36,21 @@ export function LoginForm() {
         setChallengeToken(result.challengeToken)
         return
       }
-      // 'requires_2fa_setup' is staff-only mandatory enrollment
-      // (crevo-admin's job) — a borrower should never hit this, but fail
-      // loud instead of silently retrying or crashing. See
-      // docs/superpowers/specs/2026-07-28-crevo-2fa-totp-design.md.
-      toast.error(
-        'Esta cuenta requiere configurar la verificación en dos pasos desde el panel de administración. Contacta a soporte.',
-      )
+      // 'requires_2fa_setup' is the backend saying "this is a STAFF account":
+      // LoginUser only returns it for user.isStaff() (crevo-backend,
+      // application/auth/use-cases/LoginUser.ts). Staff enroll in 2FA from the
+      // panel, which this site does not host, so name the actual situation and
+      // point there — the previous copy sent them to support for something
+      // support cannot fix.
+      const panelUrl = getAdminPanelUrl()
+      toast.error('Esta cuenta es del panel de administración', {
+        description:
+          'Las cuentas del equipo inician sesión en el panel, no en el portal de clientes. Si querías entrar como cliente, usa tu cuenta de cliente.',
+        duration: 10000,
+        ...(panelUrl
+          ? { action: { label: 'Ir al panel', onClick: () => window.location.assign(panelUrl) } }
+          : {}),
+      })
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : 'Credenciales incorrectas')
     }
