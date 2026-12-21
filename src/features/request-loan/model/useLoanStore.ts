@@ -11,6 +11,10 @@ interface LoanState {
   installments: Installment[]
   earlyPayoffQuote: EarlyPayoffQuote | null
   isLoading: boolean
+  /** La ultima lectura de prestamos fallo. Sin esto, una lista vacia significa
+   *  a la vez "no tiene prestamos" y "no pudimos preguntarlo", y las pantallas
+   *  eligen la primera: le dicen a quien debe dinero que no debe nada. */
+  loadFailed: boolean
   loadMyLoans: () => Promise<void>
   loadLoanDetails: (loanId: string) => Promise<void>
   loadEarlyPayoffQuote: (loanId: string) => Promise<void>
@@ -42,6 +46,7 @@ export const useLoanStore = create<LoanState>((set, get) => ({
   installments: [],
   earlyPayoffQuote: null,
   isLoading: false,
+  loadFailed: false,
 
   loadMyLoans: async () => {
     set({ isLoading: true })
@@ -49,7 +54,10 @@ export const useLoanStore = create<LoanState>((set, get) => ({
       const loans = await loanRepository.getMyLoans()
       const activeLoan =
         loans.find((l) => ['APPROVED', 'SIGNED', 'ACTIVE', 'OVERDUE'].includes(l.status)) ?? null
-      set({ loans, activeLoan })
+      set({ loans, activeLoan, loadFailed: false })
+    } catch (err) {
+      set({ loadFailed: true })
+      throw err // quien espera el rechazo lo sigue recibiendo
     } finally {
       set({ isLoading: false })
     }
