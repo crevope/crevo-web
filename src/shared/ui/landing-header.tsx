@@ -126,7 +126,7 @@ export function LandingHeader() {
           {showAuthedCta ? (
             <Link
               href="/dashboard"
-              className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-brand-primary dark:text-white border border-gray-200 dark:border-white/10 rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 transition-all"
+              className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-brand-primary dark:text-white border border-brand-border rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 transition-all"
               onClick={closeMobile}
             >
               <div className="w-6 h-6 rounded-full bg-brand-primary dark:bg-brand-secondary flex items-center justify-center">

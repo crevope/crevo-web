@@ -273,16 +273,16 @@ export default function LearnPage() {
               Dashboard
             </Link>
             <ChevronRight className="h-3 w-3" aria-hidden="true" />
-            <span className="text-[#0A192F] dark:text-white">Educación Financiera</span>
+            <span className="text-brand-primary dark:text-white">Educación Financiera</span>
           </div>
-          <h1 className="text-2xl font-semibold text-[#0A192F] dark:text-white tracking-tight">
+          <h1 className="text-2xl font-semibold text-brand-primary dark:text-white tracking-tight">
             Educación Financiera
           </h1>
           <p className="text-gray-500 dark:text-gray-400 text-sm mt-0.5">
             Consejos prácticos para tomar mejores decisiones con tu dinero.
           </p>
         </div>
-        <div className="hidden sm:flex w-11 h-11 rounded-lg bg-[#00E5FF]/10 items-center justify-center text-[#00E5FF]">
+        <div className="hidden sm:flex w-11 h-11 rounded-lg bg-brand-accent/10 items-center justify-center text-brand-accent">
           <GraduationCap className="h-6 w-6" aria-hidden="true" />
         </div>
       </div>
@@ -298,7 +298,7 @@ export default function LearnPage() {
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all shrink-0 border ${
                 activeCategory === cat.id
                   ? `${cat.bg} ${cat.color} ${cat.border}`
-                  : 'bg-white dark:bg-[#1E293B] border-gray-100 dark:border-white/6 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5'
+                  : 'bg-white dark:bg-brand-card border-gray-100 dark:border-brand-border text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5'
               }`}
             >
               <CatIcon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -322,7 +322,7 @@ export default function LearnPage() {
                   <CategoryIcon className={`h-4 w-4 ${category.color}`} aria-hidden="true" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-semibold text-[#0A192F] dark:text-white">
+                  <h2 className="text-lg font-semibold text-brand-primary dark:text-white">
                     {category.label}
                   </h2>
                   <p className="text-xs text-gray-400">{category.tips.length} consejos</p>
@@ -345,7 +345,7 @@ export default function LearnPage() {
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                            <h3 className="font-semibold text-[#0A192F] dark:text-white text-sm">
+                            <h3 className="font-semibold text-brand-primary dark:text-white text-sm">
                               {tip.title}
                             </h3>
                             {tip.tag && (
@@ -373,11 +373,11 @@ export default function LearnPage() {
       {/* Bottom CTA */}
       <div
         className="rounded-lg p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-white/10"
-        style={{ background: 'linear-gradient(135deg, #0A192F 0%, #1A365D 100%)' }}
+        style={{ background: 'linear-gradient(135deg, var(--brand-primary) 0%, #1A365D 100%)' }}
       >
         <div className="flex items-center gap-4">
-          <div className="w-11 h-11 rounded-lg bg-[#D4AF37] flex items-center justify-center shrink-0">
-            <Zap className="h-6 w-6 text-[#0A192F]" aria-hidden="true" />
+          <div className="w-11 h-11 rounded-lg bg-brand-secondary flex items-center justify-center shrink-0">
+            <Zap className="h-6 w-6 text-brand-primary" aria-hidden="true" />
           </div>
           <div>
             <p className="font-semibold text-white text-base">¿Listo para mejorar tu score?</p>
@@ -388,7 +388,7 @@ export default function LearnPage() {
         </div>
         <Link
           href="/request-loan"
-          className="bg-[#D4AF37] text-[#0A192F] font-semibold px-6 py-2.5 rounded-lg text-sm hover:bg-[#B8941F] transition-colors shrink-0 whitespace-nowrap"
+          className="bg-brand-secondary text-brand-primary font-semibold px-6 py-2.5 rounded-lg text-sm hover:bg-brand-secondary-hover transition-colors shrink-0 whitespace-nowrap"
         >
           Solicitar préstamo
         </Link>

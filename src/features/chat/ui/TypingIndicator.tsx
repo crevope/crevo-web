@@ -18,7 +18,7 @@ interface Props {
 export function TypingIndicator({ label }: Readonly<Props>) {
   return (
     <div className="flex justify-start" role="status" aria-live="polite" aria-label={label}>
-      <div className="bg-white dark:bg-[#0F172A] border border-gray-200 dark:border-[#334155] rounded-2xl rounded-bl-sm px-3.5 py-2.5 inline-flex items-center gap-1">
+      <div className="bg-white dark:bg-brand-surface border border-brand-border rounded-2xl rounded-bl-sm px-3.5 py-2.5 inline-flex items-center gap-1">
         <Dot delay="0ms" />
         <Dot delay="150ms" />
         <Dot delay="300ms" />

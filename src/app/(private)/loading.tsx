@@ -17,7 +17,7 @@ import { Loader2 } from 'lucide-react'
 export default function PrivateLoading() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center">
-      <Loader2 className="h-8 w-8 animate-spin text-[#00E5FF]" aria-label="Cargando" />
+      <Loader2 className="h-8 w-8 animate-spin text-brand-accent" aria-label="Cargando" />
     </div>
   )
 }

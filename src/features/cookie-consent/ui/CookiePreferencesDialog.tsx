@@ -161,7 +161,7 @@ export function CookiePreferencesDialog() {
           </Button>
           <Button
             onClick={() => savePreferences(draft)}
-            className="bg-brand-primary hover:bg-brand-primary-hover dark:bg-brand-secondary dark:hover:bg-[#B8932D] dark:text-brand-primary sm:order-2"
+            className="bg-brand-primary hover:bg-brand-primary-hover dark:bg-brand-secondary dark:hover:bg-brand-secondary-hover dark:text-brand-primary sm:order-2"
           >
             Guardar preferencias
           </Button>

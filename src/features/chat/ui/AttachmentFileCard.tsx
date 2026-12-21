@@ -29,7 +29,7 @@ export function AttachmentFileCard({ url, filename, sizeBytes, variant }: Readon
   const toneClasses =
     variant === 'user'
       ? 'bg-white/10 hover:bg-white/15 text-white'
-      : 'bg-black/5 hover:bg-black/10 text-[#0A192F] dark:bg-white/5 dark:hover:bg-white/10 dark:text-[#F1F5F9]'
+      : 'bg-black/5 hover:bg-black/10 text-brand-primary dark:bg-white/5 dark:hover:bg-white/10 dark:text-brand-text'
 
   if (!url) {
     return (

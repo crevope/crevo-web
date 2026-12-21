@@ -108,7 +108,7 @@ export default function AboutPage() {
               return (
                 <article
                   key={v.title}
-                  className="bg-brand-card border border-gray-100 dark:border-white/6 rounded-lg p-6"
+                  className="bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg p-6"
                 >
                   <div className="w-10 h-10 rounded-lg bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-brand-accent mb-4">
                     <Icon className="h-5 w-5" aria-hidden="true" />
@@ -141,7 +141,7 @@ export default function AboutPage() {
         {/* Regulatory posture */}
         <section
           className="rounded-lg overflow-hidden border border-white/10"
-          style={{ background: 'linear-gradient(135deg, #0A192F 0%, #1A365D 100%)' }}
+          style={{ background: 'linear-gradient(135deg, var(--brand-primary) 0%, #1A365D 100%)' }}
         >
           <div className="p-8 sm:p-10">
             <div className="flex items-start gap-5">
@@ -211,7 +211,7 @@ export default function AboutPage() {
         </section>
 
         {/* Contact CTA */}
-        <section className="text-center bg-brand-card border border-gray-100 dark:border-white/6 rounded-lg p-10">
+        <section className="text-center bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg p-10">
           <h2 className="text-2xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
             ¿Tienes preguntas o quieres contactar al equipo?
           </h2>
@@ -228,7 +228,7 @@ export default function AboutPage() {
             </a>
             <Link
               href="/preguntas-frecuentes"
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface text-sm font-medium transition-colors"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface text-sm font-medium transition-colors"
             >
               Ver preguntas frecuentes
             </Link>

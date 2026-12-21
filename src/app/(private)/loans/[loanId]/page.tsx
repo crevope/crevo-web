@@ -46,7 +46,8 @@ import { Skeleton } from '@/shared/ui/skeleton'
 
 type TabId = 'calendario' | 'desglose' | 'documentos'
 
-const cardCls = 'bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg'
+const cardCls =
+  'bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg'
 
 const INSTALLMENT_STATUS_CONFIG: Record<
   InstallmentStatus,
@@ -265,7 +266,7 @@ export default function LoanDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div
             className="lg:col-span-2 rounded-lg p-6 space-y-6"
-            style={{ background: 'linear-gradient(135deg, #0A192F 0%, #1A365D 100%)' }}
+            style={{ background: 'linear-gradient(135deg, var(--brand-primary) 0%, #1A365D 100%)' }}
           >
             <div className="space-y-2">
               <Skeleton className="h-3 w-32 bg-white/10" />
@@ -293,7 +294,7 @@ export default function LoanDetailPage() {
               <Skeleton className="h-10 w-full rounded-lg" />
               <Skeleton className="h-10 w-full rounded-lg" />
             </div>
-            <div className="pt-4 border-t border-gray-100 dark:border-white/6 space-y-3">
+            <div className="pt-4 border-t border-gray-100 dark:border-brand-border space-y-3">
               {[1, 2, 3, 4].map((i) => (
                 <div key={i} className="flex justify-between">
                   <Skeleton className="h-3 w-20" />
@@ -305,7 +306,7 @@ export default function LoanDetailPage() {
         </div>
         {/* Tabs */}
         <div className={`${cardCls}`}>
-          <div className="flex gap-1 p-4 border-b border-gray-100 dark:border-white/6">
+          <div className="flex gap-1 p-4 border-b border-gray-100 dark:border-brand-border">
             {[1, 2, 3].map((i) => (
               <Skeleton key={i} className="h-8 w-40 rounded-lg" />
             ))}
@@ -345,21 +346,23 @@ export default function LoanDetailPage() {
           <div className="flex items-center gap-2 text-xs mb-2">
             <Link
               href="/loans"
-              className="text-gray-500 dark:text-gray-400 hover:text-[#0A192F] dark:hover:text-[#D4AF37] transition-colors"
+              className="text-gray-500 dark:text-gray-400 hover:text-brand-primary dark:hover:text-brand-secondary transition-colors"
             >
               Mis Préstamos
             </Link>
             <ChevronRight className="h-3 w-3 text-gray-400" aria-hidden="true" />
-            <span className="text-[#0A192F] dark:text-[#D4AF37] font-medium">Detalle #{ref}</span>
+            <span className="text-brand-primary dark:text-brand-secondary font-medium">
+              Detalle #{ref}
+            </span>
           </div>
           <div className="flex items-center gap-3">
             <Link
               href="/loans"
-              className="w-9 h-9 rounded-lg bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors shrink-0"
+              className="w-9 h-9 rounded-lg bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors shrink-0"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <h1 className="text-2xl font-semibold text-[#0A192F] dark:text-white">
+            <h1 className="text-2xl font-semibold text-brand-primary dark:text-white">
               Préstamo Crevo
             </h1>
             <LoanStatusBadge status={loan.status} />
@@ -370,7 +373,7 @@ export default function LoanDetailPage() {
           {canPay(loan) && (
             <Link
               href={`/loans/${loan.id}/pay`}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] text-sm font-medium hover:bg-[#0A192F]/90 dark:hover:bg-[#B8941F] transition-colors"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary text-sm font-medium hover:bg-brand-primary/90 dark:hover:bg-brand-secondary-hover transition-colors"
             >
               <Banknote className="h-4 w-4" aria-hidden="true" />
               Pagar Cuota
@@ -401,8 +404,8 @@ export default function LoanDetailPage() {
                           state === 'complete'
                             ? 'bg-green-500 text-white'
                             : state === 'current'
-                              ? 'bg-[#00E5FF] text-[#0A192F] ring-4 ring-[#00E5FF]/20'
-                              : 'bg-gray-100 dark:bg-[#1E293B] border border-gray-200 dark:border-white/10 text-gray-400 dark:text-gray-500'
+                              ? 'bg-brand-accent text-brand-primary ring-4 ring-brand-accent/20'
+                              : 'bg-gray-100 dark:bg-brand-card border border-brand-border text-gray-400 dark:text-gray-500'
                         }`}
                       >
                         {state === 'complete' ? (
@@ -419,7 +422,7 @@ export default function LoanDetailPage() {
                           state === 'complete'
                             ? 'text-green-600 dark:text-green-400'
                             : state === 'current'
-                              ? 'text-[#0A192F] dark:text-white'
+                              ? 'text-brand-primary dark:text-white'
                               : 'text-gray-400 dark:text-gray-500'
                         }`}
                       >
@@ -455,27 +458,27 @@ export default function LoanDetailPage() {
       {/* ── Disbursement in progress banner ─────────────────────────────── */}
       {loan.status === 'SIGNED' && (
         <div
-          className={`${cardCls} p-4 border-l-2 border-l-[#00E5FF] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4`}
+          className={`${cardCls} p-4 border-l-2 border-l-brand-accent flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4`}
         >
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#00E5FF]/10 flex items-center justify-center text-[#00E5FF] shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-brand-accent/10 flex items-center justify-center text-brand-accent shrink-0">
               <Send className="h-4 w-4" aria-hidden="true" />
             </div>
             <div>
-              <p className="font-semibold text-[#0A192F] dark:text-white text-sm">
+              <p className="font-semibold text-brand-primary dark:text-white text-sm">
                 Tu dinero está en camino
               </p>
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 Estamos procesando la transferencia de{' '}
-                <strong className="text-[#0A192F] dark:text-white">
+                <strong className="text-brand-primary dark:text-white">
                   {formatCurrency(loan.netDisbursed)}
                 </strong>{' '}
                 a tu cuenta registrada. Puede demorar hasta 24 horas hábiles.
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2 text-xs text-[#00E5FF] font-medium shrink-0">
-            <span className="w-2 h-2 bg-[#00E5FF] rounded-full animate-pulse inline-block" />
+          <div className="flex items-center gap-2 text-xs text-brand-accent font-medium shrink-0">
+            <span className="w-2 h-2 bg-brand-accent rounded-full animate-pulse inline-block" />
             En proceso
           </div>
         </div>
@@ -483,18 +486,18 @@ export default function LoanDetailPage() {
 
       {/* ── Sign contract banner ────────────────────────────────────────── */}
       {canSign(loan) && (
-        <div className="rounded-lg p-5 border-2 border-[#D4AF37]/60 bg-gradient-to-r from-yellow-50 to-amber-50 dark:from-[#D4AF37]/10 dark:to-[#D4AF37]/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="rounded-lg p-5 border-2 border-brand-secondary/60 bg-gradient-to-r from-yellow-50 to-amber-50 dark:from-brand-secondary/10 dark:to-brand-secondary/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-11 h-11 rounded-xl bg-[#D4AF37] flex items-center justify-center text-[#0A192F] shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-brand-secondary flex items-center justify-center text-brand-primary shrink-0">
               <FileSignature className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <p className="font-bold text-[#0A192F] dark:text-white text-base">
+              <p className="font-bold text-brand-primary dark:text-white text-base">
                 ¡Tu préstamo fue aprobado!
               </p>
               <p className="text-sm text-gray-600 dark:text-gray-300 mt-0.5">
                 Firma el contrato ahora para recibir{' '}
-                <strong className="text-[#0A192F] dark:text-[#D4AF37]">
+                <strong className="text-brand-primary dark:text-brand-secondary">
                   {formatCurrency(loan.netDisbursed)}
                 </strong>{' '}
                 en tu cuenta.
@@ -504,7 +507,7 @@ export default function LoanDetailPage() {
           <button
             onClick={handleSign}
             disabled={otpSending}
-            className="bg-[#D4AF37] text-[#0A192F] font-semibold px-6 py-2.5 rounded-lg text-sm hover:bg-[#B8941F] transition-colors shrink-0 flex items-center gap-2 disabled:opacity-60"
+            className="bg-brand-secondary text-brand-primary font-semibold px-6 py-2.5 rounded-lg text-sm hover:bg-brand-secondary-hover transition-colors shrink-0 flex items-center gap-2 disabled:opacity-60"
           >
             {otpSending ? (
               <>
@@ -604,7 +607,7 @@ export default function LoanDetailPage() {
                   setRestructureStep('confirm')
                   setRestructureOpen(true)
                 }}
-                className="flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-lg bg-white dark:bg-[#1E293B] border border-red-200 dark:border-red-800/50 text-red-700 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/50 transition-colors"
+                className="flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-lg bg-white dark:bg-brand-card border border-red-200 dark:border-red-800/50 text-red-700 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/50 transition-colors"
               >
                 <RefreshCw className="h-4 w-4" aria-hidden="true" />
                 Solicitar Reestructura
@@ -620,8 +623,8 @@ export default function LoanDetailPage() {
       {/* ── Hero: balance card + quick actions ─────────────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Main balance card */}
-        <div className="lg:col-span-2 bg-[#0A192F] dark:bg-[#1E293B] rounded-lg p-6 flex flex-col justify-between relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#00E5FF]/8 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
+        <div className="lg:col-span-2 bg-brand-primary dark:bg-brand-card rounded-lg p-6 flex flex-col justify-between relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-brand-accent/8 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
 
           <div className="relative z-10">
             <div className="flex justify-between items-start mb-7">
@@ -637,7 +640,7 @@ export default function LoanDetailPage() {
               {nextInstallment && (
                 <div className="text-right">
                   <p className="text-gray-400 text-xs mb-1">Próxima Cuota</p>
-                  <h3 className="text-2xl font-bold text-[#D4AF37]">
+                  <h3 className="text-2xl font-bold text-brand-secondary">
                     {formatCurrency(nextInstallment.amount)}
                   </h3>
                   <p className="text-xs text-gray-500 mt-1">
@@ -653,11 +656,11 @@ export default function LoanDetailPage() {
                   <span className="text-gray-400">
                     Progreso del préstamo ({paidCount} de {activeInstallments.length} cuotas)
                   </span>
-                  <span className="text-[#00E5FF] font-medium">{progressPct}% Pagado</span>
+                  <span className="text-brand-accent font-medium">{progressPct}% Pagado</span>
                 </div>
                 <div className="w-full bg-white/10 rounded-full h-1.5">
                   <div
-                    className="bg-[#00E5FF] h-1.5 rounded-full shadow-[0_0_8px_rgba(0,229,255,0.4)]"
+                    className="bg-brand-accent h-1.5 rounded-full shadow-[0_0_8px_rgba(0,229,255,0.4)]"
                     style={{ width: `${progressPct}%` }}
                   />
                 </div>
@@ -669,14 +672,14 @@ export default function LoanDetailPage() {
         {/* Quick actions */}
         <div className={`${cardCls} p-5 flex flex-col justify-between`}>
           <div>
-            <h3 className="text-sm font-semibold text-[#0A192F] dark:text-[#D4AF37] mb-4">
+            <h3 className="text-sm font-semibold text-brand-primary dark:text-brand-secondary mb-4">
               Acciones Rápidas
             </h3>
             <div className="space-y-2.5">
               {canPay(loan) && (
                 <Link
                   href={`/loans/${loan.id}/pay`}
-                  className="w-full bg-[#D4AF37] text-[#0A192F] py-2.5 rounded-lg text-center font-medium flex items-center justify-center gap-2 hover:bg-[#B8941F] transition-colors text-sm"
+                  className="w-full bg-brand-secondary text-brand-primary py-2.5 rounded-lg text-center font-medium flex items-center justify-center gap-2 hover:bg-brand-secondary-hover transition-colors text-sm"
                 >
                   <CreditCard className="h-4 w-4" aria-hidden="true" />
                   Pagar Cuota Actual
@@ -685,7 +688,7 @@ export default function LoanDetailPage() {
               {canPay(loan) && (
                 <button
                   onClick={handleOpenEarlyPayoff}
-                  className="w-full bg-white dark:bg-[#0F172A] text-[#0A192F] dark:text-gray-200 py-2.5 rounded-lg font-medium flex items-center justify-center gap-2 border border-gray-100 dark:border-white/6 hover:bg-gray-50 dark:hover:bg-[#334155] transition-colors text-sm"
+                  className="w-full bg-white dark:bg-brand-surface text-brand-primary dark:text-gray-200 py-2.5 rounded-lg font-medium flex items-center justify-center gap-2 border border-gray-100 dark:border-brand-border hover:bg-gray-50 dark:hover:bg-brand-border transition-colors text-sm"
                 >
                   <FastForward className="h-4 w-4" aria-hidden="true" />
                   Pago Anticipado
@@ -695,7 +698,7 @@ export default function LoanDetailPage() {
                 <button
                   onClick={handleSign}
                   disabled={otpSending}
-                  className="w-full bg-white dark:bg-[#0F172A] text-[#0A192F] dark:text-gray-200 py-2.5 rounded-lg font-medium flex items-center justify-center gap-2 border border-gray-100 dark:border-white/6 hover:bg-gray-50 dark:hover:bg-[#334155] transition-colors text-sm disabled:opacity-60"
+                  className="w-full bg-white dark:bg-brand-surface text-brand-primary dark:text-gray-200 py-2.5 rounded-lg font-medium flex items-center justify-center gap-2 border border-gray-100 dark:border-brand-border hover:bg-gray-50 dark:hover:bg-brand-border transition-colors text-sm disabled:opacity-60"
                 >
                   {otpSending ? (
                     <>
@@ -711,7 +714,7 @@ export default function LoanDetailPage() {
               {loan.contractUrl && (
                 <button
                   onClick={handleDownloadContract}
-                  className="w-full text-gray-500 dark:text-gray-400 py-2.5 rounded-lg flex items-center justify-center gap-2 text-sm font-medium hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors"
+                  className="w-full text-gray-500 dark:text-gray-400 py-2.5 rounded-lg flex items-center justify-center gap-2 text-sm font-medium hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
                 >
                   <FileText className="h-4 w-4" aria-hidden="true" />
                   Ver Contrato
@@ -721,7 +724,7 @@ export default function LoanDetailPage() {
           </div>
 
           {/* Loan mini-info */}
-          <div className="mt-4 pt-4 border-t border-gray-100 dark:border-white/6 space-y-2.5">
+          <div className="mt-4 pt-4 border-t border-gray-100 dark:border-brand-border space-y-2.5">
             <div className="flex justify-between text-xs">
               <span className="text-gray-500 dark:text-gray-400">Referencia</span>
               <span className="font-mono text-gray-700 dark:text-gray-200">#{ref}</span>
@@ -747,14 +750,14 @@ export default function LoanDetailPage() {
       {/* ── Tabs card ───────────────────────────────────────────────────── */}
       <div className={cardCls}>
         {/* Tab navigation */}
-        <div className="flex flex-wrap border-b border-gray-100 dark:border-white/6 px-4">
+        <div className="flex flex-wrap border-b border-gray-100 dark:border-brand-border px-4">
           {TABS.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`py-4 px-5 text-sm font-medium border-b-2 -mb-px transition-colors ${
                 activeTab === tab.id
-                  ? 'border-[#00E5FF] text-[#0A192F] dark:text-[#D4AF37]'
+                  ? 'border-brand-accent text-brand-primary dark:text-brand-secondary'
                   : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:border-gray-200 dark:hover:border-white/10'
               }`}
             >
@@ -767,7 +770,7 @@ export default function LoanDetailPage() {
         {activeTab === 'calendario' && (
           <div className="p-6">
             <div className="flex flex-wrap justify-between items-center gap-3 mb-5">
-              <h3 className="text-base font-semibold text-[#0A192F] dark:text-white">
+              <h3 className="text-base font-semibold text-brand-primary dark:text-white">
                 Historial y Próximos Pagos
               </h3>
               <div className="flex gap-4">
@@ -791,7 +794,7 @@ export default function LoanDetailPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-gray-100 dark:border-white/6">
+                    <tr className="border-b border-gray-100 dark:border-brand-border">
                       <th className="pb-3 px-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                         Cuota
                       </th>
@@ -824,10 +827,10 @@ export default function LoanDetailPage() {
                       return (
                         <tr
                           key={inst.id}
-                          className={`border-b border-gray-100 dark:border-white/6 last:border-0 transition-colors ${
+                          className={`border-b border-gray-100 dark:border-brand-border last:border-0 transition-colors ${
                             isOverdueRow
                               ? 'bg-yellow-50 dark:bg-yellow-900/10 hover:bg-yellow-100/50 dark:hover:bg-yellow-900/20'
-                              : 'hover:bg-gray-50 dark:hover:bg-[#0F172A]'
+                              : 'hover:bg-gray-50 dark:hover:bg-brand-surface'
                           }`}
                         >
                           <td className="py-4 px-3 font-medium text-gray-800 dark:text-gray-200">
@@ -868,7 +871,7 @@ export default function LoanDetailPage() {
                                     .downloadInstallmentReceipt(inst.id)
                                     .catch(() => toast.error('No se pudo descargar el comprobante'))
                                 }
-                                className="text-[#0A192F] dark:text-[#D4AF37] hover:opacity-70 transition-opacity"
+                                className="text-brand-primary dark:text-brand-secondary hover:opacity-70 transition-opacity"
                                 title="Descargar comprobante de cuota"
                               >
                                 <FileText className="h-4 w-4" aria-hidden="true" />
@@ -876,7 +879,7 @@ export default function LoanDetailPage() {
                             ) : inst.status === 'OVERDUE' ? (
                               <Link
                                 href={`/loans/${loan.id}/pay`}
-                                className="text-[#0A192F] dark:text-[#D4AF37] text-xs font-semibold hover:underline"
+                                className="text-brand-primary dark:text-brand-secondary text-xs font-semibold hover:underline"
                               >
                                 Pagar
                               </Link>
@@ -900,22 +903,22 @@ export default function LoanDetailPage() {
 
             {/* Payment history nested inside calendar tab */}
             {payments.length > 0 && (
-              <div className="mt-8 pt-6 border-t border-gray-100 dark:border-white/6">
-                <h3 className="text-sm font-semibold text-[#0A192F] dark:text-white mb-4">
+              <div className="mt-8 pt-6 border-t border-gray-100 dark:border-brand-border">
+                <h3 className="text-sm font-semibold text-brand-primary dark:text-white mb-4">
                   Pagos Realizados
                 </h3>
                 <div className="space-y-2">
                   {payments.map((p) => (
                     <div
                       key={p.id}
-                      className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors border border-transparent hover:border-gray-100 dark:hover:border-white/6"
+                      className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors border border-transparent hover:border-gray-100 dark:hover:border-white/6"
                     >
                       <div className="flex items-center gap-3">
                         <div className="w-8 h-8 rounded-lg bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 flex items-center justify-center shrink-0">
                           <ArrowDown className="h-3 w-3" aria-hidden="true" />
                         </div>
                         <div>
-                          <p className="font-medium text-[#0A192F] dark:text-white text-sm">
+                          <p className="font-medium text-brand-primary dark:text-white text-sm">
                             Pago Registrado
                           </p>
                           <p className="text-xs text-gray-500 dark:text-gray-400 capitalize">
@@ -929,7 +932,7 @@ export default function LoanDetailPage() {
                         </p>
                         <button
                           onClick={() => loanRepository.downloadReceipt(p.id)}
-                          className="text-gray-400 hover:text-[#0A192F] dark:hover:text-white transition-colors"
+                          className="text-gray-400 hover:text-brand-primary dark:hover:text-white transition-colors"
                           title="Descargar comprobante"
                         >
                           <FileDown className="h-4 w-4" aria-hidden="true" />
@@ -949,10 +952,10 @@ export default function LoanDetailPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {/* Left: credit details */}
               <div>
-                <h3 className="text-base font-semibold text-[#0A192F] dark:text-white mb-4">
+                <h3 className="text-base font-semibold text-brand-primary dark:text-white mb-4">
                   Detalles del Crédito
                 </h3>
-                <div className="divide-y divide-gray-100 dark:divide-white/6">
+                <div className="divide-y divide-gray-100 dark:divide-brand-border">
                   {(
                     [
                       {
@@ -989,7 +992,7 @@ export default function LoanDetailPage() {
                     <div key={item.label} className="flex justify-between py-3">
                       <span className="text-sm text-gray-500 dark:text-gray-400">{item.label}</span>
                       <span
-                        className={`text-sm font-medium ${item.highlight ? 'text-[#0A192F] dark:text-[#D4AF37]' : 'text-gray-800 dark:text-gray-200'}`}
+                        className={`text-sm font-medium ${item.highlight ? 'text-brand-primary dark:text-brand-secondary' : 'text-gray-800 dark:text-gray-200'}`}
                       >
                         {item.value}
                       </span>
@@ -1000,10 +1003,10 @@ export default function LoanDetailPage() {
 
               {/* Right: fee breakdown + balance */}
               <div>
-                <h3 className="text-base font-semibold text-[#0A192F] dark:text-white mb-4">
+                <h3 className="text-base font-semibold text-brand-primary dark:text-white mb-4">
                   Comisiones y Saldo
                 </h3>
-                <div className="divide-y divide-gray-100 dark:divide-white/6">
+                <div className="divide-y divide-gray-100 dark:divide-brand-border">
                   {(
                     [
                       { label: 'Com. de desembolso', value: formatCurrency(loan.disbursementFee) },
@@ -1051,9 +1054,9 @@ export default function LoanDetailPage() {
                           item.green
                             ? 'text-green-600 dark:text-green-400'
                             : item.highlight
-                              ? 'text-[#0A192F] dark:text-[#D4AF37]'
+                              ? 'text-brand-primary dark:text-brand-secondary'
                               : item.bold
-                                ? 'text-[#0A192F] dark:text-white font-semibold'
+                                ? 'text-brand-primary dark:text-white font-semibold'
                                 : 'text-gray-800 dark:text-gray-200'
                         }`}
                       >
@@ -1070,7 +1073,7 @@ export default function LoanDetailPage() {
         {/* ── Tab: Documentos ────────────────────────────────────────── */}
         {activeTab === 'documentos' && (
           <div className="p-6">
-            <h3 className="text-base font-semibold text-[#0A192F] dark:text-white mb-5">
+            <h3 className="text-base font-semibold text-brand-primary dark:text-white mb-5">
               Contratos y Documentos Legales
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1090,7 +1093,7 @@ export default function LoanDetailPage() {
                   <button
                     onClick={loan.contractUrl ? handleDownloadContract : undefined}
                     disabled={!loan.contractUrl}
-                    className="bg-gray-50 dark:bg-[#0F172A] border border-gray-100 dark:border-white/6 p-4 rounded-lg flex items-center justify-between hover:bg-gray-100 dark:hover:bg-[#0F172A]/80 transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-gray-50 dark:bg-brand-surface border border-gray-100 dark:border-brand-border p-4 rounded-lg flex items-center justify-between hover:bg-gray-100 dark:hover:bg-brand-surface/80 transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <div className="flex items-center gap-3">
                       <div
@@ -1135,7 +1138,7 @@ export default function LoanDetailPage() {
                   <button
                     onClick={available ? handleDownloadSummary : undefined}
                     disabled={!available}
-                    className="bg-gray-50 dark:bg-[#0F172A] border border-gray-100 dark:border-white/6 p-4 rounded-lg flex items-center justify-between hover:bg-gray-100 dark:hover:bg-[#0F172A]/80 transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-gray-50 dark:bg-brand-surface border border-gray-100 dark:border-brand-border p-4 rounded-lg flex items-center justify-between hover:bg-gray-100 dark:hover:bg-brand-surface/80 transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 bg-amber-100 dark:bg-amber-900/30 text-amber-500 dark:text-amber-400 rounded-lg flex items-center justify-center shrink-0">
@@ -1178,7 +1181,7 @@ export default function LoanDetailPage() {
                         : undefined
                     }
                     disabled={!available}
-                    className="bg-gray-50 dark:bg-[#0F172A] border border-gray-100 dark:border-white/6 p-4 rounded-lg flex items-center justify-between hover:bg-gray-100 dark:hover:bg-[#0F172A]/80 transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-gray-50 dark:bg-brand-surface border border-gray-100 dark:border-brand-border p-4 rounded-lg flex items-center justify-between hover:bg-gray-100 dark:hover:bg-brand-surface/80 transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 bg-green-100 dark:bg-green-900/30 text-green-500 dark:text-green-400 rounded-lg flex items-center justify-center shrink-0">
@@ -1213,7 +1216,10 @@ export default function LoanDetailPage() {
       >
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center border border-blue-100 dark:border-blue-700/30 shrink-0">
-            <Headphones className="h-4 w-4 text-[#0A192F] dark:text-[#00E5FF]" aria-hidden="true" />
+            <Headphones
+              className="h-4 w-4 text-brand-primary dark:text-brand-accent"
+              aria-hidden="true"
+            />
           </div>
           <div>
             <h3 className="text-sm font-medium text-gray-800 dark:text-gray-200">
@@ -1225,11 +1231,11 @@ export default function LoanDetailPage() {
           </div>
         </div>
         <div className="flex gap-3 w-full md:w-auto shrink-0">
-          <button className="flex-1 md:flex-none px-5 py-2 rounded-lg cursor-pointer border border-gray-100 dark:border-white/6 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors text-sm font-medium flex items-center justify-center gap-2">
+          <button className="flex-1 md:flex-none px-5 py-2 rounded-lg cursor-pointer border border-gray-100 dark:border-brand-border text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors text-sm font-medium flex items-center justify-center gap-2">
             <WhatsAppIcon className="h-4 w-4 text-green-500" />
             Chat
           </button>
-          <button className="flex-1 md:flex-none px-5 py-2 rounded-lg cursor-pointer bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] hover:bg-[#0A192F]/90 dark:hover:bg-[#B8941F] transition-colors text-sm font-medium">
+          <button className="flex-1 md:flex-none px-5 py-2 rounded-lg cursor-pointer bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary hover:bg-brand-primary/90 dark:hover:bg-brand-secondary-hover transition-colors text-sm font-medium">
             Llamar a Soporte
           </button>
         </div>
@@ -1242,13 +1248,13 @@ export default function LoanDetailPage() {
             {restructureStep === 'confirm' && (
               <>
                 {/* Header */}
-                <div className="flex items-center justify-between p-5 border-b border-gray-100 dark:border-white/6">
+                <div className="flex items-center justify-between p-5 border-b border-gray-100 dark:border-brand-border">
                   <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-lg bg-orange-100 dark:bg-orange-900/20 flex items-center justify-center text-orange-600 dark:text-orange-400 shrink-0">
                       <RefreshCw className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-[#0A192F] dark:text-white text-sm">
+                      <h3 className="font-semibold text-brand-primary dark:text-white text-sm">
                         Reestructuración de Deuda
                       </h3>
                       <p className="text-xs text-gray-500 dark:text-gray-400">
@@ -1299,7 +1305,7 @@ export default function LoanDetailPage() {
                       <span className="font-semibold text-gray-800 dark:text-gray-100">
                         Nuevo capital estimado
                       </span>
-                      <span className="font-bold text-[#0A192F] dark:text-white">
+                      <span className="font-bold text-brand-primary dark:text-white">
                         {formatCurrency(
                           balance.remaining + balance.moraAccrued + balance.collectionFeesAccrued,
                         )}
@@ -1319,8 +1325,8 @@ export default function LoanDetailPage() {
                           onClick={() => setRestructureInstallments(n)}
                           className={`w-10 h-10 rounded-lg text-sm font-medium border transition-colors ${
                             restructureInstallments === n
-                              ? 'bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] border-transparent'
-                              : 'border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:border-gray-300 dark:hover:border-white/20'
+                              ? 'bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary border-transparent'
+                              : 'border-brand-border text-gray-600 dark:text-gray-400 hover:border-gray-300 dark:hover:border-white/20'
                           }`}
                         >
                           {n}
@@ -1351,14 +1357,14 @@ export default function LoanDetailPage() {
                 <div className="flex gap-3 p-5 pt-0">
                   <button
                     onClick={() => setRestructureOpen(false)}
-                    className="flex-1 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/4 transition-colors"
+                    className="flex-1 py-2.5 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/4 transition-colors"
                   >
                     Cancelar
                   </button>
                   <button
                     onClick={handleRestructure}
                     disabled={restructureLoading}
-                    className="flex-1 py-2.5 rounded-lg bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] text-sm font-semibold hover:bg-[#0A192F]/90 dark:hover:bg-[#B8941F] transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+                    className="flex-1 py-2.5 rounded-lg bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary text-sm font-semibold hover:bg-brand-primary/90 dark:hover:bg-brand-secondary-hover transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
                   >
                     {restructureLoading ? (
                       <>
@@ -1379,11 +1385,11 @@ export default function LoanDetailPage() {
             {restructureStep === 'done' && restructureResult && (
               <>
                 {/* Header */}
-                <div className="p-5 border-b border-gray-100 dark:border-white/6 text-center">
+                <div className="p-5 border-b border-gray-100 dark:border-brand-border text-center">
                   <div className="w-12 h-12 rounded-full bg-green-100 dark:bg-green-900/20 flex items-center justify-center text-green-600 dark:text-green-400 mx-auto mb-3">
                     <Check className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="font-semibold text-[#0A192F] dark:text-white">
+                  <h3 className="font-semibold text-brand-primary dark:text-white">
                     ¡Reestructuración completada!
                   </h3>
                   <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -1425,7 +1431,7 @@ export default function LoanDetailPage() {
                       setRestructureResult(null)
                       setRestructureStep('confirm')
                     }}
-                    className="w-full py-2.5 rounded-lg bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] text-sm font-semibold hover:bg-[#0A192F]/90 dark:hover:bg-[#B8941F] transition-colors"
+                    className="w-full py-2.5 rounded-lg bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary text-sm font-semibold hover:bg-brand-primary/90 dark:hover:bg-brand-secondary-hover transition-colors"
                   >
                     Ver nuevo calendario
                   </button>
@@ -1443,13 +1449,13 @@ export default function LoanDetailPage() {
             {earlyPayoffStep === 'quote' && (
               <>
                 {/* Header */}
-                <div className="flex items-center justify-between p-5 border-b border-gray-100 dark:border-white/6">
+                <div className="flex items-center justify-between p-5 border-b border-gray-100 dark:border-brand-border">
                   <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-lg bg-green-100 dark:bg-green-900/20 flex items-center justify-center text-green-600 dark:text-green-400 shrink-0">
                       <FastForward className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-[#0A192F] dark:text-white text-sm">
+                      <h3 className="font-semibold text-brand-primary dark:text-white text-sm">
                         Pago Anticipado Total
                       </h3>
                       <p className="text-xs text-gray-500 dark:text-gray-400">
@@ -1470,7 +1476,7 @@ export default function LoanDetailPage() {
                   {earlyPayoffQuoteLoading ? (
                     <div className="flex flex-col items-center justify-center py-8 gap-3">
                       <Loader2
-                        className="h-7 w-7 animate-spin text-[#0A192F] dark:text-[#D4AF37]"
+                        className="h-7 w-7 animate-spin text-brand-primary dark:text-brand-secondary"
                         aria-hidden="true"
                       />
                       <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -1481,7 +1487,7 @@ export default function LoanDetailPage() {
                     earlyPayoffQuote && (
                       <>
                         {/* Cost breakdown */}
-                        <div className="bg-gray-50 dark:bg-white/4 border border-gray-200 dark:border-white/8 rounded-lg p-4 space-y-2">
+                        <div className="bg-gray-50 dark:bg-white/4 border border-brand-border rounded-lg p-4 space-y-2">
                           <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1">
                             Desglose del pago
                           </p>
@@ -1540,11 +1546,11 @@ export default function LoanDetailPage() {
                             </div>
                           )}
 
-                          <div className="flex justify-between text-sm pt-2 border-t border-gray-200 dark:border-white/10">
+                          <div className="flex justify-between text-sm pt-2 border-t border-brand-border">
                             <span className="font-bold text-gray-800 dark:text-gray-100">
                               Total a pagar hoy
                             </span>
-                            <span className="font-bold text-[#0A192F] dark:text-[#D4AF37] text-base">
+                            <span className="font-bold text-brand-primary dark:text-brand-secondary text-base">
                               {formatCurrency(earlyPayoffQuote.payoffAmount)}
                             </span>
                           </div>
@@ -1588,14 +1594,14 @@ export default function LoanDetailPage() {
                     <div className="flex gap-3">
                       <button
                         onClick={() => setEarlyPayoffOpen(false)}
-                        className="flex-1 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/4 transition-colors"
+                        className="flex-1 py-2.5 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/4 transition-colors"
                       >
                         Cancelar
                       </button>
                       <button
                         onClick={handleEarlyPayoff}
                         disabled={earlyPayoffLoading}
-                        className="flex-1 py-2.5 rounded-lg bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] font-semibold hover:opacity-90 transition-opacity disabled:opacity-60 flex items-center justify-center gap-2"
+                        className="flex-1 py-2.5 rounded-lg bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary font-semibold hover:opacity-90 transition-opacity disabled:opacity-60 flex items-center justify-center gap-2"
                       >
                         {earlyPayoffLoading ? (
                           <>
@@ -1633,7 +1639,7 @@ export default function LoanDetailPage() {
                     <CircleCheck className="h-9 w-9" aria-hidden="true" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-[#0A192F] dark:text-white text-lg">
+                    <h3 className="font-bold text-brand-primary dark:text-white text-lg">
                       ¡Préstamo liquidado!
                     </h3>
                     <p className="text-sm text-gray-500 dark:text-gray-400 mt-1.5">
@@ -1657,7 +1663,7 @@ export default function LoanDetailPage() {
                       setEarlyPayoffStep('quote')
                       setEarlyPayoffQuote(null)
                     }}
-                    className="w-full py-2.5 rounded-lg bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] text-sm font-semibold hover:bg-[#0A192F]/90 dark:hover:bg-[#B8941F] transition-colors"
+                    className="w-full py-2.5 rounded-lg bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary text-sm font-semibold hover:bg-brand-primary/90 dark:hover:bg-brand-secondary-hover transition-colors"
                   >
                     Cerrar
                   </button>
@@ -1671,7 +1677,7 @@ export default function LoanDetailPage() {
       {/* ── Modal OTP — Firma Electrónica ──────────────────────────────── */}
       {otpModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-[#1E293B] rounded-2xl shadow-2xl w-full max-w-md">
+          <div className="bg-white dark:bg-brand-card rounded-2xl shadow-2xl w-full max-w-md">
             {/* Header */}
             <div className="bg-gradient-to-r from-[#1A56FF] to-[#0A40CC] rounded-t-2xl px-6 py-5 flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -1710,7 +1716,7 @@ export default function LoanDetailPage() {
                   value={otpValue}
                   onChange={(e) => setOtpValue(e.target.value.replace(/\D/g, '').substring(0, 6))}
                   placeholder="000000"
-                  className="w-full text-center text-3xl font-bold tracking-[0.5em] bg-[#F0F4FF] dark:bg-[#0F172A] border-2 border-[#1A56FF]/30 focus:border-[#1A56FF] rounded-xl py-4 outline-none text-[#1A1A2E] dark:text-white placeholder-gray-200 dark:placeholder-gray-600 transition-colors"
+                  className="w-full text-center text-3xl font-bold tracking-[0.5em] bg-[#F0F4FF] dark:bg-brand-surface border-2 border-[#1A56FF]/30 focus:border-[#1A56FF] rounded-xl py-4 outline-none text-[#1A1A2E] dark:text-white placeholder-gray-200 dark:placeholder-gray-600 transition-colors"
                   autoFocus
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') handleConfirmSign()
@@ -1759,7 +1765,7 @@ export default function LoanDetailPage() {
               <div className="flex gap-3 pt-1">
                 <button
                   onClick={() => setOtpModalOpen(false)}
-                  className="flex-1 py-2.5 rounded-xl border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
+                  className="flex-1 py-2.5 rounded-xl border border-brand-border text-gray-600 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
                 >
                   Cancelar
                 </button>

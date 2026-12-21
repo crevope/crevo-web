@@ -60,7 +60,7 @@ export function ChatPanel() {
       className="
         fixed inset-x-0 bottom-0 z-50 sm:inset-x-auto sm:bottom-6 sm:right-6
         flex flex-col
-        bg-white dark:bg-[#0F172A] border border-gray-200 dark:border-[#334155]
+        bg-white dark:bg-brand-surface border border-brand-border
         rounded-t-2xl sm:rounded-2xl shadow-2xl
         h-[80vh] sm:h-[600px] sm:w-[380px] max-h-[700px]
         animate-in slide-in-from-bottom-4 duration-200
@@ -68,10 +68,10 @@ export function ChatPanel() {
       "
     >
       {/* Header */}
-      <div className="shrink-0 flex items-center justify-between gap-3 px-4 py-3 bg-[#0A192F] text-white rounded-t-2xl">
+      <div className="shrink-0 flex items-center justify-between gap-3 px-4 py-3 bg-brand-primary text-white rounded-t-2xl">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="h-8 w-8 rounded-full bg-[#D4AF37] flex items-center justify-center shrink-0">
-            <Headphones className="h-4 w-4 text-[#0A192F]" aria-hidden="true" />
+          <div className="h-8 w-8 rounded-full bg-brand-secondary flex items-center justify-center shrink-0">
+            <Headphones className="h-4 w-4 text-brand-primary" aria-hidden="true" />
           </div>
           <div className="min-w-0">
             <p className="text-sm font-semibold truncate">Soporte Crevo</p>

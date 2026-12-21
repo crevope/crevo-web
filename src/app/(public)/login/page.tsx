@@ -21,7 +21,7 @@ export default function LoginPage() {
       <AuthHeader />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 flex items-center justify-center min-h-screen">
-        <div className="w-full max-w-[1100px] flex flex-col lg:flex-row bg-brand-card shadow-sm overflow-hidden border border-gray-200 dark:border-white/6 min-h-[640px]">
+        <div className="w-full max-w-[1100px] flex flex-col lg:flex-row bg-brand-card shadow-sm overflow-hidden border border-brand-border min-h-[640px]">
           {/* ── Left Hero ─────────────────────────────────────────────── */}
           {/* Panel plano, sin manchas difuminadas ni ilustración. La que
               había era un dibujo de un personaje con monedas de DÓLAR, en
@@ -94,7 +94,7 @@ export default function LoginPage() {
 
               <LoginForm />
 
-              <div className="text-center mt-7 pt-5 border-t border-gray-100 dark:border-white/6">
+              <div className="text-center mt-7 pt-5 border-t border-gray-100 dark:border-brand-border">
                 <p className="text-sm text-gray-600 dark:text-gray-300">
                   ¿No tienes cuenta?{' '}
                   <Link

@@ -128,7 +128,7 @@ function VerifyEmailContent() {
 
       <form
         onSubmit={handleSubmit(onResend)}
-        className="bg-gray-50 dark:bg-brand-surface rounded-lg p-5 border border-gray-100 dark:border-white/6 space-y-3"
+        className="bg-gray-50 dark:bg-brand-surface rounded-lg p-5 border border-gray-100 dark:border-brand-border space-y-3"
       >
         <p className="text-sm text-gray-500 dark:text-gray-400 text-center">
           ¿Quieres que te enviemos un nuevo enlace?
@@ -138,7 +138,7 @@ function VerifyEmailContent() {
             type="email"
             placeholder="tucorreo@ejemplo.com"
             autoComplete="email"
-            className="w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-white/10 bg-brand-card text-brand-text text-sm placeholder-gray-400 dark:placeholder-[#64748B] focus:outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/10 transition-all"
+            className="w-full px-4 py-3 rounded-lg border border-brand-border bg-brand-card text-brand-text text-sm placeholder-gray-400 dark:placeholder-brand-text-muted focus:outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/10 transition-all"
             {...register('email')}
           />
           {errors.email && (
@@ -186,7 +186,7 @@ export default function VerifyEmailPage() {
       <AuthHeader />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 flex items-center justify-center min-h-screen">
-        <div className="w-full max-w-[1000px] flex flex-col lg:flex-row bg-brand-card shadow-sm overflow-hidden border border-gray-200 dark:border-white/6 min-h-[560px]">
+        <div className="w-full max-w-[1000px] flex flex-col lg:flex-row bg-brand-card shadow-sm overflow-hidden border border-brand-border min-h-[560px]">
           {/* ── Left Hero ─────────────────────────────────────────────── */}
           <div className="hidden lg:flex flex-col justify-center items-center w-1/2 p-10 relative overflow-hidden bg-brand-primary">
             <div className="relative z-10 w-full max-w-sm text-center">

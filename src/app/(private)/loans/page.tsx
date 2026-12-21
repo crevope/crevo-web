@@ -21,7 +21,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Input } from '@/shared/ui/input'
 
-const cardCls = 'bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg'
+const cardCls =
+  'bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg'
 
 const ACTIVE_STATUSES = ['APPROVED', 'SIGNED', 'ACTIVE', 'OVERDUE']
 const REVIEW_STATUSES = ['PENDING']
@@ -31,21 +32,21 @@ type Tab = 'activos' | 'revision' | 'cerrados'
 type Sort = 'recent' | 'amount_high' | 'amount_low' | 'due_soon'
 
 function statusBorderColor(status: string) {
-  if (ACTIVE_STATUSES.includes(status)) return 'border-l-[#D4AF37]'
-  if (REVIEW_STATUSES.includes(status)) return 'border-l-[#00E5FF]'
-  return 'border-l-gray-300 dark:border-l-[#334155]'
+  if (ACTIVE_STATUSES.includes(status)) return 'border-l-brand-secondary'
+  if (REVIEW_STATUSES.includes(status)) return 'border-l-brand-accent'
+  return 'border-l-gray-300 dark:border-l-brand-border'
 }
 
 function statusBadge(status: string) {
   if (ACTIVE_STATUSES.includes(status))
     return (
-      <span className="px-2.5 py-0.5 bg-[#D4AF37]/10 text-yellow-700 dark:text-[#D4AF37] text-xs font-medium rounded-full">
+      <span className="px-2.5 py-0.5 bg-brand-secondary/10 text-yellow-700 dark:text-brand-secondary text-xs font-medium rounded-full">
         Activo
       </span>
     )
   if (REVIEW_STATUSES.includes(status))
     return (
-      <span className="px-2.5 py-0.5 bg-[#00E5FF]/10 text-cyan-700 dark:text-[#00E5FF] text-xs font-medium rounded-full">
+      <span className="px-2.5 py-0.5 bg-brand-accent/10 text-cyan-700 dark:text-brand-accent text-xs font-medium rounded-full">
         En revisión
       </span>
     )
@@ -77,7 +78,7 @@ function LoanCard({ loan, summary }: Readonly<{ loan: Loan; summary?: LoanSummar
 
   return (
     <div
-      className={`${cardCls} p-6 border-l-2 ${statusBorderColor(loan.status)} hover:bg-gray-50 dark:hover:bg-[#0F172A]/50 transition-colors`}
+      className={`${cardCls} p-6 border-l-2 ${statusBorderColor(loan.status)} hover:bg-gray-50 dark:hover:bg-brand-surface/50 transition-colors`}
     >
       <div className="flex flex-col lg:flex-row justify-between gap-6">
         {/* Left */}
@@ -86,7 +87,7 @@ function LoanCard({ loan, summary }: Readonly<{ loan: Loan; summary?: LoanSummar
           <div className="flex justify-between items-start">
             <div>
               <div className="flex items-center gap-3 mb-1">
-                <h3 className="text-base font-semibold text-[#0A192F] dark:text-white">
+                <h3 className="text-base font-semibold text-brand-primary dark:text-white">
                   Préstamo Crevo
                 </h3>
                 {statusBadge(loan.status)}
@@ -95,7 +96,7 @@ function LoanCard({ loan, summary }: Readonly<{ loan: Loan; summary?: LoanSummar
             </div>
             <div className="text-right hidden lg:block">
               <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Monto Original</p>
-              <p className="text-lg font-semibold text-[#0A192F] dark:text-white">
+              <p className="text-lg font-semibold text-brand-primary dark:text-white">
                 {formatCurrency(loan.amount)}
               </p>
             </div>
@@ -103,21 +104,21 @@ function LoanCard({ loan, summary }: Readonly<{ loan: Loan; summary?: LoanSummar
 
           {/* Data grid */}
           {isReview ? (
-            <div className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-[#0F172A] p-3 rounded-xl border border-gray-100 dark:border-white/6">
-              <Info className="h-4 w-4 text-[#00E5FF]" aria-hidden="true" />
+            <div className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-brand-surface p-3 rounded-xl border border-gray-100 dark:border-brand-border">
+              <Info className="h-4 w-4 text-brand-accent" aria-hidden="true" />
               <span>
                 Tu solicitud está siendo analizada por nuestro equipo. Recibirás una respuesta en
                 las próximas 24-48 horas.
               </span>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-gray-100 dark:border-white/6">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-gray-100 dark:border-brand-border">
               <div>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Saldo Pendiente</p>
                 {summary?.loading ? (
                   <Skeleton className="h-4 w-20" />
                 ) : (
-                  <p className="text-sm font-bold text-[#0A192F] dark:text-white">
+                  <p className="text-sm font-bold text-brand-primary dark:text-white">
                     {formatCurrency(remaining)}
                   </p>
                 )}
@@ -134,13 +135,13 @@ function LoanCard({ loan, summary }: Readonly<{ loan: Loan; summary?: LoanSummar
                   <Skeleton className="h-4 w-16" />
                 ) : nextInstallment ? (
                   <p
-                    className={`text-sm font-bold ${nextInstallment.status === 'OVERDUE' ? 'text-red-500 dark:text-red-400' : 'text-yellow-600 dark:text-[#D4AF37]'}`}
+                    className={`text-sm font-bold ${nextInstallment.status === 'OVERDUE' ? 'text-red-500 dark:text-red-400' : 'text-yellow-600 dark:text-brand-secondary'}`}
                   >
                     {formatCurrency(nextInstallment.amount)}
                   </p>
                 ) : (
                   <p
-                    className={`text-sm font-bold ${isActive ? 'text-yellow-600 dark:text-[#D4AF37]' : 'text-gray-500 dark:text-gray-400'}`}
+                    className={`text-sm font-bold ${isActive ? 'text-yellow-600 dark:text-brand-secondary' : 'text-gray-500 dark:text-gray-400'}`}
                   >
                     —
                   </p>
@@ -163,9 +164,9 @@ function LoanCard({ loan, summary }: Readonly<{ loan: Loan; summary?: LoanSummar
 
           {/* Progress bar (only for active/paid) */}
           {!isReview && (
-            <div className="w-full bg-gray-200 dark:bg-[#334155] rounded-full h-1.5 mt-2">
+            <div className="w-full bg-gray-200 dark:bg-brand-border rounded-full h-1.5 mt-2">
               <div
-                className={`h-1.5 rounded-full ${isPaid ? 'bg-green-500' : 'bg-[#D4AF37]'}`}
+                className={`h-1.5 rounded-full ${isPaid ? 'bg-green-500' : 'bg-brand-secondary'}`}
                 style={{ width: isPaid ? '100%' : '50%' }}
               />
             </div>
@@ -177,19 +178,19 @@ function LoanCard({ loan, summary }: Readonly<{ loan: Loan; summary?: LoanSummar
           {isActive && (
             <Link
               href={`/loans/${loan.id}/pay`}
-              className="flex-1 lg:flex-none bg-[#D4AF37] text-[#0A192F] font-medium py-2 px-4 rounded-lg text-sm text-center hover:bg-[#B8941F] transition-colors"
+              className="flex-1 lg:flex-none bg-brand-secondary text-brand-primary font-medium py-2 px-4 rounded-lg text-sm text-center hover:bg-brand-secondary-hover transition-colors"
             >
               Pagar ahora
             </Link>
           )}
           <Link
             href={`/loans/${loan.id}`}
-            className="flex-1 lg:flex-none bg-white dark:bg-[#0F172A] hover:bg-gray-50 dark:hover:bg-[#334155] text-[#0A192F] dark:text-gray-200 py-2 px-4 rounded-lg text-sm transition-colors border border-gray-100 dark:border-white/6 text-center font-medium"
+            className="flex-1 lg:flex-none bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border text-brand-primary dark:text-gray-200 py-2 px-4 rounded-lg text-sm transition-colors border border-gray-100 dark:border-brand-border text-center font-medium"
           >
             Ver detalle
           </Link>
           {isReview && (
-            <button className="flex-1 lg:flex-none bg-transparent text-gray-500 dark:text-gray-400 py-2 px-4 rounded-lg text-sm transition-colors flex items-center justify-center gap-2 font-medium hover:bg-gray-50 dark:hover:bg-[#0F172A]">
+            <button className="flex-1 lg:flex-none bg-transparent text-gray-500 dark:text-gray-400 py-2 px-4 rounded-lg text-sm transition-colors flex items-center justify-center gap-2 font-medium hover:bg-gray-50 dark:hover:bg-brand-surface">
               <Download className="h-3 w-3" aria-hidden="true" /> Contrato
             </button>
           )}
@@ -260,13 +261,13 @@ export default function LoansPage() {
       id: 'activos',
       label: 'Activos',
       count: activeCount,
-      countCls: 'bg-[#D4AF37]/20 text-yellow-700 dark:text-[#D4AF37]',
+      countCls: 'bg-brand-secondary/20 text-yellow-700 dark:text-brand-secondary',
     },
     {
       id: 'revision',
       label: 'En revisión',
       count: reviewCount,
-      countCls: 'bg-[#00E5FF]/20 text-cyan-700 dark:text-[#00E5FF]',
+      countCls: 'bg-brand-accent/20 text-cyan-700 dark:text-brand-accent',
     },
     {
       id: 'cerrados',
@@ -281,7 +282,7 @@ export default function LoansPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-0.5">
+          <h1 className="text-2xl font-semibold text-brand-primary dark:text-white mb-0.5">
             Mis Préstamos
           </h1>
           <p className="text-sm text-gray-400 dark:text-gray-500">
@@ -291,13 +292,13 @@ export default function LoansPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/notifications"
-            className="w-10 h-10 rounded-xl bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors"
+            className="w-10 h-10 rounded-xl bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
           >
             <Bell className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
             href="/request-loan"
-            className="bg-[#D4AF37] text-[#0A192F] font-medium px-6 py-2 rounded-lg cursor-pointer flex items-center gap-2 hover:bg-[#B8941F] transition-colors"
+            className="bg-brand-secondary text-brand-primary font-medium px-6 py-2 rounded-lg cursor-pointer flex items-center gap-2 hover:bg-brand-secondary-hover transition-colors"
           >
             <Plus className="h-3 w-3" aria-hidden="true" /> Nuevo Préstamo
           </Link>
@@ -321,14 +322,14 @@ export default function LoansPage() {
           : [
               {
                 icon: Wallet,
-                iconBg: 'bg-[#D4AF37]/20 text-yellow-600 dark:text-[#D4AF37]',
+                iconBg: 'bg-brand-secondary/20 text-yellow-600 dark:text-brand-secondary',
                 label: 'Total Activo',
                 value: formatCurrency(totalActive),
                 loading: false,
               },
               {
                 icon: History,
-                iconBg: 'bg-[#00E5FF]/20 text-cyan-600 dark:text-[#00E5FF]',
+                iconBg: 'bg-brand-accent/20 text-cyan-600 dark:text-brand-accent',
                 label: 'Próximo Pago Total',
                 // Show a dash (not "S/ 0.00") when there's no active loan or
                 // every active loan is already paid through the horizon —
@@ -361,7 +362,7 @@ export default function LoansPage() {
                     {s.loading ? (
                       <Skeleton className="h-8 w-32" />
                     ) : (
-                      <h3 className="text-2xl font-bold text-[#0A192F] dark:text-white">
+                      <h3 className="text-2xl font-bold text-brand-primary dark:text-white">
                         {s.value}
                       </h3>
                     )}
@@ -375,14 +376,14 @@ export default function LoansPage() {
       <div className={`${cardCls} p-4`}>
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
           {/* Tabs */}
-          <div className="flex gap-6 w-full lg:w-auto border-b border-gray-100 dark:border-white/6 lg:border-none">
+          <div className="flex gap-6 w-full lg:w-auto border-b border-gray-100 dark:border-brand-border lg:border-none">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={`pb-3 lg:pb-2 font-medium text-sm transition-all border-b-[1.5px] ${
                   activeTab === tab.id
-                    ? 'text-[#0A192F] dark:text-[#D4AF37] border-[#0A192F] dark:border-[#D4AF37]'
+                    ? 'text-brand-primary dark:text-brand-secondary border-brand-primary dark:border-brand-secondary'
                     : 'text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-700 dark:hover:text-gray-200 hover:border-gray-300 dark:hover:border-gray-500'
                 }`}
               >
@@ -439,10 +440,7 @@ export default function LoansPage() {
       {isLoading ? (
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
-            <div
-              key={i}
-              className={`${cardCls} p-6 border-l-2 border-l-gray-200 dark:border-l-white/10`}
-            >
+            <div key={i} className={`${cardCls} p-6 border-l-2 border-l-brand-border`}>
               <div className="flex flex-col lg:flex-row justify-between gap-6">
                 <div className="flex-1 space-y-4">
                   <div className="flex justify-between items-start">
@@ -455,7 +453,7 @@ export default function LoansPage() {
                     </div>
                     <Skeleton className="h-6 w-24 hidden lg:block" />
                   </div>
-                  <div className="grid grid-cols-4 gap-4 pt-4 border-t border-gray-100 dark:border-white/6">
+                  <div className="grid grid-cols-4 gap-4 pt-4 border-t border-gray-100 dark:border-brand-border">
                     {[1, 2, 3, 4].map((j) => (
                       <div key={j} className="space-y-1.5">
                         <Skeleton className="h-3 w-20" />
@@ -492,10 +490,10 @@ export default function LoansPage() {
       )}
 
       {/* Support banner */}
-      <div className="bg-[#0A192F] rounded-lg p-6 flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg relative overflow-hidden">
-        <div className="absolute top-[-50%] right-[-10%] w-64 h-64 bg-[#00E5FF] rounded-full mix-blend-multiply filter blur-3xl opacity-10" />
+      <div className="bg-brand-primary rounded-lg p-6 flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg relative overflow-hidden">
+        <div className="absolute top-[-50%] right-[-10%] w-64 h-64 bg-brand-accent rounded-full mix-blend-multiply filter blur-3xl opacity-10" />
         <div className="flex items-center gap-4 z-10">
-          <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-[#D4AF37] text-xl border border-white/20 shrink-0">
+          <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-brand-secondary text-xl border border-white/20 shrink-0">
             <Headphones className="h-4 w-4" aria-hidden="true" />
           </div>
           <div>

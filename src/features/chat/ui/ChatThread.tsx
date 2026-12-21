@@ -82,12 +82,12 @@ export function ChatThread({
   }
 
   return (
-    <ol className="flex-1 overflow-y-auto px-4 py-3 space-y-2 bg-gray-50 dark:bg-[#0A192F]">
+    <ol className="flex-1 overflow-y-auto px-4 py-3 space-y-2 bg-gray-50 dark:bg-brand-primary">
       {messages.map((m, i) => (
         <div key={m.id}>
           {showSeparatorAt[i] && (
             <li aria-hidden="true" className="flex justify-center py-2">
-              <span className="text-[10px] uppercase tracking-wider text-gray-400 bg-white dark:bg-[#1E293B] px-2.5 py-0.5 rounded-full border border-gray-200 dark:border-[#334155]">
+              <span className="text-[10px] uppercase tracking-wider text-gray-400 bg-white dark:bg-brand-card px-2.5 py-0.5 rounded-full border border-brand-border">
                 {dayLabel(m.createdAt)}
               </span>
             </li>

@@ -71,7 +71,7 @@ export async function Products() {
           {productos.map((p) => (
             <div
               key={p.type}
-              className="border border-gray-200 dark:border-white/10 bg-brand-surface dark:bg-brand-card p-7 flex flex-col"
+              className="border border-brand-border bg-brand-surface dark:bg-brand-card p-7 flex flex-col"
             >
               <h3 className="text-xl font-semibold text-brand-primary dark:text-white mb-2">
                 {p.displayName}
@@ -80,20 +80,20 @@ export async function Products() {
                 {resumen(p.description)}
               </p>
 
-              <dl className="mt-auto text-sm border-t border-gray-200 dark:border-white/10">
-                <div className="flex items-baseline justify-between gap-3 py-2.5 border-b border-gray-200 dark:border-white/10">
+              <dl className="mt-auto text-sm border-t border-brand-border">
+                <div className="flex items-baseline justify-between gap-3 py-2.5 border-b border-brand-border">
                   <dt className="text-gray-500 dark:text-gray-400">Monto</dt>
                   <dd className="tabular-nums whitespace-nowrap font-semibold text-brand-primary dark:text-white">
                     S/ {soles(p.minAmount)} – S/ {soles(p.maxAmount)}
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-3 py-2.5 border-b border-gray-200 dark:border-white/10">
+                <div className="flex items-baseline justify-between gap-3 py-2.5 border-b border-brand-border">
                   <dt className="text-gray-500 dark:text-gray-400">Plazo</dt>
                   <dd className="whitespace-nowrap text-brand-primary dark:text-white">
                     {cuotas(p)}
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-3 py-2.5 border-b border-gray-200 dark:border-white/10">
+                <div className="flex items-baseline justify-between gap-3 py-2.5 border-b border-brand-border">
                   <dt className="text-gray-500 dark:text-gray-400">Pagas</dt>
                   <dd className="whitespace-nowrap text-brand-primary dark:text-white">
                     {frecuencias(p)}

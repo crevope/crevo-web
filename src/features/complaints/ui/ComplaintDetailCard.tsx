@@ -40,11 +40,11 @@ export function ComplaintDetailCard({ complaint }: Props) {
   const isClosed = complaint.status === 'CLOSED'
 
   return (
-    <Card className="bg-brand-card rounded-lg border-gray-100 dark:border-white/6 overflow-hidden shadow-none p-0 gap-0">
+    <Card className="bg-brand-card rounded-lg border-gray-100 dark:border-brand-border overflow-hidden shadow-none p-0 gap-0">
       <article>
         {/* Header: code + status — navy in light / gold in dark keeps the code
              as the strongest visual anchor under the active theme. */}
-        <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-6 sm:p-8 border-b border-gray-100 dark:border-white/5">
+        <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-6 sm:p-8 border-b border-gray-100 dark:border-brand-border">
           <div>
             <p className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
               Código de reclamo
@@ -60,7 +60,7 @@ export function ComplaintDetailCard({ complaint }: Props) {
         </header>
 
         {/* Consumer summary */}
-        <section className="p-6 sm:p-8 border-b border-gray-100 dark:border-white/5">
+        <section className="p-6 sm:p-8 border-b border-gray-100 dark:border-brand-border">
           <h3 className="text-sm font-semibold text-brand-text mb-4 uppercase tracking-wider">
             Consumidor
           </h3>
@@ -82,7 +82,7 @@ export function ComplaintDetailCard({ complaint }: Props) {
         </section>
 
         {/* Product / service */}
-        <section className="p-6 sm:p-8 border-b border-gray-100 dark:border-white/5">
+        <section className="p-6 sm:p-8 border-b border-gray-100 dark:border-brand-border">
           <h3 className="text-sm font-semibold text-brand-text mb-4 uppercase tracking-wider">
             Producto o servicio
           </h3>
@@ -103,7 +103,7 @@ export function ComplaintDetailCard({ complaint }: Props) {
         </section>
 
         {/* Claim body */}
-        <section className="p-6 sm:p-8 border-b border-gray-100 dark:border-white/5">
+        <section className="p-6 sm:p-8 border-b border-gray-100 dark:border-brand-border">
           <h3 className="text-sm font-semibold text-brand-text mb-4 uppercase tracking-wider">
             {CLAIM_TYPE_LABELS[complaint.claimType]}
           </h3>
@@ -124,7 +124,7 @@ export function ComplaintDetailCard({ complaint }: Props) {
         </section>
 
         {/* Timing */}
-        <section className="p-6 sm:p-8 border-b border-gray-100 dark:border-white/5">
+        <section className="p-6 sm:p-8 border-b border-gray-100 dark:border-brand-border">
           <h3 className="text-sm font-semibold text-brand-text mb-4 uppercase tracking-wider">
             Fechas
           </h3>

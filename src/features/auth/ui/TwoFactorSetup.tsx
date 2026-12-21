@@ -138,7 +138,7 @@ export function TwoFactorSetup({ open, onClose, onConfirmed }: Readonly<TwoFacto
                     alt="Código QR para configurar 2FA"
                     width={200}
                     height={200}
-                    className="rounded-lg border border-gray-200 dark:border-white/10"
+                    className="rounded-lg border border-brand-border"
                   />
                 </div>
               )}
@@ -150,7 +150,7 @@ export function TwoFactorSetup({ open, onClose, onConfirmed }: Readonly<TwoFacto
                 <button
                   type="button"
                   onClick={handleCopySecret}
-                  className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-brand-surface text-left"
+                  className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg border border-brand-border bg-gray-50 dark:bg-brand-surface text-left"
                 >
                   <span className="font-mono text-sm text-brand-primary dark:text-white tracking-wider break-all">
                     {secret}

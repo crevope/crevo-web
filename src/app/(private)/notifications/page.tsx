@@ -7,7 +7,8 @@ import { formatRelativeDate } from '@/shared/lib/utils'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Button } from '@/shared/ui/button'
 
-const cardCls = 'bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg'
+const cardCls =
+  'bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg'
 
 const PAGE_SIZE = 20
 
@@ -45,12 +46,15 @@ export default function NotificationsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-1 tracking-tight">
+          <h1 className="text-2xl font-semibold text-brand-primary dark:text-white mb-1 tracking-tight">
             Notificaciones
           </h1>
           {unreadCount > 0 ? (
             <p className="text-gray-500 dark:text-gray-400">
-              Tienes <strong className="text-[#0A192F] dark:text-[#D4AF37]">{unreadCount}</strong>{' '}
+              Tienes{' '}
+              <strong className="text-brand-primary dark:text-brand-secondary">
+                {unreadCount}
+              </strong>{' '}
               sin leer
             </p>
           ) : (
@@ -63,7 +67,7 @@ export default function NotificationsPage() {
           <button
             type="button"
             onClick={markAllAsRead}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-100 dark:border-white/6 text-gray-500 dark:text-gray-400 font-medium text-sm hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-100 dark:border-brand-border text-gray-500 dark:text-gray-400 font-medium text-sm hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
           >
             <CheckCheck className="h-4 w-4" aria-hidden="true" />
             Marcar todas como leídas
@@ -95,8 +99,8 @@ export default function NotificationsPage() {
                 onClick={() => setFilter(chip.id)}
                 className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors border ${
                   active
-                    ? 'bg-[#0A192F] text-white border-[#0A192F] dark:bg-[#D4AF37] dark:text-[#0A192F] dark:border-[#D4AF37]'
-                    : 'bg-white dark:bg-[#1E293B] text-gray-600 dark:text-gray-400 border-gray-200 dark:border-white/6 hover:bg-gray-50 dark:hover:bg-[#0F172A]'
+                    ? 'bg-brand-primary text-white border-brand-primary dark:bg-brand-secondary dark:text-brand-primary dark:border-brand-secondary'
+                    : 'bg-white dark:bg-brand-card text-gray-600 dark:text-gray-400 border-brand-border hover:bg-gray-50 dark:hover:bg-brand-surface'
                 }`}
               >
                 {chip.label}
@@ -113,12 +117,12 @@ export default function NotificationsPage() {
 
       {/* Unread count banner */}
       {unreadCount > 0 && filter === 'all' && (
-        <div className={`${cardCls} p-4 flex items-center gap-4 border-l-2 border-l-[#00E5FF]`}>
-          <div className="w-10 h-10 rounded-full bg-[#00E5FF]/10 flex items-center justify-center text-[#00E5FF] shrink-0">
+        <div className={`${cardCls} p-4 flex items-center gap-4 border-l-2 border-l-brand-accent`}>
+          <div className="w-10 h-10 rounded-full bg-brand-accent/10 flex items-center justify-center text-brand-accent shrink-0">
             <Bell className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <p className="text-[#0A192F] dark:text-white font-medium text-sm">
+            <p className="text-brand-primary dark:text-white font-medium text-sm">
               {unreadCount} notificación{unreadCount > 1 ? 'es' : ''} sin leer
             </p>
             <p className="text-gray-500 dark:text-gray-400 text-xs">
@@ -130,7 +134,9 @@ export default function NotificationsPage() {
 
       {/* Content */}
       {isLoading ? (
-        <div className={`${cardCls} overflow-hidden divide-y divide-gray-100 dark:divide-white/6`}>
+        <div
+          className={`${cardCls} overflow-hidden divide-y divide-gray-100 dark:divide-brand-border`}
+        >
           {[1, 2, 3, 4, 5].map((i) => (
             <div key={i} className="flex items-start gap-4 p-5">
               <Skeleton className="w-10 h-10 rounded-xl shrink-0" />
@@ -144,10 +150,10 @@ export default function NotificationsPage() {
         </div>
       ) : filtered.length === 0 ? (
         <div className={`${cardCls} p-16 text-center`}>
-          <div className="w-20 h-20 rounded-full bg-gray-100 dark:bg-[#0F172A] flex items-center justify-center mx-auto mb-5">
+          <div className="w-20 h-20 rounded-full bg-gray-100 dark:bg-brand-surface flex items-center justify-center mx-auto mb-5">
             <BellOff className="h-9 w-9 text-gray-400 dark:text-gray-500" aria-hidden="true" />
           </div>
-          <h3 className="text-lg font-semibold text-[#0A192F] dark:text-white mb-2">
+          <h3 className="text-lg font-semibold text-brand-primary dark:text-white mb-2">
             {filter === 'unread' ? 'Nada sin leer' : 'Sin notificaciones'}
           </h3>
           <p className="text-gray-500 dark:text-gray-400 text-sm">
@@ -159,7 +165,7 @@ export default function NotificationsPage() {
       ) : (
         <>
           <div className={`${cardCls} overflow-hidden`}>
-            <div className="divide-y divide-gray-100 dark:divide-white/6">
+            <div className="divide-y divide-gray-100 dark:divide-brand-border">
               {slice.map((n) => (
                 <div
                   key={n.id}
@@ -167,8 +173,8 @@ export default function NotificationsPage() {
                   className={`flex items-start gap-4 p-5 cursor-pointer transition-colors
                     ${
                       !n.isRead
-                        ? 'bg-[#0A192F]/3 dark:bg-[#D4AF37]/5 hover:bg-[#0A192F]/5 dark:hover:bg-[#D4AF37]/10'
-                        : 'hover:bg-gray-50 dark:hover:bg-[#0F172A]'
+                        ? 'bg-brand-primary/3 dark:bg-brand-secondary/5 hover:bg-brand-primary/5 dark:hover:bg-brand-secondary/10'
+                        : 'hover:bg-gray-50 dark:hover:bg-brand-surface'
                     }`}
                 >
                   {/* Icon */}
@@ -176,7 +182,7 @@ export default function NotificationsPage() {
                     className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0
                     ${
                       !n.isRead
-                        ? 'bg-[#0A192F]/5 dark:bg-[#D4AF37]/10'
+                        ? 'bg-brand-primary/5 dark:bg-brand-secondary/10'
                         : 'bg-gray-50 dark:bg-white/5'
                     }`}
                   >
@@ -187,7 +193,7 @@ export default function NotificationsPage() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-3">
                       <p
-                        className={`text-sm leading-snug ${!n.isRead ? 'font-semibold text-[#0A192F] dark:text-white' : 'font-medium text-gray-700 dark:text-gray-300'}`}
+                        className={`text-sm leading-snug ${!n.isRead ? 'font-semibold text-brand-primary dark:text-white' : 'font-medium text-gray-700 dark:text-gray-300'}`}
                       >
                         {n.title}
                       </p>
@@ -202,7 +208,7 @@ export default function NotificationsPage() {
 
                   {/* Unread dot */}
                   {!n.isRead && (
-                    <div className="w-2.5 h-2.5 bg-[#00E5FF] rounded-full shrink-0 mt-1.5" />
+                    <div className="w-2.5 h-2.5 bg-brand-accent rounded-full shrink-0 mt-1.5" />
                   )}
                 </div>
               ))}
@@ -214,7 +220,7 @@ export default function NotificationsPage() {
                 type="button"
                 variant="outline"
                 onClick={() => setVisible((v) => v + PAGE_SIZE)}
-                className="border-gray-200 dark:border-white/10"
+                className="border-brand-border"
               >
                 Cargar más ({filtered.length - visible} restantes)
               </Button>

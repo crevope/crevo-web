@@ -33,7 +33,7 @@ const schema = z
 type FormValues = z.infer<typeof schema>
 
 const inputCls =
-  'w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-white/10 bg-brand-card text-brand-text text-sm placeholder-gray-400 dark:placeholder-[#64748B] focus:outline-none focus:border-brand-accent dark:focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/10 transition-all'
+  'w-full px-4 py-3 rounded-lg border border-brand-border bg-brand-card text-brand-text text-sm placeholder-gray-400 dark:placeholder-brand-text-muted focus:outline-none focus:border-brand-accent dark:focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/10 transition-all'
 
 function PasswordStrength({ password }: { password: string }) {
   const len = password.length
@@ -249,7 +249,7 @@ export default function ResetPasswordPage() {
       <AuthHeader />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 flex items-center justify-center min-h-screen">
-        <div className="w-full max-w-250 flex flex-col lg:flex-row bg-brand-card shadow-sm overflow-hidden border border-gray-200 dark:border-white/6 min-h-[560px]">
+        <div className="w-full max-w-250 flex flex-col lg:flex-row bg-brand-card shadow-sm overflow-hidden border border-brand-border min-h-[560px]">
           {/* ── Left Hero ─────────────────────────────────────────────── */}
           {/* Antes era una tarjeta flotante con DOS BARRAS DE PROGRESO fijas
               (w-3/4 y w-1/2) que no median nada: interfaz de adorno simulando

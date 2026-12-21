@@ -56,7 +56,7 @@ export default async function BlogIndexPage() {
         </header>
 
         {posts.length === 0 ? (
-          <div className="text-center py-16 rounded-lg bg-brand-card border border-gray-100 dark:border-white/6">
+          <div className="text-center py-16 rounded-lg bg-brand-card border border-gray-100 dark:border-brand-border">
             <p className="text-gray-500 dark:text-gray-400 text-sm">
               Estamos preparando contenido nuevo. Vuelve pronto.
             </p>
@@ -67,7 +67,7 @@ export default async function BlogIndexPage() {
               <li key={post.slug}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group block p-6 rounded-lg bg-brand-card border border-gray-100 dark:border-white/6 hover:border-brand-secondary/50 transition-colors"
+                  className="group block p-6 rounded-lg bg-brand-card border border-gray-100 dark:border-brand-border hover:border-brand-secondary/50 transition-colors"
                 >
                   <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400 mb-2">
                     <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>

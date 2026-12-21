@@ -32,7 +32,7 @@ export default async function RegisterPage() {
       <AuthHeader cta={{ label: 'Iniciar sesión', href: '/login' }} />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 flex items-center justify-center">
-        <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-0 bg-brand-card shadow-sm overflow-hidden border border-gray-200 dark:border-white/6">
+        <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-0 bg-brand-card shadow-sm overflow-hidden border border-brand-border">
           {/* Panel plano. Fuera las dos manchas difuminadas, la cápsula con
               puntito que late, el degradado dorado sobre «Soles», los
               círculos de icono, y sobre todo el «+1M · Más de 1 millón de

@@ -23,7 +23,7 @@ import { useAuthStore } from '../model/useAuthStore'
 import { legalRepository, LEGAL_DOCUMENT_TYPES, LEGAL_VERSIONS, LEGAL_URLS } from '@/features/legal'
 
 const inputCls =
-  'w-full px-4 py-3 rounded-lg border border-brand-border bg-brand-surface dark:bg-brand-card text-brand-text text-sm placeholder-gray-400 dark:placeholder-[#64748B] focus:outline-none focus:border-brand-primary dark:focus:border-brand-secondary focus:ring-2 focus:ring-brand-primary/20 dark:focus:ring-brand-secondary/20 focus:bg-white dark:focus:bg-brand-surface transition-all'
+  'w-full px-4 py-3 rounded-lg border border-brand-border bg-brand-surface dark:bg-brand-card text-brand-text text-sm placeholder-gray-400 dark:placeholder-brand-text-muted focus:outline-none focus:border-brand-primary dark:focus:border-brand-secondary focus:ring-2 focus:ring-brand-primary/20 dark:focus:ring-brand-secondary/20 focus:bg-white dark:focus:bg-brand-surface transition-all'
 
 interface RegisterFormProps {
   /**

@@ -76,7 +76,7 @@ export default function FaqPage() {
 
         {/* Post-FAQ CTA — people who read the FAQ and still want more
             should have a direct path to the simulator. */}
-        <section className="bg-brand-card border border-gray-100 dark:border-white/6 rounded-lg p-8 text-center">
+        <section className="bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg p-8 text-center">
           <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
             ¿Listo para probar cuánto puedes recibir?
           </h2>

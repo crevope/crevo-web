@@ -7,7 +7,7 @@ import { CheckCircle2, XCircle, Clock, Loader2 } from 'lucide-react'
 type ReturnStatus = 'loading' | 'success' | 'pending' | 'failed'
 
 const cardCls =
-  'bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg shadow-sm'
+  'bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg shadow-sm'
 
 export default function PaymentReturnPage() {
   const searchParams = useSearchParams()
@@ -40,7 +40,7 @@ export default function PaymentReturnPage() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] px-4">
         <div className={`${cardCls} w-full max-w-md p-10 flex flex-col items-center gap-4`}>
-          <Loader2 className="h-9 w-9 animate-spin text-[#0A192F] dark:text-[#D4AF37]" />
+          <Loader2 className="h-9 w-9 animate-spin text-brand-primary dark:text-brand-secondary" />
           <p className="text-sm text-gray-500 dark:text-gray-400">Verificando estado del pago…</p>
         </div>
       </div>
@@ -57,7 +57,7 @@ export default function PaymentReturnPage() {
             <CheckCircle2 className="h-9 w-9 text-green-600 dark:text-green-400" />
           </div>
           <div>
-            <h1 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-2 tracking-tight">
+            <h1 className="text-xl font-semibold text-brand-primary dark:text-white mb-2 tracking-tight">
               ¡Pago exitoso!
             </h1>
             <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
@@ -72,21 +72,21 @@ export default function PaymentReturnPage() {
             {loanId ? (
               <Link
                 href={`/loans/${loanId}`}
-                className="flex-1 py-2.5 rounded-lg bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] font-semibold text-sm text-center hover:opacity-90 transition-opacity"
+                className="flex-1 py-2.5 rounded-lg bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary font-semibold text-sm text-center hover:opacity-90 transition-opacity"
               >
                 Ver mi préstamo
               </Link>
             ) : (
               <Link
                 href="/loans"
-                className="flex-1 py-2.5 rounded-lg bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] font-semibold text-sm text-center hover:opacity-90 transition-opacity"
+                className="flex-1 py-2.5 rounded-lg bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary font-semibold text-sm text-center hover:opacity-90 transition-opacity"
               >
                 Ver mis préstamos
               </Link>
             )}
             <Link
               href="/payments"
-              className="flex-1 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 font-medium text-sm text-center hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors"
+              className="flex-1 py-2.5 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 font-medium text-sm text-center hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
             >
               Historial de pagos
             </Link>
@@ -106,7 +106,7 @@ export default function PaymentReturnPage() {
             <Clock className="h-9 w-9 text-yellow-600 dark:text-yellow-400" />
           </div>
           <div>
-            <h1 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-2 tracking-tight">
+            <h1 className="text-xl font-semibold text-brand-primary dark:text-white mb-2 tracking-tight">
               Pago en proceso
             </h1>
             <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
@@ -115,7 +115,7 @@ export default function PaymentReturnPage() {
           </div>
           <Link
             href="/loans"
-            className="w-full py-2.5 rounded-lg bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] font-semibold text-sm hover:opacity-90 transition-opacity text-center"
+            className="w-full py-2.5 rounded-lg bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary font-semibold text-sm hover:opacity-90 transition-opacity text-center"
           >
             Ver mis préstamos
           </Link>
@@ -134,7 +134,7 @@ export default function PaymentReturnPage() {
           <XCircle className="h-9 w-9 text-red-600 dark:text-red-400" />
         </div>
         <div>
-          <h1 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-2 tracking-tight">
+          <h1 className="text-xl font-semibold text-brand-primary dark:text-white mb-2 tracking-tight">
             Pago no completado
           </h1>
           <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
@@ -145,21 +145,21 @@ export default function PaymentReturnPage() {
           {loanId ? (
             <Link
               href={`/loans/${loanId}/pay`}
-              className="flex-1 py-2.5 rounded-lg bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] font-semibold text-sm text-center hover:opacity-90 transition-opacity"
+              className="flex-1 py-2.5 rounded-lg bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary font-semibold text-sm text-center hover:opacity-90 transition-opacity"
             >
               Intentar de nuevo
             </Link>
           ) : (
             <Link
               href="/payments"
-              className="flex-1 py-2.5 rounded-lg bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] font-semibold text-sm text-center hover:opacity-90 transition-opacity"
+              className="flex-1 py-2.5 rounded-lg bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary font-semibold text-sm text-center hover:opacity-90 transition-opacity"
             >
               Volver a pagos
             </Link>
           )}
           <Link
             href="/loans"
-            className="flex-1 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 font-medium text-sm text-center hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors"
+            className="flex-1 py-2.5 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 font-medium text-sm text-center hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
           >
             Ver mis préstamos
           </Link>

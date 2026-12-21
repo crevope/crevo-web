@@ -7,8 +7,7 @@ const styles: Record<SauStatus, string> = {
     'bg-brand-secondary/10 text-yellow-700 dark:text-brand-secondary border-brand-secondary/30',
   RESPONDED:
     'bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-400 border-green-300 dark:border-green-700/50',
-  CLOSED:
-    'bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-white/10',
+  CLOSED: 'bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 border-brand-border',
 }
 
 export function SauStatusBadge({ status }: Readonly<{ status: SauStatus }>) {
