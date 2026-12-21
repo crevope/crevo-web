@@ -283,7 +283,7 @@ function KycPageContent() {
   const isWaiting = !kycStatus.isIdentityVerified && (!message.canStart || unconfirmedAfterPoll)
 
   return (
-    <div className="space-y-8 max-w-2xl">
+    <div className="space-y-8 max-w-2xl mx-auto">
       {/* Header */}
       <div>
         <h1 className="text-2xl font-semibold text-brand-primary dark:text-white mb-1 tracking-tight">

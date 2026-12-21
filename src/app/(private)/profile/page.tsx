@@ -588,7 +588,13 @@ export default function ProfilePage() {
                       Sin evaluación crediticia
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                      Completa la verificación de identidad para obtener tu score.
+                      {/* El score se evalua al aprobarse el KYC
+                          (ProcessTruoraWebhook). Pedir la verificacion a quien
+                          ya la paso se contradice con el «Identidad
+                          verificada» que esta tres lineas mas arriba. */}
+                      {displayUser.isIdentityVerified
+                        ? 'Tu evaluación está en proceso. Aparecerá aquí en cuanto esté lista.'
+                        : 'Completa la verificación de identidad para obtener tu score.'}
                     </p>
                   </div>
                 ) : (
