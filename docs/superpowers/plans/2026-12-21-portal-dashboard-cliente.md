@@ -1311,6 +1311,7 @@ Crear `src/widgets/dashboard/ui/StageOnTrack.tsx`:
 
 ```tsx
 'use client'
+import { useState } from 'react'
 import { Card } from '@/shared/ui/card'
 import { Button } from '@/shared/ui/button'
 import { formatCurrency } from '@/shared/lib/utils'
@@ -1338,9 +1339,10 @@ export function StageOnTrack({
   onSeeSchedule,
 }: StageOnTrackProps) {
   const t = dashboardTexts.onTrack
-  const daysUntilDue = Math.ceil(
-    (new Date(nextInstallment.dueDate).getTime() - Date.now()) / DAY_MS,
-  )
+  // Se fija al montar: Date.now() en el render es impuro (react-hooks/purity) y
+  // ademas haria que los dias cambiaran en cada repintado.
+  const [now] = useState(() => Date.now())
+  const daysUntilDue = Math.ceil((new Date(nextInstallment.dueDate).getTime() - now) / DAY_MS)
   const progress =
     balance.totalAmount > 0 ? Math.round((balance.totalPaid / balance.totalAmount) * 100) : 0
   const paidCount = nextInstallment.installmentNumber - 1
