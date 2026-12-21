@@ -1,4 +1,5 @@
 'use client'
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/shared/ui'
 import { portalCardCls } from '@/shared/ui'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
@@ -266,59 +267,59 @@ export default function PaymentsPage() {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-brand-border">
-                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
+              <Table className="w-full text-sm">
+                <TableHeader>
+                  <TableRow className="border-b border-brand-border hover:bg-transparent">
+                    <TableHead className="h-auto px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                       Fecha
-                    </th>
-                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
+                    </TableHead>
+                    <TableHead className="h-auto px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                       Referencia
-                    </th>
-                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
+                    </TableHead>
+                    <TableHead className="h-auto px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                       Préstamo
-                    </th>
-                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
+                    </TableHead>
+                    <TableHead className="h-auto px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                       Método
-                    </th>
-                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
+                    </TableHead>
+                    <TableHead className="h-auto px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                       Estado
-                    </th>
-                    <th className="px-5 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400">
+                    </TableHead>
+                    <TableHead className="h-auto px-5 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400">
                       Monto
-                    </th>
-                    <th className="px-5 py-3" />
-                  </tr>
-                </thead>
-                <tbody>
+                    </TableHead>
+                    <TableHead className="h-auto px-5 py-3" />
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {filteredHistory.map(({ payment: p, loanRef: ref }) => {
                     const isOk = p.status === 'CONFIRMED'
                     const isFailed = p.status === 'FAILED'
                     return (
-                      <tr
+                      <TableRow
                         key={p.id}
                         className="border-b border-brand-border last:border-0 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
                       >
-                        <td className="px-5 py-3.5 text-gray-600 dark:text-gray-300 whitespace-nowrap">
+                        <TableCell className="px-5 py-3.5 text-gray-600 dark:text-gray-300 whitespace-nowrap">
                           {formatDateTime(p.paidAt)}
-                        </td>
-                        <td className="px-5 py-3.5 font-mono text-xs text-gray-500 dark:text-gray-400">
+                        </TableCell>
+                        <TableCell className="px-5 py-3.5 font-mono text-xs text-gray-500 dark:text-gray-400">
                           {p.reference ? `#${p.reference.slice(0, 10)}` : `#${loanRef(p.id)}`}
-                        </td>
-                        <td className="px-5 py-3.5">
+                        </TableCell>
+                        <TableCell className="px-5 py-3.5">
                           <Link
                             href={`/loans/${p.loanId}`}
                             className="text-brand-primary dark:text-brand-secondary hover:underline text-xs font-medium"
                           >
                             #{ref}
                           </Link>
-                        </td>
-                        <td className="px-5 py-3.5">
+                        </TableCell>
+                        <TableCell className="px-5 py-3.5">
                           <span className="inline-flex items-center gap-1 text-xs bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 px-2 py-0.5 rounded-full">
                             {METHOD_LABELS[p.method] ?? p.method}
                           </span>
-                        </td>
-                        <td className="px-5 py-3.5">
+                        </TableCell>
+                        <TableCell className="px-5 py-3.5">
                           {isFailed ? (
                             <span className="inline-flex items-center gap-1 text-xs font-medium bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 px-2 py-0.5 rounded-full">
                               <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -335,15 +336,15 @@ export default function PaymentsPage() {
                               Pendiente
                             </span>
                           )}
-                        </td>
-                        <td className="px-5 py-3.5 text-right">
+                        </TableCell>
+                        <TableCell className="px-5 py-3.5 text-right">
                           <span
                             className={`font-semibold ${isFailed ? 'text-red-500 dark:text-red-400 line-through' : 'text-brand-primary dark:text-white'}`}
                           >
                             {formatCurrency(p.amount)}
                           </span>
-                        </td>
-                        <td className="px-5 py-3.5 text-right">
+                        </TableCell>
+                        <TableCell className="px-5 py-3.5 text-right">
                           {isOk && (
                             <button
                               onClick={() =>
@@ -357,12 +358,12 @@ export default function PaymentsPage() {
                               <FileDown className="h-4 w-4" aria-hidden="true" />
                             </button>
                           )}
-                        </td>
-                      </tr>
+                        </TableCell>
+                      </TableRow>
                     )
                   })}
-                </tbody>
-              </table>
+                </TableBody>
+              </Table>
 
               {/* Summary row */}
               {filteredHistory.length > 0 && (
