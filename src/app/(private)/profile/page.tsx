@@ -763,7 +763,7 @@ export default function ProfilePage() {
                                   </span>
                                 </div>
                                 {tier.required > 0 && (
-                                  <p className="text-[10px] text-gray-400 dark:text-gray-500">
+                                  <p className="text-[10px] text-brand-text-muted">
                                     {tier.required} préstamos pagados
                                   </p>
                                 )}
@@ -1247,7 +1247,7 @@ export default function ProfilePage() {
                       por 5 años por obligación regulatoria PLAFT (UIF-Perú), pero ningún operador
                       humano podrá asociarlo a ti. <strong>Esta acción es irreversible.</strong>
                     </p>
-                    <p className="text-xs text-gray-500 dark:text-gray-500 mt-2">
+                    <p className="text-xs text-brand-text-muted mt-2">
                       Importante: solo puedes cerrar tu cuenta si no tienes préstamos activos ni
                       deudas pendientes con Crevo.
                     </p>
@@ -1381,9 +1381,7 @@ export default function ProfilePage() {
                               <h3 className="font-semibold text-brand-primary dark:text-white text-sm">
                                 {item.label}
                               </h3>
-                              <p className="text-xs text-gray-400 dark:text-gray-500">
-                                {item.desc}
-                              </p>
+                              <p className="text-xs text-brand-text-muted">{item.desc}</p>
                             </div>
                             <Toggle
                               checked={notifs[item.key]}
@@ -1426,9 +1424,7 @@ export default function ProfilePage() {
                               <h3 className="font-semibold text-brand-primary dark:text-white text-sm">
                                 {item.label}
                               </h3>
-                              <p className="text-xs text-gray-400 dark:text-gray-500">
-                                {item.desc}
-                              </p>
+                              <p className="text-xs text-brand-text-muted">{item.desc}</p>
                             </div>
                             <Toggle
                               checked={notifs[item.key]}

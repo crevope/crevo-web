@@ -41,7 +41,9 @@ export function LandingFooter() {
               Préstamos online de S/ 100 a S/ 500, con el costo completo a la vista antes de firmar.
               100% digitales, en todo el Perú.
             </p>
-            <p className="text-xs text-gray-500">
+            {/* gray-400 como el resto del pie: gray-500 sobre el marino fijo
+                daba 3,6:1, por debajo del 4,5:1 de WCAG AA. */}
+            <p className="text-xs text-gray-400">
               <ShieldCheck className="inline h-4 w-4 text-brand-accent mr-1.5" aria-hidden="true" />
               Sujeto Obligado UIF-Perú · Cumple Ley 29733
             </p>

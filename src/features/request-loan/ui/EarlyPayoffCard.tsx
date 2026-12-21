@@ -88,9 +88,7 @@ export function EarlyPayoffCard({
         <div className="flex justify-between text-sm">
           <span className="text-gray-600 dark:text-gray-400">
             Interés devengado
-            <span className="ml-1 text-xs text-gray-400 dark:text-gray-500">
-              ({quote.daysElapsed} días)
-            </span>
+            <span className="ml-1 text-xs text-brand-text-muted">({quote.daysElapsed} días)</span>
           </span>
           <span className="font-medium text-gray-800 dark:text-gray-200">
             {formatCurrency(quote.accruedInterest)}
@@ -172,7 +170,7 @@ export function EarlyPayoffCard({
           )}
         </button>
       </div>
-      <p className="text-center text-xs text-gray-400 dark:text-gray-500 mt-3">
+      <p className="text-center text-xs text-brand-text-muted mt-3">
         <ShieldCheck className="inline h-3 w-3 mr-1" aria-hidden="true" />
         Pago seguro procesado por Culqi · Cifrado 256-bit
       </p>

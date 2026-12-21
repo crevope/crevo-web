@@ -86,7 +86,7 @@ export function TrustFacts() {
                 <span className="block text-sm font-semibold text-brand-primary dark:text-brand-secondary tabular-nums">
                   {norma}
                 </span>
-                <span className="block text-sm text-gray-500 dark:text-gray-500">{materia}</span>
+                <span className="block text-sm text-brand-text-muted">{materia}</span>
               </dt>
               <dd className="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
                 {texto}

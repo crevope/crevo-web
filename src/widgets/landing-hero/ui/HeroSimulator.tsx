@@ -173,7 +173,7 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
               [&::-moz-range-thumb]:border-white
               [&::-moz-range-thumb]:border-solid"
           />
-          <div className="flex justify-between text-xs text-gray-400 dark:text-gray-500 mb-6">
+          <div className="flex justify-between text-xs text-brand-text-muted mb-6">
             <span>S/ {MIN}</span>
             <span>S/ {MAX}</span>
           </div>
@@ -300,7 +300,7 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
 
-              <p className="mt-4 text-xs text-gray-400 dark:text-gray-500 leading-relaxed">
+              <p className="mt-4 text-xs text-brand-text-muted leading-relaxed">
                 Simulación referencial. La TEA definitiva depende de tu evaluación crediticia y se
                 confirma en la Hoja Resumen antes de firmar.
               </p>

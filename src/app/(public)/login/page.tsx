@@ -87,7 +87,7 @@ export default function LoginPage() {
                 <h2 className="text-2xl font-semibold text-brand-primary dark:text-white mb-1">
                   Iniciar sesión
                 </h2>
-                <p className="text-sm text-gray-400 dark:text-gray-500">
+                <p className="text-sm text-brand-text-muted">
                   Accede a tu cuenta para gestionar tus préstamos.
                 </p>
               </div>
@@ -104,7 +104,7 @@ export default function LoginPage() {
                     Regístrate
                   </Link>
                 </p>
-                <p className="text-xs text-gray-400 dark:text-gray-500 mt-3">
+                <p className="text-xs text-brand-text-muted mt-3">
                   Al continuar, aceptas nuestros{' '}
                   <Link
                     href="/terminos-y-condiciones"
@@ -128,7 +128,7 @@ export default function LoginPage() {
       </main>
 
       <footer className="w-full py-6 px-4 text-center">
-        <p className="text-xs text-gray-400 dark:text-gray-500 flex items-center justify-center gap-2">
+        <p className="text-xs text-brand-text-muted flex items-center justify-center gap-2">
           <Lock className="h-3 w-3" aria-hidden="true" />© {CURRENT_YEAR} Crevo · Sujeto Obligado
           ante la UIF-Perú
         </p>

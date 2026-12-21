@@ -428,12 +428,12 @@ export default function LoanDetailPage() {
                         {step.label}
                       </p>
                       {step.id === 'requested' && (
-                        <p className="text-[9px] text-gray-400 dark:text-gray-500 text-center leading-tight">
+                        <p className="text-[9px] text-brand-text-muted text-center leading-tight">
                           {formatDate(loan.createdAt)}
                         </p>
                       )}
                       {step.id === 'disbursed' && state === 'complete' && loan.disbursedAt && (
-                        <p className="text-[9px] text-gray-400 dark:text-gray-500 text-center leading-tight">
+                        <p className="text-[9px] text-brand-text-muted text-center leading-tight">
                           {formatDate(loan.disbursedAt)}
                         </p>
                       )}
@@ -895,7 +895,7 @@ export default function LoanDetailPage() {
                 </table>
               </div>
             ) : (
-              <p className="text-center text-sm text-gray-400 dark:text-gray-500 py-8">
+              <p className="text-center text-sm text-brand-text-muted py-8">
                 No hay cuotas registradas.
               </p>
             )}
@@ -1503,7 +1503,7 @@ export default function LoanDetailPage() {
                           <div className="flex justify-between text-sm">
                             <span className="text-gray-600 dark:text-gray-400">
                               Interés devengado
-                              <span className="ml-1 text-xs text-gray-400 dark:text-gray-500">
+                              <span className="ml-1 text-xs text-brand-text-muted">
                                 ({earlyPayoffQuote.daysElapsed} días)
                               </span>
                             </span>
@@ -1622,7 +1622,7 @@ export default function LoanDetailPage() {
                         )}
                       </button>
                     </div>
-                    <p className="text-center text-xs text-gray-400 dark:text-gray-500 flex items-center justify-center gap-1">
+                    <p className="text-center text-xs text-brand-text-muted flex items-center justify-center gap-1">
                       <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                       Pago seguro procesado por Culqi · Cifrado 256-bit
                     </p>
@@ -1786,7 +1786,7 @@ export default function LoanDetailPage() {
               </div>
 
               {/* Resend OTP */}
-              <p className="text-center text-xs text-gray-400 dark:text-gray-500">
+              <p className="text-center text-xs text-brand-text-muted">
                 ¿No recibiste el código?{' '}
                 <button
                   onClick={async () => {

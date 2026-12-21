@@ -284,7 +284,7 @@ export default function LoansPage() {
           <h1 className="text-2xl font-semibold text-brand-primary dark:text-white mb-0.5">
             Mis Préstamos
           </h1>
-          <p className="text-sm text-gray-400 dark:text-gray-500">
+          <p className="text-sm text-brand-text-muted">
             Gestiona y consulta el estado de todos tus préstamos en Soles (S/).
           </p>
         </div>
@@ -355,7 +355,7 @@ export default function LoansPage() {
                     </div>
                   </div>
                   <div>
-                    <p className="text-[10px] uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1">
+                    <p className="text-[10px] uppercase tracking-wider text-brand-text-muted mb-1">
                       {s.label}
                     </p>
                     {s.loading ? (

@@ -51,7 +51,7 @@ export function HowItWorks() {
               className="flex flex-col border-t-2 border-brand-primary dark:border-brand-secondary pt-5"
             >
               <h3 className="text-lg font-semibold text-brand-primary dark:text-white mb-2">
-                <span className="text-gray-400 dark:text-gray-500 tabular-nums mr-2">{i + 1}</span>
+                <span className="text-brand-text-muted tabular-nums mr-2">{i + 1}</span>
                 {paso.titulo}
               </h3>
               <p className="text-base text-gray-600 dark:text-gray-400 leading-relaxed">

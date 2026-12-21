@@ -108,7 +108,7 @@ function ResetPasswordContent() {
         <div className="w-14 h-14 rounded-full bg-red-100 dark:bg-red-500/20 flex items-center justify-center mx-auto">
           <TriangleAlert className="h-6 w-6 text-red-500" aria-hidden="true" />
         </div>
-        <p className="text-gray-400 dark:text-gray-500 text-sm">Enlace inválido o expirado.</p>
+        <p className="text-brand-text-muted text-sm">Enlace inválido o expirado.</p>
         <Link
           href="/forgot-password"
           className="inline-flex items-center justify-center w-full py-3 rounded-lg bg-brand-primary text-brand-secondary font-medium text-sm hover:bg-brand-primary-hover transition-all"
@@ -129,7 +129,7 @@ function ResetPasswordContent() {
           <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-2">
             ¡Contraseña actualizada!
           </h2>
-          <p className="text-gray-400 dark:text-gray-500 text-sm leading-relaxed max-w-xs mx-auto">
+          <p className="text-brand-text-muted text-sm leading-relaxed max-w-xs mx-auto">
             Ahora puedes iniciar sesión con tu nueva credencial.
           </p>
         </div>
@@ -152,7 +152,7 @@ function ResetPasswordContent() {
         <h2 className="text-2xl font-semibold text-brand-primary dark:text-white mb-2">
           Crea una nueva contraseña
         </h2>
-        <p className="text-gray-400 dark:text-gray-500 text-sm leading-relaxed">
+        <p className="text-brand-text-muted text-sm leading-relaxed">
           Tu nueva contraseña debe ser diferente a las utilizadas anteriormente.
         </p>
       </div>
@@ -333,7 +333,7 @@ export default function ResetPasswordPage() {
       </main>
 
       <footer className="w-full py-6 px-4 text-center">
-        <p className="text-xs text-gray-400 dark:text-gray-500">
+        <p className="text-xs text-brand-text-muted">
           © {CURRENT_YEAR} Crevo. Sujeto Obligado UIF-Perú. Conexión segura 256-bits.
         </p>
       </footer>

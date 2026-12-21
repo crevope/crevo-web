@@ -124,7 +124,7 @@ export function AmountSlider({
   return (
     <div>
       <div className="flex justify-between items-end mb-1">
-        <p className="text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
+        <p className="text-[10px] font-semibold text-brand-text-muted uppercase tracking-wider">
           ¿Cuánto necesitas?
         </p>
         <span className="text-2xl font-bold text-brand-primary dark:text-white">

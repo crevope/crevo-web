@@ -104,7 +104,7 @@ export default function NotificationsPage() {
               >
                 {chip.label}
                 <span
-                  className={`ml-1.5 text-xs ${active ? 'opacity-80' : 'text-gray-400 dark:text-gray-500'}`}
+                  className={`ml-1.5 text-xs ${active ? 'opacity-80' : 'text-brand-text-muted'}`}
                 >
                   {chip.count}
                 </span>
@@ -194,7 +194,7 @@ export default function NotificationsPage() {
                       >
                         {n.title}
                       </p>
-                      <span className="text-xs text-gray-400 dark:text-gray-500 shrink-0 mt-0.5">
+                      <span className="text-xs text-brand-text-muted shrink-0 mt-0.5">
                         {formatRelativeDate(n.createdAt)}
                       </span>
                     </div>

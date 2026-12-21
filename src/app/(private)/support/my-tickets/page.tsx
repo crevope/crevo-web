@@ -136,7 +136,7 @@ export default function MyTicketsPage() {
                       {SAU_CATEGORY_LABELS[ticket.category]} · Recibido el{' '}
                       {formatDate(ticket.filedAt)}
                     </p>
-                    <code className="font-mono text-[10px] text-gray-400 dark:text-gray-500">
+                    <code className="font-mono text-[10px] text-brand-text-muted">
                       {ticket.ticketCode}
                     </code>
                   </div>

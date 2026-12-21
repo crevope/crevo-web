@@ -212,7 +212,7 @@ export default function DashboardPage() {
                     <h3 className="text-base font-semibold text-brand-primary dark:text-white">
                       Primeros pasos
                     </h3>
-                    <p className="text-xs text-gray-400 dark:text-gray-500">
+                    <p className="text-xs text-brand-text-muted">
                       {completedSteps} de 3 completados
                     </p>
                   </div>
@@ -224,7 +224,7 @@ export default function DashboardPage() {
                       style={{ width: `${(completedSteps / 3) * 100}%` }}
                     />
                   </div>
-                  <span className="text-xs text-gray-400 dark:text-gray-500 tabular-nums">
+                  <span className="text-xs text-brand-text-muted tabular-nums">
                     {Math.round((completedSteps / 3) * 100)}%
                   </span>
                 </div>
@@ -445,7 +445,7 @@ export default function DashboardPage() {
             </span>
           </div>
           <div>
-            <p className="text-[10px] uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1">
+            <p className="text-[10px] uppercase tracking-wider text-brand-text-muted mb-1">
               Préstamos Activos
             </p>
             {isLoading ? (
@@ -498,7 +498,7 @@ export default function DashboardPage() {
             </span>
           </div>
           <div>
-            <p className="text-[10px] uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1">
+            <p className="text-[10px] uppercase tracking-wider text-brand-text-muted mb-1">
               Solicitudes Pendientes
             </p>
             {isLoading ? (

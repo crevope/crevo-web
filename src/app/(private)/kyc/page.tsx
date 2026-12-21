@@ -168,7 +168,7 @@ function KycStartAction({
           </>
         )}
       </button>
-      <p className="mt-4 text-center text-xs text-gray-400 dark:text-gray-500">
+      <p className="mt-4 text-center text-xs text-brand-text-muted">
         <Lock className="inline h-3 w-3 mr-1" aria-hidden="true" />
         Te llevaremos a una plataforma segura para completar la verificación
       </p>
