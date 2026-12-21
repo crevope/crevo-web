@@ -14,3 +14,5 @@ export { RecentActivity, type RecentActivityProps } from './ui/RecentActivity'
 export { LoanRates, type LoanRatesProps } from './ui/LoanRates'
 export { LoanStageSection, type LoanStageSectionProps } from './ui/LoanStageSection'
 export { useDashboard } from './model/useDashboard'
+
+export { DashboardLoadError } from './ui/DashboardLoadError'

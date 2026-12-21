@@ -20,11 +20,16 @@ export function useDashboard() {
   const [limitsLoading, setLimitsLoading] = useState(true)
   const [score, setScore] = useState<CreditScore | null>(null)
   const [scoreLoading, setScoreLoading] = useState(true)
+  // «No tiene prestamos» y «no pudimos preguntarlo» se veian igual: con la
+  // lista vacia la pantalla concluia que el cliente es nuevo y le ofrecia
+  // verificar su identidad y pedir su primer prestamo, teniendo uno activo.
+  const [loadFailed, setLoadFailed] = useState(false)
   const [resendLoading, setResendLoading] = useState(false)
   const [resendSent, setResendSent] = useState(false)
 
-  useEffect(() => {
-    loadMyLoans()
+  const loadAll = useCallback(() => {
+    setLoadFailed(false)
+    loadMyLoans().catch(() => setLoadFailed(true))
     loadNotifications()
     // Sin KYC aun no hay evaluacion: el repositorio devuelve null y la
     // tarjeta no se pinta, en vez de ensuciar la consola con un 404.
@@ -35,7 +40,9 @@ export function useDashboard() {
     kycRepository
       .getStatus()
       .then((s) => setKycApproved(s.isIdentityVerified))
-      .catch(() => {})
+      // Si no se pudo preguntar, no afirmamos que falta: decir «verifica tu
+      // identidad» a quien ya la verifico es exactamente el reclamo.
+      .catch(() => setLoadFailed(true))
       .finally(() => setKycLoading(false))
     loanRepository
       .getMyLimits()
@@ -58,6 +65,10 @@ export function useDashboard() {
       .catch(() => {})
       .finally(() => setLimitsLoading(false))
   }, [loadMyLoans, loadNotifications])
+
+  useEffect(() => {
+    loadAll()
+  }, [loadAll])
 
   // El prestamo que manda en la pantalla es el mas reciente, no `activeLoan`:
   // ese filtra APPROVED/SIGNED/ACTIVE/OVERDUE y dejaria fuera justo las etapas
@@ -107,6 +118,8 @@ export function useDashboard() {
     kycApproved,
     emailVerified,
     hasLoan,
+    loadFailed,
+    onRetry: loadAll,
     completedSteps,
     allStepsComplete: emailVerified && kycApproved && hasLoan,
     activeStepId: (!emailVerified ? 'email' : !kycApproved ? 'kyc' : !hasLoan ? 'loan' : null) as
