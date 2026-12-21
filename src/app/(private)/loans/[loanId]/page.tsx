@@ -1,4 +1,5 @@
 'use client'
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/shared/ui'
 import { portalCardCls } from '@/shared/ui'
 import { useEffect, useState, Fragment } from 'react'
 import { useParams } from 'next/navigation'
@@ -792,40 +793,40 @@ export default function LoanDetailPage() {
 
             {activeInstallments.length > 0 ? (
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-brand-border">
-                      <th className="pb-3 px-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
+                <Table className="w-full text-sm">
+                  <TableHeader>
+                    <TableRow className="border-b border-brand-border hover:bg-transparent">
+                      <TableHead className="h-auto pb-3 px-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                         Cuota
-                      </th>
-                      <th className="pb-3 px-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
+                      </TableHead>
+                      <TableHead className="h-auto pb-3 px-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                         Fecha Vencimiento
-                      </th>
-                      <th className="pb-3 px-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
+                      </TableHead>
+                      <TableHead className="h-auto pb-3 px-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                         Monto
-                      </th>
-                      <th className="pb-3 px-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
+                      </TableHead>
+                      <TableHead className="h-auto pb-3 px-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                         Capital
-                      </th>
-                      <th className="pb-3 px-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
+                      </TableHead>
+                      <TableHead className="h-auto pb-3 px-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                         Interés
-                      </th>
-                      <th className="pb-3 px-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
+                      </TableHead>
+                      <TableHead className="h-auto pb-3 px-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                         Estado
-                      </th>
-                      <th className="pb-3 px-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400">
+                      </TableHead>
+                      <TableHead className="h-auto pb-3 px-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400">
                         Acción
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
                     {activeInstallments.map((inst) => {
                       const cfg = INSTALLMENT_STATUS_CONFIG[inst.status]
                       const Icon = cfg.icon
                       const pendingAmount = inst.amount - inst.paidAmount
                       const isOverdueRow = inst.status === 'OVERDUE'
                       return (
-                        <tr
+                        <TableRow
                           key={inst.id}
                           className={`border-b border-brand-border last:border-0 transition-colors ${
                             isOverdueRow
@@ -833,37 +834,37 @@ export default function LoanDetailPage() {
                               : 'hover:bg-gray-50 dark:hover:bg-brand-surface'
                           }`}
                         >
-                          <td className="py-4 px-3 font-medium text-gray-800 dark:text-gray-200">
+                          <TableCell className="py-4 px-3 font-medium text-gray-800 dark:text-gray-200">
                             {inst.installmentNumber} / {activeInstallments.length}
-                          </td>
-                          <td
+                          </TableCell>
+                          <TableCell
                             className={`py-4 px-3 ${isOverdueRow ? 'text-yellow-600 dark:text-yellow-400 font-medium' : 'text-gray-600 dark:text-gray-300'}`}
                           >
                             {formatDate(inst.dueDate)}
-                          </td>
-                          <td className="py-4 px-3 font-medium text-gray-800 dark:text-gray-200">
+                          </TableCell>
+                          <TableCell className="py-4 px-3 font-medium text-gray-800 dark:text-gray-200">
                             {formatCurrency(inst.amount)}
                             {inst.paidAmount > 0 && inst.paidAmount < inst.amount && (
                               <span className="block text-xs text-gray-400">
                                 Pend: {formatCurrency(pendingAmount)}
                               </span>
                             )}
-                          </td>
-                          <td className="py-4 px-3 text-gray-500 dark:text-gray-400">
+                          </TableCell>
+                          <TableCell className="py-4 px-3 text-gray-500 dark:text-gray-400">
                             {formatCurrency(inst.principal)}
-                          </td>
-                          <td className="py-4 px-3 text-gray-500 dark:text-gray-400">
+                          </TableCell>
+                          <TableCell className="py-4 px-3 text-gray-500 dark:text-gray-400">
                             {formatCurrency(inst.interest)}
-                          </td>
-                          <td className="py-4 px-3">
+                          </TableCell>
+                          <TableCell className="py-4 px-3">
                             <span
                               className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full ${cfg.badge}`}
                             >
                               <Icon className="h-3 w-3" />
                               {cfg.label}
                             </span>
-                          </td>
-                          <td className="py-4 px-3 text-right">
+                          </TableCell>
+                          <TableCell className="py-4 px-3 text-right">
                             {inst.status === 'PAID' ? (
                               <button
                                 onClick={() =>
@@ -888,12 +889,12 @@ export default function LoanDetailPage() {
                                 <Lock className="h-4 w-4" aria-hidden="true" />
                               </span>
                             )}
-                          </td>
-                        </tr>
+                          </TableCell>
+                        </TableRow>
                       )
                     })}
-                  </tbody>
-                </table>
+                  </TableBody>
+                </Table>
               </div>
             ) : (
               <p className="text-center text-sm text-brand-text-muted py-8">
