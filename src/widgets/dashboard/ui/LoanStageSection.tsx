@@ -109,8 +109,8 @@ export function LoanStageSection({
         nextInstallment={next}
         onPay={() => router.push(`/loans/${loan.id}/pay`)}
         onSeeSchedule={() => router.push(`/loans/${loan.id}`)}
+        rates={<LoanRates loan={loan} />}
       />
-      <LoanRates loan={loan} />
     </div>
   )
 }

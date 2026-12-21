@@ -2,8 +2,6 @@
 import {
   DashboardHeader,
   OnboardingSteps,
-  QuickAccess,
-  FinancialEducation,
   RecentActivity,
   LoanStageSection,
   useDashboard,
@@ -43,16 +41,7 @@ export default function DashboardPage() {
         onVerifyEmail={d.onResendEmail}
       />
 
-      <QuickAccess activeLoan={d.activeLoan} />
-
-      <FinancialEducation />
-
-      <RecentActivity
-        recentActivity={d.recentActivity}
-        isLoading={d.isLoading}
-        user={d.user}
-        kycApproved={d.kycApproved}
-      />
+      <RecentActivity recentActivity={d.recentActivity} isLoading={d.isLoading} />
     </div>
   )
 }
