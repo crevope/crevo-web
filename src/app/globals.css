@@ -87,11 +87,15 @@ button,
      SECUNDARIOS    ambar · terracota · bosque · carmesi
                     acompanan: estados, graficos, ilustracion. Nunca mandan.  */
 
-  --crevo-navy: #0a192f;
-  --crevo-navy-soft: #112240;
+  --crevo-petrol: #042f2e;
+  --crevo-petrol-soft: #0b3b38;
   --crevo-jade: #0f766e;
   --crevo-jade-deep: #0d5f59;
-  --crevo-jade-live: #14b8a6;
+  --crevo-jade-live: #2dd4bf;
+  /* La arena pinta superficies y sellos; su peso oscuro, el texto: el
+     #e3c88f sobre blanco da 1,6:1 y no se lee. */
+  --crevo-sand: #e3c88f;
+  --crevo-sand-ink: #8a6a2f;
 
   --crevo-amber: #f59e0b;
   --crevo-amber-ink: #b45309;
@@ -105,8 +109,8 @@ button,
   --crevo-slate: #64748b;
 
   /* ── Roles de marca ───────────────────────────────────────────────────── */
-  --brand-primary: var(--crevo-navy);
-  --brand-primary-hover: var(--crevo-navy-soft);
+  --brand-primary: var(--crevo-petrol);
+  --brand-primary-hover: var(--crevo-petrol-soft);
   --brand-secondary: var(--crevo-jade);
   --brand-secondary-hover: var(--crevo-jade-deep);
   --brand-secondary-soft: var(--crevo-jade-live);
@@ -114,42 +118,42 @@ button,
   --brand-accent: var(--crevo-jade);
   --brand-surface: var(--crevo-mist);
   --brand-card: var(--crevo-white);
-  --brand-text: var(--crevo-navy);
+  --brand-text: var(--crevo-petrol);
   --brand-text-muted: var(--crevo-slate);
   --brand-border: var(--crevo-line);
 
   /* ── shadcn: deriva de la paleta, ya no aproxima en oklch ─────────────── */
   --background: var(--crevo-white);
-  --foreground: var(--crevo-navy);
+  --foreground: var(--crevo-petrol);
   --card: var(--crevo-white);
-  --card-foreground: var(--crevo-navy);
+  --card-foreground: var(--crevo-petrol);
   --popover: var(--crevo-white);
-  --popover-foreground: var(--crevo-navy);
+  --popover-foreground: var(--crevo-petrol);
   --primary: var(--crevo-jade);
   --primary-foreground: var(--crevo-white);
   --secondary: var(--crevo-mist);
-  --secondary-foreground: var(--crevo-navy);
+  --secondary-foreground: var(--crevo-petrol);
   --muted: var(--crevo-mist);
   --muted-foreground: var(--crevo-slate);
   --accent: var(--crevo-mist);
-  --accent-foreground: var(--crevo-navy);
+  --accent-foreground: var(--crevo-petrol);
   --destructive: var(--crevo-crimson);
   --destructive-foreground: var(--crevo-white);
   --border: var(--crevo-line);
   --input: var(--crevo-line);
   --ring: var(--crevo-jade);
   --chart-1: var(--crevo-jade);
-  --chart-2: var(--crevo-navy);
+  --chart-2: var(--crevo-petrol);
   --chart-3: var(--crevo-amber);
   --chart-4: var(--crevo-terracotta);
   --chart-5: var(--crevo-forest);
-  --sidebar: var(--crevo-navy);
+  --sidebar: var(--crevo-petrol);
   --sidebar-foreground: var(--crevo-white);
   --sidebar-primary: var(--crevo-jade);
   --sidebar-primary-foreground: var(--crevo-white);
-  --sidebar-accent: var(--crevo-navy-soft);
+  --sidebar-accent: var(--crevo-petrol-soft);
   --sidebar-accent-foreground: var(--crevo-white);
-  --sidebar-border: var(--crevo-navy-soft);
+  --sidebar-border: var(--crevo-petrol-soft);
   --sidebar-ring: var(--crevo-jade);
 
   /* Esquinas rectas. Este token manda sobre --radius-sm/md/lg/xl/2xl/3xl/4xl
@@ -166,17 +170,19 @@ button,
   --crevo-jade: #2dd4bf;
   --crevo-jade-deep: #5eead4;
   --crevo-jade-live: #5eead4;
+  --crevo-sand: #e3c88f;
+  --crevo-sand-ink: #e3c88f;
   --crevo-amber: #fbbf24;
   --crevo-amber-ink: #fbbf24;
   --crevo-terracotta: #fb923c;
   --crevo-forest: #4ade80;
   --crevo-crimson: #fb7185;
-  --crevo-mist: #0f172a;
-  --crevo-line: #334155;
-  --crevo-slate: #94a3b8;
-  --crevo-card: #1e293b;
+  --crevo-mist: #022c28;
+  --crevo-line: #134e4a;
+  --crevo-slate: #9fb8b4;
+  --crevo-card: #0b3b38;
 
-  --brand-on-secondary: var(--crevo-navy);
+  --brand-on-secondary: var(--crevo-petrol);
   --brand-card: var(--crevo-card);
   --brand-text: #f1f5f9;
 
@@ -186,18 +192,18 @@ button,
   --card-foreground: #f1f5f9;
   --popover: var(--crevo-card);
   --popover-foreground: #f1f5f9;
-  --primary-foreground: var(--crevo-navy);
+  --primary-foreground: var(--crevo-petrol);
   --secondary: var(--crevo-card);
   --secondary-foreground: #f1f5f9;
   --muted: var(--crevo-card);
   --muted-foreground: var(--crevo-slate);
-  --accent: var(--crevo-navy-soft);
+  --accent: var(--crevo-petrol-soft);
   --accent-foreground: #f1f5f9;
-  --destructive-foreground: var(--crevo-navy);
+  --destructive-foreground: var(--crevo-petrol);
   --input: var(--crevo-line);
-  --sidebar: var(--crevo-navy);
-  --sidebar-accent: var(--crevo-navy-soft);
-  --sidebar-border: var(--crevo-navy-soft);
+  --sidebar: var(--crevo-petrol);
+  --sidebar-accent: var(--crevo-petrol-soft);
+  --sidebar-border: var(--crevo-petrol-soft);
 }
 
 /* ─── Base ────────────────────────────────────────────────────────────────── */
@@ -251,7 +257,7 @@ button,
      legible: el #f59e0b puro da 2,1:1 sobre blanco y no pasa ni como texto
      grande. En claro pesa; en oscuro alumbra. */
   .text-accent-warm {
-    color: var(--crevo-amber-ink);
+    color: var(--crevo-sand-ink);
   }
 
   .bg-gradient-brand {

@@ -1,64 +1,66 @@
 # Crevo — Colores de marca
 
 Una sola fuente: `src/app/globals.css`. Los colores se declaran ahí como
-`--crevo-*` y **nada más en todo el repositorio declara un color de marca**.
-Los roles (`--brand-*`) y los tokens de shadcn (`--primary`, `--card`,
-`--border`…) los referencian con `var()`.
+`--crevo-*` y **nada más en el repositorio declara un color de marca**. Los
+roles (`--brand-*`) y los tokens de shadcn (`--primary`, `--card`, `--border`…)
+los referencian con `var()`.
 
 ## Principales
 
-|           | Hex       | Papel                                                                                                |
-| --------- | --------- | ---------------------------------------------------------------------------------------------------- |
-| **Navy**  | `#0A192F` | Estructura: títulos, barra lateral, texto fuerte. Es la confianza.                                   |
-| **Jade**  | `#0F766E` | La marca y la acción: botones, enlaces, el anillo del score.                                         |
-| **Ámbar** | `#F59E0B` | La energía: datos destacados, avisos, sellos. **Nunca un botón principal** — competiría con el jade. |
+|              | Hex       | Papel                                                               |
+| ------------ | --------- | ------------------------------------------------------------------- |
+| **Petróleo** | `#042F2E` | Estructura: fondo, barra lateral, títulos.                          |
+| **Jade**     | `#0F766E` | La marca y la acción: botones, enlaces. En oscuro sube a `#2DD4BF`. |
+| **Arena**    | `#E3C88F` | El acento cálido: superficies y sellos. Como texto, `#8A6A2F`.      |
 
-Navy y jade son fríos; el ámbar es el contrapunto cálido, el mismo papel que
-el amarillo cumple junto al azul en Rayo.
+Petróleo y jade son el mismo color a dos profundidades; la arena es el
+contrapunto cálido. Son materiales —mar y desierto—, no colores vivos: de ahí
+que acompañen cifras y contratos sin gritar.
 
 ## Secundarios
 
-Acompañan. Sirven a estados y gráficos, nunca mandan en una pantalla.
+Acompañan a estados y gráficos. Nunca mandan en una pantalla.
 
-|           | Hex       | Papel                                                                           |
-| --------- | --------- | ------------------------------------------------------------------------------- |
-| Terracota | `#DC6238` | Series de gráficos, ilustración                                                 |
-| Bosque    | `#15803D` | Pagado, completado, verificado                                                  |
-| Carmesí   | `#BE123C` | Error. Carmesí y no rojo puro, para que no compita con el ámbar ni con la marca |
+|           | Hex claro | Hex oscuro | Papel                               |
+| --------- | --------- | ---------- | ----------------------------------- |
+| Bosque    | `#15803D` | `#4ADE80`  | Pagado, completado, verificado      |
+| Carmesí   | `#BE123C` | `#FB7185`  | Error                               |
+| Ámbar     | `#F59E0B` | `#FBBF24`  | Aviso: vence pronto, cuota atrasada |
+| Terracota | `#DC6238` | `#FB923C`  | Series de gráficos                  |
 
 ## Neutros
 
-`#FFFFFF` superficie · `#F8FAFC` fondo · `#E5E7EB` líneas · `#64748B` texto de apoyo
+Claro: `#FFFFFF` superficie · `#F8FAFC` fondo · `#E5E7EB` líneas · `#64748B` apoyo
+Oscuro: `#0B3B38` superficie · `#022C28` fondo · `#134E4A` líneas · `#9FB8B4` apoyo
 
-## En modo oscuro
+## Las cuatro reglas
 
-No hay una segunda paleta: los mismos colores suben de peso, porque sobre
-fondo oscuro los tonos profundos se apagan.
+1. **La marca no puede ser roja, verde ni ámbar.** El rojo significa error, el
+   verde «pagado» y el ámbar «aviso». Una marca que pisa un semántico deja al
+   producto sin forma de avisar — y al cliente dudando medio segundo cada vez
+   que los ve juntos en una pantalla de cuotas.
+2. **El acento tampoco.** Por eso la arena y no el ámbar: es cálida sin
+   parecerse a ninguno de los tres estados.
+3. **Los iconos que prometen seguridad** —candado, escudo, UIF— van en bosque,
+   nunca en el color de la acción. Se comprobó en pantalla: con la marca en
+   coral, el candado de «Tus datos viajan cifrados» se leía como una alerta.
+4. **El botón principal lleva la marca de fondo** (`--brand-secondary`) y
+   encima `--brand-on-secondary`. Nunca el fondo oscuro con la marca de texto.
 
-|         | Claro     | Oscuro    |
-| ------- | --------- | --------- |
-| Jade    | `#0F766E` | `#2DD4BF` |
-| Ámbar   | `#F59E0B` | `#FBBF24` |
-| Bosque  | `#15803D` | `#4ADE80` |
-| Carmesí | `#BE123C` | `#FB7185` |
+## Por qué estos y no otros
 
-El navy no invierte: es la estructura en ambos temas.
+El morado está cuádruplemente ocupado (Nubank, Yape, Solventa, Merite); el
+magenta es Nequi y Merite; el azul es Ualá, BBVA, Plin, Interbank y BCP; el
+naranja de acento lo llevan Apurata, Merite y BCP; el verde brillante, Apurata,
+Solventa e Interbank.
 
-## Tres reglas que la paleta sostiene
-
-1. **El color de marca no puede ser rojo, verde ni ámbar puro.** El rojo
-   significa error, el verde «pagado» y el ámbar «aviso». Una marca que pisa
-   un semántico deja al producto sin forma de avisar. Se comprobó en pantalla:
-   con la marca en coral, el candado de «Tus datos viajan cifrados» se leía
-   como una alerta.
-2. **Los iconos que prometen seguridad no llevan el color de la acción.** Van
-   en bosque.
-3. **El botón principal lleva la marca de fondo** (`--brand-secondary`) y
-   encima `--brand-on-secondary`, que es blanco en claro y navy en oscuro.
-   Nunca el navy de fondo con la marca como texto.
+El teal profundo no lo lleva nadie como color principal en préstamos peruanos.
+Y los tres competidores directos usan paletas saturadas y calientes —el código
+visual del «préstamo rápido»—; en un sector donde el obstáculo real es la
+desconfianza, ser el sobrio del grupo es posicionamiento.
 
 ## El dorado
 
-`#D4AF37` sale del producto. Dos colores de marca compiten y ninguno gana, y
-era el que alejaba a Crevo de parecer cercana: el oro metálico dice banca
-privada, que choca con préstamos de S/ 100 a S/ 500. Su sitio es el logo.
+`#D4AF37` sale del producto. Dos colores de marca compiten y ninguno gana, y el
+oro metálico dice banca privada, que choca con préstamos de S/ 100 a S/ 500. Su
+sitio es el logo.
