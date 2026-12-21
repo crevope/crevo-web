@@ -88,7 +88,7 @@ git checkout -b feat/dashboard-cliente
 - [ ] **Paso 2: Instalar las dependencias**
 
 ```bash
-yarn add -D vitest@^3 @vitejs/plugin-react@^5 jsdom@^26 @testing-library/react@^16 @testing-library/jest-dom@^6 @testing-library/user-event@^14
+yarn add -D vitest@^3 @vitejs/plugin-react@^5 jsdom@^26 @testing-library/react@^16 @testing-library/jest-dom@^6 @testing-library/user-event@^14 @testing-library/dom@^10
 ```
 
 - [ ] **Paso 3: Escribir la configuración**
@@ -106,8 +106,8 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/__tests__/setup.ts'],
-    // Playwright tiene su propia carpeta: que Vitest no la toque.
-    exclude: ['node_modules/**', 'e2e/**', '.next/**'],
+    // Playwright vive en tests/e2e: que Vitest no la toque.
+    exclude: ['node_modules/**', 'tests/e2e/**', '.next/**'],
   },
   resolve: {
     alias: { '@': path.resolve(__dirname, './src') },
