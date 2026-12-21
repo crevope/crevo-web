@@ -51,18 +51,18 @@ export default async function TariffPage() {
     : null
 
   return (
-    <div className="bg-[#F8FAFC] dark:bg-[#0F172A] min-h-screen flex flex-col text-gray-800 dark:text-[#F1F5F9] antialiased">
+    <div className="bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased">
       <JsonLd id="ld-breadcrumb" data={breadcrumb} />
 
       <LandingHeader />
 
       <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-12">
         <header>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/30 text-xs font-semibold text-[#0A192F] dark:text-[#00E5FF] uppercase tracking-wider mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/30 text-xs font-semibold text-brand-primary dark:text-brand-accent uppercase tracking-wider mb-5">
             <Receipt className="h-3.5 w-3.5" aria-hidden="true" />
             Tarifario
           </div>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#0A192F] dark:text-white tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl font-semibold text-brand-primary dark:text-white tracking-tight mb-4">
             Todo lo que cuesta un préstamo Crevo
           </h1>
           <p className="text-base text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl">
@@ -70,7 +70,7 @@ export default async function TariffPage() {
             máximos publicados; tu tasa y tu costo real se calculan en el{' '}
             <Link
               href="/simulador"
-              className="text-[#0A192F] dark:text-[#D4AF37] font-medium hover:underline"
+              className="text-brand-primary dark:text-brand-secondary font-medium hover:underline"
             >
               simulador
             </Link>{' '}
@@ -84,9 +84,9 @@ export default async function TariffPage() {
               falsas y encima se contradecían. Si el backend no sirve la
               fecha, no se afirma nada. */}
           {vigenteDesde && (
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-5 pt-5 border-t border-gray-200 dark:border-[#334155]">
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-5 pt-5 border-t border-brand-border">
               Cifras vigentes desde el{' '}
-              <strong className="font-semibold text-[#0A192F] dark:text-[#D4AF37]">
+              <strong className="font-semibold text-brand-primary dark:text-brand-secondary">
                 {vigenteDesde}
               </strong>
             </p>
@@ -119,8 +119,8 @@ export default async function TariffPage() {
           </div>
         )}
 
-        <section className="bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg p-8 text-center">
-          <h2 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-3 tracking-tight">
+        <section className="bg-brand-card border border-gray-100 dark:border-white/6 rounded-lg p-8 text-center">
+          <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
             ¿Cuánto pagarías tú?
           </h2>
           <p className="text-sm text-gray-500 dark:text-gray-400 mb-5 max-w-xl mx-auto leading-relaxed">
@@ -129,7 +129,7 @@ export default async function TariffPage() {
           </p>
           <Link
             href="/simulador"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#0A192F] hover:bg-[#112240] text-[#D4AF37] text-sm font-medium transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
           >
             Abrir simulador
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

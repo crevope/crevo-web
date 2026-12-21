@@ -88,7 +88,7 @@ export default async function BlogPostPage({ params }: Props) {
   }
 
   return (
-    <div className="bg-[#F8FAFC] dark:bg-[#0F172A] min-h-screen flex flex-col text-gray-800 dark:text-[#F1F5F9] antialiased">
+    <div className="bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased">
       <JsonLd id="ld-breadcrumb" data={breadcrumb} />
       <JsonLd id="ld-article" data={articleJsonLd} />
       <LandingHeader />
@@ -96,7 +96,7 @@ export default async function BlogPostPage({ params }: Props) {
       <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-10">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-[#00E5FF] transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-brand-accent transition-colors"
         >
           <ArrowLeft className="h-3 w-3" aria-hidden="true" />
           Todos los artículos
@@ -113,7 +113,7 @@ export default async function BlogPostPage({ params }: Props) {
             <span aria-hidden>·</span>
             <span>Por {post.author}</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#0A192F] dark:text-white tracking-tight mb-5 leading-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-brand-primary dark:text-white tracking-tight mb-5 leading-tight">
             {post.title}
           </h1>
           <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
@@ -124,7 +124,7 @@ export default async function BlogPostPage({ params }: Props) {
               {post.tags.map((tag) => (
                 <li
                   key={tag}
-                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#00E5FF]/10 text-xs font-medium text-[#0A192F] dark:text-[#00E5FF]"
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-accent/10 text-xs font-medium text-brand-primary dark:text-brand-accent"
                 >
                   <Tag className="h-3 w-3" aria-hidden="true" />
                   {tag}
@@ -139,8 +139,8 @@ export default async function BlogPostPage({ params }: Props) {
             styles; lives in globals.css alongside `.legal-prose`. */}
         <article className="blog-prose" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
 
-        <section className="bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg p-8 text-center">
-          <h2 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-3 tracking-tight">
+        <section className="bg-brand-card border border-gray-100 dark:border-white/6 rounded-lg p-8 text-center">
+          <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
             ¿Te sirvió este artículo?
           </h2>
           <p className="text-sm text-gray-500 dark:text-gray-400 mb-5 max-w-xl mx-auto leading-relaxed">
@@ -149,7 +149,7 @@ export default async function BlogPostPage({ params }: Props) {
           </p>
           <Link
             href="/simulador"
-            className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-[#0A192F] hover:bg-[#112240] text-[#D4AF37] text-sm font-medium transition-colors"
+            className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
           >
             Abrir simulador
           </Link>

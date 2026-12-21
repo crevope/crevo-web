@@ -28,11 +28,11 @@ export default async function RegisterPage() {
   const edadMinima = tarifario?.eligibility?.minimumAge ?? null
 
   return (
-    <div className="bg-[#F8FAFC] dark:bg-[#0F172A] min-h-screen flex flex-col text-gray-800 dark:text-[#F1F5F9] antialiased overflow-x-hidden relative transition-colors duration-300">
+    <div className="bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased overflow-x-hidden relative transition-colors duration-300">
       <AuthHeader cta={{ label: 'Iniciar sesión', href: '/login' }} />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 flex items-center justify-center">
-        <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-0 bg-white dark:bg-[#1E293B] shadow-sm overflow-hidden border border-gray-200 dark:border-white/6">
+        <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-0 bg-brand-card shadow-sm overflow-hidden border border-gray-200 dark:border-white/6">
           {/* Panel plano. Fuera las dos manchas difuminadas, la cápsula con
               puntito que late, el degradado dorado sobre «Soles», los
               círculos de icono, y sobre todo el «+1M · Más de 1 millón de
@@ -46,7 +46,7 @@ export default async function RegisterPage() {
               se centra como en /login: este formulario es mucho mas alto que su
               panel, y centrarlo hunde el mensaje de bienvenida por debajo del
               pliegue. */}
-          <div className="hidden lg:flex flex-col justify-start gap-12 bg-[#0A192F] p-10 text-white">
+          <div className="hidden lg:flex flex-col justify-start gap-12 bg-brand-primary p-10 text-white">
             <div>
               <h1 className="text-3xl font-semibold mb-4 leading-tight">Crea tu cuenta de Crevo</h1>
               <p className="text-gray-300 text-base leading-relaxed max-w-md">
@@ -57,20 +57,29 @@ export default async function RegisterPage() {
 
             <ul className="space-y-4 text-sm mt-10">
               <li className="flex items-start gap-3">
-                <Check className="h-4 w-4 mt-0.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                <Check
+                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
+                  aria-hidden="true"
+                />
                 <span className="text-gray-200 leading-relaxed">
                   Validas tu identidad con DNI o carné de extranjería, desde el celular.
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <Check className="h-4 w-4 mt-0.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                <Check
+                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
+                  aria-hidden="true"
+                />
                 <span className="text-gray-200 leading-relaxed">
                   El dinero llega a tu cuenta bancaria o a tu CCI, con la comisión de desembolso ya
                   descontada y a la vista.
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <Check className="h-4 w-4 mt-0.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                <Check
+                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
+                  aria-hidden="true"
+                />
                 <span className="text-gray-200 leading-relaxed">
                   Puedes adelantar cuotas cuando quieras: los intereses futuros se descuentan.
                 </span>
@@ -84,9 +93,9 @@ export default async function RegisterPage() {
           </div>
 
           {/* ── Right Form ────────────────────────────────────────────── */}
-          <div className="p-8 sm:p-10 flex flex-col justify-center bg-white dark:bg-[#1E293B]">
+          <div className="p-8 sm:p-10 flex flex-col justify-center bg-brand-card">
             <div className="mb-5">
-              <h2 className="text-xl sm:text-2xl font-semibold text-[#0A192F] dark:text-white mb-1">
+              <h2 className="text-xl sm:text-2xl font-semibold text-brand-primary dark:text-white mb-1">
                 Crear tu cuenta
               </h2>
               <p className="text-sm text-gray-400 dark:text-gray-500">
@@ -101,7 +110,7 @@ export default async function RegisterPage() {
                 ¿Ya tienes una cuenta?{' '}
                 <Link
                   href="/login"
-                  className="text-[#0A192F] dark:text-[#D4AF37] font-medium hover:underline ml-1"
+                  className="text-brand-primary dark:text-brand-secondary font-medium hover:underline ml-1"
                 >
                   Iniciar sesión
                 </Link>

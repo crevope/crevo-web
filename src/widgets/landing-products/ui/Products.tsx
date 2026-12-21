@@ -55,11 +55,11 @@ export async function Products() {
   return (
     <section
       id="prestamos"
-      className="w-full py-20 lg:py-24 px-6 sm:px-10 lg:px-16 xl:px-24 bg-white dark:bg-[#0F172A]"
+      className="w-full py-20 lg:py-24 px-6 sm:px-10 lg:px-16 xl:px-24 bg-white dark:bg-brand-surface"
     >
       <div className="max-w-7xl mx-auto">
         <div className="max-w-2xl mb-12">
-          <h2 className="text-3xl sm:text-4xl font-semibold text-[#0A192F] dark:text-white mb-4 leading-tight">
+          <h2 className="text-3xl sm:text-4xl font-semibold text-brand-primary dark:text-white mb-4 leading-tight">
             Los tres préstamos de Crevo
           </h2>
           <p className="text-base text-gray-600 dark:text-gray-400 leading-relaxed">
@@ -71,9 +71,9 @@ export async function Products() {
           {productos.map((p) => (
             <div
               key={p.type}
-              className="border border-gray-200 dark:border-white/10 bg-[#F8FAFC] dark:bg-[#1E293B] p-7 flex flex-col"
+              className="border border-gray-200 dark:border-white/10 bg-brand-surface dark:bg-brand-card p-7 flex flex-col"
             >
-              <h3 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-2">
+              <h3 className="text-xl font-semibold text-brand-primary dark:text-white mb-2">
                 {p.displayName}
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
@@ -83,23 +83,25 @@ export async function Products() {
               <dl className="mt-auto text-sm border-t border-gray-200 dark:border-white/10">
                 <div className="flex items-baseline justify-between gap-3 py-2.5 border-b border-gray-200 dark:border-white/10">
                   <dt className="text-gray-500 dark:text-gray-400">Monto</dt>
-                  <dd className="tabular-nums whitespace-nowrap font-semibold text-[#0A192F] dark:text-white">
+                  <dd className="tabular-nums whitespace-nowrap font-semibold text-brand-primary dark:text-white">
                     S/ {soles(p.minAmount)} – S/ {soles(p.maxAmount)}
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-3 py-2.5 border-b border-gray-200 dark:border-white/10">
                   <dt className="text-gray-500 dark:text-gray-400">Plazo</dt>
-                  <dd className="whitespace-nowrap text-[#0A192F] dark:text-white">{cuotas(p)}</dd>
+                  <dd className="whitespace-nowrap text-brand-primary dark:text-white">
+                    {cuotas(p)}
+                  </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-3 py-2.5 border-b border-gray-200 dark:border-white/10">
                   <dt className="text-gray-500 dark:text-gray-400">Pagas</dt>
-                  <dd className="whitespace-nowrap text-[#0A192F] dark:text-white">
+                  <dd className="whitespace-nowrap text-brand-primary dark:text-white">
                     {frecuencias(p)}
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-3 py-2.5">
                   <dt className="text-gray-500 dark:text-gray-400">Acceso</dt>
-                  <dd className="text-right text-[#0A192F] dark:text-white">{acceso(p)}</dd>
+                  <dd className="text-right text-brand-primary dark:text-white">{acceso(p)}</dd>
                 </div>
               </dl>
             </div>

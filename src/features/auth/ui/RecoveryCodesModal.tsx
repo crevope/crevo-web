@@ -45,11 +45,11 @@ export function RecoveryCodesModal({ open, codes, onClose }: Readonly<RecoveryCo
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="bg-white dark:bg-[#1E293B] rounded-2xl shadow-2xl w-full max-w-md">
-        <div className="bg-gradient-to-r from-[#0A192F] to-[#112240] rounded-t-2xl px-6 py-5 flex items-center justify-between">
+      <div className="bg-brand-card rounded-2xl shadow-2xl w-full max-w-md">
+        <div className="bg-gradient-to-r from-brand-primary to-brand-primary-hover rounded-t-2xl px-6 py-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
-              <ShieldAlert className="h-6 w-6 text-[#D4AF37]" aria-hidden="true" />
+              <ShieldAlert className="h-6 w-6 text-brand-secondary" aria-hidden="true" />
             </div>
             <div>
               <p className="font-bold text-white text-base">Códigos de recuperación</p>
@@ -73,7 +73,7 @@ export function RecoveryCodesModal({ open, codes, onClose }: Readonly<RecoveryCo
             app autenticadora. Solo se muestran <strong>ahora</strong>: no podrás volver a verlos.
           </p>
 
-          <div className="grid grid-cols-2 gap-2 bg-gray-50 dark:bg-[#0F172A] border border-gray-200 dark:border-white/10 rounded-xl p-4 font-mono text-sm text-[#0A192F] dark:text-white">
+          <div className="grid grid-cols-2 gap-2 bg-gray-50 dark:bg-brand-surface border border-gray-200 dark:border-white/10 rounded-xl p-4 font-mono text-sm text-brand-primary dark:text-white">
             {codes.map((c) => (
               <span key={c} className="tracking-wider">
                 {c}
@@ -103,7 +103,7 @@ export function RecoveryCodesModal({ open, codes, onClose }: Readonly<RecoveryCo
               type="checkbox"
               checked={saved}
               onChange={(e) => setSaved(e.target.checked)}
-              className="mt-0.5 w-4 h-4 rounded border-gray-300 accent-[#0A192F] cursor-pointer shrink-0"
+              className="mt-0.5 w-4 h-4 rounded border-gray-300 accent-brand-primary cursor-pointer shrink-0"
             />
             <span className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
               Ya guardé mis códigos de recuperación en un lugar seguro.
@@ -114,7 +114,7 @@ export function RecoveryCodesModal({ open, codes, onClose }: Readonly<RecoveryCo
             type="button"
             onClick={handleClose}
             disabled={!saved}
-            className="w-full py-3 rounded-xl bg-[#0A192F] text-[#D4AF37] font-bold text-sm hover:bg-[#112240] disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-xl bg-brand-primary text-brand-secondary font-bold text-sm hover:bg-brand-primary-hover disabled:opacity-50 transition-all flex items-center justify-center gap-2"
           >
             <Check className="h-4 w-4" aria-hidden="true" /> Entendido, continuar
           </button>

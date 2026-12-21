@@ -78,7 +78,7 @@ export default function LibroDeReclamacionesPage() {
               <Button
                 asChild
                 variant="outline"
-                className="border-gray-200 dark:border-[#334155] text-gray-700 dark:text-gray-300 hover:bg-brand-surface"
+                className="border-brand-border text-gray-700 dark:text-gray-300 hover:bg-brand-surface"
               >
                 <Link href="/libro-de-reclamaciones/consulta">Consultar reclamo</Link>
               </Button>

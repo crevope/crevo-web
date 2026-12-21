@@ -39,18 +39,18 @@ export default function SimulatorPage() {
   const breadcrumb = breadcrumbSchema([{ name: 'Simulador', path: '/simulador' }])
 
   return (
-    <div className="bg-[#F8FAFC] dark:bg-[#0F172A] min-h-screen flex flex-col text-gray-800 dark:text-[#F1F5F9] antialiased">
+    <div className="bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased">
       <JsonLd id="ld-breadcrumb" data={breadcrumb} />
       <LandingHeader />
 
       <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-12">
         {/* Hero */}
         <header>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/30 text-xs font-semibold text-[#0A192F] dark:text-[#00E5FF] uppercase tracking-wider mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/30 text-xs font-semibold text-brand-primary dark:text-brand-accent uppercase tracking-wider mb-5">
             <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
             Simulador gratuito
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#0A192F] dark:text-white tracking-tight mb-5">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-brand-primary dark:text-white tracking-tight mb-5">
             Simula tu préstamo en menos de un minuto
           </h1>
           <p className="text-base text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl">
@@ -93,12 +93,12 @@ export default function SimulatorPage() {
             return (
               <div
                 key={f.title}
-                className="bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg p-5"
+                className="bg-brand-card border border-gray-100 dark:border-white/6 rounded-lg p-5"
               >
-                <div className="w-9 h-9 rounded-lg bg-[#00E5FF]/10 border border-[#00E5FF]/20 text-[#00E5FF] flex items-center justify-center mb-3">
+                <div className="w-9 h-9 rounded-lg bg-brand-accent/10 border border-brand-accent/20 text-brand-accent flex items-center justify-center mb-3">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </div>
-                <h3 className="text-sm font-semibold text-[#0A192F] dark:text-white mb-1.5">
+                <h3 className="text-sm font-semibold text-brand-primary dark:text-white mb-1.5">
                   {f.title}
                 </h3>
                 <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">{f.body}</p>
@@ -108,8 +108,8 @@ export default function SimulatorPage() {
         </section>
 
         {/* CTA */}
-        <section className="bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg p-8 text-center">
-          <h2 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-3 tracking-tight">
+        <section className="bg-brand-card border border-gray-100 dark:border-white/6 rounded-lg p-8 text-center">
+          <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
             ¿Te convence el monto? Solicita tu préstamo en minutos.
           </h2>
           <p className="text-sm text-gray-500 dark:text-gray-400 mb-5 max-w-xl mx-auto leading-relaxed">
@@ -119,13 +119,13 @@ export default function SimulatorPage() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/register"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-[#0A192F] hover:bg-[#112240] text-[#D4AF37] text-sm font-medium transition-colors"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
             >
               Crear mi cuenta
             </Link>
             <Link
               href="/preguntas-frecuentes"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#0F172A] text-sm font-medium transition-colors"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface text-sm font-medium transition-colors"
             >
               Ver preguntas frecuentes
             </Link>

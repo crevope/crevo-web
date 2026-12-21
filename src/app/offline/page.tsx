@@ -18,13 +18,13 @@ export const metadata: Metadata = {
  */
 export default function OfflinePage() {
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-[#F8FAFC] dark:bg-[#0F172A] text-gray-800 dark:text-[#F1F5F9]">
+    <div className="min-h-screen flex items-center justify-center p-6 bg-brand-surface text-gray-800 dark:text-brand-text">
       <div className="max-w-md w-full text-center space-y-5">
         <div className="w-16 h-16 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center mx-auto">
           <CloudOff className="h-8 w-8 text-gray-500 dark:text-gray-400" aria-hidden="true" />
         </div>
         <div>
-          <h1 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-2">
+          <h1 className="text-2xl font-semibold text-brand-primary dark:text-white mb-2">
             Sin conexión
           </h1>
           <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
@@ -48,7 +48,7 @@ export default function OfflinePage() {
             pagina se ve es que no hay conexion. */}
         <a
           href="/"
-          className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-[#0A192F] text-[#D4AF37] font-medium text-sm hover:bg-[#112240] transition-colors"
+          className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-brand-primary text-brand-secondary font-medium text-sm hover:bg-brand-primary-hover transition-colors"
         >
           Reintentar
         </a>

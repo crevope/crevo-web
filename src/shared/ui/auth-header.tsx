@@ -10,7 +10,7 @@ interface AuthHeaderProps {
 export function AuthHeader({ cta }: AuthHeaderProps) {
   return (
     <header className="w-full py-4 px-4 sm:px-8 lg:px-16 xl:px-20 flex justify-between items-center absolute top-0 left-0 z-50">
-      <Link href="/" className="flex items-center text-[#0A192F] dark:text-white">
+      <Link href="/" className="flex items-center text-brand-primary dark:text-white">
         <Logo size={32} />
       </Link>
 
@@ -18,16 +18,16 @@ export function AuthHeader({ cta }: AuthHeaderProps) {
         <LandingThemeToggle />
         <Link
           href="/preguntas-frecuentes"
-          className="text-sm text-gray-500 dark:text-gray-400 hover:text-[#0A192F] dark:hover:text-[#D4AF37] transition-colors hidden md:block"
+          className="text-sm text-gray-500 dark:text-gray-400 hover:text-brand-primary dark:hover:text-brand-secondary transition-colors hidden md:block"
         >
           Ayuda
         </Link>
         {cta && (
           <>
-            <div className="w-px h-4 bg-gray-200 dark:bg-[#334155] hidden md:block" />
+            <div className="w-px h-4 bg-brand-border hidden md:block" />
             <Link
               href={cta.href}
-              className="px-4 py-1.5 text-sm font-medium text-[#0A192F] dark:text-[#D4AF37] border border-[#0A192F] dark:border-[#D4AF37] rounded-lg hover:bg-[#0A192F] dark:hover:bg-[#D4AF37] hover:text-white dark:hover:text-[#0A192F] transition-all"
+              className="px-4 py-1.5 text-sm font-medium text-brand-primary dark:text-brand-secondary border border-brand-primary dark:border-brand-secondary rounded-lg hover:bg-brand-primary dark:hover:bg-brand-secondary hover:text-white dark:hover:text-brand-primary transition-all"
             >
               {cta.label}
             </Link>

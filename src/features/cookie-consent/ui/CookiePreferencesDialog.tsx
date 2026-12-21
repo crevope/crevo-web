@@ -46,7 +46,7 @@ export function CookiePreferencesDialog() {
     <Dialog open={isPreferencesOpen} onOpenChange={setPreferencesOpen}>
       <DialogContent className="sm:max-w-xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-[#0A192F] dark:text-white">
+          <DialogTitle className="text-brand-primary dark:text-white">
             Preferencias de cookies
           </DialogTitle>
           <DialogDescription className="text-gray-600 dark:text-gray-400">
@@ -58,16 +58,16 @@ export function CookiePreferencesDialog() {
 
         <div className="space-y-4 mt-2">
           {/* Necessary — locked on */}
-          <div className="rounded-lg border border-gray-200 dark:border-[#334155] bg-gray-50 dark:bg-[#0F172A]/50 p-4">
+          <div className="rounded-lg border border-brand-border bg-gray-50 dark:bg-brand-surface/50 p-4">
             <div className="flex items-start gap-3">
               <Checkbox id="cookie-necessary" checked disabled className="mt-0.5" />
               <div className="flex-1">
                 <label
                   htmlFor="cookie-necessary"
-                  className="text-sm font-medium text-[#0A192F] dark:text-white flex items-center gap-2"
+                  className="text-sm font-medium text-brand-primary dark:text-white flex items-center gap-2"
                 >
                   Cookies necesarias
-                  <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-gray-200 dark:bg-[#334155] text-gray-600 dark:text-gray-300">
+                  <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-brand-border text-gray-600 dark:text-gray-300">
                     Siempre activas
                   </span>
                 </label>
@@ -81,7 +81,7 @@ export function CookiePreferencesDialog() {
           </div>
 
           {/* Analytics */}
-          <div className="rounded-lg border border-gray-200 dark:border-[#334155] bg-white dark:bg-[#1E293B] p-4">
+          <div className="rounded-lg border border-brand-border bg-brand-card p-4">
             <div className="flex items-start gap-3">
               <Checkbox
                 id="cookie-analytics"
@@ -94,7 +94,7 @@ export function CookiePreferencesDialog() {
               <div className="flex-1">
                 <label
                   htmlFor="cookie-analytics"
-                  className="text-sm font-medium text-[#0A192F] dark:text-white cursor-pointer"
+                  className="text-sm font-medium text-brand-primary dark:text-white cursor-pointer"
                 >
                   Cookies analíticas
                 </label>
@@ -108,7 +108,7 @@ export function CookiePreferencesDialog() {
           </div>
 
           {/* Marketing */}
-          <div className="rounded-lg border border-gray-200 dark:border-[#334155] bg-white dark:bg-[#1E293B] p-4">
+          <div className="rounded-lg border border-brand-border bg-brand-card p-4">
             <div className="flex items-start gap-3">
               <Checkbox
                 id="cookie-marketing"
@@ -121,7 +121,7 @@ export function CookiePreferencesDialog() {
               <div className="flex-1">
                 <label
                   htmlFor="cookie-marketing"
-                  className="text-sm font-medium text-[#0A192F] dark:text-white cursor-pointer"
+                  className="text-sm font-medium text-brand-primary dark:text-white cursor-pointer"
                 >
                   Cookies de marketing
                 </label>
@@ -139,7 +139,7 @@ export function CookiePreferencesDialog() {
           Más detalles en nuestra{' '}
           <Link
             href={LEGAL_URLS.COOKIES}
-            className="text-[#0A192F] dark:text-[#D4AF37] hover:underline"
+            className="text-brand-primary dark:text-brand-secondary hover:underline"
             onClick={() => setPreferencesOpen(false)}
           >
             Política de Cookies
@@ -147,7 +147,7 @@ export function CookiePreferencesDialog() {
           y la{' '}
           <Link
             href={LEGAL_URLS.PRIVACY}
-            className="text-[#0A192F] dark:text-[#D4AF37] hover:underline"
+            className="text-brand-primary dark:text-brand-secondary hover:underline"
             onClick={() => setPreferencesOpen(false)}
           >
             Política de Privacidad
@@ -161,7 +161,7 @@ export function CookiePreferencesDialog() {
           </Button>
           <Button
             onClick={() => savePreferences(draft)}
-            className="bg-[#0A192F] hover:bg-[#112240] dark:bg-[#D4AF37] dark:hover:bg-[#B8932D] dark:text-[#0A192F] sm:order-2"
+            className="bg-brand-primary hover:bg-brand-primary-hover dark:bg-brand-secondary dark:hover:bg-[#B8932D] dark:text-brand-primary sm:order-2"
           >
             Guardar preferencias
           </Button>

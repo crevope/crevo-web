@@ -42,7 +42,7 @@ export function FaqSection({ variant = 'standalone' }: FaqSectionProps) {
       {...(completo
         ? { 'aria-labelledby': 'faq-heading' }
         : { 'aria-label': 'Preguntas frecuentes' })}
-      className={completo ? 'w-full bg-white dark:bg-[#0F172A] py-16 lg:py-24' : 'w-full'}
+      className={completo ? 'w-full bg-white dark:bg-brand-surface py-16 lg:py-24' : 'w-full'}
     >
       <div className={completo ? 'max-w-4xl mx-auto px-6 sm:px-8' : ''}>
         {/* Encabezado. Sin la cápsula con puntito encima del título ni el
@@ -52,7 +52,7 @@ export function FaqSection({ variant = 'standalone' }: FaqSectionProps) {
           <div className="mb-12 lg:mb-14 max-w-2xl">
             <h2
               id="faq-heading"
-              className="text-3xl sm:text-4xl font-semibold text-[#0A192F] dark:text-white mb-4 leading-tight"
+              className="text-3xl sm:text-4xl font-semibold text-brand-primary dark:text-white mb-4 leading-tight"
             >
               Preguntas frecuentes
             </h2>
@@ -84,7 +84,7 @@ export function FaqSection({ variant = 'standalone' }: FaqSectionProps) {
             ¿Tu pregunta no está aquí?{' '}
             <a
               href="mailto:soporte@crevo.pe"
-              className="text-[#0A192F] dark:text-[#D4AF37] font-medium hover:underline"
+              className="text-brand-primary dark:text-brand-secondary font-medium hover:underline"
             >
               Escríbenos a soporte@crevo.pe
             </a>
