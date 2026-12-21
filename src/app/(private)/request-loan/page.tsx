@@ -1,4 +1,5 @@
 'use client'
+import { portalCardCls } from '@/shared/ui'
 import { useEffect, useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
@@ -47,7 +48,7 @@ import { useIsClient } from '@/shared/hooks/useIsClient'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 import Link from 'next/link'
 
-const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
+const cardCls = portalCardCls
 const inputCls =
   'w-full px-3.5 py-2.5 rounded-lg border border-brand-border bg-[#F9FAFB] dark:bg-brand-surface text-gray-800 dark:text-gray-200 focus:outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 transition-all text-sm placeholder-gray-400 dark:placeholder-gray-500'
 
@@ -127,7 +128,10 @@ const requestSchema = z.object({
     // "Required" en inglés de zod.
     .number({ error: 'Ingresa un monto válido' })
     .min(100, 'El monto mínimo es S/ 100')
-    .max(2000, 'El monto máximo es S/ 2,000'),
+    // Techo absoluto de seguridad, no el maximo del cliente: ese sale de
+    // /loans/my-limits y lo aplica effectiveMax(). El mensaje no nombra
+    // ninguna cifra para no prometer un monto que el cliente no tiene.
+    .max(2000, 'El monto supera tu máximo aprobado'),
   productType: z.enum(['EXPRESS', 'FLEX', 'PLUS']),
   frequency: z.enum(['QUINCENAL', 'MENSUAL']),
   installments: z.number().min(1).max(12),
@@ -520,7 +524,7 @@ export default function RequestLoanPage() {
             Solicitar Préstamo
           </h1>
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            De S/ 100 a S/ 2,000 · Aprobación en minutos
+            De S/ 100 a S/ 500 · Aprobación en minutos
           </p>
         </div>
         {user && (

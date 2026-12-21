@@ -1,4 +1,5 @@
 'use client'
+import { portalCardCls } from '@/shared/ui'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import {
@@ -16,16 +17,23 @@ import {
 } from 'lucide-react'
 import { useLoanStore, useLoanSummaries, type LoanSummary } from '@/features/request-loan'
 import { formatCurrency, formatDate, loanRef } from '@/shared/lib/utils'
-import type { Loan } from '@/entities/loan'
+import { LoanStatusBadge, type Loan } from '@/entities/loan'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Input } from '@/shared/ui/input'
 
-const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
+const cardCls = portalCardCls
 
-const ACTIVE_STATUSES = ['APPROVED', 'SIGNED', 'ACTIVE', 'OVERDUE']
-const REVIEW_STATUSES = ['PENDING']
+// Los diez estados de LoanStatus repartidos sin dejar ninguno fuera: el que
+// no entre en ninguna lista desaparece de las tres pestanias. Asi se perdian
+// EVALUATING y DISBURSED — el cliente no veia su prestamo justo mientras le
+// enviaban el dinero.
+const ACTIVE_STATUSES = ['APPROVED', 'SIGNED', 'DISBURSED', 'ACTIVE', 'OVERDUE']
+const REVIEW_STATUSES = ['PENDING', 'EVALUATING']
 const CLOSED_STATUSES = ['PAID', 'REJECTED', 'CANCELLED']
+// Antes del desembolso no hay deuda. Ofrecer «Pagar ahora» ahi es pedirle al
+// cliente que pague un dinero que todavia no ha recibido.
+const PAYABLE_STATUSES = ['ACTIVE', 'OVERDUE']
 
 type Tab = 'activos' | 'revision' | 'cerrados'
 type Sort = 'recent' | 'amount_high' | 'amount_low' | 'due_soon'
@@ -36,34 +44,10 @@ function statusBorderColor(status: string) {
   return 'border-l-gray-300 dark:border-l-brand-border'
 }
 
-function statusBadge(status: string) {
-  if (ACTIVE_STATUSES.includes(status))
-    return (
-      <span className="px-2.5 py-0.5 bg-brand-secondary/10 text-yellow-700 dark:text-brand-secondary text-xs font-medium rounded-full">
-        Activo
-      </span>
-    )
-  if (REVIEW_STATUSES.includes(status))
-    return (
-      <span className="px-2.5 py-0.5 bg-brand-accent/10 text-cyan-700 dark:text-brand-accent text-xs font-medium rounded-full">
-        En revisión
-      </span>
-    )
-  if (status === 'PAID')
-    return (
-      <span className="px-2.5 py-0.5 bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-400 text-xs font-medium rounded-full">
-        Pagado
-      </span>
-    )
-  return (
-    <span className="px-2.5 py-0.5 bg-gray-100 dark:bg-white/5 text-gray-500 dark:text-gray-400 text-xs font-medium rounded-full">
-      {status}
-    </span>
-  )
-}
-
 function LoanCard({ loan, summary }: Readonly<{ loan: Loan; summary?: LoanSummary }>) {
   const isActive = ACTIVE_STATUSES.includes(loan.status)
+  const isPayable = PAYABLE_STATUSES.includes(loan.status)
+  const needsSignature = loan.status === 'APPROVED'
   const isReview = REVIEW_STATUSES.includes(loan.status)
   const isPaid = loan.status === 'PAID'
   const ref = `#${loanRef(loan.id)}`
@@ -73,6 +57,19 @@ function LoanCard({ loan, summary }: Readonly<{ loan: Loan; summary?: LoanSummar
   // never fetch a summary in the first place.
   const remaining =
     summary && !summary.loading && !summary.error ? summary.remaining : isPaid ? 0 : loan.amount
+
+  // Sin saldo en vivo no hay avance que mostrar: barra vacia antes que una
+  // cifra inventada. La mora puede dejar el saldo por encima del total, de
+  // ahi el recorte a [0, 100].
+  const hasLiveBalance = !!summary && !summary.loading && !summary.error
+  const paidPct = isPaid
+    ? 100
+    : hasLiveBalance && loan.totalAmount > 0
+      ? Math.min(
+          100,
+          Math.max(0, ((loan.totalAmount - summary.remaining) / loan.totalAmount) * 100),
+        )
+      : 0
   const nextInstallment = summary?.nextInstallment
 
   return (
@@ -89,7 +86,7 @@ function LoanCard({ loan, summary }: Readonly<{ loan: Loan; summary?: LoanSummar
                 <h3 className="text-base font-semibold text-brand-primary dark:text-white">
                   Préstamo Crevo
                 </h3>
-                {statusBadge(loan.status)}
+                <LoanStatusBadge status={loan.status} />
               </div>
               <p className="text-sm text-gray-500 dark:text-gray-400">Ref: {ref}</p>
             </div>
@@ -161,12 +158,14 @@ function LoanCard({ loan, summary }: Readonly<{ loan: Loan; summary?: LoanSummar
             </div>
           )}
 
-          {/* Progress bar (only for active/paid) */}
+          {/* Avance real: lo pagado sobre el total a devolver. Antes era un 50 %
+              fijo para cualquier prestamo sin pagar — una barra que no media
+              nada y que el cliente lee como «voy por la mitad». */}
           {!isReview && (
             <div className="w-full bg-gray-200 dark:bg-brand-border rounded-full h-1.5 mt-2">
               <div
                 className={`h-1.5 rounded-full ${isPaid ? 'bg-green-500' : 'bg-brand-secondary'}`}
-                style={{ width: isPaid ? '100%' : '50%' }}
+                style={{ width: `${paidPct}%` }}
               />
             </div>
           )}
@@ -174,12 +173,21 @@ function LoanCard({ loan, summary }: Readonly<{ loan: Loan; summary?: LoanSummar
 
         {/* Right buttons */}
         <div className="flex flex-row lg:flex-col gap-2.5 justify-start lg:justify-center lg:w-44 lg:border-l lg:border-brand-border lg:pl-5">
-          {isActive && (
+          {isPayable && (
             <Link
               href={`/loans/${loan.id}/pay`}
               className="flex-1 lg:flex-none bg-brand-secondary text-brand-primary font-medium py-2 px-4 rounded-lg text-sm text-center hover:bg-brand-secondary-hover transition-colors"
             >
               Pagar ahora
+            </Link>
+          )}
+          {/* El contrato se firma en el detalle: ahi esta el paso con OTP. */}
+          {needsSignature && (
+            <Link
+              href={`/loans/${loan.id}`}
+              className="flex-1 lg:flex-none bg-brand-secondary text-brand-primary font-medium py-2 px-4 rounded-lg text-sm text-center hover:bg-brand-secondary-hover transition-colors"
+            >
+              Firmar contrato
             </Link>
           )}
           <Link
@@ -240,7 +248,7 @@ export default function LoansPage() {
   // cached original amount so the stat is never a suspicious 0 while
   // summaries are still loading.
   const totalActive = loans
-    .filter((l) => ACTIVE_STATUSES.includes(l.status))
+    .filter((l) => PAYABLE_STATUSES.includes(l.status))
     .reduce((sum, l) => {
       const s = summaries[l.id]
       const value = s && !s.loading && !s.error ? s.remaining : l.amount
@@ -249,16 +257,16 @@ export default function LoansPage() {
   // Sum of the next unpaid installment across every active loan — this is
   // what the consumer has to budget for in the next cycle.
   const nextPaymentTotal = loans
-    .filter((l) => ACTIVE_STATUSES.includes(l.status))
+    .filter((l) => PAYABLE_STATUSES.includes(l.status))
     .reduce((sum, l) => sum + (summaries[l.id]?.nextInstallment?.amount ?? 0), 0)
   const nextPaymentLoading = loans
-    .filter((l) => ACTIVE_STATUSES.includes(l.status))
+    .filter((l) => PAYABLE_STATUSES.includes(l.status))
     .some((l) => summaries[l.id]?.loading !== false)
 
   const tabs: { id: Tab; label: string; count: number; countCls: string }[] = [
     {
       id: 'activos',
-      label: 'Activos',
+      label: 'En curso',
       count: activeCount,
       countCls: 'bg-brand-secondary/20 text-yellow-700 dark:text-brand-secondary',
     },
@@ -322,7 +330,7 @@ export default function LoansPage() {
               {
                 icon: Wallet,
                 iconBg: 'bg-brand-secondary/20 text-yellow-600 dark:text-brand-secondary',
-                label: 'Total Activo',
+                label: 'Total por Pagar',
                 value: formatCurrency(totalActive),
                 loading: false,
               },

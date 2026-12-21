@@ -1,4 +1,5 @@
 'use client'
+import { portalCardCls } from '@/shared/ui'
 import { useEffect, useMemo, useState } from 'react'
 import { CheckCheck, Bell, BellOff } from 'lucide-react'
 import { useNotificationStore } from '@/features/notifications'
@@ -7,7 +8,7 @@ import { formatRelativeDate } from '@/shared/lib/utils'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Button } from '@/shared/ui/button'
 
-const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
+const cardCls = portalCardCls
 
 const PAGE_SIZE = 20
 
@@ -41,7 +42,7 @@ export default function NotificationsPage() {
   const hasMore = filtered.length > visible
 
   return (
-    <div className="space-y-8 max-w-3xl">
+    <div className="space-y-8">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -176,14 +177,22 @@ export default function NotificationsPage() {
                 >
                   {/* Icon */}
                   <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0
                     ${
                       !n.isRead
                         ? 'bg-brand-primary/5 dark:bg-brand-secondary/10'
                         : 'bg-gray-50 dark:bg-white/5'
                     }`}
                   >
-                    {NOTIFICATION_ICONS[n.type]}
+                    {(() => {
+                      // Un tipo que el backend aniada y aqui falte no deja el
+                      // hueco gris de antes: cae en la campana.
+                      const { icon: Icon, tone } = NOTIFICATION_ICONS[n.type] ?? {
+                        icon: Bell,
+                        tone: 'text-brand-text-muted',
+                      }
+                      return <Icon className={`h-5 w-5 ${tone}`} aria-hidden="true" />
+                    })()}
                   </div>
 
                   {/* Content */}

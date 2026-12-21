@@ -1,11 +1,21 @@
+/**
+ * El unico vocabulario de estados del portal. Cada etiqueta dice que toca
+ * ahora, no como se llama el estado por dentro: «Aprobado» y «Firmado» no le
+ * decian al cliente que la pelota estaba en su tejado, y el mismo prestamo
+ * se anunciaba de dos maneras segun la pantalla.
+ *
+ * El cliente no debe dinero hasta ACTIVE: las cuatro primeras etiquetas
+ * tienen que dejarlo claro.
+ */
 export const LOAN_STATUS_LABELS: Record<string, string> = {
-  PENDING: 'Pendiente',
-  APPROVED: 'Aprobado',
+  PENDING: 'En revisión',
+  EVALUATING: 'En evaluación',
+  APPROVED: 'Por firmar',
   REJECTED: 'Rechazado',
-  SIGNED: 'Firmado',
-  DISBURSED: 'Desembolsado',
+  SIGNED: 'Por desembolsar',
+  DISBURSED: 'Transferencia en camino',
   ACTIVE: 'Activo',
-  OVERDUE: 'En mora',
+  OVERDUE: 'Vencido',
   PAID: 'Pagado',
   CANCELLED: 'Cancelado',
 }

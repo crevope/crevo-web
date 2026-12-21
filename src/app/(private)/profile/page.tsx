@@ -1,4 +1,5 @@
 'use client'
+import { portalCardCls } from '@/shared/ui'
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { toast } from 'sonner'
@@ -39,7 +40,7 @@ import { Input } from '@/shared/ui/input'
 import type { AuthUser } from '@/entities/user'
 import type { LoanLimits } from '@/entities/loan'
 
-const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
+const cardCls = portalCardCls
 
 type Section = 'personal' | 'banking' | 'security' | 'notifications'
 
@@ -587,7 +588,13 @@ export default function ProfilePage() {
                       Sin evaluación crediticia
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                      Completa la verificación de identidad para obtener tu score.
+                      {/* El score se evalua al aprobarse el KYC
+                          (ProcessTruoraWebhook). Pedir la verificacion a quien
+                          ya la paso se contradice con el «Identidad
+                          verificada» que esta tres lineas mas arriba. */}
+                      {displayUser.isIdentityVerified
+                        ? 'Tu evaluación está en proceso. Aparecerá aquí en cuanto esté lista.'
+                        : 'Completa la verificación de identidad para obtener tu score.'}
                     </p>
                   </div>
                 ) : (

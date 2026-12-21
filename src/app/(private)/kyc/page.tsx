@@ -1,4 +1,5 @@
 'use client'
+import { portalCardCls } from '@/shared/ui'
 import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { toast } from 'sonner'
@@ -23,7 +24,7 @@ import {
   type KycProviderStatus,
 } from '@/features/upload-kyc'
 
-const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
+const cardCls = portalCardCls
 
 // Didit returns here once the borrower finishes; the webhook may still be in flight.
 const RETURN_POLL_INTERVAL_MS = 3000
@@ -69,7 +70,7 @@ function KycVerified() {
         ¡Identidad Verificada!
       </h2>
       <p className="text-gray-500 dark:text-gray-400 max-w-sm mx-auto">
-        Tu cuenta está completamente verificada. Ya puedes solicitar préstamos de hasta S/ 2,000.
+        Tu cuenta está completamente verificada. Ya puedes solicitar préstamos de S/ 100 a S/ 500.
       </p>
       <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
         <a
@@ -282,7 +283,7 @@ function KycPageContent() {
   const isWaiting = !kycStatus.isIdentityVerified && (!message.canStart || unconfirmedAfterPoll)
 
   return (
-    <div className="space-y-8 max-w-2xl">
+    <div className="space-y-8 max-w-2xl mx-auto">
       {/* Header */}
       <div>
         <h1 className="text-2xl font-semibold text-brand-primary dark:text-white mb-1 tracking-tight">
