@@ -25,8 +25,8 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
   return (
     <div className="space-y-12">
       {/* ── Techo BCRP vigente ──────────────────────────────────────── */}
-      <section className="rounded-lg border border-[#D4AF37]/30 bg-[#D4AF37]/5 dark:bg-[#D4AF37]/10 p-6">
-        <h2 className="text-lg font-semibold text-[#0A192F] dark:text-[#D4AF37] mb-2">
+      <section className="rounded-lg border border-brand-secondary/30 bg-brand-secondary/5 dark:bg-brand-secondary/10 p-6">
+        <h2 className="text-lg font-semibold text-brand-primary dark:text-brand-secondary mb-2">
           Tasa máxima BCRP vigente
         </h2>
         <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
@@ -35,22 +35,22 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
           Ninguna TEA aplicada por Crevo supera este techo.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-white dark:bg-[#0F172A] rounded-md p-4">
+          <div className="bg-white dark:bg-brand-surface rounded-md p-4">
             <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">
               TEA máxima compensatoria
             </p>
-            <p className="text-2xl font-bold text-[#0A192F] dark:text-white mt-1">
+            <p className="text-2xl font-bold text-brand-primary dark:text-white mt-1">
               {tariff.bcrpMaxTeaPercent.toFixed(2)}%
             </p>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
               Serie PD38590DD — actualización automática
             </p>
           </div>
-          <div className="bg-white dark:bg-[#0F172A] rounded-md p-4">
+          <div className="bg-white dark:bg-brand-surface rounded-md p-4">
             <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">
               Tasa máxima de mora adicional
             </p>
-            <p className="text-2xl font-bold text-[#0A192F] dark:text-white mt-1">
+            <p className="text-2xl font-bold text-brand-primary dark:text-white mt-1">
               {tariff.bcrpMaxMoraAdditionalPercent.toFixed(2)}%
             </p>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -62,7 +62,7 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
 
       {/* ── Productos ───────────────────────────────────────────────── */}
       <section>
-        <h2 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-4">
+        <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-4">
           Productos y tasas (TEA) por perfil de score
         </h2>
         <p className="text-sm text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
@@ -76,14 +76,14 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
           {tariff.products.map((product) => (
             <div
               key={product.type}
-              className="rounded-lg border border-gray-200 dark:border-[#334155] bg-white dark:bg-[#1E293B] overflow-hidden"
+              className="rounded-lg border border-brand-border bg-brand-card overflow-hidden"
             >
-              <div className="p-5 border-b border-gray-100 dark:border-[#334155]">
+              <div className="p-5 border-b border-gray-100 dark:border-brand-border">
                 <div className="flex flex-wrap items-baseline gap-3 mb-2">
-                  <h3 className="text-lg font-semibold text-[#0A192F] dark:text-white">
+                  <h3 className="text-lg font-semibold text-brand-primary dark:text-white">
                     {product.displayName}
                   </h3>
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-gray-100 dark:bg-[#0F172A] text-gray-600 dark:text-gray-400 font-mono">
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-gray-100 dark:bg-brand-surface text-gray-600 dark:text-gray-400 font-mono">
                     {product.type}
                   </span>
                 </div>
@@ -95,7 +95,7 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
                     <dt className="text-[11px] uppercase tracking-wide text-gray-500 dark:text-gray-400">
                       Monto
                     </dt>
-                    <dd className="text-sm font-medium text-[#0A192F] dark:text-white mt-0.5">
+                    <dd className="text-sm font-medium text-brand-primary dark:text-white mt-0.5">
                       {fmtMoney(product.minAmount)} – {fmtMoney(product.maxAmount)}
                     </dd>
                   </div>
@@ -103,7 +103,7 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
                     <dt className="text-[11px] uppercase tracking-wide text-gray-500 dark:text-gray-400">
                       Cuotas
                     </dt>
-                    <dd className="text-sm font-medium text-[#0A192F] dark:text-white mt-0.5">
+                    <dd className="text-sm font-medium text-brand-primary dark:text-white mt-0.5">
                       {product.minInstallments === product.maxInstallments
                         ? product.minInstallments
                         : `${product.minInstallments} – ${product.maxInstallments}`}
@@ -113,7 +113,7 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
                     <dt className="text-[11px] uppercase tracking-wide text-gray-500 dark:text-gray-400">
                       Frecuencia
                     </dt>
-                    <dd className="text-sm font-medium text-[#0A192F] dark:text-white mt-0.5">
+                    <dd className="text-sm font-medium text-brand-primary dark:text-white mt-0.5">
                       {fmtFreq(product.allowedFrequencies)}
                     </dd>
                   </div>
@@ -121,7 +121,7 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
                     <dt className="text-[11px] uppercase tracking-wide text-gray-500 dark:text-gray-400">
                       Requisito
                     </dt>
-                    <dd className="text-sm font-medium text-[#0A192F] dark:text-white mt-0.5">
+                    <dd className="text-sm font-medium text-brand-primary dark:text-white mt-0.5">
                       {product.requiresPaidLoans === 0
                         ? 'Sin historial previo'
                         : `${product.requiresPaidLoans}+ pagados`}
@@ -132,12 +132,12 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
 
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-gray-50 dark:bg-[#0F172A]/50">
-                    <TableHead className="text-[#0A192F] dark:text-gray-300">Tier</TableHead>
-                    <TableHead className="text-[#0A192F] dark:text-gray-300">
+                  <TableRow className="bg-gray-50 dark:bg-brand-surface/50">
+                    <TableHead className="text-brand-primary dark:text-gray-300">Tier</TableHead>
+                    <TableHead className="text-brand-primary dark:text-gray-300">
                       Rango de score
                     </TableHead>
-                    <TableHead className="text-right text-[#0A192F] dark:text-gray-300">
+                    <TableHead className="text-right text-brand-primary dark:text-gray-300">
                       TEA aplicable
                     </TableHead>
                   </TableRow>
@@ -151,7 +151,7 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
                       <TableCell className="text-sm text-gray-700 dark:text-gray-300">
                         {rate.scoreRange}
                       </TableCell>
-                      <TableCell className="text-right font-semibold text-[#D4AF37]">
+                      <TableCell className="text-right font-semibold text-brand-secondary">
                         {rate.teaPercent.toFixed(2)}%
                       </TableCell>
                     </TableRow>
@@ -165,7 +165,7 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
 
       {/* ── Comisiones ──────────────────────────────────────────────── */}
       <section>
-        <h2 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-4">
+        <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-4">
           Comisiones y costos asociados
         </h2>
         <p className="text-sm text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
@@ -175,9 +175,9 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-lg border border-gray-200 dark:border-[#334155] bg-white dark:bg-[#1E293B] overflow-hidden">
-            <div className="p-4 border-b border-gray-100 dark:border-[#334155]">
-              <h3 className="text-sm font-semibold text-[#0A192F] dark:text-white">
+          <div className="rounded-lg border border-brand-border bg-brand-card overflow-hidden">
+            <div className="p-4 border-b border-gray-100 dark:border-brand-border">
+              <h3 className="text-sm font-semibold text-brand-primary dark:text-white">
                 Comisión de desembolso
               </h3>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -188,7 +188,7 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
                 lo que se cobra: el motor aplica un porcentaje del monto, y
                 ahora el tarifario publica ese porcentaje. */}
             <div className="mt-4">
-              <span className="text-xl font-bold text-[#0A192F] dark:text-white">
+              <span className="text-xl font-bold text-brand-primary dark:text-white">
                 {tariff.disbursementFeeRatePercent.toFixed(2)}%
               </span>
               <span className="text-xs text-gray-500 dark:text-gray-400 ml-2">
@@ -197,8 +197,8 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
             </div>
           </div>
 
-          <div className="rounded-lg border border-gray-200 dark:border-[#334155] bg-white dark:bg-[#1E293B] p-5">
-            <h3 className="text-sm font-semibold text-[#0A192F] dark:text-white mb-4">
+          <div className="rounded-lg border border-brand-border bg-brand-card p-5">
+            <h3 className="text-sm font-semibold text-brand-primary dark:text-white mb-4">
               Comisiones periódicas
             </h3>
             <dl className="space-y-4">
@@ -207,7 +207,7 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
                   Comisión de tecnología
                 </dt>
                 <dd className="mt-1">
-                  <span className="text-xl font-bold text-[#0A192F] dark:text-white">
+                  <span className="text-xl font-bold text-brand-primary dark:text-white">
                     {tariff.techFeeRatePercent.toFixed(2)}%
                   </span>
                   <span className="text-xs text-gray-500 dark:text-gray-400 ml-2">
@@ -220,7 +220,7 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
                   Comisión de mantenimiento
                 </dt>
                 <dd className="mt-1">
-                  <span className="text-xl font-bold text-[#0A192F] dark:text-white">
+                  <span className="text-xl font-bold text-brand-primary dark:text-white">
                     {tariff.maintenanceFeeRatePercent.toFixed(2)}%
                   </span>
                   <span className="text-xs text-gray-500 dark:text-gray-400 ml-2">
@@ -233,7 +233,7 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
                   IGV
                 </dt>
                 <dd className="mt-1">
-                  <span className="text-xl font-bold text-[#0A192F] dark:text-white">
+                  <span className="text-xl font-bold text-brand-primary dark:text-white">
                     {tariff.igvRatePercent.toFixed(2)}%
                   </span>
                   <span className="text-xs text-gray-500 dark:text-gray-400 ml-2">
@@ -248,7 +248,7 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
 
       {/* ── Gastos de cobranza ──────────────────────────────────────── */}
       <section>
-        <h2 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-4">
+        <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-4">
           Gastos de cobranza por mora
         </h2>
         <p className="text-sm text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
@@ -257,14 +257,14 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
           horarios permitidos de contacto).
         </p>
 
-        <div className="rounded-lg border border-gray-200 dark:border-[#334155] bg-white dark:bg-[#1E293B] overflow-hidden">
+        <div className="rounded-lg border border-brand-border bg-brand-card overflow-hidden">
           <Table>
             <TableHeader>
-              <TableRow className="bg-gray-50 dark:bg-[#0F172A]/50">
-                <TableHead className="text-[#0A192F] dark:text-gray-300">Nivel</TableHead>
-                <TableHead className="text-[#0A192F] dark:text-gray-300">Gestión</TableHead>
-                <TableHead className="text-[#0A192F] dark:text-gray-300">Desde</TableHead>
-                <TableHead className="text-right text-[#0A192F] dark:text-gray-300">
+              <TableRow className="bg-gray-50 dark:bg-brand-surface/50">
+                <TableHead className="text-brand-primary dark:text-gray-300">Nivel</TableHead>
+                <TableHead className="text-brand-primary dark:text-gray-300">Gestión</TableHead>
+                <TableHead className="text-brand-primary dark:text-gray-300">Desde</TableHead>
+                <TableHead className="text-right text-brand-primary dark:text-gray-300">
                   Cargo
                 </TableHead>
               </TableRow>
@@ -281,7 +281,7 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
                   <TableCell className="text-sm text-gray-700 dark:text-gray-300">
                     Día {cf.triggerDays}
                   </TableCell>
-                  <TableCell className="text-right font-semibold text-[#0A192F] dark:text-white">
+                  <TableCell className="text-right font-semibold text-brand-primary dark:text-white">
                     {fmtMoney2(cf.fee)}
                   </TableCell>
                 </TableRow>
@@ -291,7 +291,7 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
         </div>
       </section>
 
-      <p className="text-[11px] text-gray-400 dark:text-gray-500 leading-relaxed border-t border-gray-100 dark:border-[#334155] pt-6">
+      <p className="text-[11px] text-gray-400 dark:text-gray-500 leading-relaxed border-t border-gray-100 dark:border-brand-border pt-6">
         El techo BCRP se sincroniza de forma automática con la serie PD38590DD que publica el Banco
         Central. Para casos particulares que no aparezcan aquí, escríbenos a{' '}
         <a href="mailto:soporte@crevo.pe" className="underline">

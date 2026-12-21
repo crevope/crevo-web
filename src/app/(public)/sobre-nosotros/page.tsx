@@ -72,18 +72,18 @@ export default function AboutPage() {
   const breadcrumb = breadcrumbSchema([{ name: 'Sobre nosotros', path: '/sobre-nosotros' }])
 
   return (
-    <div className="bg-[#F8FAFC] dark:bg-[#0F172A] min-h-screen flex flex-col text-gray-800 dark:text-[#F1F5F9] antialiased">
+    <div className="bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased">
       <JsonLd id="ld-breadcrumb" data={breadcrumb} />
       <LandingHeader />
 
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-16">
         {/* Hero */}
         <section>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/30 text-xs font-semibold text-[#0A192F] dark:text-[#00E5FF] uppercase tracking-wider mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/30 text-xs font-semibold text-brand-primary dark:text-brand-accent uppercase tracking-wider mb-5">
             <Rocket className="h-3.5 w-3.5" aria-hidden="true" />
             Nuestra historia
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#0A192F] dark:text-white tracking-tight mb-6">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-brand-primary dark:text-white tracking-tight mb-6">
             Crédito justo para el Perú que no entra al banco.
           </h1>
           {/* max-w-prose: la linea llegaba a ~92 caracteres de ancho, y a
@@ -99,7 +99,7 @@ export default function AboutPage() {
 
         {/* Values */}
         <section>
-          <h2 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-8 tracking-tight">
+          <h2 className="text-2xl font-semibold text-brand-primary dark:text-white mb-8 tracking-tight">
             Cómo operamos
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -108,12 +108,12 @@ export default function AboutPage() {
               return (
                 <article
                   key={v.title}
-                  className="bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg p-6"
+                  className="bg-brand-card border border-gray-100 dark:border-white/6 rounded-lg p-6"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-[#00E5FF]/10 border border-[#00E5FF]/20 flex items-center justify-center text-[#00E5FF] mb-4">
+                  <div className="w-10 h-10 rounded-lg bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-brand-accent mb-4">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="text-lg font-semibold text-[#0A192F] dark:text-white mb-2">
+                  <h3 className="text-lg font-semibold text-brand-primary dark:text-white mb-2">
                     {v.title}
                   </h3>
                   <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
@@ -130,7 +130,7 @@ export default function AboutPage() {
             Puedes comprobarlo tú mismo:{' '}
             <Link
               href="/tarifas"
-              className="text-[#0A192F] dark:text-[#D4AF37] font-medium hover:underline"
+              className="text-brand-primary dark:text-brand-secondary font-medium hover:underline"
             >
               el tarifario completo
             </Link>{' '}
@@ -145,8 +145,8 @@ export default function AboutPage() {
         >
           <div className="p-8 sm:p-10">
             <div className="flex items-start gap-5">
-              <div className="w-12 h-12 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center shrink-0">
-                <Landmark className="h-6 w-6 text-[#D4AF37]" aria-hidden="true" />
+              <div className="w-12 h-12 rounded-lg bg-brand-secondary/15 border border-brand-secondary/30 flex items-center justify-center shrink-0">
+                <Landmark className="h-6 w-6 text-brand-secondary" aria-hidden="true" />
               </div>
               <div>
                 <h2 className="text-xl sm:text-2xl font-semibold text-white mb-3 tracking-tight">
@@ -173,7 +173,7 @@ export default function AboutPage() {
 
         {/* Commitments */}
         <section>
-          <h2 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-6 tracking-tight">
+          <h2 className="text-2xl font-semibold text-brand-primary dark:text-white mb-6 tracking-tight">
             Lo que te prometemos
           </h2>
           {/* Una lista, no cinco tarjetas. Eran cinco cajas con borde propio
@@ -195,11 +195,11 @@ export default function AboutPage() {
               El check en marino (dorado en oscuro) y no en cian: #00E5FF sobre
               blanco da ~1,8:1 de contraste y se leia como un fantasma. Antes
               se sostenia porque iba dentro de un circulo tenido; suelto, no. */}
-          <ul className="divide-y divide-gray-200 dark:divide-[#334155] border-t border-b border-gray-200 dark:border-[#334155]">
+          <ul className="divide-y divide-brand-border border-t border-b border-brand-border">
             {COMMITMENTS.map((c) => (
               <li key={c} className="flex items-start gap-3 py-4">
                 <Check
-                  className="h-4 w-4 text-[#0A192F] dark:text-[#D4AF37] shrink-0 mt-0.5"
+                  className="h-4 w-4 text-brand-primary dark:text-brand-secondary shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <p className="max-w-prose text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
@@ -211,8 +211,8 @@ export default function AboutPage() {
         </section>
 
         {/* Contact CTA */}
-        <section className="text-center bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg p-10">
-          <h2 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-3 tracking-tight">
+        <section className="text-center bg-brand-card border border-gray-100 dark:border-white/6 rounded-lg p-10">
+          <h2 className="text-2xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
             ¿Tienes preguntas o quieres contactar al equipo?
           </h2>
           <p className="text-sm text-gray-500 dark:text-gray-400 mb-6 max-w-2xl mx-auto leading-relaxed">
@@ -222,13 +222,13 @@ export default function AboutPage() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a
               href="mailto:hola@crevo.pe"
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#0A192F] hover:bg-[#112240] text-[#D4AF37] text-sm font-medium transition-colors"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
             >
               hola@crevo.pe
             </a>
             <Link
               href="/preguntas-frecuentes"
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#0F172A] text-sm font-medium transition-colors"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface text-sm font-medium transition-colors"
             >
               Ver preguntas frecuentes
             </Link>

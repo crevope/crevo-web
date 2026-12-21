@@ -23,7 +23,7 @@ import { useAuthStore } from '../model/useAuthStore'
 import { legalRepository, LEGAL_DOCUMENT_TYPES, LEGAL_VERSIONS, LEGAL_URLS } from '@/features/legal'
 
 const inputCls =
-  'w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#1E293B] text-[#0A192F] dark:text-[#F1F5F9] text-sm placeholder-gray-400 dark:placeholder-[#64748B] focus:outline-none focus:border-[#0A192F] dark:focus:border-[#D4AF37] focus:ring-2 focus:ring-[#0A192F]/20 dark:focus:ring-[#D4AF37]/20 focus:bg-white dark:focus:bg-[#0F172A] transition-all'
+  'w-full px-4 py-3 rounded-lg border border-brand-border bg-brand-surface dark:bg-brand-card text-brand-text text-sm placeholder-gray-400 dark:placeholder-[#64748B] focus:outline-none focus:border-brand-primary dark:focus:border-brand-secondary focus:ring-2 focus:ring-brand-primary/20 dark:focus:ring-brand-secondary/20 focus:bg-white dark:focus:bg-brand-surface transition-all'
 
 interface RegisterFormProps {
   /**
@@ -165,7 +165,7 @@ export function RegisterForm({ edadMinima }: RegisterFormProps) {
             Teléfono móvil
           </label>
           <div className="relative flex">
-            <span className="inline-flex items-center px-3 border border-r-0 border-gray-200 dark:border-[#334155] bg-gray-50 dark:bg-[#1E293B] text-sm text-gray-500 dark:text-gray-400 rounded-l-lg">
+            <span className="inline-flex items-center px-3 border border-r-0 border-brand-border bg-gray-50 dark:bg-brand-card text-sm text-gray-500 dark:text-gray-400 rounded-l-lg">
               +51
             </span>
             <input
@@ -278,10 +278,10 @@ export function RegisterForm({ edadMinima }: RegisterFormProps) {
       </div>
 
       {/* Password requirements */}
-      <div className="bg-gray-50 dark:bg-[#0F172A] p-3 rounded-lg border border-gray-200 dark:border-[#334155]">
+      <div className="bg-gray-50 dark:bg-brand-surface p-3 rounded-lg border border-brand-border">
         <p className="text-xs text-gray-700 dark:text-gray-300 font-medium mb-1 flex items-center gap-1.5">
           <ShieldCheck
-            className="h-3.5 w-3.5 text-[#0A192F] dark:text-[#D4AF37]"
+            className="h-3.5 w-3.5 text-brand-primary dark:text-brand-secondary"
             aria-hidden="true"
           />{' '}
           Requisitos de contraseña:
@@ -318,7 +318,7 @@ export function RegisterForm({ edadMinima }: RegisterFormProps) {
               href={LEGAL_URLS.TERMS}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#0A192F] dark:text-[#D4AF37] hover:underline font-medium"
+              className="text-brand-primary dark:text-brand-secondary hover:underline font-medium"
             >
               Términos y Condiciones
             </a>
@@ -327,7 +327,7 @@ export function RegisterForm({ edadMinima }: RegisterFormProps) {
               href={LEGAL_URLS.PRIVACY}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#0A192F] dark:text-[#D4AF37] hover:underline font-medium"
+              className="text-brand-primary dark:text-brand-secondary hover:underline font-medium"
             >
               Política de Privacidad
             </a>{' '}
@@ -345,7 +345,7 @@ export function RegisterForm({ edadMinima }: RegisterFormProps) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3 cursor-pointer bg-[#0A192F] hover:bg-[#112240] hover:opacity-90 text-white font-semibold rounded-lg transition-all shadow-lg flex justify-center items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full py-3 cursor-pointer bg-brand-primary hover:bg-brand-primary-hover hover:opacity-90 text-white font-semibold rounded-lg transition-all shadow-lg flex justify-center items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {isSubmitting ? (
             <>

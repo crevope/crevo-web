@@ -73,7 +73,7 @@ export async function CostsBand() {
        un bloque aparte sin una línea que lo marque. */
     <section
       id="que-cuesta"
-      className="w-full bg-[#0A192F] text-white border-y border-white/10 py-20 lg:py-24 px-6 sm:px-10 lg:px-16 xl:px-24"
+      className="w-full bg-brand-primary text-white border-y border-white/10 py-20 lg:py-24 px-6 sm:px-10 lg:px-16 xl:px-24"
     >
       <div className="max-w-7xl mx-auto">
         <div className="max-w-2xl mb-12">
@@ -92,7 +92,7 @@ export async function CostsBand() {
               key={nombre}
               className="grid grid-cols-1 sm:grid-cols-[11rem_1fr] md:grid-cols-[11rem_16rem_1fr] gap-x-8 gap-y-1 py-6 border-b border-white/15"
             >
-              <dt className="text-2xl sm:text-3xl font-bold tabular-nums whitespace-nowrap text-[#D4AF37] leading-none self-center">
+              <dt className="text-2xl sm:text-3xl font-bold tabular-nums whitespace-nowrap text-brand-secondary leading-none self-center">
                 {cifra}
               </dt>
               <dd className="text-base font-semibold text-white self-center">{nombre}</dd>
@@ -135,7 +135,7 @@ export async function CostsBand() {
 
         <Link
           href="/tarifas"
-          className="inline-flex items-center gap-2 mt-12 text-sm font-semibold text-[#D4AF37] border-b border-[#D4AF37]/40 hover:border-[#D4AF37] pb-0.5 transition-colors"
+          className="inline-flex items-center gap-2 mt-12 text-sm font-semibold text-brand-secondary border-b border-brand-secondary/40 hover:border-brand-secondary pb-0.5 transition-colors"
         >
           Ver el tarifario completo
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -33,9 +33,12 @@ export function LandingThemeToggle() {
       type="button"
       onClick={() => setTheme('light')}
       aria-label="Cambiar a tema claro"
-      className="w-11 h-11 rounded-lg bg-[#1E293B] hover:bg-[#334155] flex items-center justify-center transition-all ml-2"
+      /* Sin prefijo `dark:` a proposito: este boton solo se monta cuando el
+         tema ya es oscuro (ver el `if (!isDark)` de arriba), asi que los
+         tokens se resuelven siempre con sus valores de oscuro. */
+      className="w-11 h-11 rounded-lg bg-brand-card hover:bg-brand-border flex items-center justify-center transition-all ml-2"
     >
-      <Sun className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
+      <Sun className="h-4 w-4 text-brand-secondary" aria-hidden="true" />
     </button>
   )
 }

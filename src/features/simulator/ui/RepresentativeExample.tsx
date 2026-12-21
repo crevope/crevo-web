@@ -48,13 +48,13 @@ export async function RepresentativeExample() {
   if (!result) return null
 
   return (
-    <div className="max-w-7xl mx-auto bg-white dark:bg-[#1E293B] shadow-sm border border-gray-200 dark:border-white/6 p-6 md:p-8">
+    <div className="max-w-7xl mx-auto bg-brand-card shadow-sm border border-gray-200 dark:border-white/6 p-6 md:p-8">
       <div className="flex items-start gap-3 mb-6 pb-4 border-b border-gray-100 dark:border-white/10">
-        <div className="w-10 h-10 shrink-0 rounded-lg bg-[#0A192F]/8 dark:bg-[#D4AF37]/10 flex items-center justify-center">
-          <Info className="h-5 w-5 text-[#0A192F] dark:text-[#D4AF37]" />
+        <div className="w-10 h-10 shrink-0 rounded-lg bg-brand-primary/8 dark:bg-brand-secondary/10 flex items-center justify-center">
+          <Info className="h-5 w-5 text-brand-primary dark:text-brand-secondary" />
         </div>
         <div>
-          <h3 className="text-base font-semibold text-[#0A192F] dark:text-white">
+          <h3 className="text-base font-semibold text-brand-primary dark:text-white">
             Ejemplo representativo
           </h3>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
@@ -72,32 +72,32 @@ export async function RepresentativeExample() {
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         <div>
           <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Monto</p>
-          <p className="text-lg font-bold text-[#0A192F] dark:text-white">
+          <p className="text-lg font-bold text-brand-primary dark:text-white">
             S/ {fmt(result.amount)}
           </p>
         </div>
         <div>
           <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Plazo</p>
-          <p className="text-lg font-bold text-[#0A192F] dark:text-white">
+          <p className="text-lg font-bold text-brand-primary dark:text-white">
             {result.numInstallments} cuota{result.numInstallments > 1 ? 's' : ''} mensual
             {result.numInstallments > 1 ? 'es' : ''}
           </p>
         </div>
         <div>
           <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">TEA</p>
-          <p className="text-lg font-bold text-[#0A192F] dark:text-[#D4AF37]">
+          <p className="text-lg font-bold text-brand-primary dark:text-brand-secondary">
             {result.teaPercent.toFixed(2)}%
           </p>
         </div>
         <div>
           <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">TCEA</p>
-          <p className="text-lg font-bold text-[#0A192F] dark:text-[#D4AF37]">
+          <p className="text-lg font-bold text-brand-primary dark:text-brand-secondary">
             {result.tceaPercent.toFixed(2)}%
           </p>
         </div>
         <div>
           <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Total a pagar</p>
-          <p className="text-lg font-bold text-[#0A192F] dark:text-[#00E5FF]">
+          <p className="text-lg font-bold text-brand-primary dark:text-brand-accent">
             S/ {fmt(result.totalAmount)}
           </p>
         </div>

@@ -17,7 +17,7 @@ import { sauRepository } from '../api/sauRepository'
 import type { SauTicketView } from '../model/types'
 
 const fieldCls =
-  'h-auto px-4 py-3 rounded-lg border-gray-200 dark:border-[#334155] bg-brand-surface text-brand-text placeholder-gray-400 dark:placeholder-[#64748B] focus-visible:border-brand-primary dark:focus-visible:border-brand-secondary focus-visible:ring-brand-primary/20 dark:focus-visible:ring-brand-secondary/20 focus-visible:bg-brand-card'
+  'h-auto px-4 py-3 rounded-lg border-brand-border bg-brand-surface text-brand-text placeholder-gray-400 dark:placeholder-[#64748B] focus-visible:border-brand-primary dark:focus-visible:border-brand-secondary focus-visible:ring-brand-primary/20 dark:focus-visible:ring-brand-secondary/20 focus-visible:bg-brand-card'
 
 const labelCls = 'mb-1.5 text-sm text-gray-700 dark:text-gray-300'
 const errorCls = 'text-xs text-red-500 mt-1'

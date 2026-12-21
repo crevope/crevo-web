@@ -39,7 +39,7 @@ export default function FaqPage() {
   ])
 
   return (
-    <div className="bg-[#F8FAFC] dark:bg-[#0F172A] min-h-screen flex flex-col text-gray-800 dark:text-[#F1F5F9] antialiased">
+    <div className="bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased">
       {/* Both JSON-LD blocks surface the same 10 Q&A: the FAQPage schema
           is what Google uses for rich results in search; the breadcrumb
           adds the "Crevo › Preguntas frecuentes" trail on the SERP. */}
@@ -50,11 +50,11 @@ export default function FaqPage() {
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-12">
         {/* Hero */}
         <header>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/30 text-xs font-semibold text-[#0A192F] dark:text-[#00E5FF] uppercase tracking-wider mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/30 text-xs font-semibold text-brand-primary dark:text-brand-accent uppercase tracking-wider mb-5">
             <MessagesSquare className="h-3.5 w-3.5" aria-hidden="true" />
             Preguntas frecuentes
           </div>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#0A192F] dark:text-white tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl font-semibold text-brand-primary dark:text-white tracking-tight mb-4">
             Resolvemos tus dudas sobre nuestros préstamos
           </h1>
           <p className="text-base text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl">
@@ -62,7 +62,7 @@ export default function FaqPage() {
             proceso de principio a fin. ¿No encuentras tu pregunta? Escríbenos a{' '}
             <a
               href="mailto:hola@crevo.pe"
-              className="text-[#0A192F] dark:text-[#D4AF37] font-medium hover:underline"
+              className="text-brand-primary dark:text-brand-secondary font-medium hover:underline"
             >
               hola@crevo.pe
             </a>
@@ -76,8 +76,8 @@ export default function FaqPage() {
 
         {/* Post-FAQ CTA — people who read the FAQ and still want more
             should have a direct path to the simulator. */}
-        <section className="bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg p-8 text-center">
-          <h2 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-3 tracking-tight">
+        <section className="bg-brand-card border border-gray-100 dark:border-white/6 rounded-lg p-8 text-center">
+          <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
             ¿Listo para probar cuánto puedes recibir?
           </h2>
           <p className="text-sm text-gray-500 dark:text-gray-400 mb-5 max-w-xl mx-auto leading-relaxed">
@@ -86,7 +86,7 @@ export default function FaqPage() {
           </p>
           <Link
             href="/simulador"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#0A192F] hover:bg-[#112240] text-[#D4AF37] text-sm font-medium transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
           >
             Abrir simulador
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

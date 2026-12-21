@@ -36,17 +36,17 @@ export default async function BlogIndexPage() {
   const breadcrumb = breadcrumbSchema([{ name: 'Blog', path: '/blog' }])
 
   return (
-    <div className="bg-[#F8FAFC] dark:bg-[#0F172A] min-h-screen flex flex-col text-gray-800 dark:text-[#F1F5F9] antialiased">
+    <div className="bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased">
       <JsonLd id="ld-breadcrumb" data={breadcrumb} />
       <LandingHeader />
 
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-10">
         <header>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/30 text-xs font-semibold text-[#0A192F] dark:text-[#00E5FF] uppercase tracking-wider mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/30 text-xs font-semibold text-brand-primary dark:text-brand-accent uppercase tracking-wider mb-5">
             <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
             Blog
           </div>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#0A192F] dark:text-white tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl font-semibold text-brand-primary dark:text-white tracking-tight mb-4">
             Guías y educación financiera
           </h1>
           <p className="text-base text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl">
@@ -56,7 +56,7 @@ export default async function BlogIndexPage() {
         </header>
 
         {posts.length === 0 ? (
-          <div className="text-center py-16 rounded-lg bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6">
+          <div className="text-center py-16 rounded-lg bg-brand-card border border-gray-100 dark:border-white/6">
             <p className="text-gray-500 dark:text-gray-400 text-sm">
               Estamos preparando contenido nuevo. Vuelve pronto.
             </p>
@@ -67,7 +67,7 @@ export default async function BlogIndexPage() {
               <li key={post.slug}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group block p-6 rounded-lg bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 hover:border-[#D4AF37]/50 transition-colors"
+                  className="group block p-6 rounded-lg bg-brand-card border border-gray-100 dark:border-white/6 hover:border-brand-secondary/50 transition-colors"
                 >
                   <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400 mb-2">
                     <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
@@ -79,7 +79,7 @@ export default async function BlogIndexPage() {
                     {post.tags[0] && (
                       <>
                         <span aria-hidden>·</span>
-                        <span className="text-[#0A192F] dark:text-[#D4AF37] font-medium">
+                        <span className="text-brand-primary dark:text-brand-secondary font-medium">
                           {post.tags[0]}
                         </span>
                       </>
@@ -90,13 +90,13 @@ export default async function BlogIndexPage() {
                       el titulo que vas a pulsar. El subrayado dorado es el mismo
                       gesto que marca el enlace activo de la cabecera, y el color
                       del texto no se toca. */}
-                  <h2 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-2 underline decoration-transparent decoration-2 underline-offset-4 group-hover:decoration-[#D4AF37] transition-colors">
+                  <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-2 underline decoration-transparent decoration-2 underline-offset-4 group-hover:decoration-brand-secondary transition-colors">
                     {post.title}
                   </h2>
                   <p className="max-w-prose text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
                     {post.description}
                   </p>
-                  <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0A192F] dark:text-[#D4AF37]">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-primary dark:text-brand-secondary">
                     Leer artículo
                     <ArrowRight
                       className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform"

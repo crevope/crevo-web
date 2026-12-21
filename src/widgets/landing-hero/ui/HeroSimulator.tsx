@@ -111,12 +111,12 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
   const botonPlazo = (activo: boolean) =>
     `py-2.5 text-sm font-semibold border transition-colors ${
       activo
-        ? 'border-[#00E5FF] bg-[#00E5FF]/10 text-[#0A192F] dark:text-white'
-        : 'border-gray-200 dark:border-[#334155] text-gray-500 dark:text-gray-400 hover:border-[#00E5FF]'
+        ? 'border-brand-accent bg-brand-accent/10 text-brand-primary dark:text-white'
+        : 'border-brand-border text-gray-500 dark:text-gray-400 hover:border-brand-accent'
     }`
 
   return (
-    <div className="@container border border-gray-200 dark:border-white/10 bg-white dark:bg-[#1E293B] shadow-sm">
+    <div className="@container border border-gray-200 dark:border-white/10 bg-brand-card shadow-sm">
       {/* Dos columnas cuando el panel tiene sitio, medido sobre el propio
           panel y no sobre la ventana: así no depende de en qué columna del
           héroe lo pongamos. Lo que eliges a la izquierda, lo que te cobran
@@ -134,7 +134,7 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
           </label>
           <output
             htmlFor="heroe-monto"
-            className="block text-3xl font-semibold text-[#0A192F] dark:text-white tabular-nums mb-3"
+            className="block text-3xl font-semibold text-brand-primary dark:text-white tabular-nums mb-3"
           >
             S/ {soles(monto)}
           </output>
@@ -153,22 +153,22 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
               background: `linear-gradient(to right, var(--crv-fill-color) ${relleno}%, var(--crv-track-color) ${relleno}%)`,
             }}
             className="w-full h-2 rounded-full appearance-none cursor-pointer
-              [--crv-fill-color:#0A192F] [--crv-track-color:#E5E7EB]
-              dark:[--crv-fill-color:#D4AF37] dark:[--crv-track-color:rgba(255,255,255,0.12)]
+              [--crv-fill-color:var(--brand-primary)] [--crv-track-color:var(--brand-border)]
+              dark:[--crv-fill-color:var(--brand-secondary)] dark:[--crv-track-color:rgba(255,255,255,0.12)]
               [&::-webkit-slider-thumb]:appearance-none
               [&::-webkit-slider-thumb]:w-5
               [&::-webkit-slider-thumb]:h-5
               [&::-webkit-slider-thumb]:rounded-full
-              [&::-webkit-slider-thumb]:bg-[#0A192F]
-              dark:[&::-webkit-slider-thumb]:bg-[#D4AF37]
+              [&::-webkit-slider-thumb]:bg-brand-primary
+              dark:[&::-webkit-slider-thumb]:bg-brand-secondary
               [&::-webkit-slider-thumb]:border-2
               [&::-webkit-slider-thumb]:border-white
               [&::-webkit-slider-thumb]:shadow-md
               [&::-moz-range-thumb]:w-5
               [&::-moz-range-thumb]:h-5
               [&::-moz-range-thumb]:rounded-full
-              [&::-moz-range-thumb]:bg-[#0A192F]
-              dark:[&::-moz-range-thumb]:bg-[#D4AF37]
+              [&::-moz-range-thumb]:bg-brand-primary
+              dark:[&::-moz-range-thumb]:bg-brand-secondary
               [&::-moz-range-thumb]:border-2
               [&::-moz-range-thumb]:border-white
               [&::-moz-range-thumb]:border-solid"
@@ -211,7 +211,7 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
 
         {/* ── Lo que te cobran ──────────────────────────────────────── */}
         <div
-          className="p-6 sm:p-7 border-t @xl:border-t-0 border-gray-200 dark:border-white/10 bg-[#F8FAFC] dark:bg-[#0F172A]"
+          className="p-6 sm:p-7 border-t @xl:border-t-0 border-gray-200 dark:border-white/10 bg-brand-surface"
           aria-live="polite"
         >
           {sim ? (
@@ -219,26 +219,26 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
               <dl className="text-sm">
                 <div className="flex items-baseline justify-between py-2">
                   <dt className="text-gray-500 dark:text-gray-400 pr-3">Monto solicitado</dt>
-                  <dd className="tabular-nums whitespace-nowrap text-[#0A192F] dark:text-white">
+                  <dd className="tabular-nums whitespace-nowrap text-brand-primary dark:text-white">
                     S/ {soles(sim.amount)}
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between py-2">
                   <dt className="text-gray-500 dark:text-gray-400 pr-3">Comisión de desembolso</dt>
-                  <dd className="tabular-nums whitespace-nowrap text-[#0A192F] dark:text-white">
+                  <dd className="tabular-nums whitespace-nowrap text-brand-primary dark:text-white">
                     −S/ {soles(sim.disbursementFee)}
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between py-2.5 border-y border-gray-200 dark:border-white/10 mb-2">
-                  <dt className="font-semibold text-[#0A192F] dark:text-white pr-3">Recibes</dt>
-                  <dd className="tabular-nums whitespace-nowrap font-semibold text-[#0A192F] dark:text-white">
+                  <dt className="font-semibold text-brand-primary dark:text-white pr-3">Recibes</dt>
+                  <dd className="tabular-nums whitespace-nowrap font-semibold text-brand-primary dark:text-white">
                     S/ {soles(sim.netDisbursed)}
                   </dd>
                 </div>
 
                 <div className="flex items-baseline justify-between py-2">
                   <dt className="text-gray-500 dark:text-gray-400 pr-3">Interés</dt>
-                  <dd className="tabular-nums whitespace-nowrap text-[#0A192F] dark:text-white">
+                  <dd className="tabular-nums whitespace-nowrap text-brand-primary dark:text-white">
                     S/ {soles(sim.totalInterest)}
                   </dd>
                 </div>
@@ -246,13 +246,15 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
                   <dt className="text-gray-500 dark:text-gray-400 pr-3">
                     Mantenimiento, tecnología e IGV
                   </dt>
-                  <dd className="tabular-nums whitespace-nowrap text-[#0A192F] dark:text-white">
+                  <dd className="tabular-nums whitespace-nowrap text-brand-primary dark:text-white">
                     S/ {soles(otrosCostos)}
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between py-2.5 border-t border-gray-200 dark:border-white/10">
-                  <dt className="font-semibold text-[#0A192F] dark:text-white pr-3">Devuelves</dt>
-                  <dd className="tabular-nums whitespace-nowrap font-semibold text-[#0A192F] dark:text-white">
+                  <dt className="font-semibold text-brand-primary dark:text-white pr-3">
+                    Devuelves
+                  </dt>
+                  <dd className="tabular-nums whitespace-nowrap font-semibold text-brand-primary dark:text-white">
                     S/ {soles(sim.totalAmount)}
                   </dd>
                 </div>
@@ -263,14 +265,14 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
                   <span className="text-gray-500 dark:text-gray-400">
                     {plazo.cuotas === 1 ? 'Pago único' : `Cuota (${plazo.cuotas})`}
                   </span>
-                  <span className="tabular-nums font-semibold text-[#0A192F] dark:text-white">
+                  <span className="tabular-nums font-semibold text-brand-primary dark:text-white">
                     S/ {soles(sim.installmentAmount)}
                   </span>
                 </div>
                 {primerPago && (
                   <div className="flex items-baseline justify-between py-1">
                     <span className="text-gray-500 dark:text-gray-400">Primer pago</span>
-                    <span className="tabular-nums text-[#0A192F] dark:text-white">
+                    <span className="tabular-nums text-brand-primary dark:text-white">
                       {fecha(primerPago)}
                     </span>
                   </div>
@@ -278,13 +280,13 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
                 {/* TEA y TCEA con el mismo tamaño y peso: Res. SBS 3274-2017. */}
                 <div className="flex items-baseline justify-between py-1">
                   <span className="text-gray-500 dark:text-gray-400">TEA</span>
-                  <span className="tabular-nums font-semibold text-[#0A192F] dark:text-white">
+                  <span className="tabular-nums font-semibold text-brand-primary dark:text-white">
                     {sim.teaPercent}%
                   </span>
                 </div>
                 <div className="flex items-baseline justify-between py-1">
                   <span className="text-gray-500 dark:text-gray-400">TCEA</span>
-                  <span className="tabular-nums font-semibold text-[#0A192F] dark:text-white">
+                  <span className="tabular-nums font-semibold text-brand-primary dark:text-white">
                     {sim.tceaPercent.toFixed(2)}%
                   </span>
                 </div>
@@ -292,7 +294,7 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
 
               <Link
                 href="/register"
-                className="mt-5 w-full py-3 bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] font-semibold text-base flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+                className="mt-5 w-full py-3 bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary font-semibold text-base flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
               >
                 Solicitar este préstamo
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

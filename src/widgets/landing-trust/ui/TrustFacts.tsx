@@ -63,11 +63,11 @@ export function TrustFacts() {
   return (
     <section
       id="por-que-crevo"
-      className="w-full py-20 lg:py-24 px-6 sm:px-10 lg:px-16 xl:px-24 bg-white dark:bg-[#0F172A]"
+      className="w-full py-20 lg:py-24 px-6 sm:px-10 lg:px-16 xl:px-24 bg-white dark:bg-brand-surface"
     >
       <div className="max-w-5xl mx-auto">
         <div className="max-w-2xl mb-12">
-          <h2 className="text-3xl sm:text-4xl font-semibold text-[#0A192F] dark:text-white mb-4 leading-tight">
+          <h2 className="text-3xl sm:text-4xl font-semibold text-brand-primary dark:text-white mb-4 leading-tight">
             Lo que puedes comprobar
           </h2>
           <p className="text-base text-gray-600 dark:text-gray-400 leading-relaxed">
@@ -83,7 +83,7 @@ export function TrustFacts() {
               className="grid grid-cols-1 sm:grid-cols-[13rem_1fr] gap-x-8 gap-y-1 py-6 border-b border-gray-200 dark:border-white/10"
             >
               <dt>
-                <span className="block text-sm font-semibold text-[#0A192F] dark:text-[#D4AF37] tabular-nums">
+                <span className="block text-sm font-semibold text-brand-primary dark:text-brand-secondary tabular-nums">
                   {norma}
                 </span>
                 <span className="block text-sm text-gray-500 dark:text-gray-500">{materia}</span>

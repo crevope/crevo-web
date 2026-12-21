@@ -140,8 +140,10 @@ export function LoanSimulator() {
   }
 
   const isDark = mounted && resolvedTheme === 'dark'
-  const fillColor = isDark ? '#D4AF37' : '#0A192F'
-  const trackColor = isDark ? 'rgba(255,255,255,0.12)' : '#E5E7EB'
+  // var() es valido dentro de linear-gradient, asi que el color sale de los
+  // tokens igual que en el resto del sitio y no hay que repetir los hexes.
+  const fillColor = isDark ? 'var(--brand-secondary)' : 'var(--brand-primary)'
+  const trackColor = isDark ? 'rgba(255,255,255,0.12)' : 'var(--brand-border)'
   const fillPct = ((amount - cfg.minAmount) / (cfg.maxAmount - cfg.minAmount)) * 100
   const rangeStyle = {
     background: `linear-gradient(to right, ${fillColor} ${fillPct}%, ${trackColor} ${fillPct}%)`,
@@ -170,11 +172,11 @@ export function LoanSimulator() {
                 onClick={() => handleProductChange('EXPRESS')}
                 className={`flex-1 py-3 px-3 rounded-xl border-2 font-semibold text-sm transition-all flex items-center justify-center gap-1.5 ${
                   product === 'EXPRESS'
-                    ? 'border-[#00E5FF] bg-[#00E5FF]/10 text-[#0A192F] dark:text-white'
-                    : 'border-gray-200 dark:border-[#334155] text-gray-500 hover:border-[#00E5FF] hover:text-[#00E5FF]'
+                    ? 'border-brand-accent bg-brand-accent/10 text-brand-primary dark:text-white'
+                    : 'border-brand-border text-gray-500 hover:border-brand-accent hover:text-brand-accent'
                 }`}
               >
-                <Zap className="h-4 w-4 text-[#00E5FF] shrink-0" />
+                <Zap className="h-4 w-4 text-brand-accent shrink-0" />
                 Express
               </button>
               <button
@@ -182,8 +184,8 @@ export function LoanSimulator() {
                 onClick={() => handleProductChange('FLEX')}
                 className={`flex-1 py-3 px-3 rounded-xl border-2 font-semibold text-sm transition-all flex items-center justify-center gap-1.5 ${
                   product === 'FLEX'
-                    ? 'border-[#D4AF37] bg-[#D4AF37]/10 text-[#0A192F] dark:text-white'
-                    : 'border-gray-200 dark:border-[#334155] text-gray-500 hover:border-[#D4AF37] hover:text-[#D4AF37]'
+                    ? 'border-brand-secondary bg-brand-secondary/10 text-brand-primary dark:text-white'
+                    : 'border-brand-border text-gray-500 hover:border-brand-secondary hover:text-brand-secondary'
                 }`}
               >
                 <TrendingUp className="h-4 w-4 shrink-0" />
@@ -194,8 +196,8 @@ export function LoanSimulator() {
                 onClick={() => handleProductChange('PLUS')}
                 className={`flex-1 py-3 px-3 rounded-xl border-2 font-semibold text-sm transition-all flex items-center justify-center gap-1.5 ${
                   product === 'PLUS'
-                    ? 'border-purple-400 bg-purple-400/10 text-[#0A192F] dark:text-white'
-                    : 'border-gray-200 dark:border-[#334155] text-gray-500 hover:border-purple-400 hover:text-purple-400'
+                    ? 'border-purple-400 bg-purple-400/10 text-brand-primary dark:text-white'
+                    : 'border-brand-border text-gray-500 hover:border-purple-400 hover:text-purple-400'
                 }`}
               >
                 <Star className="h-4 w-4 shrink-0" />
@@ -218,7 +220,7 @@ export function LoanSimulator() {
               <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">
                 ¿Cuánto necesitas?
               </label>
-              <span className="text-2xl font-bold text-[#0A192F] dark:text-white">
+              <span className="text-2xl font-bold text-brand-primary dark:text-white">
                 S/ {fmt(amount)}
               </span>
             </div>
@@ -236,8 +238,8 @@ export function LoanSimulator() {
                 [&::-webkit-slider-thumb]:w-5
                 [&::-webkit-slider-thumb]:h-5
                 [&::-webkit-slider-thumb]:rounded-full
-                [&::-webkit-slider-thumb]:bg-[#0A192F]
-                dark:[&::-webkit-slider-thumb]:bg-[#D4AF37]
+                [&::-webkit-slider-thumb]:bg-brand-primary
+                dark:[&::-webkit-slider-thumb]:bg-brand-secondary
                 [&::-webkit-slider-thumb]:border-2
                 [&::-webkit-slider-thumb]:border-white
                 [&::-webkit-slider-thumb]:shadow-md
@@ -245,8 +247,8 @@ export function LoanSimulator() {
                 [&::-moz-range-thumb]:w-5
                 [&::-moz-range-thumb]:h-5
                 [&::-moz-range-thumb]:rounded-full
-                [&::-moz-range-thumb]:bg-[#0A192F]
-                dark:[&::-moz-range-thumb]:bg-[#D4AF37]
+                [&::-moz-range-thumb]:bg-brand-primary
+                dark:[&::-moz-range-thumb]:bg-brand-secondary
                 [&::-moz-range-thumb]:border-2
                 [&::-moz-range-thumb]:border-white
                 [&::-moz-range-thumb]:border-solid
@@ -270,7 +272,7 @@ export function LoanSimulator() {
               </label>
               {/* PLUS: solo mensual — mostrar como texto fijo */}
               {product === 'PLUS' ? (
-                <div className="w-full h-10 rounded-md border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#0F172A] flex items-center px-3 text-sm text-gray-500 dark:text-gray-400 opacity-70">
+                <div className="w-full h-10 rounded-md border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-brand-surface flex items-center px-3 text-sm text-gray-500 dark:text-gray-400 opacity-70">
                   Mensual
                 </div>
               ) : (
@@ -278,7 +280,7 @@ export function LoanSimulator() {
                   value={frequency}
                   onValueChange={(val) => setFrequency(val as PaymentFrequency)}
                 >
-                  <SelectTrigger className="w-full h-10 rounded-md border-gray-200 dark:border-white/10 bg-white dark:bg-[#0F172A] text-gray-700 dark:text-white px-3 text-sm">
+                  <SelectTrigger className="w-full h-10 rounded-md border-gray-200 dark:border-white/10 bg-white dark:bg-brand-surface text-gray-700 dark:text-white px-3 text-sm">
                     <SelectValue>
                       {{ MENSUAL: 'Mensual', QUINCENAL: 'Quincenal' }[frequency]}
                     </SelectValue>
@@ -299,7 +301,7 @@ export function LoanSimulator() {
               </label>
               {/* EXPRESS: solo 1 cuota, sin selector */}
               {product === 'EXPRESS' ? (
-                <div className="w-full h-10 rounded-md border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#0F172A] flex items-center px-3 text-sm text-gray-500 dark:text-gray-400 opacity-70">
+                <div className="w-full h-10 rounded-md border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-brand-surface flex items-center px-3 text-sm text-gray-500 dark:text-gray-400 opacity-70">
                   1 cuota
                 </div>
               ) : (
@@ -307,7 +309,7 @@ export function LoanSimulator() {
                   value={String(installments)}
                   onValueChange={(val) => setInstallments(Number(val))}
                 >
-                  <SelectTrigger className="w-full h-10 rounded-md border-gray-200 dark:border-white/10 bg-white dark:bg-[#0F172A] text-gray-700 dark:text-white px-3 text-sm">
+                  <SelectTrigger className="w-full h-10 rounded-md border-gray-200 dark:border-white/10 bg-white dark:bg-brand-surface text-gray-700 dark:text-white px-3 text-sm">
                     <SelectValue>
                       {installments} cuota{installments > 1 ? 's' : ''}
                     </SelectValue>
@@ -326,7 +328,7 @@ export function LoanSimulator() {
         </div>
 
         {/* ── Summary Card (navy) ────────────────────────────────────── */}
-        <div className="bg-[#0A192F] dark:bg-[#0F172A] rounded-2xl p-6 sm:p-7 text-white flex flex-col justify-between shadow-lg relative overflow-hidden border border-gray-700/30">
+        <div className="bg-brand-primary dark:bg-brand-surface rounded-2xl p-6 sm:p-7 text-white flex flex-col justify-between shadow-lg relative overflow-hidden border border-gray-700/30">
           <div className="relative z-10 flex-1">
             <h3 className="text-lg font-semibold text-gray-300 mb-6 border-b border-gray-700 pb-4">
               Resumen de tu préstamo
@@ -379,13 +381,13 @@ export function LoanSimulator() {
                   <div className="w-full h-px bg-gray-700/60 my-2" />
                   <div className="flex justify-between items-center">
                     <span className="text-gray-300 font-medium">TEA</span>
-                    <span className="font-semibold text-[#D4AF37]">
+                    <span className="font-semibold text-brand-secondary">
                       {result.teaPercent.toFixed(2)}% anual
                     </span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-gray-300 font-medium">TCEA</span>
-                    <span className="font-semibold text-[#D4AF37]">
+                    <span className="font-semibold text-brand-secondary">
                       {result.tceaPercent.toFixed(2)}% anual
                     </span>
                   </div>
@@ -393,7 +395,9 @@ export function LoanSimulator() {
                   <div className="w-full h-px bg-gray-700 my-2" />
                   <div className="flex justify-between items-center text-lg">
                     <span className="font-bold">Total a devolver</span>
-                    <span className="font-bold text-[#00E5FF]">S/ {fmt(result.totalAmount)}</span>
+                    <span className="font-bold text-brand-accent">
+                      S/ {fmt(result.totalAmount)}
+                    </span>
                   </div>
                 </div>
 
@@ -413,7 +417,7 @@ export function LoanSimulator() {
 
           <Link
             href="/register"
-            className="w-full py-3 bg-linear-to-r from-[#D4AF37] to-[#E5C158] text-[#0A192F] font-bold rounded-xl hover:opacity-90 transition-opacity relative z-10 shadow-[0_4px_14px_0_rgba(212,175,55,0.39)] text-center block mt-2"
+            className="w-full py-3 bg-linear-to-r from-brand-secondary to-[#E5C158] text-brand-primary font-bold rounded-xl hover:opacity-90 transition-opacity relative z-10 shadow-[0_4px_14px_0_rgba(212,175,55,0.39)] text-center block mt-2"
           >
             Solicitar ahora
           </Link>

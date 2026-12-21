@@ -53,7 +53,7 @@ export function LegalPageLayout({
   const breadcrumb = currentHref ? breadcrumbSchema([{ name: title, path: currentHref }]) : null
 
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-[#0F172A] text-[#0A192F] dark:text-[#F1F5F9]">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-brand-surface text-brand-text">
       {breadcrumb && <JsonLd id="ld-breadcrumb" data={breadcrumb} />}
       <LandingHeader />
 
@@ -65,12 +65,12 @@ export function LegalPageLayout({
           El contenedor baja de max-w-5xl a max-w-3xl: a 5xl el texto corria a
           ~105 caracteres por linea, muy por encima de los 65-75 legibles. */}
       <main className="flex-1 w-full max-w-3xl mx-auto px-6 sm:px-8 pt-28 pb-16">
-        <header className="mb-10 pb-6 border-b border-gray-200 dark:border-[#334155]">
+        <header className="mb-10 pb-6 border-b border-brand-border">
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-3">{title}</h1>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500 dark:text-gray-400">
             <span>
               Versión{' '}
-              <strong className="font-semibold text-[#0A192F] dark:text-[#D4AF37]">
+              <strong className="font-semibold text-brand-primary dark:text-brand-secondary">
                 {version}
               </strong>
             </span>

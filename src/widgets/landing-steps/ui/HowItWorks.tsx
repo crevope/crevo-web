@@ -29,11 +29,11 @@ export function HowItWorks() {
   return (
     <section
       id="como-funciona"
-      className="w-full py-20 lg:py-24 px-6 sm:px-10 lg:px-16 xl:px-24 bg-[#F8FAFC] dark:bg-[#1E293B]"
+      className="w-full py-20 lg:py-24 px-6 sm:px-10 lg:px-16 xl:px-24 bg-brand-surface dark:bg-brand-card"
     >
       <div className="max-w-7xl mx-auto">
         <div className="max-w-2xl mb-14">
-          <h2 className="text-3xl sm:text-4xl font-semibold text-[#0A192F] dark:text-white mb-4 leading-tight">
+          <h2 className="text-3xl sm:text-4xl font-semibold text-brand-primary dark:text-white mb-4 leading-tight">
             Del simulador a tu cuenta, en tres pasos
           </h2>
           <p className="text-base text-gray-600 dark:text-gray-400 leading-relaxed">
@@ -48,9 +48,9 @@ export function HowItWorks() {
           {PASOS.map((paso, i) => (
             <li
               key={paso.titulo}
-              className="flex flex-col border-t-2 border-[#0A192F] dark:border-[#D4AF37] pt-5"
+              className="flex flex-col border-t-2 border-brand-primary dark:border-brand-secondary pt-5"
             >
-              <h3 className="text-lg font-semibold text-[#0A192F] dark:text-white mb-2">
+              <h3 className="text-lg font-semibold text-brand-primary dark:text-white mb-2">
                 <span className="text-gray-400 dark:text-gray-500 tabular-nums mr-2">{i + 1}</span>
                 {paso.titulo}
               </h3>

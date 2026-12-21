@@ -74,16 +74,18 @@ export function CookieBanner() {
           role="dialog"
           aria-live="polite"
           aria-label="Aviso de cookies"
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 dark:border-white/10 bg-white dark:bg-[#1E293B] shadow-[0_-4px_16px_rgba(10,25,47,0.08)]"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 dark:border-white/10 bg-brand-card shadow-[0_-4px_16px_rgba(10,25,47,0.08)]"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-8">
             <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed lg:flex-1">
-              <span className="font-semibold text-[#0A192F] dark:text-white">Usamos cookies.</span>{' '}
+              <span className="font-semibold text-brand-primary dark:text-white">
+                Usamos cookies.
+              </span>{' '}
               Las necesarias mantienen tu sesión y protegen el sitio. Las analíticas y de marketing
               son opcionales y puedes rechazarlas sin perder nada.{' '}
               <Link
                 href={LEGAL_URLS.COOKIES}
-                className="text-[#0A192F] dark:text-[#D4AF37] hover:underline font-medium whitespace-nowrap"
+                className="text-brand-primary dark:text-brand-secondary hover:underline font-medium whitespace-nowrap"
               >
                 Política de Cookies
               </Link>
@@ -106,7 +108,7 @@ export function CookieBanner() {
               <Button
                 size="sm"
                 onClick={acceptAll}
-                className="w-full lg:w-auto bg-[#0A192F] hover:bg-[#112240] text-white dark:bg-[#D4AF37] dark:hover:bg-[#B8932D] dark:text-[#0A192F]"
+                className="w-full lg:w-auto bg-brand-primary hover:bg-brand-primary-hover text-white dark:bg-brand-secondary dark:hover:bg-[#B8932D] dark:text-brand-primary"
               >
                 Aceptar todo
               </Button>
@@ -129,7 +131,9 @@ export function CookieSettingsLink({ className }: { className?: string }) {
     <button
       type="button"
       onClick={openPreferences}
-      className={className ?? 'text-[#0A192F] dark:text-[#D4AF37] hover:underline text-sm'}
+      className={
+        className ?? 'text-brand-primary dark:text-brand-secondary hover:underline text-sm'
+      }
     >
       Gestionar cookies
     </button>

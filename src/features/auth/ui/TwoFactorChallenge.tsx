@@ -92,7 +92,7 @@ export function TwoFactorChallenge({
       <button
         type="submit"
         disabled={submitting || code.length < 6}
-        className="w-full py-3 cursor-pointer rounded-lg bg-[#0A192F] text-[#D4AF37] font-bold text-base hover:bg-[#112240] disabled:opacity-60 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
+        className="w-full py-3 cursor-pointer rounded-lg bg-brand-primary text-brand-secondary font-bold text-base hover:bg-brand-primary-hover disabled:opacity-60 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
       >
         {submitting ? (
           <>
@@ -110,7 +110,7 @@ export function TwoFactorChallenge({
             setUseRecoveryCode((v) => !v)
             setCode('')
           }}
-          className="flex items-center gap-1.5 font-semibold text-[#0A192F] dark:text-[#D4AF37] hover:underline"
+          className="flex items-center gap-1.5 font-semibold text-brand-primary dark:text-brand-secondary hover:underline"
         >
           <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
           {useRecoveryCode ? 'Usar código de la app' : 'Usar código de recuperación'}

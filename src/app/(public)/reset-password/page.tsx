@@ -33,7 +33,7 @@ const schema = z
 type FormValues = z.infer<typeof schema>
 
 const inputCls =
-  'w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-white/10 bg-white dark:bg-[#1E293B] text-[#0A192F] dark:text-[#F1F5F9] text-sm placeholder-gray-400 dark:placeholder-[#64748B] focus:outline-none focus:border-[#00E5FF] dark:focus:border-[#00E5FF] focus:ring-2 focus:ring-[#00E5FF]/10 transition-all'
+  'w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-white/10 bg-brand-card text-brand-text text-sm placeholder-gray-400 dark:placeholder-[#64748B] focus:outline-none focus:border-brand-accent dark:focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/10 transition-all'
 
 function PasswordStrength({ password }: { password: string }) {
   const len = password.length
@@ -55,7 +55,7 @@ function PasswordStrength({ password }: { password: string }) {
     labelCls = 'text-green-500'
   }
 
-  const barColors = ['bg-gray-200 dark:bg-[#334155]', 'bg-red-500', 'bg-yellow-500', 'bg-green-500']
+  const barColors = ['bg-brand-border', 'bg-red-500', 'bg-yellow-500', 'bg-green-500']
 
   return (
     <div className="pt-2">
@@ -63,7 +63,7 @@ function PasswordStrength({ password }: { password: string }) {
         {[1, 2, 3].map((i) => (
           <div
             key={i}
-            className={`h-1 flex-1 rounded-full transition-all ${level >= i ? barColors[level] : 'bg-gray-200 dark:bg-[#334155]'}`}
+            className={`h-1 flex-1 rounded-full transition-all ${level >= i ? barColors[level] : 'bg-brand-border'}`}
           />
         ))}
       </div>
@@ -111,7 +111,7 @@ function ResetPasswordContent() {
         <p className="text-gray-400 dark:text-gray-500 text-sm">Enlace inválido o expirado.</p>
         <Link
           href="/forgot-password"
-          className="inline-flex items-center justify-center w-full py-3 rounded-lg bg-[#0A192F] text-[#D4AF37] font-medium text-sm hover:bg-[#112240] transition-all"
+          className="inline-flex items-center justify-center w-full py-3 rounded-lg bg-brand-primary text-brand-secondary font-medium text-sm hover:bg-brand-primary-hover transition-all"
         >
           Solicitar nuevo enlace
         </Link>
@@ -126,7 +126,7 @@ function ResetPasswordContent() {
           <Check className="h-7 w-7 text-green-500" aria-hidden="true" />
         </div>
         <div>
-          <h2 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-2">
+          <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-2">
             ¡Contraseña actualizada!
           </h2>
           <p className="text-gray-400 dark:text-gray-500 text-sm leading-relaxed max-w-xs mx-auto">
@@ -135,7 +135,7 @@ function ResetPasswordContent() {
         </div>
         <button
           onClick={() => router.push('/login')}
-          className="w-full py-3 rounded-lg bg-[#0A192F] text-[#D4AF37] font-medium text-sm hover:bg-[#112240] transition-all"
+          className="w-full py-3 rounded-lg bg-brand-primary text-brand-secondary font-medium text-sm hover:bg-brand-primary-hover transition-all"
         >
           Ir a iniciar sesión
         </button>
@@ -146,10 +146,10 @@ function ResetPasswordContent() {
   return (
     <>
       <div className="mb-6">
-        <span className="text-[#0A192F] dark:text-[#00E5FF] text-xs tracking-wider uppercase mb-2 block">
+        <span className="text-brand-primary dark:text-brand-accent text-xs tracking-wider uppercase mb-2 block">
           Nueva contraseña
         </span>
-        <h2 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-2">
+        <h2 className="text-2xl font-semibold text-brand-primary dark:text-white mb-2">
           Crea una nueva contraseña
         </h2>
         <p className="text-gray-400 dark:text-gray-500 text-sm leading-relaxed">
@@ -228,7 +228,7 @@ function ResetPasswordContent() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3 rounded-lg bg-[#0A192F] text-[#D4AF37] font-medium text-sm hover:bg-[#112240] disabled:opacity-60 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 mt-2"
+          className="w-full py-3 rounded-lg bg-brand-primary text-brand-secondary font-medium text-sm hover:bg-brand-primary-hover disabled:opacity-60 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 mt-2"
         >
           {isSubmitting ? (
             <>
@@ -245,11 +245,11 @@ function ResetPasswordContent() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="bg-[#F8FAFC] dark:bg-[#0F172A] min-h-screen flex flex-col text-gray-800 dark:text-[#F1F5F9] antialiased overflow-x-hidden relative transition-colors duration-300">
+    <div className="bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased overflow-x-hidden relative transition-colors duration-300">
       <AuthHeader />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 flex items-center justify-center min-h-screen">
-        <div className="w-full max-w-250 flex flex-col lg:flex-row bg-white dark:bg-[#1E293B] shadow-sm overflow-hidden border border-gray-200 dark:border-white/6 min-h-[560px]">
+        <div className="w-full max-w-250 flex flex-col lg:flex-row bg-brand-card shadow-sm overflow-hidden border border-gray-200 dark:border-white/6 min-h-[560px]">
           {/* ── Left Hero ─────────────────────────────────────────────── */}
           {/* Antes era una tarjeta flotante con DOS BARRAS DE PROGRESO fijas
               (w-3/4 y w-1/2) que no median nada: interfaz de adorno simulando
@@ -258,7 +258,7 @@ export default function ResetPasswordPage() {
               («Proteccion Avanzada», «Tu seguridad es nuestra prioridad») no
               decia nada. Ahora van los mismos tres hechos concretos que ya
               afirma /login, para que el flujo entero hable con una sola voz. */}
-          <div className="hidden lg:flex flex-col justify-center gap-12 w-1/2 p-10 bg-[#0A192F] text-white">
+          <div className="hidden lg:flex flex-col justify-center gap-12 w-1/2 p-10 bg-brand-primary text-white">
             <div>
               <h2 className="text-2xl font-semibold mb-3 leading-tight">
                 Tu cuenta sigue protegida
@@ -270,14 +270,14 @@ export default function ResetPasswordPage() {
 
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
-                <Lock className="h-4 w-4 mt-0.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                <Lock className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary" aria-hidden="true" />
                 <span className="text-gray-200 leading-relaxed">
                   Tus datos viajan cifrados y su tratamiento se rige por la Ley 29733.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <ShieldCheck
-                  className="h-4 w-4 mt-0.5 shrink-0 text-[#D4AF37]"
+                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
                   aria-hidden="true"
                 />
                 <span className="text-gray-200 leading-relaxed">
@@ -286,10 +286,16 @@ export default function ResetPasswordPage() {
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <Landmark className="h-4 w-4 mt-0.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                <Landmark
+                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
+                  aria-hidden="true"
+                />
                 <span className="text-gray-200 leading-relaxed">
                   Si no pediste este cambio, escríbenos a{' '}
-                  <a className="underline hover:text-[#D4AF37]" href="mailto:soporte@crevo.pe">
+                  <a
+                    className="underline hover:text-brand-secondary"
+                    href="mailto:soporte@crevo.pe"
+                  >
                     soporte@crevo.pe
                   </a>
                   .
@@ -299,11 +305,11 @@ export default function ResetPasswordPage() {
           </div>
 
           {/* ── Right Content ──────────────────────────────────────────── */}
-          <div className="w-full lg:w-1/2 p-8 sm:p-10 flex flex-col justify-center bg-white dark:bg-[#1E293B]">
+          <div className="w-full lg:w-1/2 p-8 sm:p-10 flex flex-col justify-center bg-brand-card">
             <div className="max-w-md w-full mx-auto">
               <Link
                 href="/login"
-                className="inline-flex items-center text-sm text-gray-500 dark:text-gray-400 hover:text-[#00E5FF] dark:hover:text-[#00E5FF] transition-colors mb-7 group"
+                className="inline-flex items-center text-sm text-gray-500 dark:text-gray-400 hover:text-brand-accent dark:hover:text-brand-accent transition-colors mb-7 group"
               >
                 <ArrowLeft
                   className="h-3 w-3 mr-2 group-hover:-translate-x-1 transition-transform"
@@ -315,7 +321,7 @@ export default function ResetPasswordPage() {
               <Suspense
                 fallback={
                   <div className="flex justify-center py-12">
-                    <Loader2 className="h-10 w-10 animate-spin text-[#00E5FF]" />
+                    <Loader2 className="h-10 w-10 animate-spin text-brand-accent" />
                   </div>
                 }
               >
