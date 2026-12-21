@@ -13,8 +13,9 @@ export interface StageOverdueProps {
   onContactSupport: () => void
 }
 
-/** Cuota vencida. Muestra el número exacto y una salida; sin tono de cobranza:
- *  la fórmula de la mora la calcula el backend, aquí solo se desglosa. */
+/** Cuota vencida. Muestra el número exacto y una salida; sin tono de cobranza.
+ *  El importe para ponerse al día lo da el backend en `amountToCatchUp`: aquí
+ *  no se suma nada que luego se vaya a cobrar, solo se desglosa. */
 export function StageOverdue({
   balance,
   overdueInstallment,
@@ -22,11 +23,6 @@ export function StageOverdue({
   onContactSupport,
 }: StageOverdueProps) {
   const t = dashboardTexts.overdue
-  const toCatchUp =
-    overdueInstallment.amount -
-    overdueInstallment.paidAmount +
-    balance.moraAccrued +
-    balance.collectionFeesAccrued
 
   return (
     <div className="space-y-4">
@@ -36,7 +32,7 @@ export function StageOverdue({
       </div>
 
       <InstallmentAlert
-        amount={toCatchUp}
+        amount={balance.amountToCatchUp}
         dueDate={overdueInstallment.dueDate}
         daysUntilDue={-balance.daysOverdue}
         onPay={onPay}
