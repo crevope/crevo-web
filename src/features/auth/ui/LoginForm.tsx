@@ -131,7 +131,7 @@ export function LoginForm() {
         </label>
         <Link
           href="/forgot-password"
-          className="text-sm font-semibold text-[#0A192F] dark:text-[#D4AF37] hover:underline"
+          className="text-sm font-semibold text-brand-primary dark:text-brand-secondary hover:underline"
         >
           ¿Olvidaste tu contraseña?
         </Link>
@@ -142,7 +142,7 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3 cursor-pointer rounded-lg bg-[#0A192F] text-[#D4AF37] font-bold text-base hover:bg-[#112240] hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0 transition-all flex items-center justify-center gap-2"
+          className="w-full py-3 cursor-pointer rounded-lg bg-brand-primary text-brand-secondary font-bold text-base hover:bg-brand-primary-hover hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0 transition-all flex items-center justify-center gap-2"
         >
           {isSubmitting ? (
             <>

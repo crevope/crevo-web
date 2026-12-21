@@ -25,14 +25,14 @@ import { CITIES } from '@/features/city-landing/lib/cities'
  */
 export function LandingFooter() {
   return (
-    <footer className="w-full py-12 px-6 sm:px-10 lg:px-16 xl:px-24 bg-[#0A192F] dark:bg-[#1E293B] border-t border-[#0A192F]/20 dark:border-[#334155]">
+    <footer className="w-full py-12 px-6 sm:px-10 lg:px-16 xl:px-24 bg-brand-primary dark:bg-brand-card border-t border-brand-primary/20 dark:border-brand-border">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 mb-10">
           {/* Brand column — wider on desktop */}
           <div className="col-span-2 lg:col-span-2">
             <div className="mb-4">
               {/* Footer is always navy bg → white mark + gold "revo" */}
-              <Logo size={36} markColor="#FFFFFF" textColor="#D4AF37" />
+              <Logo size={36} markColor="#FFFFFF" textColor="var(--brand-secondary)" />
             </div>
             {/* Sin «Regulados»: Crevo no está inscrita en la SBS como empresa
                 de crédito, y en una financiera «regulado» significa
@@ -42,7 +42,7 @@ export function LandingFooter() {
               100% digitales, en todo el Perú.
             </p>
             <p className="text-xs text-gray-500">
-              <ShieldCheck className="inline h-4 w-4 text-[#00E5FF] mr-1.5" aria-hidden="true" />
+              <ShieldCheck className="inline h-4 w-4 text-brand-accent mr-1.5" aria-hidden="true" />
               Sujeto Obligado UIF-Perú · Cumple Ley 29733
             </p>
           </div>
@@ -80,7 +80,7 @@ export function LandingFooter() {
             that renders this footer. Pure server-rendered, no JS. */}
         <div className="pt-8 border-t border-gray-700">
           <h3 className="text-white font-semibold mb-4 text-sm flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-[#00E5FF]" aria-hidden="true" />
+            <MapPin className="h-4 w-4 text-brand-accent" aria-hidden="true" />
             Préstamos por ciudad
           </h3>
           <ul className="flex flex-wrap gap-2">
@@ -88,7 +88,7 @@ export function LandingFooter() {
               <li key={city.slug}>
                 <Link
                   href={`/prestamos-en/${city.slug}`}
-                  className="inline-flex items-center px-3 py-1.5 rounded-xs bg-white/5 border border-white/10 text-xs text-gray-300 hover:bg-white/10 hover:text-[#D4AF37] hover:border-[#D4AF37]/30 transition-colors"
+                  className="inline-flex items-center px-3 py-1.5 rounded-xs bg-white/5 border border-white/10 text-xs text-gray-300 hover:bg-white/10 hover:text-brand-secondary hover:border-brand-secondary/30 transition-colors"
                 >
                   Préstamos en {city.name}
                 </Link>
@@ -107,7 +107,7 @@ export function LandingFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Crevo en Facebook"
-              className="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-[#D4AF37] hover:bg-gray-700 transition-all"
+              className="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-brand-secondary hover:bg-gray-700 transition-all"
             >
               <FacebookIcon className="h-4 w-4" />
             </a>
@@ -135,7 +135,7 @@ function FooterColumn({ title, children }: Readonly<{ title: string; children: R
 function FooterLink({ href, children }: Readonly<{ href: string; children: React.ReactNode }>) {
   return (
     <li>
-      <Link href={href} className="text-gray-400 hover:text-[#D4AF37] transition-colors">
+      <Link href={href} className="text-gray-400 hover:text-brand-secondary transition-colors">
         {children}
       </Link>
     </li>
@@ -145,7 +145,10 @@ function FooterLink({ href, children }: Readonly<{ href: string; children: React
 function FooterMail({ href, children }: Readonly<{ href: string; children: React.ReactNode }>) {
   return (
     <li>
-      <a href={`mailto:${href}`} className="text-gray-400 hover:text-[#D4AF37] transition-colors">
+      <a
+        href={`mailto:${href}`}
+        className="text-gray-400 hover:text-brand-secondary transition-colors"
+      >
         {children}
       </a>
     </li>

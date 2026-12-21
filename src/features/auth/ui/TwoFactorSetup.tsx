@@ -98,11 +98,11 @@ export function TwoFactorSetup({ open, onClose, onConfirmed }: Readonly<TwoFacto
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="bg-white dark:bg-[#1E293B] rounded-2xl shadow-2xl w-full max-w-md">
-        <div className="bg-gradient-to-r from-[#0A192F] to-[#112240] rounded-t-2xl px-6 py-5 flex items-center justify-between">
+      <div className="bg-brand-card rounded-2xl shadow-2xl w-full max-w-md">
+        <div className="bg-gradient-to-r from-brand-primary to-brand-primary-hover rounded-t-2xl px-6 py-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
-              <ShieldCheck className="h-6 w-6 text-[#D4AF37]" aria-hidden="true" />
+              <ShieldCheck className="h-6 w-6 text-brand-secondary" aria-hidden="true" />
             </div>
             <div>
               <p className="font-bold text-white text-base">Activar 2FA</p>
@@ -150,9 +150,9 @@ export function TwoFactorSetup({ open, onClose, onConfirmed }: Readonly<TwoFacto
                 <button
                   type="button"
                   onClick={handleCopySecret}
-                  className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#0F172A] text-left"
+                  className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-brand-surface text-left"
                 >
-                  <span className="font-mono text-sm text-[#0A192F] dark:text-white tracking-wider break-all">
+                  <span className="font-mono text-sm text-brand-primary dark:text-white tracking-wider break-all">
                     {secret}
                   </span>
                   <Copy className="h-4 w-4 text-gray-400 shrink-0" aria-hidden="true" />
@@ -178,7 +178,7 @@ export function TwoFactorSetup({ open, onClose, onConfirmed }: Readonly<TwoFacto
                 <button
                   type="submit"
                   disabled={confirming || code.length !== 6}
-                  className="w-full py-3 rounded-lg bg-[#0A192F] text-[#D4AF37] font-bold text-sm hover:bg-[#112240] disabled:opacity-60 transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-lg bg-brand-primary text-brand-secondary font-bold text-sm hover:bg-brand-primary-hover disabled:opacity-60 transition-all flex items-center justify-center gap-2"
                 >
                   {confirming ? (
                     <>

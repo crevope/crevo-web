@@ -17,11 +17,11 @@ export const metadata = buildMetadata({
 
 export default function LoginPage() {
   return (
-    <div className="bg-[#F8FAFC] dark:bg-[#0F172A] min-h-screen flex flex-col text-gray-800 dark:text-[#F1F5F9] antialiased overflow-x-hidden relative transition-colors duration-300">
+    <div className="bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased overflow-x-hidden relative transition-colors duration-300">
       <AuthHeader />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 flex items-center justify-center min-h-screen">
-        <div className="w-full max-w-[1100px] flex flex-col lg:flex-row bg-white dark:bg-[#1E293B] shadow-sm overflow-hidden border border-gray-200 dark:border-white/6 min-h-[640px]">
+        <div className="w-full max-w-[1100px] flex flex-col lg:flex-row bg-brand-card shadow-sm overflow-hidden border border-gray-200 dark:border-white/6 min-h-[640px]">
           {/* ── Left Hero ─────────────────────────────────────────────── */}
           {/* Panel plano, sin manchas difuminadas ni ilustración. La que
               había era un dibujo de un personaje con monedas de DÓLAR, en
@@ -36,7 +36,7 @@ export default function LoginPage() {
               entre el titulo y las viñetas quedaba un hueco de ~250px. Esa
               asimetria entre las dos mitades es lo que hacia que el vacio
               pareciera un fallo y no una decision. */}
-          <div className="hidden lg:flex flex-col justify-center gap-12 w-1/2 p-10 bg-[#0A192F] text-white">
+          <div className="hidden lg:flex flex-col justify-center gap-12 w-1/2 p-10 bg-brand-primary text-white">
             <div>
               <h1 className="text-3xl font-semibold mb-3 leading-tight">Bienvenido de nuevo</h1>
               <p className="text-gray-300 text-base leading-relaxed max-w-sm">
@@ -46,14 +46,14 @@ export default function LoginPage() {
 
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
-                <Lock className="h-4 w-4 mt-0.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                <Lock className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary" aria-hidden="true" />
                 <span className="text-gray-200 leading-relaxed">
                   Tus datos viajan cifrados y su tratamiento se rige por la Ley 29733.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <ShieldCheck
-                  className="h-4 w-4 mt-0.5 shrink-0 text-[#D4AF37]"
+                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
                   aria-hidden="true"
                 />
                 <span className="text-gray-200 leading-relaxed">
@@ -62,10 +62,16 @@ export default function LoginPage() {
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <Landmark className="h-4 w-4 mt-0.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                <Landmark
+                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
+                  aria-hidden="true"
+                />
                 <span className="text-gray-200 leading-relaxed">
                   Sujeto obligado ante la UIF-Perú. Si no reconoces un acceso, escríbenos a{' '}
-                  <a className="underline hover:text-[#D4AF37]" href="mailto:soporte@crevo.pe">
+                  <a
+                    className="underline hover:text-brand-secondary"
+                    href="mailto:soporte@crevo.pe"
+                  >
                     soporte@crevo.pe
                   </a>
                   .
@@ -75,10 +81,10 @@ export default function LoginPage() {
           </div>
 
           {/* ── Right Form ────────────────────────────────────────────── */}
-          <div className="w-full lg:w-1/2 p-8 sm:p-10 flex flex-col justify-center bg-white dark:bg-[#1E293B]">
+          <div className="w-full lg:w-1/2 p-8 sm:p-10 flex flex-col justify-center bg-brand-card">
             <div className="max-w-md w-full mx-auto">
               <div className="mb-7 mt-4 lg:mt-0">
-                <h2 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-1">
+                <h2 className="text-2xl font-semibold text-brand-primary dark:text-white mb-1">
                   Iniciar sesión
                 </h2>
                 <p className="text-sm text-gray-400 dark:text-gray-500">
@@ -93,7 +99,7 @@ export default function LoginPage() {
                   ¿No tienes cuenta?{' '}
                   <Link
                     href="/register"
-                    className="text-[#0A192F] dark:text-[#00E5FF] font-medium hover:underline ml-1"
+                    className="text-brand-primary dark:text-brand-accent font-medium hover:underline ml-1"
                   >
                     Regístrate
                   </Link>
@@ -102,14 +108,14 @@ export default function LoginPage() {
                   Al continuar, aceptas nuestros{' '}
                   <Link
                     href="/terminos-y-condiciones"
-                    className="text-[#0A192F] dark:text-[#D4AF37] font-medium hover:underline"
+                    className="text-brand-primary dark:text-brand-secondary font-medium hover:underline"
                   >
                     Términos de Uso
                   </Link>{' '}
                   y{' '}
                   <Link
                     href="/politica-de-privacidad"
-                    className="text-[#0A192F] dark:text-[#D4AF37] font-medium hover:underline"
+                    className="text-brand-primary dark:text-brand-secondary font-medium hover:underline"
                   >
                     Política de Privacidad
                   </Link>

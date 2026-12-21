@@ -32,7 +32,7 @@ import { complaintsRepository, type FiledComplaintReceipt } from '../api/complai
 // tokens declared in globals.css so the navy (light) / gold (dark) focus
 // palette and surface colors stay in sync across the whole product.
 const fieldBrandCls =
-  'h-auto px-4 py-3 rounded-lg border-gray-200 dark:border-[#334155] bg-brand-surface text-brand-text placeholder-gray-400 dark:placeholder-[#64748B] focus-visible:border-brand-primary dark:focus-visible:border-brand-secondary focus-visible:ring-brand-primary/20 dark:focus-visible:ring-brand-secondary/20 focus-visible:bg-brand-card'
+  'h-auto px-4 py-3 rounded-lg border-brand-border bg-brand-surface text-brand-text placeholder-gray-400 dark:placeholder-[#64748B] focus-visible:border-brand-primary dark:focus-visible:border-brand-secondary focus-visible:ring-brand-primary/20 dark:focus-visible:ring-brand-secondary/20 focus-visible:bg-brand-card'
 
 const labelCls = 'mb-1.5 text-sm text-gray-700 dark:text-gray-300'
 const errorCls = 'text-xs text-red-500 mt-1'
@@ -412,7 +412,7 @@ export function FileComplaintForm({ onFiled }: Props) {
               className={`relative flex flex-col gap-2 p-4 rounded-lg border cursor-pointer transition-all ${
                 claimType === v
                   ? 'border-brand-primary dark:border-brand-secondary bg-brand-surface'
-                  : 'border-gray-200 dark:border-[#334155] hover:border-gray-300 dark:hover:border-[#475569]'
+                  : 'border-brand-border hover:border-gray-300 dark:hover:border-[#475569]'
               }`}
             >
               <div className="flex items-center gap-2">

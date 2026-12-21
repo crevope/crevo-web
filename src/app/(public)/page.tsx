@@ -71,7 +71,7 @@ export default async function LandingPage() {
   const simulacionInicial = await fetchSimulation(PARAMS_INICIALES)
 
   return (
-    <div className="bg-[#F8FAFC] dark:bg-[#0F172A] w-full min-h-screen m-0 p-0 text-gray-800 dark:text-[#F1F5F9] antialiased overflow-x-hidden flex flex-col transition-colors duration-300 ease-in-out">
+    <div className="bg-brand-surface w-full min-h-screen m-0 p-0 text-gray-800 dark:text-brand-text antialiased overflow-x-hidden flex flex-col transition-colors duration-300 ease-in-out">
       {/* ═══════════════════════════ HEADER ═══════════════════════════════════ */}
       <LandingHeader />
 
@@ -91,15 +91,17 @@ export default async function LandingPage() {
         >
           {/* ── Texto ─────────────────────────────────────────────────────── */}
           <div className="w-full lg:w-[44%] max-w-2xl mx-auto lg:mx-0">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-[#0A192F] dark:text-white">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-brand-primary dark:text-white">
               Préstamos online en todo el <span className="text-accent-gold">Perú</span>
             </h1>
 
             <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
               Tu primer préstamo va de{' '}
-              <strong className="text-[#0A192F] dark:text-[#D4AF37]">S/ 100 a S/ 500</strong>, con
-              la cuota, las fechas y la TCEA a la vista antes de firmar. Si apruebas, el dinero
-              suele llegar a tu cuenta bancaria el mismo día hábil.
+              <strong className="text-brand-primary dark:text-brand-secondary">
+                S/ 100 a S/ 500
+              </strong>
+              , con la cuota, las fechas y la TCEA a la vista antes de firmar. Si apruebas, el
+              dinero suele llegar a tu cuenta bancaria el mismo día hábil.
             </p>
 
             {/* Tres hechos comprobables en vez de las píldoras de producto con
@@ -115,7 +117,7 @@ export default async function LandingPage() {
                   className="flex items-start gap-3 text-base text-gray-700 dark:text-gray-300"
                 >
                   <Check
-                    className="h-4 w-4 mt-1 shrink-0 text-[#0A192F] dark:text-[#D4AF37]"
+                    className="h-4 w-4 mt-1 shrink-0 text-brand-primary dark:text-brand-secondary"
                     aria-hidden="true"
                   />
                   {linea}
@@ -129,20 +131,20 @@ export default async function LandingPage() {
             <div className="flex flex-col sm:flex-row gap-3 mb-8">
               <Link
                 href="/register"
-                className="px-7 py-3 bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] font-semibold text-base hover:opacity-90 transition-all flex items-center justify-center gap-2.5"
+                className="px-7 py-3 bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary font-semibold text-base hover:opacity-90 transition-all flex items-center justify-center gap-2.5"
               >
                 Solicitar préstamo
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="#como-funciona"
-                className="px-7 py-3 border border-gray-200 dark:border-[#334155] text-gray-700 dark:text-gray-300 font-medium text-base hover:border-[#0A192F] hover:text-[#0A192F] dark:hover:border-[#D4AF37] dark:hover:text-[#D4AF37] transition-all flex items-center justify-center"
+                className="px-7 py-3 border border-brand-border text-gray-700 dark:text-gray-300 font-medium text-base hover:border-brand-primary hover:text-brand-primary dark:hover:border-brand-secondary dark:hover:text-brand-secondary transition-all flex items-center justify-center"
               >
                 Cómo funciona
               </Link>
             </div>
 
-            <p className="text-xs text-gray-500 dark:text-gray-400 font-medium flex items-center gap-3 flex-wrap pt-6 border-t border-gray-200 dark:border-[#334155]">
+            <p className="text-xs text-gray-500 dark:text-gray-400 font-medium flex items-center gap-3 flex-wrap pt-6 border-t border-brand-border">
               <span className="flex items-center gap-1.5">
                 <Lock className="h-3 w-3" aria-hidden="true" /> Datos protegidos por ley
               </span>
@@ -155,7 +157,7 @@ export default async function LandingPage() {
 
           {/* ── Simulador ─────────────────────────────────────────────────── */}
           <div className="w-full lg:w-[56%]">
-            <h2 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-1">
+            <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-1">
               Simula tu préstamo
             </h2>
             <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">

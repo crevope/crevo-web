@@ -85,12 +85,12 @@ export function LandingHeader() {
   const showAuthedCta = mounted && isAuthenticated && user
 
   return (
-    <header className="w-full fixed top-0 left-0 z-50 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md border-b border-gray-200/50 dark:border-[#334155]/50">
+    <header className="w-full fixed top-0 left-0 z-50 bg-white/95 dark:bg-brand-surface/95 backdrop-blur-md border-b border-gray-200/50 dark:border-brand-border/50">
       <div className="w-full py-4 px-4 sm:px-8 lg:px-16 xl:px-20 flex justify-between items-center">
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center text-[#0A192F] dark:text-white"
+          className="flex items-center text-brand-primary dark:text-white"
           onClick={closeMobile}
         >
           <Logo size={32} />
@@ -108,8 +108,8 @@ export function LandingHeader() {
               aria-current={esActiva(l.href) ? 'page' : undefined}
               className={
                 esActiva(l.href)
-                  ? 'text-sm font-medium text-[#0A192F] dark:text-[#D4AF37] border-b-2 border-[#D4AF37] pb-0.5'
-                  : 'text-sm text-gray-600 dark:text-gray-400 hover:text-[#0A192F] dark:hover:text-[#D4AF37] transition-colors'
+                  ? 'text-sm font-medium text-brand-primary dark:text-brand-secondary border-b-2 border-brand-secondary pb-0.5'
+                  : 'text-sm text-gray-600 dark:text-gray-400 hover:text-brand-primary dark:hover:text-brand-secondary transition-colors'
               }
             >
               {l.label}
@@ -121,16 +121,16 @@ export function LandingHeader() {
         <div className="flex items-center gap-3 sm:gap-4">
           <LandingThemeToggle />
 
-          <div className="w-px h-4 bg-gray-200 dark:bg-[#334155] hidden md:block" />
+          <div className="w-px h-4 bg-brand-border hidden md:block" />
 
           {showAuthedCta ? (
             <Link
               href="/dashboard"
-              className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-[#0A192F] dark:text-white border border-gray-200 dark:border-white/10 rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 transition-all"
+              className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-brand-primary dark:text-white border border-gray-200 dark:border-white/10 rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 transition-all"
               onClick={closeMobile}
             >
-              <div className="w-6 h-6 rounded-full bg-[#0A192F] dark:bg-[#D4AF37] flex items-center justify-center">
-                <span className="text-[10px] font-bold text-[#D4AF37] dark:text-[#0A192F] uppercase">
+              <div className="w-6 h-6 rounded-full bg-brand-primary dark:bg-brand-secondary flex items-center justify-center">
+                <span className="text-[10px] font-bold text-brand-secondary dark:text-brand-primary uppercase">
                   {user.firstName?.trim().charAt(0) ?? 'U'}
                 </span>
               </div>
@@ -139,7 +139,7 @@ export function LandingHeader() {
           ) : (
             <Link
               href="/login"
-              className="px-4 py-1.5 text-sm font-medium text-[#0A192F] dark:text-[#D4AF37] border border-[#0A192F] dark:border-[#D4AF37] rounded-lg hover:bg-[#0A192F] dark:hover:bg-[#D4AF37] hover:text-white dark:hover:text-[#0A192F] transition-all"
+              className="px-4 py-1.5 text-sm font-medium text-brand-primary dark:text-brand-secondary border border-brand-primary dark:border-brand-secondary rounded-lg hover:bg-brand-primary dark:hover:bg-brand-secondary hover:text-white dark:hover:text-brand-primary transition-all"
               onClick={closeMobile}
             >
               Iniciar sesión
@@ -170,7 +170,7 @@ export function LandingHeader() {
         <nav
           id="mobile-nav"
           aria-label="Navegación móvil"
-          className="md:hidden border-t border-gray-200/50 dark:border-[#334155]/50 px-4 py-3"
+          className="md:hidden border-t border-gray-200/50 dark:border-brand-border/50 px-4 py-3"
         >
           <ul className="flex flex-col">
             {NAV_LINKS.map((l) => (
@@ -181,8 +181,8 @@ export function LandingHeader() {
                   aria-current={esActiva(l.href) ? 'page' : undefined}
                   className={
                     esActiva(l.href)
-                      ? 'flex items-center min-h-[44px] text-sm font-medium text-[#0A192F] dark:text-[#D4AF37]'
-                      : 'flex items-center min-h-[44px] text-sm text-gray-700 dark:text-gray-300 hover:text-[#0A192F] dark:hover:text-[#D4AF37] transition-colors'
+                      ? 'flex items-center min-h-[44px] text-sm font-medium text-brand-primary dark:text-brand-secondary'
+                      : 'flex items-center min-h-[44px] text-sm text-gray-700 dark:text-gray-300 hover:text-brand-primary dark:hover:text-brand-secondary transition-colors'
                   }
                 >
                   {l.label}
