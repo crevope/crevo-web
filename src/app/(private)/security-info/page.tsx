@@ -175,10 +175,10 @@ const SECTIONS: SecuritySection[] = [
     icon: Eye,
     title: 'Monitoreo y trazabilidad',
     subtitle: 'Registramos toda acción importante para tu protección.',
-    color: 'text-cyan-600 dark:text-cyan-400',
-    bg: 'bg-cyan-100 dark:bg-cyan-900/30',
-    border: 'border-cyan-200 dark:border-cyan-700/40',
-    cardBg: 'bg-cyan-50/50 dark:bg-cyan-900/10',
+    color: 'text-brand-secondary dark:text-brand-secondary',
+    bg: 'bg-brand-secondary/10 dark:bg-brand-secondary/10',
+    border: 'border-brand-secondary/30 dark:border-brand-secondary/40',
+    cardBg: 'bg-brand-secondary/5 dark:bg-brand-secondary/10',
     items: [
       {
         icon: List,

@@ -194,10 +194,10 @@ const CATEGORIES: Category[] = [
     id: 'credito',
     label: 'Uso inteligente del crédito',
     icon: CreditCard,
-    color: 'text-cyan-600 dark:text-cyan-400',
-    bg: 'bg-cyan-100 dark:bg-cyan-900/30',
-    border: 'border-cyan-200 dark:border-cyan-700/40',
-    cardBg: 'bg-cyan-50/60 dark:bg-cyan-900/20',
+    color: 'text-brand-secondary dark:text-brand-secondary',
+    bg: 'bg-brand-secondary/10 dark:bg-brand-secondary/10',
+    border: 'border-brand-secondary/30 dark:border-brand-secondary/40',
+    cardBg: 'bg-brand-secondary/5 dark:bg-brand-secondary/10',
     tips: [
       {
         icon: Search,

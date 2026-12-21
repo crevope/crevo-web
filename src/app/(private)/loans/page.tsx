@@ -274,7 +274,7 @@ export default function LoansPage() {
       id: 'revision',
       label: 'En revisión',
       count: reviewCount,
-      countCls: 'bg-brand-accent/20 text-cyan-700 dark:text-brand-accent',
+      countCls: 'bg-brand-accent/20 text-brand-secondary',
     },
     {
       id: 'cerrados',
@@ -336,7 +336,7 @@ export default function LoansPage() {
               },
               {
                 icon: History,
-                iconBg: 'bg-brand-accent/20 text-cyan-600 dark:text-brand-accent',
+                iconBg: 'bg-brand-accent/20 text-brand-secondary',
                 label: 'Próximo Pago Total',
                 // Show a dash (not "S/ 0.00") when there's no active loan or
                 // every active loan is already paid through the horizon —

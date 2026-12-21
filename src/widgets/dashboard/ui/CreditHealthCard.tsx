@@ -105,7 +105,7 @@ export function CreditHealthCard({ score, isLoading, delayMs = 0 }: CreditHealth
 
       <Link
         href="/profile"
-        className="mt-4 inline-block text-sm font-medium text-cyan-700 hover:underline dark:text-brand-accent"
+        className="mt-4 inline-block text-sm font-medium text-brand-secondary hover:underline dark:text-brand-accent"
       >
         Ver tu perfil crediticio
       </Link>
