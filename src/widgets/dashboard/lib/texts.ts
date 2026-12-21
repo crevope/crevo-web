@@ -14,11 +14,16 @@ export const dashboardTexts = {
   },
   inProgress: {
     title: '¿Cómo va tu solicitud?',
+    // Un paso por estado, en el orden en que ocurren: PENDING, EVALUATING,
+    // APPROVED, SIGNED y DISBURSED. «Aceptas la propuesta» y «Firmas el
+    // contrato» eran dos pasos para una sola accion — la firma con OTP —, y
+    // con el prestamo ya firmado el paso en curso seguia diciendo que
+    // faltaba firmarlo.
     stepLabels: [
       'Enviaste tu solicitud',
       'Estamos evaluándola',
-      'Aceptas la propuesta',
       'Firmas el contrato',
+      'Preparamos tu transferencia',
       'Recibes tu dinero',
     ] as const,
     waitingTitle: 'No tienes que hacer nada ahora',
