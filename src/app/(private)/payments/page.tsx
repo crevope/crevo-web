@@ -116,7 +116,10 @@ export default function PaymentsPage() {
   // si cambian de préstamo antes de que resuelva, se descarta la respuesta
   // vieja para no mezclar el monto de un préstamo con otro (race de red).
   useEffect(() => {
-    if (!selectedLoanId) return
+    if (!selectedLoanId) {
+      setIsLoadingBalance(false)
+      return
+    }
     let active = true
     setIsLoadingBalance(true)
     Promise.all([
@@ -514,7 +517,13 @@ export default function PaymentsPage() {
                 Monto a Pagar
               </h2>
 
-              {isLoadingBalance || !balance ? (
+              {!selectedLoanId ? (
+                <p className="text-sm text-brand-text-muted">
+                  {payableLoans.length === 0
+                    ? 'No hay nada que pagar por ahora.'
+                    : 'Elige un préstamo arriba para ver el detalle.'}
+                </p>
+              ) : isLoadingBalance || !balance ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {[1, 2].map((i) => (
                     <div
@@ -642,7 +651,13 @@ export default function PaymentsPage() {
                 Resumen de Pago
               </h3>
 
-              {isLoadingBalance || !balance ? (
+              {!selectedLoanId ? (
+                <p className="text-sm text-brand-text-muted">
+                  {payableLoans.length === 0
+                    ? 'No hay nada que pagar por ahora.'
+                    : 'Elige un préstamo arriba para ver el detalle.'}
+                </p>
+              ) : isLoadingBalance || !balance ? (
                 <div className="space-y-3">
                   {[1, 2, 3].map((i) => (
                     <div key={i} className="flex justify-between items-center">
