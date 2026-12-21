@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { env } from '@/shared/config/env'
+import { rateLimitMessage } from './rateLimit'
 
 /**
  * El cliente de lo que cualquiera puede ver sin cuenta.
@@ -21,3 +22,15 @@ export const publicApiClient = axios.create({
   headers: { 'Content-Type': 'application/json' },
   withCredentials: false,
 })
+
+// Sin sesion que refrescar, pero el 429 si se traduce: es el unico error que
+// el visitante puede resolver por si mismo, esperando.
+publicApiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error?.response?.status === 429) {
+      return Promise.reject(new Error(rateLimitMessage(error)))
+    }
+    return Promise.reject(error)
+  },
+)

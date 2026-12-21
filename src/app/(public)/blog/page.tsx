@@ -85,7 +85,7 @@ export default async function BlogIndexPage() {
                       </>
                     )}
                   </div>
-                  {/* Al pasar el cursor el titulo se volvia cian (#00E5FF): 1,8:1
+                  {/* Al pasar el cursor el titulo se volvia cian (#2DD4BF): 1,8:1
                       sobre blanco. En un indice de blog eso deja ILEGIBLE justo
                       el titulo que vas a pulsar. El subrayado dorado es el mismo
                       gesto que marca el enlace activo de la cabecera, y el color

@@ -97,12 +97,17 @@ export function LoanSimulator() {
     setLoading(true)
     setError(null)
     try {
-      const data = await simulate({
-        amount,
-        productType: product,
-        paymentFrequency: frequency,
-        numInstallments: installments,
-      })
+      // Anonimo: esto vive en /simulador, una ruta publica. Con el cliente
+      // de sesion, una cookie caducada echaria al visitante al login.
+      const data = await simulate(
+        {
+          amount,
+          productType: product,
+          paymentFrequency: frequency,
+          numInstallments: installments,
+        },
+        { anonymous: true },
+      )
       setResult(data)
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Error al calcular')
@@ -334,7 +339,22 @@ export function LoanSimulator() {
               Resumen de tu préstamo
             </h3>
 
-            {loading || !result ? (
+            {/* El error va PRIMERO. Al fallar, el catch deja result en null, asi
+                que `!result` tapaba el aviso con el esqueleto y el visitante
+                se quedaba mirando una carga que no terminaba nunca. */}
+            {error ? (
+              <div className="py-4" role="alert">
+                <p className="text-sm text-white/90">No pudimos calcular tu simulación.</p>
+                <p className="mt-1 text-sm text-white/60">{error}</p>
+                <button
+                  type="button"
+                  onClick={runSimulation}
+                  className="mt-3 rounded-lg border border-white/25 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
+                >
+                  Reintentar
+                </button>
+              </div>
+            ) : loading || !result ? (
               <div className="space-y-4">
                 {[1, 2, 3, 4].map((i) => (
                   <div key={i} className="flex justify-between items-center">
@@ -349,8 +369,6 @@ export function LoanSimulator() {
                 </div>
                 <Skeleton className="h-16 w-full rounded-xl bg-white/10 mt-2" />
               </div>
-            ) : error ? (
-              <p className="text-red-400 text-sm py-4">{error}</p>
             ) : (
               <>
                 <div className="space-y-3 mb-6">
@@ -417,7 +435,7 @@ export function LoanSimulator() {
 
           <Link
             href="/register"
-            className="w-full py-3 bg-linear-to-r from-brand-secondary to-[#E5C158] text-brand-primary font-bold rounded-xl hover:opacity-90 transition-opacity relative z-10 shadow-[0_4px_14px_0_rgba(212,175,55,0.39)] text-center block mt-2"
+            className="w-full py-3 bg-brand-secondary text-brand-on-secondary font-bold rounded-xl hover:bg-brand-secondary-hover transition-colors relative z-10 text-center block mt-2"
           >
             Solicitar ahora
           </Link>

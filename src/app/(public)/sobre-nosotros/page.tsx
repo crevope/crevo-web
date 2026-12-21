@@ -195,7 +195,7 @@ export default function AboutPage() {
               rayas cortaban antes que las tarjetas de arriba y de abajo, y ese
               borde corto se veia como un escalon en la columna.
 
-              El check en marino (dorado en oscuro) y no en cian: #00E5FF sobre
+              El check en marino (dorado en oscuro) y no en cian: #2DD4BF sobre
               blanco da ~1,8:1 de contraste y se leia como un fantasma. Antes
               se sostenia porque iba dentro de un circulo tenido; suelto, no. */}
           <ul className="divide-y divide-brand-border border-t border-b border-brand-border">

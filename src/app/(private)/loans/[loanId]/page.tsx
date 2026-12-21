@@ -661,7 +661,7 @@ export default function LoanDetailPage() {
                 </div>
                 <div className="w-full bg-white/10 rounded-full h-1.5">
                   <div
-                    className="bg-brand-accent h-1.5 rounded-full shadow-[0_0_8px_rgba(0,229,255,0.4)]"
+                    className="bg-brand-accent h-1.5 rounded-full shadow-[0_0_8px_rgba(45,212,191,0.4)]"
                     style={{ width: `${progressPct}%` }}
                   />
                 </div>

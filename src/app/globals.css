@@ -35,13 +35,13 @@ button,
      Los otros seis SI cambian de valor en .dark (secondary-hover, surface,
      card, text, text-muted y border); el valor de cada uno esta abajo, en
      :root y en .dark, no aqui. */
-  --color-brand-primary: var(--brand-primary); /* #0A192F navy */
+  --color-brand-primary: var(--brand-primary); /* #042F2E petroleo */
   --color-brand-primary-hover: var(--brand-primary-hover);
-  --color-brand-secondary: var(--brand-secondary); /* #D4AF37 gold */
+  --color-brand-secondary: var(--brand-secondary); /* #E3C88F arena */
   --color-brand-secondary-hover: var(--brand-secondary-hover);
   --color-brand-secondary-soft: var(--brand-secondary-soft);
   --color-brand-on-secondary: var(--brand-on-secondary);
-  --color-brand-accent: var(--brand-accent); /* #00E5FF cyan */
+  --color-brand-accent: var(--brand-accent); /* #2DD4BF jade */
   --color-brand-surface: var(--brand-surface); /* page background */
   --color-brand-card: var(--brand-card); /* card background */
   --color-brand-text: var(--brand-text); /* primary text */
@@ -396,7 +396,7 @@ button,
 .input-field:focus {
   outline: none;
   border-color: var(--brand-primary);
-  box-shadow: 0 0 0 3px rgba(10, 25, 47, 0.1);
+  box-shadow: 0 0 0 3px rgba(4, 47, 46, 0.1);
 }
 
 .input-field::placeholder {
@@ -411,7 +411,7 @@ button,
 
 .dark .input-field:focus {
   border-color: var(--brand-secondary);
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 0 0 3px rgba(227, 200, 143, 0.15);
 }
 
 .dark .input-field::placeholder {
@@ -434,7 +434,7 @@ button,
 .btn-primary:hover {
   background-color: var(--brand-secondary-hover);
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(10, 25, 47, 0.2);
+  box-shadow: 0 8px 20px rgba(4, 47, 46, 0.2);
 }
 
 .dark .btn-primary {
@@ -444,7 +444,7 @@ button,
 .dark .btn-primary:hover {
   opacity: 0.9;
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 8px 20px rgba(227, 200, 143, 0.2);
 }
 
 .custom-checkbox {
@@ -494,7 +494,7 @@ button,
 .otp-input:focus {
   outline: none;
   border-color: var(--brand-primary);
-  box-shadow: 0 0 0 3px rgba(10, 25, 47, 0.1);
+  box-shadow: 0 0 0 3px rgba(4, 47, 46, 0.1);
 }
 
 .dark .otp-input {
@@ -505,7 +505,7 @@ button,
 
 .dark .otp-input:focus {
   border-color: var(--brand-secondary);
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 0 0 3px rgba(227, 200, 143, 0.15);
 }
 
 .strength-bar {
@@ -786,7 +786,7 @@ button,
 }
 
 .dark .blog-prose .table-scroll:focus-visible {
-  outline-color: #00e5ff;
+  outline-color: #2dd4bf;
 }
 
 .blog-prose table {
