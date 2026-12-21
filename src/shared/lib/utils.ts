@@ -58,6 +58,11 @@ export function calculateTotalWithInterest(amount: number, termDays: number, tea
   return amount * (1 + (tea / 365) * termDays)
 }
 
+/** First given name only, for greetings: "Eros Jeanpierre" -> "Eros". */
+export function givenName(firstName: string): string {
+  return firstName.trim().split(/\s+/)[0] ?? firstName
+}
+
 /** Returns "PrimerNombre PrimerApellido" — trims compound names. */
 export function shortName(firstName: string, lastName: string): string {
   const first = firstName.trim().split(/\s+/)[0] ?? firstName

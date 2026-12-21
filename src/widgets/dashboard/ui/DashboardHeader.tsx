@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { Bell } from 'lucide-react'
+import { givenName } from '@/shared/lib/utils'
 
 export interface DashboardHeaderProps {
   unreadCount: number
@@ -16,7 +17,7 @@ export function DashboardHeader({ unreadCount, firstName }: DashboardHeaderProps
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-brand-primary dark:text-white tracking-tight">
-            Hola, {firstName}
+            Hola, {givenName(firstName)}
           </h1>
         </div>
         <div className="flex items-center gap-3">

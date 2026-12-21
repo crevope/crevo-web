@@ -53,9 +53,9 @@ export function RecentActivity({
               ))}
             </div>
           ) : recentActivity.length === 0 ? (
-            <div className="py-12 text-center">
+            <div className="py-10 text-center">
               <FolderOpen
-                className="h-10 w-10 text-gray-300 dark:text-gray-600 mb-3"
+                className="mx-auto h-10 w-10 text-gray-300 dark:text-gray-600 mb-3"
                 aria-hidden="true"
               />
               <p className="text-gray-500 dark:text-gray-400 text-sm">No hay actividad reciente.</p>
@@ -133,10 +133,8 @@ export function RecentActivity({
                   { label: 'Titular', value: user ? `${user.firstName} ${user.lastName}` : '–' },
                   { label: 'Email', value: user?.email ?? '–' },
                   {
-                    label: 'Email',
-                    value: user?.emailVerified
-                      ? '✓ Email verificado'
-                      : '⚠ Pendiente de verificación',
+                    label: 'Verificación',
+                    value: user?.emailVerified ? '✓ Correo verificado' : '⚠ Correo pendiente',
                   },
                   {
                     label: 'Estado KYC',
