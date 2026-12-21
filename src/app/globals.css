@@ -338,6 +338,22 @@ button,
   animation: fade-up 0.5s ease-out forwards;
 }
 
+/* `float` y `pulse-glow` no paraban nunca: quien pide menos movimiento en su
+   sistema lo pide por mareo o migrania, no por gusto. La entrada se queda en
+   su estado final en vez de desaparecer. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-pulse-glow {
+    animation: none;
+  }
+
+  .animate-fade-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ─── Auth components ─────────────────────────────────────────────────────── */
 .input-field {
   width: 100%;

@@ -6,6 +6,7 @@ import { useLoanStore, loanRepository } from '@/features/request-loan'
 import { useNotificationStore } from '@/features/notifications'
 import { kycRepository } from '@/features/upload-kyc'
 import { loanStage } from '@/entities/loan'
+import { creditScoreRepository, type CreditScore } from '@/entities/credit-score'
 
 /** Todo lo que el dashboard necesita saber, en un sitio: la pagina solo compone. */
 export function useDashboard() {
@@ -17,12 +18,20 @@ export function useDashboard() {
   const [kycLoading, setKycLoading] = useState(true)
   const [availableAmount, setAvailableAmount] = useState<number | null>(null)
   const [limitsLoading, setLimitsLoading] = useState(true)
+  const [score, setScore] = useState<CreditScore | null>(null)
+  const [scoreLoading, setScoreLoading] = useState(true)
   const [resendLoading, setResendLoading] = useState(false)
   const [resendSent, setResendSent] = useState(false)
 
   useEffect(() => {
     loadMyLoans()
     loadNotifications()
+    // Sin KYC aun no hay evaluacion: el repositorio devuelve null y la
+    // tarjeta no se pinta, en vez de ensuciar la consola con un 404.
+    creditScoreRepository
+      .getMine()
+      .then(setScore)
+      .finally(() => setScoreLoading(false))
     kycRepository
       .getStatus()
       .then((s) => setKycApproved(s.isIdentityVerified))
@@ -92,6 +101,8 @@ export function useDashboard() {
     kycLoading,
     availableAmount,
     limitsLoading,
+    score,
+    scoreLoading,
     unreadCount,
     kycApproved,
     emailVerified,

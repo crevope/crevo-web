@@ -2,6 +2,9 @@
 import {
   DashboardHeader,
   OnboardingSteps,
+  CreditHealthCard,
+  NextCreditCard,
+  CrevoHistoryCard,
   RecentActivity,
   LoanStageSection,
   useDashboard,
@@ -40,6 +43,19 @@ export default function DashboardPage() {
         kycApproved={d.kycApproved}
         onVerifyEmail={d.onResendEmail}
       />
+
+      {/* Tres lecturas de la propia cuenta: que puede pedir, como va su
+          historial y que lo sostiene. Cada una se calla sola si todavia no
+          tiene datos que contar. */}
+      <div className="grid gap-6 lg:grid-cols-3">
+        <NextCreditCard
+          availableAmount={d.availableAmount}
+          isLoading={d.limitsLoading}
+          hasOpenLoan={d.hasLoan}
+        />
+        <CreditHealthCard score={d.score} isLoading={d.scoreLoading} delayMs={90} />
+        <CrevoHistoryCard loans={d.loans} isLoading={d.isLoading} delayMs={180} />
+      </div>
 
       <RecentActivity recentActivity={d.recentActivity} isLoading={d.isLoading} />
     </div>
