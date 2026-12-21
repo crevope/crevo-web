@@ -16,9 +16,9 @@ import { SauStatusBadge } from './SauStatusBadge'
  */
 export function SauTicketDetailCard({ ticket }: Readonly<{ ticket: SauTicketView }>) {
   return (
-    <Card className="bg-brand-card rounded-lg border-gray-100 dark:border-brand-border p-6 sm:p-8 shadow-none space-y-6">
+    <Card className="bg-brand-card rounded-lg border-brand-border p-6 sm:p-8 shadow-none space-y-6">
       {/* Header */}
-      <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-5 border-b border-gray-100 dark:border-brand-border">
+      <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-5 border-b border-brand-border">
         <div className="min-w-0">
           <p className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5">
             {SAU_CATEGORY_LABELS[ticket.category]}
@@ -57,7 +57,7 @@ export function SauTicketDetailCard({ ticket }: Readonly<{ ticket: SauTicketView
           )}
         </section>
       ) : (
-        <section className="rounded-lg bg-brand-surface border border-gray-100 dark:border-brand-border p-5">
+        <section className="rounded-lg bg-brand-surface border border-brand-border p-5">
           <h3 className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2 font-semibold">
             Sin respuesta todavía
           </h3>
@@ -69,7 +69,7 @@ export function SauTicketDetailCard({ ticket }: Readonly<{ ticket: SauTicketView
       )}
 
       {/* Meta */}
-      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 border-t border-gray-100 dark:border-brand-border text-sm">
+      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 border-t border-brand-border text-sm">
         <div>
           <dt className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
             Recibido

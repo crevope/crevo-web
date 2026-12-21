@@ -108,7 +108,7 @@ export default function AboutPage() {
               return (
                 <article
                   key={v.title}
-                  className="bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg p-6"
+                  className="bg-brand-card border border-brand-border rounded-lg p-6"
                 >
                   <div className="w-10 h-10 rounded-lg bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-brand-accent mb-4">
                     <Icon className="h-5 w-5" aria-hidden="true" />
@@ -211,7 +211,7 @@ export default function AboutPage() {
         </section>
 
         {/* Contact CTA */}
-        <section className="text-center bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg p-10">
+        <section className="text-center bg-brand-card border border-brand-border rounded-lg p-10">
           <h2 className="text-2xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
             ¿Tienes preguntas o quieres contactar al equipo?
           </h2>

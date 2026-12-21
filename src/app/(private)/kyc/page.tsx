@@ -23,8 +23,7 @@ import {
   type KycProviderStatus,
 } from '@/features/upload-kyc'
 
-const cardCls =
-  'bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg'
+const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
 
 // Didit returns here once the borrower finishes; the webhook may still be in flight.
 const RETURN_POLL_INTERVAL_MS = 3000
@@ -82,7 +81,7 @@ function KycVerified() {
         </a>
         <a
           href="/dashboard"
-          className="bg-white dark:bg-brand-surface text-brand-primary dark:text-gray-200 font-medium px-8 py-3 rounded-lg border border-gray-100 dark:border-brand-border hover:bg-gray-50 dark:hover:bg-brand-border transition-colors flex items-center justify-center gap-2"
+          className="bg-white dark:bg-brand-surface text-brand-primary dark:text-gray-200 font-medium px-8 py-3 rounded-lg border border-brand-border hover:bg-gray-50 dark:hover:bg-brand-border transition-colors flex items-center justify-center gap-2"
         >
           <Home className="h-4 w-4" aria-hidden="true" />
           Ir al dashboard
@@ -110,7 +109,7 @@ function KycWaiting({
       </p>
       <button
         onClick={onRefresh}
-        className="flex items-center gap-2 mx-auto px-5 py-2.5 rounded-lg border border-gray-100 dark:border-brand-border text-gray-700 dark:text-gray-300 font-medium text-sm hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
+        className="flex items-center gap-2 mx-auto px-5 py-2.5 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 font-medium text-sm hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
       >
         <RefreshCw className="h-4 w-4" />
         Verificar estado
@@ -308,7 +307,7 @@ function KycPageContent() {
                 ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800/50'
                 : s.active
                   ? 'bg-brand-secondary/10 dark:bg-brand-secondary/10 border-brand-secondary/30'
-                  : 'bg-gray-50 dark:bg-brand-surface border-gray-100 dark:border-brand-border'
+                  : 'bg-gray-50 dark:bg-brand-surface border-brand-border'
             }`}
           >
             <div

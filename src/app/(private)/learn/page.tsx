@@ -298,7 +298,7 @@ export default function LearnPage() {
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all shrink-0 border ${
                 activeCategory === cat.id
                   ? `${cat.bg} ${cat.color} ${cat.border}`
-                  : 'bg-white dark:bg-brand-card border-gray-100 dark:border-brand-border text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5'
+                  : 'bg-white dark:bg-brand-card border-brand-border text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5'
               }`}
             >
               <CatIcon className="h-3.5 w-3.5" aria-hidden="true" />

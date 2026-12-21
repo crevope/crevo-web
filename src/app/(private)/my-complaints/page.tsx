@@ -15,7 +15,7 @@ import {
   COMPLAINT_STATUS_LABELS,
 } from '@/features/complaints'
 
-const cardCls = 'bg-brand-card border-gray-100 dark:border-brand-border rounded-lg shadow-none'
+const cardCls = 'bg-brand-card border-brand-border rounded-lg shadow-none'
 
 /**
  * Authed history view — lists every complaint the current user has filed so
@@ -73,7 +73,7 @@ export default function MyComplaintsPage() {
       {/* Content */}
       {loading ? (
         <Card className={`${cardCls} overflow-hidden p-0 gap-0`}>
-          <div className="divide-y divide-gray-100 dark:divide-brand-border">
+          <div className="divide-y divide-brand-border">
             {[1, 2, 3].map((i) => (
               <div key={i} className="p-5 space-y-3">
                 <Skeleton className="h-4 w-40" />
@@ -115,7 +115,7 @@ export default function MyComplaintsPage() {
         </div>
       ) : (
         <Card className={`${cardCls} overflow-hidden p-0 gap-0`}>
-          <div className="divide-y divide-gray-100 dark:divide-brand-border">
+          <div className="divide-y divide-brand-border">
             {complaints.map((c) => {
               const isClosed = c.status === 'CLOSED'
               return (

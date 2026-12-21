@@ -46,8 +46,7 @@ import { Skeleton } from '@/shared/ui/skeleton'
 
 type TabId = 'calendario' | 'desglose' | 'documentos'
 
-const cardCls =
-  'bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg'
+const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
 
 const INSTALLMENT_STATUS_CONFIG: Record<
   InstallmentStatus,
@@ -294,7 +293,7 @@ export default function LoanDetailPage() {
               <Skeleton className="h-10 w-full rounded-lg" />
               <Skeleton className="h-10 w-full rounded-lg" />
             </div>
-            <div className="pt-4 border-t border-gray-100 dark:border-brand-border space-y-3">
+            <div className="pt-4 border-t border-brand-border space-y-3">
               {[1, 2, 3, 4].map((i) => (
                 <div key={i} className="flex justify-between">
                   <Skeleton className="h-3 w-20" />
@@ -306,7 +305,7 @@ export default function LoanDetailPage() {
         </div>
         {/* Tabs */}
         <div className={`${cardCls}`}>
-          <div className="flex gap-1 p-4 border-b border-gray-100 dark:border-brand-border">
+          <div className="flex gap-1 p-4 border-b border-brand-border">
             {[1, 2, 3].map((i) => (
               <Skeleton key={i} className="h-8 w-40 rounded-lg" />
             ))}
@@ -358,7 +357,7 @@ export default function LoanDetailPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/loans"
-              className="w-9 h-9 rounded-lg bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors shrink-0"
+              className="w-9 h-9 rounded-lg bg-white dark:bg-brand-card border border-brand-border flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors shrink-0"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -688,7 +687,7 @@ export default function LoanDetailPage() {
               {canPay(loan) && (
                 <button
                   onClick={handleOpenEarlyPayoff}
-                  className="w-full bg-white dark:bg-brand-surface text-brand-primary dark:text-gray-200 py-2.5 rounded-lg font-medium flex items-center justify-center gap-2 border border-gray-100 dark:border-brand-border hover:bg-gray-50 dark:hover:bg-brand-border transition-colors text-sm"
+                  className="w-full bg-white dark:bg-brand-surface text-brand-primary dark:text-gray-200 py-2.5 rounded-lg font-medium flex items-center justify-center gap-2 border border-brand-border hover:bg-gray-50 dark:hover:bg-brand-border transition-colors text-sm"
                 >
                   <FastForward className="h-4 w-4" aria-hidden="true" />
                   Pago Anticipado
@@ -698,7 +697,7 @@ export default function LoanDetailPage() {
                 <button
                   onClick={handleSign}
                   disabled={otpSending}
-                  className="w-full bg-white dark:bg-brand-surface text-brand-primary dark:text-gray-200 py-2.5 rounded-lg font-medium flex items-center justify-center gap-2 border border-gray-100 dark:border-brand-border hover:bg-gray-50 dark:hover:bg-brand-border transition-colors text-sm disabled:opacity-60"
+                  className="w-full bg-white dark:bg-brand-surface text-brand-primary dark:text-gray-200 py-2.5 rounded-lg font-medium flex items-center justify-center gap-2 border border-brand-border hover:bg-gray-50 dark:hover:bg-brand-border transition-colors text-sm disabled:opacity-60"
                 >
                   {otpSending ? (
                     <>
@@ -724,7 +723,7 @@ export default function LoanDetailPage() {
           </div>
 
           {/* Loan mini-info */}
-          <div className="mt-4 pt-4 border-t border-gray-100 dark:border-brand-border space-y-2.5">
+          <div className="mt-4 pt-4 border-t border-brand-border space-y-2.5">
             <div className="flex justify-between text-xs">
               <span className="text-gray-500 dark:text-gray-400">Referencia</span>
               <span className="font-mono text-gray-700 dark:text-gray-200">#{ref}</span>
@@ -750,7 +749,7 @@ export default function LoanDetailPage() {
       {/* ── Tabs card ───────────────────────────────────────────────────── */}
       <div className={cardCls}>
         {/* Tab navigation */}
-        <div className="flex flex-wrap border-b border-gray-100 dark:border-brand-border px-4">
+        <div className="flex flex-wrap border-b border-brand-border px-4">
           {TABS.map((tab) => (
             <button
               key={tab.id}
@@ -794,7 +793,7 @@ export default function LoanDetailPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-gray-100 dark:border-brand-border">
+                    <tr className="border-b border-brand-border">
                       <th className="pb-3 px-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                         Cuota
                       </th>
@@ -827,7 +826,7 @@ export default function LoanDetailPage() {
                       return (
                         <tr
                           key={inst.id}
-                          className={`border-b border-gray-100 dark:border-brand-border last:border-0 transition-colors ${
+                          className={`border-b border-brand-border last:border-0 transition-colors ${
                             isOverdueRow
                               ? 'bg-yellow-50 dark:bg-yellow-900/10 hover:bg-yellow-100/50 dark:hover:bg-yellow-900/20'
                               : 'hover:bg-gray-50 dark:hover:bg-brand-surface'
@@ -903,7 +902,7 @@ export default function LoanDetailPage() {
 
             {/* Payment history nested inside calendar tab */}
             {payments.length > 0 && (
-              <div className="mt-8 pt-6 border-t border-gray-100 dark:border-brand-border">
+              <div className="mt-8 pt-6 border-t border-brand-border">
                 <h3 className="text-sm font-semibold text-brand-primary dark:text-white mb-4">
                   Pagos Realizados
                 </h3>
@@ -955,7 +954,7 @@ export default function LoanDetailPage() {
                 <h3 className="text-base font-semibold text-brand-primary dark:text-white mb-4">
                   Detalles del Crédito
                 </h3>
-                <div className="divide-y divide-gray-100 dark:divide-brand-border">
+                <div className="divide-y divide-brand-border">
                   {(
                     [
                       {
@@ -1006,7 +1005,7 @@ export default function LoanDetailPage() {
                 <h3 className="text-base font-semibold text-brand-primary dark:text-white mb-4">
                   Comisiones y Saldo
                 </h3>
-                <div className="divide-y divide-gray-100 dark:divide-brand-border">
+                <div className="divide-y divide-brand-border">
                   {(
                     [
                       { label: 'Com. de desembolso', value: formatCurrency(loan.disbursementFee) },
@@ -1093,7 +1092,7 @@ export default function LoanDetailPage() {
                   <button
                     onClick={loan.contractUrl ? handleDownloadContract : undefined}
                     disabled={!loan.contractUrl}
-                    className="bg-gray-50 dark:bg-brand-surface border border-gray-100 dark:border-brand-border p-4 rounded-lg flex items-center justify-between hover:bg-gray-100 dark:hover:bg-brand-surface/80 transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-gray-50 dark:bg-brand-surface border border-brand-border p-4 rounded-lg flex items-center justify-between hover:bg-gray-100 dark:hover:bg-brand-surface/80 transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <div className="flex items-center gap-3">
                       <div
@@ -1138,7 +1137,7 @@ export default function LoanDetailPage() {
                   <button
                     onClick={available ? handleDownloadSummary : undefined}
                     disabled={!available}
-                    className="bg-gray-50 dark:bg-brand-surface border border-gray-100 dark:border-brand-border p-4 rounded-lg flex items-center justify-between hover:bg-gray-100 dark:hover:bg-brand-surface/80 transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-gray-50 dark:bg-brand-surface border border-brand-border p-4 rounded-lg flex items-center justify-between hover:bg-gray-100 dark:hover:bg-brand-surface/80 transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 bg-amber-100 dark:bg-amber-900/30 text-amber-500 dark:text-amber-400 rounded-lg flex items-center justify-center shrink-0">
@@ -1181,7 +1180,7 @@ export default function LoanDetailPage() {
                         : undefined
                     }
                     disabled={!available}
-                    className="bg-gray-50 dark:bg-brand-surface border border-gray-100 dark:border-brand-border p-4 rounded-lg flex items-center justify-between hover:bg-gray-100 dark:hover:bg-brand-surface/80 transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-gray-50 dark:bg-brand-surface border border-brand-border p-4 rounded-lg flex items-center justify-between hover:bg-gray-100 dark:hover:bg-brand-surface/80 transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 bg-green-100 dark:bg-green-900/30 text-green-500 dark:text-green-400 rounded-lg flex items-center justify-center shrink-0">
@@ -1231,7 +1230,7 @@ export default function LoanDetailPage() {
           </div>
         </div>
         <div className="flex gap-3 w-full md:w-auto shrink-0">
-          <button className="flex-1 md:flex-none px-5 py-2 rounded-lg cursor-pointer border border-gray-100 dark:border-brand-border text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors text-sm font-medium flex items-center justify-center gap-2">
+          <button className="flex-1 md:flex-none px-5 py-2 rounded-lg cursor-pointer border border-brand-border text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors text-sm font-medium flex items-center justify-center gap-2">
             <WhatsAppIcon className="h-4 w-4 text-green-500" />
             Chat
           </button>
@@ -1248,7 +1247,7 @@ export default function LoanDetailPage() {
             {restructureStep === 'confirm' && (
               <>
                 {/* Header */}
-                <div className="flex items-center justify-between p-5 border-b border-gray-100 dark:border-brand-border">
+                <div className="flex items-center justify-between p-5 border-b border-brand-border">
                   <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-lg bg-orange-100 dark:bg-orange-900/20 flex items-center justify-center text-orange-600 dark:text-orange-400 shrink-0">
                       <RefreshCw className="h-4 w-4" aria-hidden="true" />
@@ -1385,7 +1384,7 @@ export default function LoanDetailPage() {
             {restructureStep === 'done' && restructureResult && (
               <>
                 {/* Header */}
-                <div className="p-5 border-b border-gray-100 dark:border-brand-border text-center">
+                <div className="p-5 border-b border-brand-border text-center">
                   <div className="w-12 h-12 rounded-full bg-green-100 dark:bg-green-900/20 flex items-center justify-center text-green-600 dark:text-green-400 mx-auto mb-3">
                     <Check className="h-5 w-5" aria-hidden="true" />
                   </div>
@@ -1449,7 +1448,7 @@ export default function LoanDetailPage() {
             {earlyPayoffStep === 'quote' && (
               <>
                 {/* Header */}
-                <div className="flex items-center justify-between p-5 border-b border-gray-100 dark:border-brand-border">
+                <div className="flex items-center justify-between p-5 border-b border-brand-border">
                   <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-lg bg-green-100 dark:bg-green-900/20 flex items-center justify-center text-green-600 dark:text-green-400 shrink-0">
                       <FastForward className="h-4 w-4" aria-hidden="true" />

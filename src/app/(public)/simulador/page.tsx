@@ -93,7 +93,7 @@ export default function SimulatorPage() {
             return (
               <div
                 key={f.title}
-                className="bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg p-5"
+                className="bg-brand-card border border-brand-border rounded-lg p-5"
               >
                 <div className="w-9 h-9 rounded-lg bg-brand-accent/10 border border-brand-accent/20 text-brand-accent flex items-center justify-center mb-3">
                   <Icon className="h-4 w-4" aria-hidden="true" />
@@ -108,7 +108,7 @@ export default function SimulatorPage() {
         </section>
 
         {/* CTA */}
-        <section className="bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg p-8 text-center">
+        <section className="bg-brand-card border border-brand-border rounded-lg p-8 text-center">
           <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
             ¿Te convence el monto? Solicita tu préstamo en minutos.
           </h2>

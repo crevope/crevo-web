@@ -11,8 +11,7 @@ import { formatCurrency, loanRef, parseDate } from '@/shared/lib/utils'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Input } from '@/shared/ui/input'
 
-const cardCls =
-  'bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg'
+const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
 
 type AmountType = 'full' | 'custom'
 
@@ -89,7 +88,7 @@ export default function PayLoanPage() {
       <div className="flex items-center gap-4">
         <Link
           href={`/loans/${loanId}`}
-          className="w-10 h-10 rounded-xl bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
+          className="w-10 h-10 rounded-xl bg-white dark:bg-brand-card border border-brand-border flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         </Link>
@@ -168,7 +167,7 @@ export default function PayLoanPage() {
               ${
                 amountType === 'full'
                   ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/5 dark:bg-brand-secondary/5'
-                  : 'border-gray-100 dark:border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
+                  : 'border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
               }`}
             >
               <div>
@@ -203,7 +202,7 @@ export default function PayLoanPage() {
               ${
                 amountType === 'custom'
                   ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/5 dark:bg-brand-secondary/5'
-                  : 'border-gray-100 dark:border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
+                  : 'border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
               }`}
             >
               <div>
@@ -249,7 +248,7 @@ export default function PayLoanPage() {
             </p>
           </div>
         ) : (
-          <div className="p-4 rounded-lg bg-gray-50 dark:bg-brand-surface border border-gray-100 dark:border-brand-border flex justify-between items-center mb-5">
+          <div className="p-4 rounded-lg bg-gray-50 dark:bg-brand-surface border border-brand-border flex justify-between items-center mb-5">
             <span className="text-sm text-gray-600 dark:text-gray-400">Cuota a pagar</span>
             <div className="text-right">
               <span className="text-xl font-bold text-brand-primary dark:text-brand-secondary">

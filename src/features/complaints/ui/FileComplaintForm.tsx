@@ -37,8 +37,7 @@ const fieldBrandCls =
 const labelCls = 'mb-1.5 text-sm text-gray-700 dark:text-gray-300'
 const errorCls = 'text-xs text-red-500 mt-1'
 
-const sectionCardCls =
-  'bg-brand-card rounded-lg border-gray-100 dark:border-brand-border p-6 sm:p-8 shadow-none'
+const sectionCardCls = 'bg-brand-card rounded-lg border-brand-border p-6 sm:p-8 shadow-none'
 const sectionTitleCls = 'text-lg font-semibold text-brand-text mb-1'
 const sectionDescCls = 'text-sm text-gray-500 dark:text-gray-400 mb-6'
 
@@ -255,7 +254,7 @@ export function FileComplaintForm({ onFiled }: Props) {
         </div>
 
         {/* Minor + guardian */}
-        <div className="mt-6 pt-6 border-t border-gray-100 dark:border-brand-border">
+        <div className="mt-6 pt-6 border-t border-brand-border">
           <div className="flex items-start gap-3">
             <Controller
               name="consumerIsMinor"

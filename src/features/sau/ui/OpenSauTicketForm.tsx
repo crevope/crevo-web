@@ -63,7 +63,7 @@ export function OpenSauTicketForm({ onOpened }: Readonly<Props>) {
   }
 
   return (
-    <Card className="bg-brand-card rounded-lg border-gray-100 dark:border-brand-border p-6 sm:p-8 shadow-none">
+    <Card className="bg-brand-card rounded-lg border-brand-border p-6 sm:p-8 shadow-none">
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         <div>
           <Label className={labelCls}>Tipo de solicitud</Label>

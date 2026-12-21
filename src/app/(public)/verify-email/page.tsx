@@ -128,7 +128,7 @@ function VerifyEmailContent() {
 
       <form
         onSubmit={handleSubmit(onResend)}
-        className="bg-gray-50 dark:bg-brand-surface rounded-lg p-5 border border-gray-100 dark:border-brand-border space-y-3"
+        className="bg-gray-50 dark:bg-brand-surface rounded-lg p-5 border border-brand-border space-y-3"
       >
         <p className="text-sm text-gray-500 dark:text-gray-400 text-center">
           ¿Quieres que te enviemos un nuevo enlace?

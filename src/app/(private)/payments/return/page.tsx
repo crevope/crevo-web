@@ -6,8 +6,7 @@ import { CheckCircle2, XCircle, Clock, Loader2 } from 'lucide-react'
 
 type ReturnStatus = 'loading' | 'success' | 'pending' | 'failed'
 
-const cardCls =
-  'bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg shadow-sm'
+const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg shadow-sm'
 
 export default function PaymentReturnPage() {
   const searchParams = useSearchParams()

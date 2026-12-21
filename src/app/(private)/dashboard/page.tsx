@@ -36,8 +36,7 @@ import { kycRepository } from '@/features/upload-kyc'
 import { formatCurrency, formatDate, loanRef } from '@/shared/lib/utils'
 import { Skeleton } from '@/shared/ui/skeleton'
 
-const cardCls =
-  'bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg'
+const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
 
 const ONBOARDING_STEPS = [
   {
@@ -120,7 +119,7 @@ export default function DashboardPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/notifications"
-            className="w-10 h-10 rounded-xl bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors relative"
+            className="w-10 h-10 rounded-xl bg-white dark:bg-brand-card border border-brand-border flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors relative"
           >
             <Bell className="h-4 w-4" aria-hidden="true" />
             {unreadCount > 0 && (
@@ -520,7 +519,7 @@ export default function DashboardPage() {
           {kycApproved && !activeLoan && (
             <Link
               href="/request-loan"
-              className="w-full mt-4 py-3 rounded-xl border border-gray-100 dark:border-brand-border text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-brand-surface hover:border-brand-primary dark:hover:border-brand-secondary hover:text-brand-primary dark:hover:text-brand-secondary transition-colors text-sm flex items-center justify-center"
+              className="w-full mt-4 py-3 rounded-xl border border-brand-border text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-brand-surface hover:border-brand-primary dark:hover:border-brand-secondary hover:text-brand-primary dark:hover:text-brand-secondary transition-colors text-sm flex items-center justify-center"
             >
               Ver estado detallado
             </Link>
@@ -785,7 +784,7 @@ export default function DashboardPage() {
                 {[1, 2, 3, 4].map((i, idx, arr) => (
                   <div
                     key={i}
-                    className={`flex justify-between items-center ${idx < arr.length - 1 ? 'pb-3 border-b border-gray-100 dark:border-brand-border' : ''}`}
+                    className={`flex justify-between items-center ${idx < arr.length - 1 ? 'pb-3 border-b border-brand-border' : ''}`}
                   >
                     <Skeleton className="h-4 w-20" />
                     <Skeleton className="h-4 w-32" />
@@ -810,7 +809,7 @@ export default function DashboardPage() {
                 ].map((item, i, arr) => (
                   <div
                     key={`${item.label}-${i}`}
-                    className={`flex justify-between items-center ${i < arr.length - 1 ? 'pb-3 border-b border-gray-100 dark:border-brand-border' : ''}`}
+                    className={`flex justify-between items-center ${i < arr.length - 1 ? 'pb-3 border-b border-brand-border' : ''}`}
                   >
                     <span className="text-sm text-gray-500 dark:text-gray-400">{item.label}</span>
                     <span

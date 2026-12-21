@@ -21,8 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Input } from '@/shared/ui/input'
 
-const cardCls =
-  'bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg'
+const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
 
 const ACTIVE_STATUSES = ['APPROVED', 'SIGNED', 'ACTIVE', 'OVERDUE']
 const REVIEW_STATUSES = ['PENDING']
@@ -104,7 +103,7 @@ function LoanCard({ loan, summary }: Readonly<{ loan: Loan; summary?: LoanSummar
 
           {/* Data grid */}
           {isReview ? (
-            <div className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-brand-surface p-3 rounded-xl border border-gray-100 dark:border-brand-border">
+            <div className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-brand-surface p-3 rounded-xl border border-brand-border">
               <Info className="h-4 w-4 text-brand-accent" aria-hidden="true" />
               <span>
                 Tu solicitud está siendo analizada por nuestro equipo. Recibirás una respuesta en
@@ -112,7 +111,7 @@ function LoanCard({ loan, summary }: Readonly<{ loan: Loan; summary?: LoanSummar
               </span>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-gray-100 dark:border-brand-border">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-brand-border">
               <div>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Saldo Pendiente</p>
                 {summary?.loading ? (
@@ -174,7 +173,7 @@ function LoanCard({ loan, summary }: Readonly<{ loan: Loan; summary?: LoanSummar
         </div>
 
         {/* Right buttons */}
-        <div className="flex flex-row lg:flex-col gap-2.5 justify-start lg:justify-center lg:w-44 lg:border-l lg:border-gray-100 dark:lg:border-white/6 lg:pl-5">
+        <div className="flex flex-row lg:flex-col gap-2.5 justify-start lg:justify-center lg:w-44 lg:border-l lg:border-brand-border lg:pl-5">
           {isActive && (
             <Link
               href={`/loans/${loan.id}/pay`}
@@ -185,7 +184,7 @@ function LoanCard({ loan, summary }: Readonly<{ loan: Loan; summary?: LoanSummar
           )}
           <Link
             href={`/loans/${loan.id}`}
-            className="flex-1 lg:flex-none bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border text-brand-primary dark:text-gray-200 py-2 px-4 rounded-lg text-sm transition-colors border border-gray-100 dark:border-brand-border text-center font-medium"
+            className="flex-1 lg:flex-none bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border text-brand-primary dark:text-gray-200 py-2 px-4 rounded-lg text-sm transition-colors border border-brand-border text-center font-medium"
           >
             Ver detalle
           </Link>
@@ -292,7 +291,7 @@ export default function LoansPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/notifications"
-            className="w-10 h-10 rounded-xl bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
+            className="w-10 h-10 rounded-xl bg-white dark:bg-brand-card border border-brand-border flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
           >
             <Bell className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -376,7 +375,7 @@ export default function LoansPage() {
       <div className={`${cardCls} p-4`}>
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
           {/* Tabs */}
-          <div className="flex gap-6 w-full lg:w-auto border-b border-gray-100 dark:border-brand-border lg:border-none">
+          <div className="flex gap-6 w-full lg:w-auto border-b border-brand-border lg:border-none">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
@@ -453,7 +452,7 @@ export default function LoansPage() {
                     </div>
                     <Skeleton className="h-6 w-24 hidden lg:block" />
                   </div>
-                  <div className="grid grid-cols-4 gap-4 pt-4 border-t border-gray-100 dark:border-brand-border">
+                  <div className="grid grid-cols-4 gap-4 pt-4 border-t border-brand-border">
                     {[1, 2, 3, 4].map((j) => (
                       <div key={j} className="space-y-1.5">
                         <Skeleton className="h-3 w-20" />
@@ -463,7 +462,7 @@ export default function LoansPage() {
                   </div>
                   <Skeleton className="h-1.5 w-full rounded-full" />
                 </div>
-                <div className="flex flex-row lg:flex-col gap-2.5 lg:w-44 lg:border-l lg:border-gray-100 dark:lg:border-white/6 lg:pl-5">
+                <div className="flex flex-row lg:flex-col gap-2.5 lg:w-44 lg:border-l lg:border-brand-border lg:pl-5">
                   <Skeleton className="h-9 flex-1 lg:flex-none rounded-lg" />
                   <Skeleton className="h-9 flex-1 lg:flex-none rounded-lg" />
                 </div>

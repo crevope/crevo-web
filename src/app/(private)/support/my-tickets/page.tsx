@@ -95,7 +95,7 @@ export default function MyTicketsPage() {
           {[1, 2, 3].map((i) => (
             <Card
               key={i}
-              className="bg-brand-card rounded-lg border-gray-100 dark:border-brand-border p-5 shadow-none space-y-3"
+              className="bg-brand-card rounded-lg border-brand-border p-5 shadow-none space-y-3"
             >
               <Skeleton className="h-4 w-48" />
               <Skeleton className="h-3 w-32" />
@@ -104,7 +104,7 @@ export default function MyTicketsPage() {
           ))}
         </div>
       ) : tickets.length === 0 ? (
-        <Card className="bg-brand-card rounded-lg border-gray-100 dark:border-brand-border p-10 text-center shadow-none">
+        <Card className="bg-brand-card rounded-lg border-brand-border p-10 text-center shadow-none">
           <div className="w-14 h-14 rounded-full bg-brand-surface flex items-center justify-center mx-auto mb-4">
             <FolderOpen className="h-6 w-6 text-gray-400 dark:text-gray-500" aria-hidden="true" />
           </div>
@@ -122,7 +122,7 @@ export default function MyTicketsPage() {
               <Link
                 key={ticket.id}
                 href={`/support/my-tickets/${ticket.id}`}
-                className="group block p-5 rounded-lg bg-brand-card border border-gray-100 dark:border-brand-border hover:border-brand-primary/40 dark:hover:border-brand-secondary/40 transition-colors"
+                className="group block p-5 rounded-lg bg-brand-card border border-brand-border hover:border-brand-primary/40 dark:hover:border-brand-secondary/40 transition-colors"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0 flex-1">

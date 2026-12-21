@@ -94,7 +94,7 @@ export default function LoginPage() {
 
               <LoginForm />
 
-              <div className="text-center mt-7 pt-5 border-t border-gray-100 dark:border-brand-border">
+              <div className="text-center mt-7 pt-5 border-t border-brand-border">
                 <p className="text-sm text-gray-600 dark:text-gray-300">
                   ¿No tienes cuenta?{' '}
                   <Link

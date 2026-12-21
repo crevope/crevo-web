@@ -7,8 +7,7 @@ import { formatRelativeDate } from '@/shared/lib/utils'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Button } from '@/shared/ui/button'
 
-const cardCls =
-  'bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg'
+const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
 
 const PAGE_SIZE = 20
 
@@ -67,7 +66,7 @@ export default function NotificationsPage() {
           <button
             type="button"
             onClick={markAllAsRead}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-100 dark:border-brand-border text-gray-500 dark:text-gray-400 font-medium text-sm hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-brand-border text-gray-500 dark:text-gray-400 font-medium text-sm hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
           >
             <CheckCheck className="h-4 w-4" aria-hidden="true" />
             Marcar todas como leídas
@@ -134,9 +133,7 @@ export default function NotificationsPage() {
 
       {/* Content */}
       {isLoading ? (
-        <div
-          className={`${cardCls} overflow-hidden divide-y divide-gray-100 dark:divide-brand-border`}
-        >
+        <div className={`${cardCls} overflow-hidden divide-y divide-brand-border`}>
           {[1, 2, 3, 4, 5].map((i) => (
             <div key={i} className="flex items-start gap-4 p-5">
               <Skeleton className="w-10 h-10 rounded-xl shrink-0" />
@@ -165,7 +162,7 @@ export default function NotificationsPage() {
       ) : (
         <>
           <div className={`${cardCls} overflow-hidden`}>
-            <div className="divide-y divide-gray-100 dark:divide-brand-border">
+            <div className="divide-y divide-brand-border">
               {slice.map((n) => (
                 <div
                   key={n.id}

@@ -55,7 +55,7 @@ export function ChatBubble({ message }: Readonly<Props>) {
             ${
               isUser
                 ? 'bg-brand-primary text-white rounded-br-sm dark:bg-brand-card'
-                : 'bg-white text-brand-primary rounded-bl-sm border border-gray-200 dark:bg-brand-surface dark:text-brand-text dark:border-brand-border'
+                : 'bg-white text-brand-primary rounded-bl-sm border border-brand-border dark:bg-brand-surface dark:text-brand-text'
             }
           `}
         >

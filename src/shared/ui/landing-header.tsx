@@ -85,7 +85,7 @@ export function LandingHeader() {
   const showAuthedCta = mounted && isAuthenticated && user
 
   return (
-    <header className="w-full fixed top-0 left-0 z-50 bg-white/95 dark:bg-brand-surface/95 backdrop-blur-md border-b border-gray-200/50 dark:border-brand-border/50">
+    <header className="w-full fixed top-0 left-0 z-50 bg-white/95 dark:bg-brand-surface/95 backdrop-blur-md border-b border-brand-border/50">
       <div className="w-full py-4 px-4 sm:px-8 lg:px-16 xl:px-20 flex justify-between items-center">
         {/* Logo */}
         <Link
@@ -170,7 +170,7 @@ export function LandingHeader() {
         <nav
           id="mobile-nav"
           aria-label="Navegación móvil"
-          className="md:hidden border-t border-gray-200/50 dark:border-brand-border/50 px-4 py-3"
+          className="md:hidden border-t border-brand-border/50 px-4 py-3"
         >
           <ul className="flex flex-col">
             {NAV_LINKS.map((l) => (

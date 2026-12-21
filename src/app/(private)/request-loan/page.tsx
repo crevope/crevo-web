@@ -47,10 +47,9 @@ import { useIsClient } from '@/shared/hooks/useIsClient'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 import Link from 'next/link'
 
-const cardCls =
-  'bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg'
+const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
 const inputCls =
-  'w-full px-3.5 py-2.5 rounded-lg border border-gray-100 dark:border-brand-border bg-[#F9FAFB] dark:bg-brand-surface text-gray-800 dark:text-gray-200 focus:outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 transition-all text-sm placeholder-gray-400 dark:placeholder-gray-500'
+  'w-full px-3.5 py-2.5 rounded-lg border border-brand-border bg-[#F9FAFB] dark:bg-brand-surface text-gray-800 dark:text-gray-200 focus:outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 transition-all text-sm placeholder-gray-400 dark:placeholder-gray-500'
 
 const TOOLTIPS = {
   techFee:
@@ -154,7 +153,7 @@ function StepHeader({
   subtitle,
 }: Readonly<{ step: number; title: string; subtitle: string }>) {
   return (
-    <div className="p-6 border-b border-gray-100 dark:border-brand-border">
+    <div className="p-6 border-b border-brand-border">
       <div className="flex items-center gap-3">
         <div className="w-7 h-7 rounded-full bg-brand-accent/15 dark:bg-brand-accent/10 flex items-center justify-center text-xs font-bold text-brand-primary dark:text-brand-accent shrink-0">
           {step}
@@ -641,7 +640,7 @@ export default function RequestLoanPage() {
                           form.setValue('frequency', v as 'QUINCENAL' | 'MENSUAL')
                         }
                       >
-                        <SelectTrigger className="w-full h-11.5 rounded-lg border-gray-100 dark:border-brand-border bg-[#F9FAFB] dark:bg-brand-surface text-gray-800 dark:text-gray-200 px-4 text-sm">
+                        <SelectTrigger className="w-full h-11.5 rounded-lg border-brand-border bg-[#F9FAFB] dark:bg-brand-surface text-gray-800 dark:text-gray-200 px-4 text-sm">
                           <SelectValue>
                             {{ MENSUAL: 'Mensual', QUINCENAL: 'Quincenal' }[frequency]}
                           </SelectValue>
@@ -672,7 +671,7 @@ export default function RequestLoanPage() {
                         value={String(installments)}
                         onValueChange={(v) => form.setValue('installments', Number(v))}
                       >
-                        <SelectTrigger className="w-full h-11.5 rounded-lg border-gray-100 dark:border-brand-border bg-[#F9FAFB] dark:bg-brand-surface text-gray-800 dark:text-gray-200 px-4 text-sm">
+                        <SelectTrigger className="w-full h-11.5 rounded-lg border-brand-border bg-[#F9FAFB] dark:bg-brand-surface text-gray-800 dark:text-gray-200 px-4 text-sm">
                           <SelectValue>
                             {installments} cuota{installments > 1 ? 's' : ''}
                           </SelectValue>
@@ -718,7 +717,7 @@ export default function RequestLoanPage() {
                         className={`w-full flex items-center gap-4 p-4 rounded-lg border transition-all text-left ${
                           selectedAccountId === account.id
                             ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/4 dark:bg-brand-secondary/8'
-                            : 'border-gray-100 dark:border-brand-border hover:border-gray-200 dark:hover:border-white/15'
+                            : 'border-brand-border hover:border-gray-200 dark:hover:border-white/15'
                         }`}
                       >
                         {/* Radio dot */}
@@ -809,7 +808,7 @@ export default function RequestLoanPage() {
 
                     {/* Inline add form */}
                     {showAddForm && (
-                      <div className="border border-gray-100 dark:border-brand-border rounded-lg p-4 space-y-4 bg-gray-50 dark:bg-brand-surface">
+                      <div className="border border-brand-border rounded-lg p-4 space-y-4 bg-gray-50 dark:bg-brand-surface">
                         <div className="flex items-center justify-between">
                           <p className="text-sm font-medium text-brand-primary dark:text-white">
                             Nueva cuenta bancaria
@@ -985,7 +984,7 @@ export default function RequestLoanPage() {
                   )}
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-gray-100 dark:border-brand-border pt-5">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-brand-border pt-5">
                   <p className="text-xs text-gray-400 dark:text-gray-500 flex items-center gap-1.5">
                     <Lock
                       className="h-4 w-4 text-brand-primary dark:text-brand-secondary"
@@ -1018,7 +1017,7 @@ export default function RequestLoanPage() {
           {/* ── Right: simulation summary ─────────────────────────────── */}
           <div className="lg:col-span-2">
             <div className={`${cardCls} sticky top-8`}>
-              <div className="p-5 border-b border-gray-100 dark:border-brand-border">
+              <div className="p-5 border-b border-brand-border">
                 <h2 className="text-base font-semibold text-brand-primary dark:text-white">
                   Resumen del préstamo
                 </h2>
@@ -1032,7 +1031,7 @@ export default function RequestLoanPage() {
                         <Skeleton className="h-4 w-20" />
                       </div>
                     ))}
-                    <div className="flex justify-between items-center border-t border-gray-100 dark:border-brand-border pt-3">
+                    <div className="flex justify-between items-center border-t border-brand-border pt-3">
                       <Skeleton className="h-5 w-32" />
                       <Skeleton className="h-5 w-24" />
                     </div>
@@ -1075,7 +1074,7 @@ export default function RequestLoanPage() {
                       </span>
                     </div>
 
-                    <div className="flex justify-between font-bold border-t border-gray-100 dark:border-brand-border pt-3">
+                    <div className="flex justify-between font-bold border-t border-brand-border pt-3">
                       <span className="text-brand-primary dark:text-white">Total a devolver</span>
                       <span className="text-brand-primary dark:text-brand-secondary text-base">
                         {formatCurrency(simulation.totalAmount)}
@@ -1126,7 +1125,7 @@ export default function RequestLoanPage() {
                         </span>
                         <span>{formatCurrency(simulation.igvAmount)}</span>
                       </div>
-                      <div className="flex justify-between border-t border-gray-100 dark:border-brand-border pt-1.5 font-medium text-gray-600 dark:text-gray-300">
+                      <div className="flex justify-between border-t border-brand-border pt-1.5 font-medium text-gray-600 dark:text-gray-300">
                         <span className="flex items-center gap-1">
                           TCEA <InfoTooltip text={TOOLTIPS.tcea} />
                         </span>

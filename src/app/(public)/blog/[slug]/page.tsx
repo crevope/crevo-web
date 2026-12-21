@@ -139,7 +139,7 @@ export default async function BlogPostPage({ params }: Props) {
             styles; lives in globals.css alongside `.legal-prose`. */}
         <article className="blog-prose" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
 
-        <section className="bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg p-8 text-center">
+        <section className="bg-brand-card border border-brand-border rounded-lg p-8 text-center">
           <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
             ¿Te sirvió este artículo?
           </h2>

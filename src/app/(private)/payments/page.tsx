@@ -57,8 +57,7 @@ interface HistoryEntry {
 
 type AmountType = 'full' | 'custom'
 
-const cardCls =
-  'bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg'
+const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
 
 export default function PaymentsPage() {
   const { loans, isLoading, loadMyLoans } = useLoanStore()
@@ -176,7 +175,7 @@ export default function PaymentsPage() {
         </div>
         <Link
           href="/notifications"
-          className="w-9 h-9 rounded-lg bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
+          className="w-9 h-9 rounded-lg bg-white dark:bg-brand-card border border-brand-border flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
         >
           <Bell className="h-4 w-4" aria-hidden="true" />
         </Link>
@@ -210,7 +209,7 @@ export default function PaymentsPage() {
       {pageTab === 'history' && (
         <div className={`${cardCls}`}>
           {/* Filters */}
-          <div className="flex flex-wrap items-center justify-between gap-3 p-5 border-b border-gray-100 dark:border-brand-border">
+          <div className="flex flex-wrap items-center justify-between gap-3 p-5 border-b border-brand-border">
             <h2 className="text-base font-semibold text-brand-primary dark:text-white">
               Historial de Transacciones
             </h2>
@@ -268,7 +267,7 @@ export default function PaymentsPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-gray-100 dark:border-brand-border">
+                  <tr className="border-b border-brand-border">
                     <th className="px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                       Fecha
                     </th>
@@ -297,7 +296,7 @@ export default function PaymentsPage() {
                     return (
                       <tr
                         key={p.id}
-                        className="border-b border-gray-100 dark:border-brand-border last:border-0 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
+                        className="border-b border-brand-border last:border-0 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
                       >
                         <td className="px-5 py-3.5 text-gray-600 dark:text-gray-300 whitespace-nowrap">
                           {formatDateTime(p.paidAt)}
@@ -366,7 +365,7 @@ export default function PaymentsPage() {
 
               {/* Summary row */}
               {filteredHistory.length > 0 && (
-                <div className="px-5 py-3 bg-gray-50 dark:bg-brand-surface border-t border-gray-100 dark:border-brand-border flex justify-between items-center">
+                <div className="px-5 py-3 bg-gray-50 dark:bg-brand-surface border-t border-brand-border flex justify-between items-center">
                   <span className="text-xs text-gray-500 dark:text-gray-400">
                     {filteredHistory.length} transacción{filteredHistory.length !== 1 ? 'es' : ''}
                     {' · '}
@@ -407,7 +406,7 @@ export default function PaymentsPage() {
                   {[1, 2].map((i) => (
                     <div
                       key={i}
-                      className="p-4 rounded-lg border border-gray-100 dark:border-brand-border flex items-center justify-between"
+                      className="p-4 rounded-lg border border-brand-border flex items-center justify-between"
                     >
                       <div className="flex items-center gap-3">
                         <Skeleton className="w-9 h-9 rounded-lg shrink-0" />
@@ -459,7 +458,7 @@ export default function PaymentsPage() {
                       ${
                         selectedLoanId === loan.id
                           ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/5 dark:bg-brand-secondary/5'
-                          : 'border-gray-100 dark:border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
+                          : 'border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
                       }`}
                       >
                         <div className="flex items-center gap-3">
@@ -518,7 +517,7 @@ export default function PaymentsPage() {
                   {[1, 2].map((i) => (
                     <div
                       key={i}
-                      className="p-4 rounded-lg border border-gray-100 dark:border-brand-border flex items-center justify-between"
+                      className="p-4 rounded-lg border border-brand-border flex items-center justify-between"
                     >
                       <div className="space-y-2">
                         <Skeleton className="h-4 w-32" />
@@ -545,7 +544,7 @@ export default function PaymentsPage() {
                       ${
                         amountType === 'full'
                           ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/5 dark:bg-brand-secondary/5'
-                          : 'border-gray-100 dark:border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
+                          : 'border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
                       }`}
                       >
                         <div>
@@ -581,7 +580,7 @@ export default function PaymentsPage() {
                       ${
                         amountType === 'custom'
                           ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/5 dark:bg-brand-secondary/5'
-                          : 'border-gray-100 dark:border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
+                          : 'border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
                       }`}
                       >
                         <div>
@@ -637,7 +636,7 @@ export default function PaymentsPage() {
           <div className="space-y-5">
             {/* Payment summary */}
             <section className={`${cardCls} p-5`}>
-              <h3 className="text-base font-semibold text-brand-primary dark:text-white mb-4 border-b border-gray-100 dark:border-brand-border pb-4">
+              <h3 className="text-base font-semibold text-brand-primary dark:text-white mb-4 border-b border-brand-border pb-4">
                 Resumen de Pago
               </h3>
 
@@ -649,7 +648,7 @@ export default function PaymentsPage() {
                       <Skeleton className="h-4 w-20" />
                     </div>
                   ))}
-                  <div className="flex justify-between items-center border-t border-gray-100 dark:border-brand-border pt-3">
+                  <div className="flex justify-between items-center border-t border-brand-border pt-3">
                     <Skeleton className="h-5 w-24" />
                     <Skeleton className="h-6 w-24" />
                   </div>
@@ -685,7 +684,7 @@ export default function PaymentsPage() {
                     </div>
                   </div>
 
-                  <div className="border-t border-gray-100 dark:border-brand-border pt-3 mb-5">
+                  <div className="border-t border-brand-border pt-3 mb-5">
                     <div className="flex justify-between items-center">
                       <span className="text-sm font-semibold text-brand-primary dark:text-white">
                         Total a Pagar
@@ -763,7 +762,7 @@ export default function PaymentsPage() {
                   {[1, 2, 3].map((i) => (
                     <div
                       key={i}
-                      className="flex items-center justify-between p-3 rounded-lg border border-gray-100 dark:border-brand-border"
+                      className="flex items-center justify-between p-3 rounded-lg border border-brand-border"
                     >
                       <div className="flex items-center gap-3">
                         <Skeleton className="w-8 h-8 rounded-lg shrink-0" />
@@ -792,7 +791,7 @@ export default function PaymentsPage() {
                         ${
                           isFailed
                             ? 'bg-red-50 dark:bg-red-900/20 border-red-100 dark:border-red-800/30'
-                            : 'bg-gray-50 dark:bg-brand-surface border-gray-100 dark:border-brand-border'
+                            : 'bg-gray-50 dark:bg-brand-surface border-brand-border'
                         }`}
                       >
                         <div className="flex items-center gap-3">

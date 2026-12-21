@@ -44,7 +44,7 @@ export function ComplaintFiledReceiptCard({ receipt, documentNumber }: Props) {
     `?documentNumber=${encodeURIComponent(documentNumber)}`
 
   return (
-    <Card className="bg-brand-card rounded-lg border-gray-100 dark:border-brand-border p-8 sm:p-10 text-center shadow-none">
+    <Card className="bg-brand-card rounded-lg border-brand-border p-8 sm:p-10 text-center shadow-none">
       <div className="w-16 h-16 mx-auto rounded-full bg-green-100 dark:bg-green-900/20 flex items-center justify-center mb-5">
         <Check className="h-7 w-7 text-green-600 dark:text-green-400" aria-hidden="true" />
       </div>
@@ -78,13 +78,13 @@ export function ComplaintFiledReceiptCard({ receipt, documentNumber }: Props) {
 
       {/* Meta */}
       <dl className="mt-8 max-w-md mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-        <Card className="bg-brand-surface rounded-lg p-4 border-gray-100 dark:border-brand-border shadow-none">
+        <Card className="bg-brand-surface rounded-lg p-4 border-brand-border shadow-none">
           <dt className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
             Presentado
           </dt>
           <dd className="text-sm text-brand-text font-medium">{filedAt}</dd>
         </Card>
-        <Card className="bg-brand-surface rounded-lg p-4 border-gray-100 dark:border-brand-border shadow-none">
+        <Card className="bg-brand-surface rounded-lg p-4 border-brand-border shadow-none">
           <dt className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
             Plazo de respuesta
           </dt>

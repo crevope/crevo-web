@@ -106,7 +106,7 @@ export default async function CityLandingPage({ params }: Props) {
           {data.stats.map((s) => (
             <div
               key={s.label}
-              className="bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg p-5 text-center"
+              className="bg-brand-card border border-brand-border rounded-lg p-5 text-center"
             >
               <p className="text-2xl sm:text-3xl font-semibold text-brand-primary dark:text-brand-secondary mb-1">
                 {s.value}
@@ -139,7 +139,7 @@ export default async function CityLandingPage({ params }: Props) {
             return (
               <div
                 key={f.title}
-                className="bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg p-5"
+                className="bg-brand-card border border-brand-border rounded-lg p-5"
               >
                 <div className="w-9 h-9 rounded-lg bg-brand-accent/10 border border-brand-accent/20 text-brand-accent flex items-center justify-center mb-3">
                   <Icon className="h-4 w-4" aria-hidden="true" />
@@ -179,7 +179,7 @@ export default async function CityLandingPage({ params }: Props) {
         </section>
 
         {/* CTA */}
-        <section className="text-center bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg p-10">
+        <section className="text-center bg-brand-card border border-brand-border rounded-lg p-10">
           <h2 className="text-2xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
             Listo para solicitar tu préstamo {data.locativeName}
           </h2>
@@ -206,7 +206,7 @@ export default async function CityLandingPage({ params }: Props) {
               <li key={c.slug}>
                 <Link
                   href={`/prestamos-en/${c.slug}`}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-brand-card border border-gray-100 dark:border-brand-border text-sm text-gray-700 dark:text-gray-300 hover:border-brand-accent/40 transition-colors"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-brand-card border border-brand-border text-sm text-gray-700 dark:text-gray-300 hover:border-brand-accent/40 transition-colors"
                 >
                   <MapPin className="h-3 w-3" aria-hidden="true" />
                   {c.name}

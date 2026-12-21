@@ -39,8 +39,7 @@ import { Input } from '@/shared/ui/input'
 import type { AuthUser } from '@/entities/user'
 import type { LoanLimits } from '@/entities/loan'
 
-const cardCls =
-  'bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg'
+const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
 
 type Section = 'personal' | 'banking' | 'security' | 'notifications'
 
@@ -458,7 +457,7 @@ export default function ProfilePage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="pb-6 border-b border-gray-100 dark:border-brand-border">
+      <div className="pb-6 border-b border-brand-border">
         <h1 className="text-2xl font-semibold text-brand-primary dark:text-white mb-2 tracking-tight">
           Mi Perfil
         </h1>
@@ -497,14 +496,14 @@ export default function ProfilePage() {
           {activeSection === 'personal' && (
             <>
               <div className={cardCls}>
-                <div className="p-6 border-b border-gray-100 dark:border-brand-border">
+                <div className="p-6 border-b border-brand-border">
                   <h2 className="text-xl font-bold text-brand-primary dark:text-white">
                     Información Personal
                   </h2>
                 </div>
                 <div className="p-6">
                   {/* Avatar + name */}
-                  <div className="flex items-center gap-6 mb-8 pb-8 border-b border-gray-100 dark:border-brand-border">
+                  <div className="flex items-center gap-6 mb-8 pb-8 border-b border-brand-border">
                     <div className="w-20 h-20 rounded-full bg-linear-to-br from-brand-primary to-brand-accent flex items-center justify-center text-white text-3xl font-semibold shadow-md shrink-0">
                       {initials}
                     </div>
@@ -565,7 +564,7 @@ export default function ProfilePage() {
 
               {/* Credit score card */}
               <div className={cardCls}>
-                <div className="p-6 border-b border-gray-100 dark:border-brand-border">
+                <div className="p-6 border-b border-brand-border">
                   <h2 className="text-xl font-bold text-brand-primary dark:text-white">
                     Perfil Crediticio
                   </h2>
@@ -710,7 +709,7 @@ export default function ProfilePage() {
           {activeSection === 'banking' && (
             <div className="space-y-6">
               <div className={cardCls}>
-                <div className="p-6 border-b border-gray-100 dark:border-brand-border">
+                <div className="p-6 border-b border-brand-border">
                   <h2 className="text-xl font-bold text-brand-primary dark:text-white">
                     Datos Bancarios
                   </h2>
@@ -745,7 +744,7 @@ export default function ProfilePage() {
                                     ? isActive
                                       ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/5 dark:bg-brand-secondary/10'
                                       : 'border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/10'
-                                    : 'border-gray-100 dark:border-brand-border bg-gray-50 dark:bg-brand-surface opacity-60'
+                                    : 'border-brand-border bg-gray-50 dark:bg-brand-surface opacity-60'
                                 }`}
                               >
                                 <div className="flex items-center justify-center gap-1.5 mb-0.5">
@@ -813,7 +812,7 @@ export default function ProfilePage() {
                       {bankAccounts.map((account) => (
                         <div
                           key={account.id}
-                          className="flex items-center justify-between gap-4 p-4 rounded-xl border border-gray-100 dark:border-brand-border bg-gray-50 dark:bg-brand-surface"
+                          className="flex items-center justify-between gap-4 p-4 rounded-xl border border-brand-border bg-gray-50 dark:bg-brand-surface"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <div className="w-9 h-9 rounded-lg bg-brand-primary/5 dark:bg-brand-secondary/10 flex items-center justify-center shrink-0">
@@ -875,7 +874,7 @@ export default function ProfilePage() {
                       ) : (
                         <form
                           onSubmit={handleAddAccount}
-                          className="space-y-3 p-4 rounded-xl border border-gray-100 dark:border-brand-border bg-gray-50 dark:bg-brand-surface"
+                          className="space-y-3 p-4 rounded-xl border border-brand-border bg-gray-50 dark:bg-brand-surface"
                         >
                           <p className="text-sm font-semibold text-brand-primary dark:text-white mb-1">
                             Nueva cuenta bancaria
@@ -978,12 +977,12 @@ export default function ProfilePage() {
           {/* ── Security ───────────────────────────────────────────────── */}
           {activeSection === 'security' && (
             <div className={cardCls}>
-              <div className="p-6 border-b border-gray-100 dark:border-brand-border">
+              <div className="p-6 border-b border-brand-border">
                 <h2 className="text-xl font-bold text-brand-primary dark:text-white">Seguridad</h2>
               </div>
               <div className="p-6 space-y-6">
                 {/* Change password */}
-                <div className="pb-6 border-b border-gray-100 dark:border-brand-border">
+                <div className="pb-6 border-b border-brand-border">
                   <div className="flex justify-between items-start gap-4">
                     <div>
                       <h3 className="font-semibold text-brand-primary dark:text-white text-sm">
@@ -1002,7 +1001,7 @@ export default function ProfilePage() {
                     {!showPwForm && !pwDone && (
                       <button
                         onClick={() => setShowPwForm(true)}
-                        className="shrink-0 px-4 py-2 border border-gray-100 dark:border-brand-border rounded-xl text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
+                        className="shrink-0 px-4 py-2 border border-brand-border rounded-xl text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
                       >
                         Cambiar
                       </button>
@@ -1080,7 +1079,7 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Biometric */}
-                <div className="flex justify-between items-center pb-6 border-b border-gray-100 dark:border-brand-border">
+                <div className="flex justify-between items-center pb-6 border-b border-brand-border">
                   <div>
                     <h3 className="font-semibold text-brand-primary dark:text-white text-sm">
                       Autenticación Biométrica
@@ -1329,7 +1328,7 @@ export default function ProfilePage() {
               ) : (
                 <>
                   <div className={cardCls}>
-                    <div className="p-6 border-b border-gray-100 dark:border-brand-border">
+                    <div className="p-6 border-b border-brand-border">
                       <div className="flex items-center justify-between">
                         <div>
                           <h2 className="text-xl font-bold text-brand-primary dark:text-white mb-0.5">
@@ -1376,7 +1375,7 @@ export default function ProfilePage() {
                         ].map((item) => (
                           <div
                             key={item.key}
-                            className="flex justify-between items-center p-4 rounded-xl border border-gray-100 dark:border-brand-border bg-gray-50 dark:bg-brand-surface"
+                            className="flex justify-between items-center p-4 rounded-xl border border-brand-border bg-gray-50 dark:bg-brand-surface"
                           >
                             <div>
                               <h3 className="font-semibold text-brand-primary dark:text-white text-sm">
@@ -1421,7 +1420,7 @@ export default function ProfilePage() {
                         ].map((item) => (
                           <div
                             key={item.key}
-                            className="flex justify-between items-center p-4 rounded-xl border border-gray-100 dark:border-brand-border bg-gray-50 dark:bg-brand-surface"
+                            className="flex justify-between items-center p-4 rounded-xl border border-brand-border bg-gray-50 dark:bg-brand-surface"
                           >
                             <div>
                               <h3 className="font-semibold text-brand-primary dark:text-white text-sm">

@@ -4,8 +4,7 @@ import { Sparkles, TrendingDown, PiggyBank, Lock, ShieldCheck, Loader2 } from 'l
 import type { EarlyPayoffQuote } from '@/entities/loan'
 import { formatCurrency } from '@/shared/lib/utils'
 
-const cardCls =
-  'bg-white dark:bg-brand-card border border-gray-100 dark:border-brand-border rounded-lg'
+const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
 
 interface EarlyPayoffCardProps {
   quote: EarlyPayoffQuote
@@ -151,7 +150,7 @@ export function EarlyPayoffCard({
         <button
           type="button"
           onClick={() => setExpanded(false)}
-          className="flex-1 py-3 rounded-xl border border-gray-100 dark:border-brand-border text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors text-sm"
+          className="flex-1 py-3 rounded-xl border border-brand-border text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors text-sm"
         >
           Cancelar
         </button>

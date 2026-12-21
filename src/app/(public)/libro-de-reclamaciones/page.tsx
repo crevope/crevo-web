@@ -60,7 +60,7 @@ export default function LibroDeReclamacionesPage() {
         ) : (
           <>
             {/* Consulta shortcut */}
-            <Card className="mb-6 p-4 rounded-lg bg-brand-card border-gray-100 dark:border-brand-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-none">
+            <Card className="mb-6 p-4 rounded-lg bg-brand-card border-brand-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-none">
               <div className="flex items-start gap-3">
                 <div className="w-9 h-9 rounded-full bg-brand-primary/5 dark:bg-brand-secondary/10 flex items-center justify-center shrink-0">
                   <Search
