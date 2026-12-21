@@ -127,7 +127,10 @@ const requestSchema = z.object({
     // "Required" en inglés de zod.
     .number({ error: 'Ingresa un monto válido' })
     .min(100, 'El monto mínimo es S/ 100')
-    .max(2000, 'El monto máximo es S/ 2,000'),
+    // Techo absoluto de seguridad, no el maximo del cliente: ese sale de
+    // /loans/my-limits y lo aplica effectiveMax(). El mensaje no nombra
+    // ninguna cifra para no prometer un monto que el cliente no tiene.
+    .max(2000, 'El monto supera tu máximo aprobado'),
   productType: z.enum(['EXPRESS', 'FLEX', 'PLUS']),
   frequency: z.enum(['QUINCENAL', 'MENSUAL']),
   installments: z.number().min(1).max(12),
