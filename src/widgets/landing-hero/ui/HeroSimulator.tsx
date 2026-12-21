@@ -70,12 +70,18 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
   const calcular = useCallback(
     async (m: number, p: (typeof PLAZOS)[number], f: PaymentFrequency) => {
       try {
-        const r = await simulate({
-          amount: m,
-          productType: p.producto,
-          paymentFrequency: f,
-          numInstallments: p.cuotas,
-        })
+        // Anonimo a proposito: esto lo ve cualquiera que entre a la portada.
+        // Con el cliente de sesion, una cookie caducada acabaria redirigiendo
+        // al visitante a /login desde la pagina de inicio.
+        const r = await simulate(
+          {
+            amount: m,
+            productType: p.producto,
+            paymentFrequency: f,
+            numInstallments: p.cuotas,
+          },
+          { anonymous: true },
+        )
         setSim(r)
         setFallo(false)
       } catch {
