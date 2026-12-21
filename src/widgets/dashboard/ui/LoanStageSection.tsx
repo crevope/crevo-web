@@ -15,7 +15,6 @@ export interface LoanStageSectionProps {
   balance: LoanBalance | null
   installments: Installment[]
   isLoading: boolean
-  firstName: string
   availableAmount: number | null
   limitsLoading: boolean
   emailVerified: boolean
@@ -32,7 +31,6 @@ export function LoanStageSection({
   balance,
   installments,
   isLoading,
-  firstName,
   availableAmount,
   limitsLoading,
   emailVerified,
@@ -46,7 +44,6 @@ export function LoanStageSection({
   if (stage === 'no-loan' || !loan) {
     return (
       <StageNoLoan
-        firstName={firstName}
         availableAmount={availableAmount}
         limitsLoading={limitsLoading}
         emailVerified={emailVerified}

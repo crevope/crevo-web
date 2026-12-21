@@ -262,15 +262,6 @@ export function OnboardingSteps({
                           Verificar ahora
                         </Link>
                       )}
-
-                      {isActive && step.id === 'loan' && (
-                        <Link
-                          href="/request-loan"
-                          className="text-xs font-semibold bg-brand-secondary text-brand-primary px-4 py-1.5 rounded-lg hover:bg-brand-secondary-hover transition-colors"
-                        >
-                          Solicitar préstamo
-                        </Link>
-                      )}
                     </div>
                   )
                 })}

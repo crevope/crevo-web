@@ -4,7 +4,6 @@ import userEvent from '@testing-library/user-event'
 import { StageNoLoan } from '@/widgets/dashboard'
 
 const base = {
-  firstName: 'Eros',
   availableAmount: 500,
   limitsLoading: false,
   emailVerified: true,
@@ -15,10 +14,17 @@ const base = {
 }
 
 describe('StageNoLoan', () => {
-  it('saluda y ofrece pedir cuando todo esta verificado', () => {
+  it('ofrece pedir cuando todo esta verificado', () => {
     render(<StageNoLoan {...base} />)
-    expect(screen.getByText('Hola, Eros')).toBeInTheDocument()
+    expect(screen.getByText('Puedes pedir tu préstamo ahora')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Pedir mi préstamo' })).toBeInTheDocument()
+  })
+
+  // El saludo es de la cabecera: si vuelve aqui, la pagina tendria dos h1.
+  it('no saluda: de eso se encarga la cabecera', () => {
+    render(<StageNoLoan {...base} />)
+    expect(screen.queryByText(/Hola,/)).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { level: 1 })).not.toBeInTheDocument()
   })
 
   it('la accion primaria pasa a verificar cuando falta el KYC', () => {

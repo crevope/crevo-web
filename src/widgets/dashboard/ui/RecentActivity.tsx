@@ -11,7 +11,6 @@ const cardCls = portalCardCls
 
 export interface RecentActivityProps {
   recentActivity: Loan[]
-  activeLoan: Loan | null
   isLoading: boolean
   user: AuthUser | null
   kycApproved: boolean
@@ -20,7 +19,6 @@ export interface RecentActivityProps {
 /** Ultimos movimientos y los datos de la cuenta. */
 export function RecentActivity({
   recentActivity,
-  activeLoan,
   isLoading,
   user,
   kycApproved,
@@ -112,36 +110,6 @@ export function RecentActivity({
 
         {/* Account data */}
         <div className="space-y-6">
-          {/* Pre-approval promo */}
-          {kycApproved && !activeLoan && (
-            <div
-              className={`${cardCls} p-6 border border-brand-secondary/50 relative overflow-hidden bg-linear-to-br from-white dark:from-brand-card to-yellow-50 dark:to-yellow-900/10`}
-            >
-              <div className="absolute -right-4 -top-4 w-24 h-24 bg-brand-secondary/20 rounded-full blur-xl" />
-              <div className="relative z-10">
-                <span className="inline-block px-2 py-0.5 bg-brand-secondary/10 text-yellow-800 dark:text-brand-secondary text-xs font-medium rounded mb-3 uppercase tracking-wider">
-                  Disponible
-                </span>
-                <h3 className="text-xl font-bold text-brand-primary dark:text-white mb-2">
-                  Solicita tu préstamo
-                </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
-                  Estás verificado. Pide desde{' '}
-                  <strong className="text-brand-primary dark:text-brand-secondary">S/ 100</strong>{' '}
-                  hasta{' '}
-                  <strong className="text-brand-primary dark:text-brand-secondary">S/ 500</strong>{' '}
-                  con aprobación en minutos.
-                </p>
-                <Link
-                  href="/request-loan"
-                  className="w-full bg-brand-secondary text-brand-primary font-medium py-3 rounded-lg text-sm cursor-pointer hover:bg-brand-secondary-hover transition-colors flex items-center justify-center"
-                >
-                  Ver Oferta
-                </Link>
-              </div>
-            </div>
-          )}
-
           {/* Account summary */}
           <div className={`${cardCls} p-6`}>
             <h3 className="text-base font-semibold text-brand-primary dark:text-white mb-4">

@@ -27,7 +27,7 @@ export function StageOverdue({
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold text-foreground">{t.title}</h1>
+        <h2 className="text-2xl font-bold text-foreground">{t.title}</h2>
         <p className="mt-1 text-sm text-brand-text-muted">{t.overdueSince(balance.daysOverdue)}</p>
       </div>
 

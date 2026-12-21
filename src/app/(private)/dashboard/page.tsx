@@ -14,11 +14,7 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <DashboardHeader
-        unreadCount={d.unreadCount}
-        kycApproved={d.kycApproved}
-        activeLoan={d.activeLoan}
-      />
+      <DashboardHeader unreadCount={d.unreadCount} firstName={d.user?.firstName ?? ''} />
 
       <OnboardingSteps
         isLoading={d.isLoading}
@@ -40,7 +36,6 @@ export default function DashboardPage() {
         balance={d.balance}
         installments={d.installments}
         isLoading={d.isLoading}
-        firstName={d.user?.firstName ?? ''}
         availableAmount={d.availableAmount}
         limitsLoading={d.limitsLoading}
         emailVerified={d.emailVerified}
@@ -54,7 +49,6 @@ export default function DashboardPage() {
 
       <RecentActivity
         recentActivity={d.recentActivity}
-        activeLoan={d.activeLoan}
         isLoading={d.isLoading}
         user={d.user}
         kycApproved={d.kycApproved}

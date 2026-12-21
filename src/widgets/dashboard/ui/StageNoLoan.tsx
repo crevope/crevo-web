@@ -7,7 +7,6 @@ import { formatCurrency } from '@/shared/lib/utils'
 import { dashboardTexts } from '../lib/texts'
 
 export interface StageNoLoanProps {
-  firstName: string
   /** El tope de EXPRESS/FLEX. null = no se pudo saber: no se inventa nada. */
   availableAmount: number | null
   limitsLoading: boolean
@@ -21,7 +20,6 @@ export interface StageNoLoanProps {
 /** Sin préstamo en curso. Si falta un requisito, él se lleva la acción en
  *  dorado: ofrecer "pedir" a quien no puede todavía es mandarlo a un error. */
 export function StageNoLoan({
-  firstName,
   availableAmount,
   limitsLoading,
   emailVerified,
@@ -35,12 +33,9 @@ export function StageNoLoan({
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-2xl font-bold text-foreground">{t.greeting(firstName)}</h1>
-        <p className="mt-1 text-sm text-brand-text-muted">
-          {blocked ? t.pendingRequirements : t.subtitle}
-        </p>
-      </div>
+      <p className="text-sm text-brand-text-muted">
+        {blocked ? t.pendingRequirements : t.subtitle}
+      </p>
 
       <Card className="border-brand-accent/40 bg-white dark:bg-brand-card p-5">
         {limitsLoading || availableAmount !== null ? (
@@ -72,10 +67,14 @@ export function StageNoLoan({
         )}
       </Card>
 
-      <Card className="bg-white dark:bg-brand-card p-4">
-        <Requirement icon={Mail} label={t.verifyEmail} done={emailVerified} />
-        <Requirement icon={IdCard} label={t.verifyIdentity} done={kycVerified} />
-      </Card>
+      {/* Con todo verificado esta lista repite el bloque «Primeros pasos»,
+          que ya la da arriba. Solo se enseña si falta algo. */}
+      {blocked ? (
+        <Card className="bg-white dark:bg-brand-card p-4">
+          <Requirement icon={Mail} label={t.verifyEmail} done={emailVerified} />
+          <Requirement icon={IdCard} label={t.verifyIdentity} done={kycVerified} />
+        </Card>
+      ) : null}
     </div>
   )
 }

@@ -81,7 +81,6 @@ const base: LoanStageSectionProps = {
   },
   installments: [pendingInstallment],
   isLoading: false,
-  firstName: 'Ana',
   availableAmount: 500,
   limitsLoading: false,
   emailVerified: true,
@@ -113,14 +112,14 @@ describe('LoanStageSection', () => {
 
   it('muestra StageNoLoan cuando la etapa es no-loan aunque exista un préstamo', () => {
     render(<LoanStageSection {...base} stage="no-loan" />)
-    expect(screen.getByRole('heading', { name: 'Hola, Ana' })).toBeInTheDocument()
-    expect(screen.getAllByRole('heading')).toHaveLength(1)
+    expect(screen.getByRole('button', { name: 'Pedir mi préstamo' })).toBeInTheDocument()
+    expect(screen.queryAllByRole('heading')).toHaveLength(0)
   })
 
   it('muestra StageNoLoan si falta el préstamo aunque la etapa sea otra', () => {
     render(<LoanStageSection {...base} loan={null} />)
-    expect(screen.getByRole('heading', { name: 'Hola, Ana' })).toBeInTheDocument()
-    expect(screen.getAllByRole('heading')).toHaveLength(1)
+    expect(screen.getByRole('button', { name: 'Pedir mi préstamo' })).toBeInTheDocument()
+    expect(screen.queryAllByRole('heading')).toHaveLength(0)
   })
 
   it('muestra StageInProgress sin exigir balance', () => {

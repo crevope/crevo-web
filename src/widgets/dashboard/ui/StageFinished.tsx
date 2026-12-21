@@ -29,7 +29,7 @@ export function StageFinished({
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold text-foreground">{t.title}</h1>
+      <h2 className="text-2xl font-bold text-foreground">{t.title}</h2>
 
       <Card className="border-emerald-500/30 bg-emerald-500/5 p-5">
         <div className="flex items-start gap-3">

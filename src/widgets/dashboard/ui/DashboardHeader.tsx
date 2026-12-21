@@ -1,27 +1,23 @@
 'use client'
 import Link from 'next/link'
-import { Bell, Plus } from 'lucide-react'
-import type { Loan } from '@/entities/loan'
+import { Bell } from 'lucide-react'
 
 export interface DashboardHeaderProps {
   unreadCount: number
-  kycApproved: boolean
-  activeLoan: Loan | null
+  firstName: string
 }
 
-/** Titulo, campana de notificaciones y el acceso a solicitar. */
-export function DashboardHeader({ unreadCount, kycApproved, activeLoan }: DashboardHeaderProps) {
+/** El saludo —unico h1 de la pagina— y la campana. El boton de solicitar
+ *  vivia aqui y lo ofrece la etapa, que ademas sabe si el cliente puede. */
+export function DashboardHeader({ unreadCount, firstName }: DashboardHeaderProps) {
   return (
     <>
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-brand-primary dark:text-white mb-1 tracking-tight">
-            Resumen de tu cuenta
+          <h1 className="text-2xl font-semibold text-brand-primary dark:text-white tracking-tight">
+            Hola, {firstName}
           </h1>
-          <p className="text-gray-500 dark:text-gray-400">
-            Aquí tienes el estado actual de tus finanzas y préstamos en Soles.
-          </p>
         </div>
         <div className="flex items-center gap-3">
           <Link
@@ -33,14 +29,6 @@ export function DashboardHeader({ unreadCount, kycApproved, activeLoan }: Dashbo
               <span className="absolute top-2.5 right-2.5 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-brand-card" />
             )}
           </Link>
-          {kycApproved && !activeLoan && (
-            <Link
-              href="/request-loan"
-              className="bg-brand-secondary text-brand-primary font-medium px-6 py-2 rounded-lg cursor-pointer flex items-center gap-2 hover:bg-brand-secondary-hover transition-colors"
-            >
-              <Plus className="h-3 w-3" aria-hidden="true" /> Nuevo Préstamo
-            </Link>
-          )}
         </div>
       </div>
     </>
