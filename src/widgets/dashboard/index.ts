@@ -3,3 +3,4 @@ export { InstallmentAlert, type InstallmentAlertProps } from './ui/InstallmentAl
 export { StageNoLoan, type StageNoLoanProps } from './ui/StageNoLoan'
 export { StageInProgress, type StageInProgressProps } from './ui/StageInProgress'
 export { StageOnTrack, type StageOnTrackProps } from './ui/StageOnTrack'
+export { StageOverdue, type StageOverdueProps } from './ui/StageOverdue'
