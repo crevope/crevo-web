@@ -652,7 +652,7 @@ describe('InstallmentAlert', () => {
   it('muestra el monto y los dias que faltan cuando esta al dia', () => {
     render(<InstallmentAlert {...base} />)
     expect(screen.getByText(/118/)).toBeInTheDocument()
-    expect(screen.getByText('Faltan 15 días')).toBeInTheDocument()
+    expect(screen.getByText(/Faltan 15 días/)).toBeInTheDocument()
   })
 
   it('se enciende cuando la cuota esta vencida', () => {
