@@ -506,7 +506,7 @@ export default function RequestLoanPage() {
           </p>
           <Link
             href="/kyc"
-            className="inline-flex items-center gap-2 bg-brand-secondary text-brand-primary font-medium px-6 py-2.5 rounded-lg hover:bg-brand-secondary-hover transition-colors text-sm"
+            className="inline-flex items-center gap-2 bg-brand-secondary text-brand-on-secondary font-medium px-6 py-2.5 rounded-lg hover:bg-brand-secondary-hover transition-colors text-sm"
           >
             <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Verificar identidad ahora
           </Link>

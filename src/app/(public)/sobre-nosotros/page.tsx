@@ -152,7 +152,7 @@ export default function AboutPage() {
                 />
               </div>
               <div>
-                <h2 className="text-xl sm:text-2xl font-semibold text-white mb-3 tracking-tight">
+                <h2 className="text-xl sm:text-2xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
                   Regulación y compliance
                 </h2>
                 <p className="max-w-prose text-white/75 text-sm sm:text-base leading-relaxed mb-5">
@@ -225,6 +225,7 @@ export default function AboutPage() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a
               href="mailto:hola@crevo.pe"
+              data-surface="dark"
               className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
             >
               hola@crevo.pe

@@ -85,7 +85,10 @@ export function DashboardSidebar({ isOpen, onClose }: Props) {
       )}
 
       {/* Sidebar */}
+      {/* data-surface="dark": la barra es oscura en los dos modos, asi que el
+          acento tiene que ser el jade claro tambien de dia. Ver globals.css. */}
       <aside
+        data-surface="dark"
         className={`
           fixed top-0 left-0 h-screen w-64 z-40
           bg-brand-primary border-r border-white/5

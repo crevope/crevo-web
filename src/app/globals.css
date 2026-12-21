@@ -147,13 +147,13 @@ button,
   --chart-3: var(--crevo-amber);
   --chart-4: var(--crevo-terracotta);
   --chart-5: var(--crevo-forest);
-  --sidebar: var(--crevo-petrol);
+  --sidebar: var(--crevo-graphite-raised);
   --sidebar-foreground: var(--crevo-white);
   --sidebar-primary: var(--crevo-jade);
   --sidebar-primary-foreground: var(--crevo-white);
-  --sidebar-accent: var(--crevo-petrol-soft);
+  --sidebar-accent: #232327;
   --sidebar-accent-foreground: var(--crevo-white);
-  --sidebar-border: var(--crevo-petrol-soft);
+  --sidebar-border: var(--crevo-graphite-line);
   --sidebar-ring: var(--crevo-jade);
 
   /* Esquinas rectas. Este token manda sobre --radius-sm/md/lg/xl/2xl/3xl/4xl
@@ -165,8 +165,18 @@ button,
 
 /* ─── Dark mode — Oscuro Premium ─────────────────────────────────────────── */
 .dark {
-  /* El oscuro no trae colores propios: mueve los pesos de la misma paleta.
-     El jade sube de peso porque sobre fondo oscuro el #0f766e se apaga. */
+  /* El oscuro sube los pesos de la misma paleta —el jade #0f766e se apaga
+     sobre fondo oscuro— y cambia los neutros por grafito.
+
+     Los neutros NO son el petroleo a oscuras. Un teal muy bajado no se lee
+     como negro: se lee como verde sucio, y ademas le compite al jade, que
+     es justo lo que tiene que destacar. El grafito es casi neutro, deja
+     respirar al jade y a la arena, y mantiene el petroleo donde si funciona,
+     que es el modo claro. */
+  --crevo-graphite: #0e0e10;
+  --crevo-graphite-raised: #18181b;
+  --crevo-graphite-line: #27272a;
+
   --crevo-jade: #2dd4bf;
   --crevo-jade-deep: #5eead4;
   --crevo-jade-live: #5eead4;
@@ -177,12 +187,12 @@ button,
   --crevo-terracotta: #fb923c;
   --crevo-forest: #4ade80;
   --crevo-crimson: #fb7185;
-  --crevo-mist: #022c28;
-  --crevo-line: #134e4a;
-  --crevo-slate: #9fb8b4;
-  --crevo-card: #0b3b38;
+  --crevo-mist: var(--crevo-graphite);
+  --crevo-line: var(--crevo-graphite-line);
+  --crevo-slate: #a1a1aa;
+  --crevo-card: var(--crevo-graphite-raised);
 
-  --brand-on-secondary: var(--crevo-petrol);
+  --brand-on-secondary: var(--crevo-graphite);
   --brand-card: var(--crevo-card);
   --brand-text: #f1f5f9;
 
@@ -192,18 +202,35 @@ button,
   --card-foreground: #f1f5f9;
   --popover: var(--crevo-card);
   --popover-foreground: #f1f5f9;
-  --primary-foreground: var(--crevo-petrol);
+  --primary-foreground: var(--crevo-graphite);
   --secondary: var(--crevo-card);
   --secondary-foreground: #f1f5f9;
   --muted: var(--crevo-card);
   --muted-foreground: var(--crevo-slate);
-  --accent: var(--crevo-petrol-soft);
+  --accent: #232327;
   --accent-foreground: #f1f5f9;
-  --destructive-foreground: var(--crevo-petrol);
+  --destructive-foreground: var(--crevo-graphite);
   --input: var(--crevo-line);
   --sidebar: var(--crevo-petrol);
   --sidebar-accent: var(--crevo-petrol-soft);
   --sidebar-border: var(--crevo-petrol-soft);
+}
+
+/* ─── Superficies oscuras en los dos modos ────────────────────────────────── */
+
+/* La barra lateral se pinta oscura tambien de dia, asi que hereda el problema
+   de cualquier isla a contracorriente: los tokens del modo claro estan
+   calculados contra fondo blanco. El acento jade #0f766e sobre el petroleo da
+   2,64:1 —medido, no a ojo— y ni el menu activo ni las cifras de la banda de
+   costos se leen. Dentro de estas islas el jade pasa a su peso claro, el que
+   corresponde al fondo que hay debajo, y lo que se apoya sobre el jade vuelve
+   a ser oscuro. Solo en modo claro: de noche la pagina entera ya es oscura y
+   los tokens normales valen. */
+html:not(.dark) [data-surface='dark'] {
+  --brand-accent: var(--crevo-jade-live);
+  --brand-secondary: var(--crevo-jade-live);
+  --brand-secondary-hover: var(--crevo-jade-deep);
+  --brand-on-secondary: var(--crevo-petrol);
 }
 
 /* ─── Base ────────────────────────────────────────────────────────────────── */
@@ -404,8 +431,8 @@ button,
 }
 
 .dark .input-field {
-  border-color: #334155;
-  background-color: #1e293b;
+  border-color: var(--crevo-graphite-line);
+  background-color: var(--crevo-graphite-raised);
   color: #f1f5f9;
 }
 
@@ -468,8 +495,8 @@ button,
 }
 
 .dark .custom-checkbox {
-  border-color: #334155;
-  background-color: #1e293b;
+  border-color: var(--crevo-graphite-line);
+  background-color: var(--crevo-graphite-raised);
 }
 
 .dark .custom-checkbox:checked {
@@ -498,8 +525,8 @@ button,
 }
 
 .dark .otp-input {
-  border-color: #334155;
-  background-color: #1e293b;
+  border-color: var(--crevo-graphite-line);
+  background-color: var(--crevo-graphite-raised);
   color: #f1f5f9;
 }
 
@@ -517,7 +544,7 @@ button,
 }
 
 .dark .strength-bar {
-  background-color: #334155;
+  background-color: var(--crevo-graphite-line);
 }
 
 .strength-weak .bar-1 {

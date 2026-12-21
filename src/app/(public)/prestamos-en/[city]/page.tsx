@@ -87,6 +87,7 @@ export default async function CityLandingPage({ params }: Props) {
           <div className="flex flex-col sm:flex-row gap-3 mt-8">
             <Link
               href="/simulador"
+              data-surface="dark"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
             >
               Simular mi préstamo
@@ -189,6 +190,7 @@ export default async function CityLandingPage({ params }: Props) {
           </p>
           <Link
             href="/simulador"
+            data-surface="dark"
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
           >
             Empezar ahora

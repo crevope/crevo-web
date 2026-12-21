@@ -48,6 +48,7 @@ export default function PrivateError({
         <button
           type="button"
           onClick={reset}
+          data-surface="dark"
           className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary font-medium text-sm transition-colors"
         >
           <RotateCw className="h-4 w-4" aria-hidden="true" />
