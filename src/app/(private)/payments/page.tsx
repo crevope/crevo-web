@@ -1,4 +1,5 @@
 'use client'
+import { portalCardCls } from '@/shared/ui'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { toast } from 'sonner'
@@ -57,7 +58,7 @@ interface HistoryEntry {
 
 type AmountType = 'full' | 'custom'
 
-const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
+const cardCls = portalCardCls
 
 export default function PaymentsPage() {
   const { loans, isLoading, loadMyLoans } = useLoanStore()

@@ -1,4 +1,5 @@
 'use client'
+import { portalCardCls } from '@/shared/ui'
 import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { toast } from 'sonner'
@@ -23,7 +24,7 @@ import {
   type KycProviderStatus,
 } from '@/features/upload-kyc'
 
-const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
+const cardCls = portalCardCls
 
 // Didit returns here once the borrower finishes; the webhook may still be in flight.
 const RETURN_POLL_INTERVAL_MS = 3000

@@ -1,4 +1,5 @@
 'use client'
+import { portalCardCls } from '@/shared/ui'
 import { useEffect, useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
@@ -47,7 +48,7 @@ import { useIsClient } from '@/shared/hooks/useIsClient'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 import Link from 'next/link'
 
-const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
+const cardCls = portalCardCls
 const inputCls =
   'w-full px-3.5 py-2.5 rounded-lg border border-brand-border bg-[#F9FAFB] dark:bg-brand-surface text-gray-800 dark:text-gray-200 focus:outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 transition-all text-sm placeholder-gray-400 dark:placeholder-gray-500'
 

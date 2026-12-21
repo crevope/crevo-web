@@ -1,4 +1,5 @@
 'use client'
+import { portalCardCls } from '@/shared/ui'
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { toast } from 'sonner'
@@ -39,7 +40,7 @@ import { Input } from '@/shared/ui/input'
 import type { AuthUser } from '@/entities/user'
 import type { LoanLimits } from '@/entities/loan'
 
-const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
+const cardCls = portalCardCls
 
 type Section = 'personal' | 'banking' | 'security' | 'notifications'
 

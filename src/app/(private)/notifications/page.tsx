@@ -1,4 +1,5 @@
 'use client'
+import { portalCardCls } from '@/shared/ui'
 import { useEffect, useMemo, useState } from 'react'
 import { CheckCheck, Bell, BellOff } from 'lucide-react'
 import { useNotificationStore } from '@/features/notifications'
@@ -7,7 +8,7 @@ import { formatRelativeDate } from '@/shared/lib/utils'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Button } from '@/shared/ui/button'
 
-const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
+const cardCls = portalCardCls
 
 const PAGE_SIZE = 20
 

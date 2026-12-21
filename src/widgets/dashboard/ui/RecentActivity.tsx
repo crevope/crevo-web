@@ -1,4 +1,5 @@
 'use client'
+import { portalCardCls } from '@/shared/ui'
 import Link from 'next/link'
 import { Check, Wallet, FolderOpen, Clock } from 'lucide-react'
 import { formatCurrency, formatDate, loanRef } from '@/shared/lib/utils'
@@ -6,7 +7,7 @@ import { Skeleton } from '@/shared/ui/skeleton'
 import type { Loan } from '@/entities/loan'
 import type { AuthUser } from '@/entities/user'
 
-const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
+const cardCls = portalCardCls
 
 export interface RecentActivityProps {
   recentActivity: Loan[]

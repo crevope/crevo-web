@@ -1,4 +1,5 @@
 'use client'
+import { portalCardCls } from '@/shared/ui'
 import Link from 'next/link'
 import {
   Loader2,
@@ -13,7 +14,7 @@ import {
 } from 'lucide-react'
 import { Skeleton } from '@/shared/ui/skeleton'
 
-const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
+const cardCls = portalCardCls
 
 export const ONBOARDING_STEPS = [
   {

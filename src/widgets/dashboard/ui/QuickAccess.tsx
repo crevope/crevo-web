@@ -1,9 +1,10 @@
 'use client'
+import { portalCardCls } from '@/shared/ui'
 import Link from 'next/link'
 import { HandCoins, Wallet, Headphones, ArrowLeftRight } from 'lucide-react'
 import type { Loan } from '@/entities/loan'
 
-const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
+const cardCls = portalCardCls
 
 export interface QuickAccessProps {
   activeLoan: Loan | null

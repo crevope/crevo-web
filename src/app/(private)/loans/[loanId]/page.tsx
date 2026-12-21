@@ -1,4 +1,5 @@
 'use client'
+import { portalCardCls } from '@/shared/ui'
 import { useEffect, useState, Fragment } from 'react'
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
@@ -46,7 +47,7 @@ import { Skeleton } from '@/shared/ui/skeleton'
 
 type TabId = 'calendario' | 'desglose' | 'documentos'
 
-const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
+const cardCls = portalCardCls
 
 const INSTALLMENT_STATUS_CONFIG: Record<
   InstallmentStatus,
