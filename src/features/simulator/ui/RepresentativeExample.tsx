@@ -103,7 +103,7 @@ export async function RepresentativeExample() {
         </div>
       </div>
 
-      <p className="mt-5 text-[11px] text-gray-400 dark:text-gray-500 leading-relaxed">
+      <p className="mt-5 text-[11px] text-brand-text-muted leading-relaxed">
         La TCEA incluye intereses, comisiones, portes e IGV y es el indicador que permite comparar
         el costo total entre diferentes ofertas de crédito. La TEA compensatoria respeta en todo
         momento el techo vigente publicado por el BCRP (Circular 0008-2021). El ejemplo se calcula

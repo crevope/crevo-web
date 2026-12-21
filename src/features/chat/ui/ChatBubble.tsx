@@ -106,7 +106,7 @@ export function ChatBubble({ message }: Readonly<Props>) {
             className={`
               flex items-center gap-1 justify-end text-[10px] px-3.5 pb-1.5
               ${hasBody ? 'pt-1' : 'pt-1.5'}
-              ${isUser ? 'text-white/60' : 'text-gray-400 dark:text-gray-500'}
+              ${isUser ? 'text-white/60' : 'text-brand-text-muted'}
             `}
           >
             <span>{formatTime(message.createdAt)}</span>

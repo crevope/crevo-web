@@ -123,7 +123,7 @@ export default function ForgotPasswordPage() {
                     <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-2">
                       ¡Revisa tu correo!
                     </h2>
-                    <p className="text-gray-400 dark:text-gray-500 text-sm leading-relaxed max-w-xs mx-auto">
+                    <p className="text-brand-text-muted text-sm leading-relaxed max-w-xs mx-auto">
                       Si el correo{' '}
                       <span className="font-medium text-brand-primary dark:text-brand-secondary">
                         {getValues('email')}
@@ -147,7 +147,7 @@ export default function ForgotPasswordPage() {
                     <h2 className="text-2xl font-semibold text-brand-primary dark:text-white mb-2">
                       ¿Olvidaste tu contraseña?
                     </h2>
-                    <p className="text-gray-400 dark:text-gray-500 text-sm leading-relaxed">
+                    <p className="text-brand-text-muted text-sm leading-relaxed">
                       Ingresa tu correo Crevo y te enviaremos un enlace para restablecerla.
                     </p>
                   </div>
@@ -194,7 +194,7 @@ export default function ForgotPasswordPage() {
       </main>
 
       <footer className="w-full py-6 px-4 text-center">
-        <p className="text-xs text-gray-400 dark:text-gray-500">
+        <p className="text-xs text-brand-text-muted">
           © {CURRENT_YEAR} Crevo. Sujeto Obligado UIF-Perú. Conexión segura 256-bits.
         </p>
       </footer>

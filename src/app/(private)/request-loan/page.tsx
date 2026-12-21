@@ -160,7 +160,7 @@ function StepHeader({
         </div>
         <div>
           <h2 className="text-base font-semibold text-brand-primary dark:text-white">{title}</h2>
-          <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">{subtitle}</p>
+          <p className="text-xs text-brand-text-muted mt-0.5">{subtitle}</p>
         </div>
       </div>
     </div>
@@ -449,7 +449,7 @@ export default function RequestLoanPage() {
             <strong className="text-brand-primary dark:text-white">{user.email}</strong>. Revisa tu
             bandeja de entrada (y spam) y haz clic en el enlace.
           </p>
-          <p className="text-gray-400 dark:text-gray-500 text-xs mb-6">
+          <p className="text-brand-text-muted text-xs mb-6">
             Una vez verificado, recarga la página para continuar.
           </p>
           {resendSent ? (
@@ -560,7 +560,7 @@ export default function RequestLoanPage() {
 
                 {/* Product selection */}
                 <div>
-                  <p className="text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-3">
+                  <p className="text-[10px] font-semibold text-brand-text-muted uppercase tracking-wider mb-3">
                     Elige tu modalidad
                   </p>
                   <div className="flex gap-2">
@@ -598,7 +598,7 @@ export default function RequestLoanPage() {
                           })()}
                           <span className="text-xs font-semibold">{p.label}</span>
                           <span
-                            className={`text-[10px] font-normal ${selected && !locked ? 'opacity-80' : 'text-gray-400 dark:text-gray-500'}`}
+                            className={`text-[10px] font-normal ${selected && !locked ? 'opacity-80' : 'text-brand-text-muted'}`}
                           >
                             {locked
                               ? `${loanLimits?.limits[key]?.requiredPaidLoans}+ pagados`
@@ -622,7 +622,7 @@ export default function RequestLoanPage() {
                   <div>
                     <label
                       htmlFor="frequency"
-                      className="block text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2"
+                      className="block text-[10px] font-semibold text-brand-text-muted uppercase tracking-wider mb-2"
                     >
                       Frecuencia
                     </label>
@@ -655,7 +655,7 @@ export default function RequestLoanPage() {
                   <div>
                     <label
                       htmlFor="installments"
-                      className="block text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2"
+                      className="block text-[10px] font-semibold text-brand-text-muted uppercase tracking-wider mb-2"
                     >
                       Cuotas
                     </label>
@@ -751,7 +751,7 @@ export default function RequestLoanPage() {
                               </span>
                             )}
                             {account.alias && (
-                              <span className="text-[10px] text-gray-400 dark:text-gray-500">
+                              <span className="text-[10px] text-brand-text-muted">
                                 {account.alias}
                               </span>
                             )}
@@ -833,7 +833,7 @@ export default function RequestLoanPage() {
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           <div>
-                            <label className="block text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-1.5">
+                            <label className="block text-[10px] font-semibold text-brand-text-muted uppercase tracking-wider mb-1.5">
                               Banco
                             </label>
                             <Select
@@ -864,7 +864,7 @@ export default function RequestLoanPage() {
                             )}
                           </div>
                           <div>
-                            <label className="block text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-1.5">
+                            <label className="block text-[10px] font-semibold text-brand-text-muted uppercase tracking-wider mb-1.5">
                               CCI (20 dígitos)
                             </label>
                             <input
@@ -985,7 +985,7 @@ export default function RequestLoanPage() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-brand-border pt-5">
-                  <p className="text-xs text-gray-400 dark:text-gray-500 flex items-center gap-1.5">
+                  <p className="text-xs text-brand-text-muted flex items-center gap-1.5">
                     <Lock
                       className="h-4 w-4 text-brand-primary dark:text-brand-secondary"
                       aria-hidden="true"
@@ -1110,7 +1110,7 @@ export default function RequestLoanPage() {
                     </div>
 
                     <div className="rounded-lg bg-gray-50 dark:bg-brand-surface px-3 py-3 space-y-1.5 text-xs text-gray-500 dark:text-gray-400 mt-1">
-                      <p className="font-semibold text-[10px] uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-2">
+                      <p className="font-semibold text-[10px] uppercase tracking-wide text-brand-text-muted mb-2">
                         Comisiones distribuidas
                       </p>
                       <div className="flex justify-between">
@@ -1152,7 +1152,7 @@ export default function RequestLoanPage() {
                     </button>
 
                     {(!consentCredit || !consentTerms) && (
-                      <p className="text-center text-xs text-gray-400 dark:text-gray-500">
+                      <p className="text-center text-xs text-brand-text-muted">
                         <Info className="inline h-3 w-3 mr-1" aria-hidden="true" />
                         Acepta los términos en el paso 3 para continuar
                       </p>
@@ -1160,7 +1160,7 @@ export default function RequestLoanPage() {
                   </div>
                 )}
 
-                <p className="text-center text-xs text-gray-400 dark:text-gray-500 mt-4">
+                <p className="text-center text-xs text-brand-text-muted mt-4">
                   <ShieldCheck className="inline h-3 w-3 mr-1" aria-hidden="true" />
                   Datos cifrados con AES-256 · Sujeto Obligado UIF-Perú · Ley N° 29733
                 </p>

@@ -255,7 +255,7 @@ export default function PayLoanPage() {
                 {formatCurrency(cuotaAmount)}
               </span>
               {balance.dueDate && (
-                <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+                <p className="text-xs text-brand-text-muted mt-0.5">
                   Vence el{' '}
                   {parseDate(balance.dueDate).toLocaleDateString('es-PE', {
                     day: 'numeric',
@@ -286,7 +286,7 @@ export default function PayLoanPage() {
           )}
         </button>
 
-        <p className="text-center text-xs text-gray-400 dark:text-gray-500 mt-3">
+        <p className="text-center text-xs text-brand-text-muted mt-3">
           <ShieldCheck className="inline h-3 w-3 mr-1" aria-hidden="true" />
           Pago seguro procesado por Culqi · Cifrado 256-bit
         </p>

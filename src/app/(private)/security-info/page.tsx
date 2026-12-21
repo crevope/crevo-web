@@ -283,7 +283,7 @@ export default function SecurityInfoPage() {
                 <h2 className="text-base font-semibold text-brand-primary dark:text-white">
                   {section.title}
                 </h2>
-                <p className="text-xs text-gray-400 dark:text-gray-500">{section.subtitle}</p>
+                <p className="text-xs text-brand-text-muted">{section.subtitle}</p>
               </div>
             </div>
 

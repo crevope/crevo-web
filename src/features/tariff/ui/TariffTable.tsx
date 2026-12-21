@@ -291,7 +291,7 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
         </div>
       </section>
 
-      <p className="text-[11px] text-gray-400 dark:text-gray-500 leading-relaxed border-t border-brand-border pt-6">
+      <p className="text-[11px] text-brand-text-muted leading-relaxed border-t border-brand-border pt-6">
         El techo BCRP se sincroniza de forma automática con la serie PD38590DD que publica el Banco
         Central. Para casos particulares que no aparezcan aquí, escríbenos a{' '}
         <a href="mailto:soporte@crevo.pe" className="underline">

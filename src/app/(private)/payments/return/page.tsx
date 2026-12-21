@@ -63,9 +63,7 @@ export default function PaymentReturnPage() {
               Tu pago fue procesado correctamente. Puede tomar unos momentos en reflejarse en tu
               préstamo.
             </p>
-            {orderId && (
-              <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">Referencia: {orderId}</p>
-            )}
+            {orderId && <p className="text-xs text-brand-text-muted mt-2">Referencia: {orderId}</p>}
           </div>
           <div className="flex flex-col sm:flex-row gap-3 w-full">
             {loanId ? (

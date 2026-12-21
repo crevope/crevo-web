@@ -259,7 +259,7 @@ export default function PaymentsPage() {
               <p className="text-sm font-medium text-gray-600 dark:text-gray-300">
                 Sin transacciones registradas
               </p>
-              <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
+              <p className="text-xs text-brand-text-muted mt-1">
                 Los pagos que realices aparecerán aquí.
               </p>
             </div>
@@ -722,7 +722,7 @@ export default function PaymentsPage() {
                     )}
                   </button>
 
-                  <p className="text-xs text-gray-400 dark:text-gray-500 text-center flex items-center justify-center gap-1">
+                  <p className="text-xs text-brand-text-muted text-center flex items-center justify-center gap-1">
                     <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                     Pago seguro procesado por Culqi · Cifrado 256-bit
                   </p>
@@ -776,7 +776,7 @@ export default function PaymentsPage() {
                   ))}
                 </div>
               ) : payments.length === 0 ? (
-                <p className="text-sm text-gray-400 dark:text-gray-500 text-center py-4">
+                <p className="text-sm text-brand-text-muted text-center py-4">
                   Sin pagos registrados aún.
                 </p>
               ) : (

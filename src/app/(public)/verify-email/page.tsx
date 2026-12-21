@@ -76,7 +76,7 @@ function VerifyEmailContent() {
           <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-1">
             Verificando tu email
           </h2>
-          <p className="text-gray-400 dark:text-gray-500 text-sm">Por favor espera un momento...</p>
+          <p className="text-brand-text-muted text-sm">Por favor espera un momento...</p>
         </div>
       </div>
     )
@@ -95,7 +95,7 @@ function VerifyEmailContent() {
           <h2 className="text-2xl font-semibold text-brand-primary dark:text-white mb-2">
             ¡Email verificado!
           </h2>
-          <p className="text-gray-400 dark:text-gray-500 text-sm leading-relaxed max-w-xs mx-auto">
+          <p className="text-brand-text-muted text-sm leading-relaxed max-w-xs mx-auto">
             {message}
           </p>
         </div>
@@ -122,7 +122,7 @@ function VerifyEmailContent() {
           <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-1">
             Enlace inválido
           </h2>
-          <p className="text-gray-400 dark:text-gray-500 text-sm">{message}</p>
+          <p className="text-brand-text-muted text-sm">{message}</p>
         </div>
       </div>
 
@@ -229,7 +229,7 @@ export default function VerifyEmailPage() {
       </main>
 
       <footer className="w-full py-6 px-4 text-center">
-        <p className="text-xs text-gray-400 dark:text-gray-500">
+        <p className="text-xs text-brand-text-muted">
           © {CURRENT_YEAR} Crevo. Sujeto Obligado UIF-Perú. Conexión segura 256-bits.
         </p>
       </footer>
