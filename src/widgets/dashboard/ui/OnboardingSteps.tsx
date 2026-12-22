@@ -1,17 +1,7 @@
 'use client'
 import { portalCardCls } from '@/shared/ui'
 import Link from 'next/link'
-import {
-  Loader2,
-  ShieldCheck,
-  Rocket,
-  Check,
-  CircleCheck,
-  Send,
-  Mail,
-  IdCard,
-  HandCoins,
-} from 'lucide-react'
+import { Loader2, Rocket, Check, CircleCheck, Send, Mail, IdCard, HandCoins } from 'lucide-react'
 import { Skeleton } from '@/shared/ui/skeleton'
 
 const cardCls = portalCardCls
@@ -104,32 +94,10 @@ export function OnboardingSteps({
         </div>
       ) : (
         <div className="space-y-4">
-          {/* Security Banner */}
-          <div
-            className={`${cardCls} p-4 flex items-center justify-between border-l-2 border-l-brand-accent`}
-          >
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-brand-accent/10 flex items-center justify-center text-brand-accent">
-                <ShieldCheck className="h-6 w-6" aria-hidden="true" />
-              </div>
-              <div>
-                <h3 className="text-brand-primary dark:text-white font-medium text-sm">
-                  Protección de cuenta activada
-                </h3>
-                <p className="text-gray-500 dark:text-gray-400 text-xs">
-                  Tu información financiera está protegida con cifrado AES-256 de nivel bancario.
-                </p>
-              </div>
-            </div>
-            <Link
-              href="/security-info"
-              className="text-sm text-brand-accent font-medium hover:text-brand-primary dark:hover:text-brand-secondary transition-colors shrink-0 whitespace-nowrap"
-            >
-              Ver detalles
-            </Link>
-          </div>
-
-          {/* Onboarding Stepper */}
+          {/* El banner de «Protección de cuenta activada» vivia aqui, ocupando
+              una franja entera bajo el saludo para decir algo que siempre es
+              cierto y no pide ninguna accion. El cifrado se explica en
+              /security-info, enlazado desde el pie. */}
           {!allStepsComplete && (
             <div className={`${cardCls} p-6`}>
               {/* Header */}
