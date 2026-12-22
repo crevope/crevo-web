@@ -569,7 +569,11 @@ export default function RequestLoanPage() {
                     Elige tu modalidad
                   </p>
                   <div className="flex gap-2">
-                    {(Object.keys(PRODUCT_CONFIG) as ProductKey[]).map((key) => {
+                    {(
+                      Object.keys(PRODUCT_CONFIG).filter(
+                        (product) => product !== 'PLUS',
+                      ) as ProductKey[]
+                    ).map((key) => {
                       const p = PRODUCT_CONFIG[key]
                       const selected = productType === key
                       const locked = isProductLocked(key)

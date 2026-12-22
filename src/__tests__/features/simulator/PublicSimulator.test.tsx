@@ -69,7 +69,6 @@ describe('simulación pública única', () => {
   it.each([
     { product: 'Express', productType: 'EXPRESS', amount: 350, numInstallments: 1 },
     { product: 'Flex', productType: 'FLEX', amount: 400, numInstallments: 3 },
-    { product: 'Plus', productType: 'PLUS', amount: 1250, numInstallments: 9 },
   ])(
     'ambas piden lo mismo para $product con un monto elegido',
     async ({ product, productType, amount, numInstallments }) => {
@@ -102,6 +101,34 @@ describe('simulación pública única', () => {
     )
   })
   describe.each(presentations)('$name', (presentation) => {
+    it('ajusta las cuotas al producto y solo ofrece plazos válidos', async () => {
+      presentation.render()
+      expect(screen.queryByRole('button', { name: 'Plus' })).not.toBeInTheDocument()
+      fireEvent.click(screen.getByRole('button', { name: '6 cuotas' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Express' }))
+      expect(screen.getByRole('button', { name: '1 cuota' })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      )
+      expect(screen.queryByRole('button', { name: '6 cuotas' })).not.toBeInTheDocument()
+      await calculate()
+      expect(simulate).toHaveBeenLastCalledWith(
+        { ...INITIAL_PARAMS, productType: 'EXPRESS', numInstallments: 1 },
+        { anonymous: true },
+      )
+      fireEvent.click(screen.getByRole('button', { name: 'Flex' }))
+      expect(screen.getByRole('button', { name: '3 cuotas' })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      )
+      fireEvent.click(screen.getByRole('button', { name: '6 cuotas' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Quincenal' }))
+      await calculate()
+      expect(simulate).toHaveBeenLastCalledWith(
+        { ...INITIAL_PARAMS, numInstallments: 6, paymentFrequency: 'QUINCENAL' },
+        { anonymous: true },
+      )
+    })
     it('muestra el error y permite reintentar', async () => {
       vi.mocked(simulate).mockRejectedValueOnce(new Error('Servicio no disponible'))
       presentation.render()
