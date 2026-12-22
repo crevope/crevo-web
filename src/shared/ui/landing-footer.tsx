@@ -102,17 +102,6 @@ export function LandingFooter() {
           </ul>
         </div>
 
-        <p className="text-gray-400 text-sm mt-8">
-          Fotografía de archivo:{' '}
-          <a
-            href="https://www.pexels.com/photo/a-woman-using-a-smartphone-4747813/"
-            className="hover:underline"
-          >
-            Gilmer Díaz Estela / Pexels
-          </a>
-          . Las personas retratadas no representan clientes de Crevo.
-        </p>
-
         <div className="pt-8 mt-8 border-t border-gray-700 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-gray-400 text-sm">
             © {CURRENT_YEAR} Crevo. Todos los derechos reservados.

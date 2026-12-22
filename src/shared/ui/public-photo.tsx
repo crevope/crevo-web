@@ -11,8 +11,8 @@ export function PublicPhoto({
   return (
     <div className={`${styles.photo} ${wide ? styles.widePhoto : ''}`}>
       <Image
-        src="/images/persona-usando-movil.jpg"
-        alt="Una mujer sonríe mientras usa su teléfono móvil en casa."
+        src="/images/portada-movil-ia.jpg"
+        alt="Una mujer sonríe mientras usa su teléfono móvil junto a la ventana de su casa."
         fill
         sizes={wide ? '(max-width: 767px) 100vw, 87vw' : '(max-width: 767px) 100vw, 44vw'}
         preload={preload}

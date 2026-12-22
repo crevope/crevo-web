@@ -29,9 +29,10 @@
   padding-inline: var(--public-gutter);
 }
 
+/* El hero si ocupa todo el ancho: es la seccion que abre y la foto necesita
+   el espacio. El contenedor centrado es para el texto de las paginas
+   interiores, no para esta. */
 .hero {
-  max-width: 80rem;
-  margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
