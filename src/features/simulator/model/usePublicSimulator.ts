@@ -37,7 +37,7 @@ export function usePublicSimulator(initialResult: SimulationResult | null) {
           })
         }
       }
-    }, 700)
+    }, 250)
     return () => {
       ignore = true
       clearTimeout(timer)
@@ -47,7 +47,10 @@ export function usePublicSimulator(initialResult: SimulationResult | null) {
   return {
     params,
     setParams,
-    result: current ? snapshot.result : null,
+    // Se conserva el ultimo calculo mientras llega el nuevo: vaciarlo hacia
+    // que la tabla entera desapareciera y volviera a aparecer en cada tiron
+    // del deslizador. `loading` basta para atenuarla.
+    result: snapshot?.result ?? null,
     error: current ? snapshot.error : null,
     loading: !current,
     retry: () => setAttempt((value) => value + 1),

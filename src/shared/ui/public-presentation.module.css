@@ -1,16 +1,14 @@
+/* Este archivo da vida —fotos, movimiento, hover—, no decide la caja: el
+   contenedor centrado de cada pagina es el de antes. Imponer aqui
+   `max-width: none` lo anulaba en las siete rutas publicas de una vez. */
 .page {
   --public-gutter: clamp(1.5rem, 6.67vw, 6rem);
-  width: 100%;
-  max-width: none;
-  padding-inline: var(--public-gutter);
 }
 
 .page > section,
 .page > header {
   margin-block: 0;
-  padding-block: 5rem;
-  min-height: 100svh;
-  align-content: center;
+  padding-block: 3rem;
 }
 
 .page > header,
@@ -27,20 +25,13 @@
   display: none;
 }
 
-.home {
-  padding-inline: 0;
-}
-
 .home > section {
   padding-inline: var(--public-gutter);
 }
 
-.home > section > div {
-  max-width: none;
-  padding-inline: 0;
-}
-
 .hero {
+  max-width: 80rem;
+  margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
@@ -88,17 +79,6 @@
 .simulator {
   max-width: 80rem;
   margin-inline: auto;
-}
-
-.phone {
-  width: 100%;
-  max-width: 26rem;
-  padding: 1.5rem;
-  border: 1px solid var(--brand-border);
-  border-top: 8px solid var(--brand-primary);
-  border-radius: 2rem;
-  background: var(--brand-card);
-  margin: 2rem auto;
 }
 
 .page a[href]:has(h2),

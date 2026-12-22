@@ -164,9 +164,11 @@ export default async function LandingPage() {
             <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">
               Sin registrarte y sin afectar tu historial crediticio.
             </p>
-            <div className={presentation.phone}>
-              <HeroSimulator inicial={simulacionInicial} />
-            </div>
+            {/* Sin marco de movil: el simulador se reparte en dos columnas
+                —controles y resumen— y para eso necesita el ancho. Metido en
+                un telefono nunca alcanza el @xl y se queda en una columna
+                estrecha con la pantalla vacia al lado. */}
+            <HeroSimulator inicial={simulacionInicial} />
           </div>
           <RepresentativeExample />
         </section>

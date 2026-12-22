@@ -11,8 +11,8 @@ export function PublicPhoto({
   return (
     <div className={`${styles.photo} ${wide ? styles.widePhoto : ''}`}>
       <Image
-        src="/images/pacasmayo-market-source.jpg"
-        alt="Dos vendedoras preparan comida en un puesto de mercado en Pacasmayo, Perú."
+        src="/images/persona-usando-movil.jpg"
+        alt="Una mujer sonríe mientras usa su teléfono móvil en casa."
         fill
         sizes={wide ? '(max-width: 767px) 100vw, 87vw' : '(max-width: 767px) 100vw, 44vw'}
         preload={preload}

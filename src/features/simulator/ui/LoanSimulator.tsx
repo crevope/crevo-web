@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useTheme } from 'next-themes'
 import { useIsClient } from '@/shared/hooks/useIsClient'
@@ -35,6 +35,13 @@ export function LoanSimulator({ variant = 'full', initialResult = null }: Readon
     retry,
   } = usePublicSimulator(initialResult)
   const [downloadingSummary, setDownloadingSummary] = useState(false)
+  // Los plazos salen de la configuracion del producto, no de una lista a
+  // mano: Flex admite de 2 a 6 cuotas y antes solo se ofrecian 3 y 6.
+  const installmentOptions = useMemo(() => {
+    const config = PRODUCT_CONFIG[params.productType]
+    const total = config.maxInstallments - config.minInstallments + 1
+    return Array.from({ length: total }, (_, index) => config.minInstallments + index)
+  }, [params.productType])
   const [summaryError, setSummaryError] = useState<string | null>(null)
   const mounted = useIsClient()
   const { resolvedTheme } = useTheme()
@@ -148,14 +155,14 @@ export function LoanSimulator({ variant = 'full', initialResult = null }: Readon
           </div>
 
           <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">En cuántas</p>
-          <div className="grid grid-cols-3 gap-2 mb-5" role="group" aria-label="Número de cuotas">
-            {(params.productType === 'EXPRESS' ? [1] : [3, 6]).map((installmentCount) => (
+          <div className="flex flex-wrap gap-2 mb-5" role="group" aria-label="Número de cuotas">
+            {installmentOptions.map((installmentCount) => (
               <button
                 key={installmentCount}
                 type="button"
                 aria-pressed={installmentCount === params.numInstallments}
                 onClick={() => setParams({ ...params, numInstallments: installmentCount })}
-                className={optionClassName(installmentCount === params.numInstallments)}
+                className={`flex-1 ${optionClassName(installmentCount === params.numInstallments)}`}
               >
                 {installmentCount} {installmentCount === 1 ? 'cuota' : 'cuotas'}
               </button>
@@ -180,7 +187,7 @@ export function LoanSimulator({ variant = 'full', initialResult = null }: Readon
 
         {/* ── Lo que te cobran ──────────────────────────────────────── */}
         <div
-          className="p-6 sm:p-7 border-t border-brand-border bg-brand-surface"
+          className={`p-6 sm:p-7 border-t border-brand-border bg-brand-surface transition-opacity ${loading ? 'opacity-60' : ''}`}
           aria-live="polite"
           aria-busy={loading}
         >
@@ -192,7 +199,7 @@ export function LoanSimulator({ variant = 'full', initialResult = null }: Readon
                 Reintentar
               </button>
             </div>
-          ) : sim && !loading ? (
+          ) : sim ? (
             <>
               <dl className="text-sm">
                 <div className="flex items-baseline justify-between py-2">

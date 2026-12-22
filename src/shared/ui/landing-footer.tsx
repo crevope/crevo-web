@@ -105,10 +105,10 @@ export function LandingFooter() {
         <p className="text-gray-400 text-sm mt-8">
           Fotografía de archivo:{' '}
           <a
-            href="https://www.pexels.com/photo/street-food-vendor-in-pacasmayo-peru-market-37666749/"
+            href="https://www.pexels.com/photo/a-woman-using-a-smartphone-4747813/"
             className="hover:underline"
           >
-            Joshuan Barboza / Pexels
+            Gilmer Díaz Estela / Pexels
           </a>
           . Las personas retratadas no representan clientes de Crevo.
         </p>

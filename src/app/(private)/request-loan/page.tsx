@@ -108,9 +108,9 @@ const PRODUCT_CONFIG = {
     icon: Star,
     label: 'Plus',
     sublabel: '7–12 cuotas',
-    accentBg: 'bg-purple-400/10',
-    borderActive: 'border-purple-400',
-    textActive: 'text-purple-400',
+    accentBg: 'bg-brand-premium/10',
+    borderActive: 'border-brand-premium',
+    textActive: 'text-brand-premium-ink',
   },
 } as const
 
@@ -621,7 +621,7 @@ export default function RequestLoanPage() {
                   </div>
                   {/* Mensaje de producto bloqueado */}
                   {productType === 'PLUS' && isProductLocked('PLUS') && (
-                    <p className="text-xs text-purple-400 dark:text-purple-300 mt-2 flex items-center gap-1.5">
+                    <p className="text-xs text-brand-premium-ink mt-2 flex items-center gap-1.5">
                       <Lock className="h-2.5 w-2.5" aria-hidden="true" /> Disponible para clientes
                       con {loanLimits?.limits.PLUS?.requiredPaidLoans ?? 10}+ préstamos pagados
                     </p>

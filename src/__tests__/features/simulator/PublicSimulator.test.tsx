@@ -87,13 +87,16 @@ describe('simulación pública única', () => {
     },
     30_000,
   )
-  it('reutiliza el resultado inicial del servidor y lo retira al cambiar la entrada', async () => {
+  it('reutiliza el resultado inicial y conserva las cifras mientras recalcula', async () => {
     render(<HeroSimulator inicial={result} />)
     expect(screen.getByText('S/ 368.99')).toBeInTheDocument()
     await calculate()
     expect(simulate).not.toHaveBeenCalled()
     fireEvent.change(screen.getByRole('slider'), { target: { value: '350' } })
-    expect(screen.queryByText('S/ 368.99')).not.toBeInTheDocument()
+    // Las cifras anteriores siguen en pantalla hasta que llega el calculo
+    // nuevo: retirarlas hacia desaparecer y reaparecer la tabla entera en
+    // cada tiron del deslizador. `aria-busy` es lo que avisa de la espera.
+    expect(screen.getByText('S/ 368.99')).toBeInTheDocument()
     await calculate()
     expect(simulate).toHaveBeenLastCalledWith(
       { ...INITIAL_PARAMS, amount: 350 },
