@@ -196,7 +196,7 @@ export default function PaymentsPage() {
         <div>
           <h1 className="text-2xl font-semibold text-brand-primary dark:text-white mb-1">Pagos</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            Realiza nextPayments y consulta tu historial de transacciones.
+            Realiza tus pagos y consulta tu historial de transacciones.
           </p>
         </div>
         <Link
@@ -288,7 +288,7 @@ export default function PaymentsPage() {
                 Sin transacciones registradas
               </p>
               <p className="text-xs text-brand-text-muted mt-1">
-                Los nextPayments que realices aparecerán aquí.
+                Los pagos que realices aparecerán aquí.
               </p>
             </div>
           ) : (
@@ -517,7 +517,7 @@ export default function PaymentsPage() {
                         <div className="text-right flex items-center gap-4">
                           <div>
                             <p className="text-xs text-gray-500 dark:text-gray-400 mb-0.5">
-                              Cuota current
+                              Cuota actual
                             </p>
                             <p className="text-brand-primary dark:text-white font-bold">
                               {formatCurrency(loan.installmentAmount)}
@@ -810,7 +810,7 @@ export default function PaymentsPage() {
                     href={`/loans/${selectedLoanId}`}
                     className="text-brand-primary dark:text-brand-secondary hover:underline text-sm transition-colors"
                   >
-                    Ver all
+                    Ver todos
                   </Link>
                 )}
               </div>
@@ -835,7 +835,7 @@ export default function PaymentsPage() {
                 </div>
               ) : payments.length === 0 ? (
                 <p className="text-sm text-brand-text-muted text-center py-4">
-                  Sin nextPayments registrados aún.
+                  Sin pagos registrados aún.
                 </p>
               ) : (
                 <div className="space-y-3">
