@@ -16,6 +16,9 @@ interface NotificationState {
   _channel: RealtimeChannel | null
 }
 
+/** Lectura lanzada y aun sin respuesta, para no repetirla. */
+let readInFlight: Promise<void> | null = null
+
 export const useNotificationStore = create<NotificationState>((set, get) => ({
   notifications: [],
   unreadCount: 0,
@@ -23,13 +26,23 @@ export const useNotificationStore = create<NotificationState>((set, get) => ({
   _channel: null,
 
   load: async () => {
-    set({ isLoading: true })
+    // Si ya hay una lectura viajando nos colgamos de ella: el layout y la
+    // campana piden a la vez y salian dos peticiones identicas.
+    if (readInFlight) return readInFlight
+    readInFlight = (async () => {
+      set({ isLoading: true })
+      try {
+        const raw = await notificationsRepository.getAll()
+        const notifications = Array.isArray(raw) ? raw : []
+        set({ notifications, unreadCount: notifications.filter((n) => !n.isRead).length })
+      } finally {
+        set({ isLoading: false })
+      }
+    })()
     try {
-      const raw = await notificationsRepository.getAll()
-      const notifications = Array.isArray(raw) ? raw : []
-      set({ notifications, unreadCount: notifications.filter((n) => !n.isRead).length })
+      await readInFlight
     } finally {
-      set({ isLoading: false })
+      readInFlight = null
     }
   },
 
