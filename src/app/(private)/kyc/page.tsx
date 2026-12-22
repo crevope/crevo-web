@@ -85,7 +85,7 @@ function KycVerified() {
           className="bg-white dark:bg-brand-surface text-brand-primary dark:text-gray-200 font-medium px-8 py-3 rounded-lg border border-brand-border hover:bg-gray-50 dark:hover:bg-brand-border transition-colors flex items-center justify-center gap-2"
         >
           <Home className="h-4 w-4" aria-hidden="true" />
-          Ir al dashboard
+          Ir al inicio
         </a>
       </div>
     </div>

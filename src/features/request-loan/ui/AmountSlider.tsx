@@ -144,7 +144,7 @@ export function AmountSlider({
       ) : (
         <input
           type="range"
-          title="Slider de monto"
+          title="Ajustar monto"
           min={minAmount}
           max={maxAmount}
           step={STEP}

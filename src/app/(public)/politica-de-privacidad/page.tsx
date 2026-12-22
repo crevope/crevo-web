@@ -213,7 +213,7 @@ export default function PrivacyPolicyPage() {
         <li>Códigos OTP de un solo uso para firma de contratos.</li>
         <li>Control de accesos basado en roles y registro de auditoría inmutable.</li>
         <li>Limitación de tasas (rate limiting) y monitoreo continuo contra abusos.</li>
-        <li>Backups automáticos y planes de continuidad del negocio.</li>
+        <li>Copias de seguridad automáticas y planes de continuidad del negocio.</li>
       </ul>
       <p>
         Ninguna medida de seguridad es absoluta. Si detectas o sospechas un acceso indebido a tu
