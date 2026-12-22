@@ -4,6 +4,7 @@ import { X, Headphones } from 'lucide-react'
 import { useChatStore } from '../model/useChatStore'
 import { ChatThread } from './ChatThread'
 import { ChatComposer } from './ChatComposer'
+import { Button } from '@/shared/ui/button'
 
 /**
  * Slide-up panel anchored to the bottom-right corner. Renders only when
@@ -80,14 +81,16 @@ export function ChatPanel() {
             </p>
           </div>
         </div>
-        <button
+        <Button
+          variant="inverse"
+          size="content"
           type="button"
           onClick={closePanel}
           aria-label="Cerrar chat"
-          className="h-8 w-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-gray-300 hover:text-white transition-colors shrink-0"
+          className="h-8 w-8 rounded-lg flex items-center justify-center transition-colors shrink-0"
         >
           <X className="h-4 w-4" aria-hidden="true" />
-        </button>
+        </Button>
       </div>
 
       {/* Thread (grows to fill) */}

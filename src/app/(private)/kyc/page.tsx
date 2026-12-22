@@ -23,6 +23,7 @@ import {
   type KycVerificationStatus,
   type KycProviderStatus,
 } from '@/features/upload-kyc'
+import { Button } from '@/shared/ui/button'
 
 const cardCls = portalCardCls
 
@@ -73,13 +74,12 @@ function KycVerified() {
         Tu cuenta está completamente verificada. Ya puedes solicitar préstamos de S/ 100 a S/ 500.
       </p>
       <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-        <a
-          href="/request-loan"
-          className="bg-brand-secondary text-brand-primary font-semibold px-8 py-3 rounded-lg hover:bg-brand-secondary-hover transition-colors flex items-center justify-center gap-2"
-        >
-          <HandCoins className="h-4 w-4" aria-hidden="true" />
-          Solicitar préstamo
-        </a>
+        <Button asChild variant="default" size="lg">
+          <a href="/request-loan">
+            <HandCoins className="h-4 w-4" aria-hidden="true" />
+            Solicitar préstamo
+          </a>
+        </Button>
         <a
           href="/dashboard"
           className="bg-white dark:bg-brand-surface text-brand-primary dark:text-gray-200 font-medium px-8 py-3 rounded-lg border border-brand-border hover:bg-gray-50 dark:hover:bg-brand-border transition-colors flex items-center justify-center gap-2"
@@ -108,13 +108,10 @@ function KycWaiting({
       <p className="text-gray-500 dark:text-gray-400 text-sm mb-6 max-w-sm mx-auto">
         {description}
       </p>
-      <button
-        onClick={onRefresh}
-        className="flex items-center gap-2 mx-auto px-5 py-2.5 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 font-medium text-sm hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
-      >
+      <Button variant="outline" size="default" onClick={onRefresh} className="mx-auto">
         <RefreshCw className="h-4 w-4" />
         Verificar estado
-      </button>
+      </Button>
     </div>
   )
 }
@@ -152,10 +149,12 @@ function KycStartAction({
       <p className="text-gray-500 dark:text-gray-400 text-sm mb-6 max-w-sm mx-auto">
         {description}
       </p>
-      <button
+      <Button
+        variant="default"
+        size="lg"
         onClick={onStart}
         disabled={isStarting}
-        className="w-full max-w-xs mx-auto bg-brand-secondary text-brand-on-secondary font-semibold py-3.5 rounded-lg flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full max-w-xs mx-auto"
       >
         {isStarting ? (
           <>
@@ -168,7 +167,7 @@ function KycStartAction({
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </>
         )}
-      </button>
+      </Button>
       <p className="mt-4 text-center text-xs text-brand-text-muted">
         <Lock className="inline h-3 w-3 mr-1" aria-hidden="true" />
         Te llevaremos a una plataforma segura para completar la verificación

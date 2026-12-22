@@ -112,10 +112,11 @@ export function ConsultComplaintForm({ defaultValues, onResult, autoSubmit }: Pr
         </div>
 
         <Button
+          variant="default"
           type="submit"
           size="lg"
           disabled={submitting}
-          className="w-full bg-brand-primary hover:bg-brand-primary-hover text-white shadow-lg"
+          className="w-full shadow-lg"
         >
           {submitting ? (
             <>

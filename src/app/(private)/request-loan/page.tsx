@@ -47,6 +47,7 @@ import { InfoTooltip } from '@/shared/ui/info-tooltip'
 import { useIsClient } from '@/shared/hooks/useIsClient'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 import Link from 'next/link'
+import { Button } from '@/shared/ui/button'
 
 const cardCls = portalCardCls
 const inputCls =
@@ -462,11 +463,12 @@ export default function RequestLoanPage() {
               Correo enviado — revisa tu bandeja
             </p>
           ) : (
-            <button
+            <Button
+              variant="default"
+              size="default"
               type="button"
               disabled={resendLoading}
               onClick={handleResendEmail}
-              className="inline-flex items-center gap-2 bg-brand-secondary text-brand-on-secondary dark:text-brand-primary font-medium px-6 py-2.5 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 text-sm"
             >
               {resendLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -474,7 +476,7 @@ export default function RequestLoanPage() {
                 <Send className="h-4 w-4" aria-hidden="true" />
               )}
               Reenviar correo de verificación
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -504,12 +506,11 @@ export default function RequestLoanPage() {
             Para solicitar un préstamo, necesitamos verificar tu identidad con tu DNI y una selfie.
             Es rápido y seguro.
           </p>
-          <Link
-            href="/kyc"
-            className="inline-flex items-center gap-2 bg-brand-secondary text-brand-on-secondary font-medium px-6 py-2.5 rounded-lg hover:bg-brand-secondary-hover transition-colors text-sm"
-          >
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Verificar identidad ahora
-          </Link>
+          <Button asChild variant="default" size="default">
+            <Link href="/kyc">
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Verificar identidad ahora
+            </Link>
+          </Button>
         </div>
       </div>
     )
@@ -573,7 +574,9 @@ export default function RequestLoanPage() {
                       const selected = productType === key
                       const locked = isProductLocked(key)
                       return (
-                        <button
+                        <Button
+                          variant="control"
+                          size="content"
                           key={key}
                           type="button"
                           onClick={() => handleProductChange(key)}
@@ -608,7 +611,7 @@ export default function RequestLoanPage() {
                               ? `${loanLimits?.limits[key]?.requiredPaidLoans}+ pagados`
                               : p.sublabel}
                           </span>
-                        </button>
+                        </Button>
                       )
                     })}
                   </div>
@@ -711,7 +714,9 @@ export default function RequestLoanPage() {
                   <div className="space-y-3">
                     {/* Saved accounts */}
                     {bankAccounts.map((account) => (
-                      <button
+                      <Button
+                        variant="control"
+                        size="content"
                         key={account.id}
                         type="button"
                         onClick={() => {
@@ -764,7 +769,7 @@ export default function RequestLoanPage() {
                             ••••&nbsp;••••&nbsp;••••&nbsp;{account.cci.slice(-4)}
                           </p>
                         </div>
-                      </button>
+                      </Button>
                     ))}
 
                     {/* Add new account toggle */}
@@ -795,19 +800,21 @@ export default function RequestLoanPage() {
                           </div>
                         </div>
                       ) : (
-                        <button
+                        <Button
+                          variant="outline"
+                          size="content"
                           type="button"
                           onClick={() => {
                             setShowAddForm(true)
                             form.setValue('bankAccountId', '')
                           }}
-                          className="w-full flex items-center gap-3 p-4 rounded-lg border border-dashed border-brand-border text-gray-500 dark:text-gray-400 hover:border-gray-300 dark:hover:border-white/25 hover:text-gray-700 dark:hover:text-gray-200 transition-all text-sm"
+                          className="w-full flex items-center gap-3 p-4 rounded-lg border border-dashed border-brand-border hover:border-gray-300 dark:hover:border-white/25 transition-all text-sm"
                         >
                           <Plus className="h-3 w-3" aria-hidden="true" />
                           {bankAccounts.length === 0
                             ? 'Agregar una cuenta bancaria'
                             : 'Usar una cuenta diferente'}
-                        </button>
+                        </Button>
                       ))}
 
                     {/* Inline add form */}
@@ -818,7 +825,9 @@ export default function RequestLoanPage() {
                             Nueva cuenta bancaria
                           </p>
                           {bankAccounts.length > 0 && (
-                            <button
+                            <Button
+                              variant="ghost"
+                              size="content"
                               type="button"
                               onClick={() => {
                                 setShowAddForm(false)
@@ -829,10 +838,10 @@ export default function RequestLoanPage() {
                                     '',
                                 )
                               }}
-                              className="text-xs text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors"
+                              className="text-xs transition-colors"
                             >
                               Cancelar
-                            </button>
+                            </Button>
                           )}
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -891,11 +900,13 @@ export default function RequestLoanPage() {
                             )}
                           </div>
                         </div>
-                        <button
+                        <Button
+                          variant="default"
+                          size="default"
                           type="button"
                           onClick={handleAddAccount}
                           disabled={addingAccount}
-                          className="w-full py-2.5 rounded-lg bg-brand-secondary text-brand-on-secondary text-sm font-semibold hover:bg-brand-primary/90 dark:hover:bg-brand-secondary-hover transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                          className="w-full"
                         >
                           {addingAccount ? (
                             <>
@@ -908,7 +919,7 @@ export default function RequestLoanPage() {
                               Guardar y usar esta cuenta
                             </>
                           )}
-                        </button>
+                        </Button>
                       </div>
                     )}
                   </div>
@@ -996,10 +1007,12 @@ export default function RequestLoanPage() {
                     />
                     Protegido por Ley N° 29733 · Sujeto Obligado UIF-Perú
                   </p>
-                  <button
+                  <Button
+                    variant="default"
+                    size="default"
                     type="submit"
                     disabled={!canSubmit}
-                    className="w-full sm:w-auto bg-brand-secondary text-brand-primary font-medium px-6 py-2.5 cursor-pointer rounded-lg flex items-center justify-center gap-2 hover:bg-brand-secondary-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                    className="w-full sm:w-auto"
                   >
                     {form.formState.isSubmitting ? (
                       <>
@@ -1012,7 +1025,7 @@ export default function RequestLoanPage() {
                         Enviar solicitud
                       </>
                     )}
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>
@@ -1137,10 +1150,12 @@ export default function RequestLoanPage() {
                       </div>
                     </div>
 
-                    <button
+                    <Button
+                      variant="default"
+                      size="lg"
                       type="submit"
                       disabled={!canSubmit}
-                      className="w-full mt-2 bg-brand-secondary text-brand-primary font-medium py-3 cursor-pointer rounded-lg flex items-center justify-center gap-2 hover:bg-brand-secondary-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                      className="w-full mt-2"
                     >
                       {form.formState.isSubmitting ? (
                         <>
@@ -1153,7 +1168,7 @@ export default function RequestLoanPage() {
                           Solicitar préstamo ahora
                         </>
                       )}
-                    </button>
+                    </Button>
 
                     {(!consentCredit || !consentTerms) && (
                       <p className="text-center text-xs text-brand-text-muted">

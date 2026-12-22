@@ -20,6 +20,7 @@ import { authRepository } from '@/features/auth'
 import { toast } from 'sonner'
 import { AuthHeader } from '@/shared/ui/auth-header'
 import { CURRENT_YEAR } from '@/shared/lib/constants'
+import { Button } from '@/shared/ui/button'
 
 const schema = z
   .object({
@@ -109,12 +110,11 @@ function ResetPasswordContent() {
           <TriangleAlert className="h-6 w-6 text-red-500" aria-hidden="true" />
         </div>
         <p className="text-brand-text-muted text-sm">Enlace inválido o expirado.</p>
-        <Link
-          href="/forgot-password"
-          className="inline-flex items-center justify-center w-full py-3 rounded-lg bg-brand-secondary text-brand-on-secondary font-medium text-sm hover:bg-brand-secondary-hover transition-all"
-        >
-          Solicitar nuevo enlace
-        </Link>
+        <Button asChild variant="default" size="lg">
+          <Link href="/forgot-password" className="w-full">
+            Solicitar nuevo enlace
+          </Link>
+        </Button>
       </div>
     )
   }
@@ -133,12 +133,14 @@ function ResetPasswordContent() {
             Ahora puedes iniciar sesión con tu nueva credencial.
           </p>
         </div>
-        <button
+        <Button
+          variant="default"
+          size="lg"
           onClick={() => router.push('/login')}
-          className="w-full py-3 rounded-lg bg-brand-secondary text-brand-on-secondary font-medium text-sm hover:bg-brand-secondary-hover transition-all"
+          className="w-full"
         >
           Ir a iniciar sesión
-        </button>
+        </Button>
       </div>
     )
   }
@@ -170,19 +172,21 @@ function ResetPasswordContent() {
               className={`${inputCls} pr-12`}
               {...register('newPassword')}
             />
-            <button
+            <Button
+              variant="ghost"
+              size="content"
               type="button"
               onClick={() => setShowNew((p) => !p)}
               aria-label={showNew ? 'Ocultar nueva contraseña' : 'Mostrar nueva contraseña'}
               aria-pressed={showNew}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2"
             >
               {showNew ? (
                 <EyeOff className="h-4 w-4" aria-hidden="true" />
               ) : (
                 <Eye className="h-4 w-4" aria-hidden="true" />
               )}
-            </button>
+            </Button>
           </div>
           {errors.newPassword && (
             <p className="text-xs text-red-500 mt-1">{errors.newPassword.message}</p>
@@ -202,7 +206,9 @@ function ResetPasswordContent() {
               className={`${inputCls} pr-12`}
               {...register('confirmPassword')}
             />
-            <button
+            <Button
+              variant="ghost"
+              size="content"
               type="button"
               onClick={() => setShowConfirm((p) => !p)}
               aria-label={
@@ -211,24 +217,26 @@ function ResetPasswordContent() {
                   : 'Mostrar confirmación de contraseña'
               }
               aria-pressed={showConfirm}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2"
             >
               {showConfirm ? (
                 <EyeOff className="h-4 w-4" aria-hidden="true" />
               ) : (
                 <Eye className="h-4 w-4" aria-hidden="true" />
               )}
-            </button>
+            </Button>
           </div>
           {errors.confirmPassword && (
             <p className="text-xs text-red-500 mt-1">{errors.confirmPassword.message}</p>
           )}
         </div>
 
-        <button
+        <Button
+          variant="default"
+          size="lg"
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3 rounded-lg bg-brand-secondary text-brand-on-secondary font-medium text-sm hover:bg-brand-secondary-hover disabled:opacity-60 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 mt-2"
+          className="w-full mt-2"
         >
           {isSubmitting ? (
             <>
@@ -237,7 +245,7 @@ function ResetPasswordContent() {
           ) : (
             'Guardar y Continuar'
           )}
-        </button>
+        </Button>
       </form>
     </>
   )

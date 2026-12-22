@@ -4,6 +4,7 @@ import { Wallet } from 'lucide-react'
 import { portalCardCls } from '@/shared/ui'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { formatCurrency } from '@/shared/lib/utils'
+import { Button } from '@/shared/ui/button'
 
 export interface NextCreditCardProps {
   availableAmount: number | null
@@ -60,12 +61,11 @@ export function NextCreditCard({
       </p>
 
       {!hasOpenLoan && (
-        <Link
-          href="/request-loan"
-          className="mt-5 inline-flex w-full items-center justify-center rounded-md bg-brand-secondary px-4 py-2.5 text-sm font-semibold text-brand-primary transition-transform hover:brightness-105 active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100"
-        >
-          Solicitar préstamo
-        </Link>
+        <Button asChild variant="default" size="default">
+          <Link href="/request-loan" className="mt-5 w-full">
+            Solicitar préstamo
+          </Link>
+        </Button>
       )}
     </div>
   )

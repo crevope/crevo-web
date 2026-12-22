@@ -16,6 +16,7 @@ import {
 import { authRepository } from '@/features/auth'
 import { AuthHeader } from '@/shared/ui/auth-header'
 import { CURRENT_YEAR } from '@/shared/lib/constants'
+import { Button } from '@/shared/ui/button'
 
 const schema = z.object({
   email: z.string().email('Ingresa un email válido'),
@@ -134,12 +135,11 @@ export default function ForgotPasswordPage() {
                       está registrado, recibirás un enlace en los próximos minutos.
                     </p>
                   </div>
-                  <Link
-                    href="/login"
-                    className="inline-flex items-center justify-center w-full py-3 rounded-lg bg-brand-secondary text-brand-on-secondary font-medium text-sm hover:bg-brand-secondary-hover transition-all gap-2"
-                  >
-                    Volver a iniciar sesión
-                  </Link>
+                  <Button asChild variant="default" size="lg">
+                    <Link href="/login" className="w-full">
+                      Volver a iniciar sesión
+                    </Link>
+                  </Button>
                 </div>
               ) : (
                 <>
@@ -175,10 +175,12 @@ export default function ForgotPasswordPage() {
                       )}
                     </div>
 
-                    <button
+                    <Button
+                      variant="default"
+                      size="lg"
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-3 rounded-lg bg-brand-secondary text-brand-on-secondary font-medium text-sm hover:bg-brand-secondary-hover disabled:opacity-60 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
+                      className="w-full"
                     >
                       {isSubmitting ? (
                         <>
@@ -187,7 +189,7 @@ export default function ForgotPasswordPage() {
                       ) : (
                         'Enviar enlace'
                       )}
-                    </button>
+                    </Button>
                   </form>
                 </>
               )}

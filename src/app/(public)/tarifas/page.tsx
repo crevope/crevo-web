@@ -7,6 +7,7 @@ import { fetchPublicTariff } from '@/features/tariff/api/publicTariff.server'
 import { buildMetadata } from '@/shared/seo/buildMetadata'
 import { JsonLd } from '@/shared/seo/JsonLd'
 import { breadcrumbSchema } from '@/shared/seo/schemas/breadcrumb'
+import { Button } from '@/shared/ui/button'
 
 export const metadata = buildMetadata({
   title: 'Tarifario',
@@ -127,14 +128,12 @@ export default async function TariffPage() {
             El tarifario publica los máximos. El simulador te da tu número: cuota, fechas, TEA y
             TCEA, sin registro y sin huella crediticia.
           </p>
-          <Link
-            href="/simulador"
-            data-surface="dark"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
-          >
-            Abrir simulador
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <Button asChild variant="default" size="lg">
+            <Link href="/simulador" data-surface="dark">
+              Abrir simulador
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Button>
         </section>
       </main>
 

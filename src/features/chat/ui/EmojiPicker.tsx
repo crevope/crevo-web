@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import { Button } from '@/shared/ui/button'
 
 /**
  * Curated emoji set for support-chat usage. Deliberately small (~60 emojis
@@ -111,7 +112,9 @@ export function EmojiPicker({ onSelect, onClose }: Readonly<Props>) {
           a 280px popover has with 5 Spanish category names. */}
       <div className="flex border-b border-brand-border bg-gray-50 dark:bg-brand-card">
         {EMOJI_GROUPS.map((g) => (
-          <button
+          <Button
+            variant="control"
+            size="content"
             key={g.id}
             type="button"
             onClick={() => setActiveCategoryId(g.id)}
@@ -127,22 +130,24 @@ export function EmojiPicker({ onSelect, onClose }: Readonly<Props>) {
             `}
           >
             <span aria-hidden="true">{g.icon}</span>
-          </button>
+          </Button>
         ))}
       </div>
 
       {/* Grid */}
       <div className="p-2 grid grid-cols-7 gap-1 max-h-[200px] overflow-y-auto">
         {active.emojis.map((e) => (
-          <button
+          <Button
+            variant="secondary"
+            size="content"
             key={e}
             type="button"
             onClick={() => onSelect(e)}
             aria-label={`Insertar ${e}`}
-            className="h-8 w-8 flex items-center justify-center rounded-md text-xl hover:bg-gray-100 dark:hover:bg-brand-card transition-colors"
+            className="h-8 w-8 flex items-center justify-center rounded-md text-xl transition-colors"
           >
             {e}
-          </button>
+          </Button>
         ))}
       </div>
     </div>

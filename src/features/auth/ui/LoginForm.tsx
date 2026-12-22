@@ -12,6 +12,7 @@ import { inputCls } from '../lib/authStyles'
 import { useAuthStore } from '../model/useAuthStore'
 import { getAdminPanelUrl } from '../lib/adminPanel'
 import { TwoFactorChallenge } from './TwoFactorChallenge'
+import { Button } from '@/shared/ui/button'
 
 export function LoginForm() {
   const router = useRouter()
@@ -111,19 +112,21 @@ export function LoginForm() {
             className={`${inputCls} pr-12`}
             {...register('password')}
           />
-          <button
+          <Button
+            variant="ghost"
+            size="content"
             type="button"
             onClick={() => setShowPass((p) => !p)}
             aria-label={showPass ? 'Ocultar contraseña' : 'Mostrar contraseña'}
             aria-pressed={showPass}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+            className="absolute right-4 top-1/2 -translate-y-1/2"
           >
             {showPass ? (
               <EyeOff className="h-4 w-4" aria-hidden="true" />
             ) : (
               <Eye className="h-4 w-4" aria-hidden="true" />
             )}
-          </button>
+          </Button>
         </div>
         {errors.password && (
           <p className="text-xs text-red-500 dark:text-red-400 flex items-center gap-1 mt-1">
@@ -148,10 +151,12 @@ export function LoginForm() {
 
       {/* Submit */}
       <div className="pt-2">
-        <button
+        <Button
+          variant="default"
+          size="lg"
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3 cursor-pointer rounded-lg bg-brand-secondary text-brand-on-secondary font-bold text-base hover:bg-brand-secondary-hover hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0 transition-all flex items-center justify-center gap-2"
+          className="w-full"
         >
           {isSubmitting ? (
             <>
@@ -163,7 +168,7 @@ export function LoginForm() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </>
           )}
-        </button>
+        </Button>
       </div>
     </form>
   )

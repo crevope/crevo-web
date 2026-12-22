@@ -7,6 +7,7 @@ import { buildMetadata } from '@/shared/seo/buildMetadata'
 import { JsonLd } from '@/shared/seo/JsonLd'
 import { breadcrumbSchema } from '@/shared/seo/schemas/breadcrumb'
 import { CITIES, findCity } from '@/features/city-landing/lib/cities'
+import { Button } from '@/shared/ui/button'
 
 interface Props {
   params: Promise<{ city: string }>
@@ -85,14 +86,12 @@ export default async function CityLandingPage({ params }: Props) {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 mt-8">
-            <Link
-              href="/simulador"
-              data-surface="dark"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
-            >
-              Simular mi préstamo
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <Button asChild variant="default" size="lg">
+              <Link href="/simulador" data-surface="dark">
+                Simular mi préstamo
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
             <Link
               href="/register"
               className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface text-sm font-medium transition-colors"
@@ -188,14 +187,12 @@ export default async function CityLandingPage({ params }: Props) {
             Crear tu cuenta toma menos de 2 minutos. Aprobación automática, firma digital y
             desembolso el mismo día a tu cuenta bancaria.
           </p>
-          <Link
-            href="/simulador"
-            data-surface="dark"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
-          >
-            Empezar ahora
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <Button asChild variant="default" size="lg">
+            <Link href="/simulador" data-surface="dark">
+              Empezar ahora
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Button>
         </section>
 
         {/* Related cities — internal linking boosts SEO */}

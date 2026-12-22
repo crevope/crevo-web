@@ -3,6 +3,7 @@ import { portalCardCls } from '@/shared/ui'
 import Link from 'next/link'
 import { Loader2, Rocket, Check, CircleCheck, Send, Mail, IdCard, HandCoins } from 'lucide-react'
 import { Skeleton } from '@/shared/ui/skeleton'
+import { Button } from '@/shared/ui/button'
 
 const cardCls = portalCardCls
 
@@ -207,11 +208,12 @@ export function OnboardingSteps({
                             Correo enviado — revisa tu bandeja
                           </span>
                         ) : (
-                          <button
+                          <Button
+                            variant="default"
+                            size="sm"
                             type="button"
                             disabled={resendLoading}
                             onClick={onResendEmail}
-                            className="text-xs font-semibold bg-brand-secondary text-brand-on-secondary dark:text-brand-primary px-4 py-1.5 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-1.5"
                           >
                             {resendLoading ? (
                               <Loader2 className="h-3 w-3 animate-spin" />
@@ -219,16 +221,13 @@ export function OnboardingSteps({
                               <Send className="h-2.5 w-2.5" aria-hidden="true" />
                             )}
                             Reenviar correo
-                          </button>
+                          </Button>
                         ))}
 
                       {isActive && step.id === 'kyc' && (
-                        <Link
-                          href="/kyc"
-                          className="text-xs font-semibold bg-brand-secondary text-brand-on-secondary dark:text-brand-primary px-4 py-1.5 rounded-lg hover:opacity-90 transition-opacity"
-                        >
-                          Verificar ahora
-                        </Link>
+                        <Button asChild variant="default" size="sm">
+                          <Link href="/kyc">Verificar ahora</Link>
+                        </Button>
                       )}
                     </div>
                   )

@@ -1,11 +1,39 @@
 @import 'tailwindcss';
 
-button,
-[role='button'] {
-  cursor: pointer;
-}
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
+
+/* Incluye enlaces, pestañas y controles compuestos; el bloqueo prevalece sobre utilidades. */
+:is(
+  button,
+  a,
+  summary,
+  select,
+  input[type='button'],
+  input[type='submit'],
+  input[type='reset'],
+  input[type='checkbox'],
+  input[type='radio'],
+  input[type='range'],
+  label[for],
+  [role='button'],
+  [role='tab'],
+  [role='link'],
+  [role='option'],
+  [role='checkbox'],
+  [role='switch'],
+  [data-clickable]
+) {
+  cursor: pointer;
+}
+
+:is(button, a, input, select, textarea, [role], [data-clickable]):is(
+  :disabled,
+  [aria-disabled='true'],
+  [data-disabled]:not([data-disabled='false'])
+) {
+  cursor: not-allowed;
+}
 
 @custom-variant dark (&:is(.dark, .dark *));
 
@@ -231,6 +259,19 @@ html:not(.dark) [data-surface='dark'] {
   --brand-secondary: var(--crevo-jade-live);
   --brand-secondary-hover: var(--crevo-jade-deep);
   --brand-on-secondary: var(--crevo-petrol);
+}
+
+/* En la isla clara el hover usa jade profundo y necesita tinta blanca.
+   El `:is(...)` incluye al propio elemento marcado, no solo a sus
+   descendientes: varios CTA llevan el `data-surface` encima, asi que un
+   selector de descendiente los dejaba fuera —justo a los que fallaban— y
+   el texto se quedaba en petroleo sobre jade profundo, 1,93:1. */
+html:not(.dark)
+  :is(
+    [data-surface='dark'],
+    [data-surface='dark'] *
+  )[data-slot='button'][data-variant='default']:hover {
+  color: var(--crevo-white);
 }
 
 /* ─── Base ────────────────────────────────────────────────────────────────── */

@@ -2,6 +2,7 @@
 import { useEffect } from 'react'
 import * as Sentry from '@sentry/nextjs'
 import { TriangleAlert, RotateCw } from 'lucide-react'
+import { Button } from '@/shared/ui/button'
 
 /**
  * Error boundary for every page inside the `(private)` route group.
@@ -45,15 +46,10 @@ export default function PrivateError({
             segundos.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={reset}
-          data-surface="dark"
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary font-medium text-sm transition-colors"
-        >
+        <Button variant="default" size="default" type="button" onClick={reset} data-surface="dark">
           <RotateCw className="h-4 w-4" aria-hidden="true" />
           Intentar de nuevo
-        </button>
+        </Button>
       </div>
     </div>
   )

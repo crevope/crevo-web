@@ -8,6 +8,7 @@ import { LandingThemeToggle } from './landing-theme-toggle'
 import { Logo } from './Logo'
 import { shortName } from '@/shared/lib/utils'
 import { useIsClient } from '@/shared/hooks/useIsClient'
+import { Button } from '@/shared/ui/button'
 
 /**
  * Public navigation entries. Order is the funnel order — calculator first
@@ -148,20 +149,22 @@ export function LandingHeader() {
           )}
 
           {/* Mobile hamburger — only renders below `md` */}
-          <button
+          <Button
+            variant="secondary"
+            size="content"
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
-            className="md:hidden w-11 h-11 rounded-lg flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors"
+            className="md:hidden w-11 h-11 rounded-lg flex items-center justify-center transition-colors"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
             ) : (
               <Menu className="h-5 w-5" aria-hidden="true" />
             )}
-          </button>
+          </Button>
         </div>
       </div>
 

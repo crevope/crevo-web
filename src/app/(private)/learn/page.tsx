@@ -36,6 +36,7 @@ import {
   GraduationCap,
   Zap,
 } from 'lucide-react'
+import { Button } from '@/shared/ui/button'
 
 // ─── Tipos ────────────────────────────────────────────────────────────────────
 
@@ -292,7 +293,9 @@ export default function LearnPage() {
         {CATEGORIES.map((cat) => {
           const CatIcon = cat.icon
           return (
-            <button
+            <Button
+              variant="control"
+              size="content"
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all shrink-0 border ${
@@ -303,7 +306,7 @@ export default function LearnPage() {
             >
               <CatIcon className="h-3.5 w-3.5" aria-hidden="true" />
               {cat.label}
-            </button>
+            </Button>
           )
         })}
       </div>
@@ -386,12 +389,11 @@ export default function LearnPage() {
             </p>
           </div>
         </div>
-        <Link
-          href="/request-loan"
-          className="bg-brand-secondary text-brand-primary font-semibold px-6 py-2.5 rounded-lg text-sm hover:bg-brand-secondary-hover transition-colors shrink-0 whitespace-nowrap"
-        >
-          Solicitar préstamo
-        </Link>
+        <Button asChild variant="default" size="default">
+          <Link href="/request-loan" className="shrink-0">
+            Solicitar préstamo
+          </Link>
+        </Button>
       </div>
     </div>
   )

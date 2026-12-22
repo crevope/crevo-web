@@ -137,10 +137,11 @@ export function OpenSauTicketForm({ onOpened }: Readonly<Props>) {
             Te notificaremos por correo y en la app cuando tengamos una respuesta.
           </p>
           <Button
+            variant="default"
             type="submit"
             size="lg"
             disabled={submitting}
-            className="w-full bg-brand-primary hover:bg-brand-primary-hover text-white shadow-lg"
+            className="w-full shadow-lg"
           >
             {submitting ? (
               <>

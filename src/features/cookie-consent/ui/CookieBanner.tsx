@@ -105,11 +105,7 @@ export function CookieBanner() {
               >
                 Personalizar
               </Button>
-              <Button
-                size="sm"
-                onClick={acceptAll}
-                className="w-full lg:w-auto bg-brand-primary hover:bg-brand-primary-hover text-white dark:bg-brand-secondary dark:hover:bg-brand-secondary-hover dark:text-brand-primary"
-              >
+              <Button variant="default" size="sm" onClick={acceptAll} className="w-full lg:w-auto">
                 Aceptar todo
               </Button>
             </div>
@@ -128,7 +124,9 @@ export function CookieBanner() {
 export function CookieSettingsLink({ className }: { className?: string }) {
   const { openPreferences } = useCookieConsent()
   return (
-    <button
+    <Button
+      variant="control"
+      size="content"
       type="button"
       onClick={openPreferences}
       className={
@@ -136,6 +134,6 @@ export function CookieSettingsLink({ className }: { className?: string }) {
       }
     >
       Gestionar cookies
-    </button>
+    </Button>
   )
 }

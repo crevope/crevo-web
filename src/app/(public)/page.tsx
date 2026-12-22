@@ -13,6 +13,7 @@ import { LandingHeader } from '@/shared/ui/landing-header'
 import { LandingFooter } from '@/shared/ui/landing-footer'
 import { buildMetadata } from '@/shared/seo/buildMetadata'
 import { JsonLd } from '@/shared/seo/JsonLd'
+import { Button } from '@/shared/ui/button'
 
 // Página SEO principal. El título lleva la marca y la frase que la gente
 // busca de verdad, y además el monto: quien busca «préstamo de 300 soles»
@@ -129,13 +130,12 @@ export default async function LandingPage() {
                 resumen, que es donde la toma quien ya vio el costo; esta es
                 para quien ya se decidió. */}
             <div className="flex flex-col sm:flex-row gap-3 mb-8">
-              <Link
-                href="/register"
-                className="px-7 py-3 bg-brand-secondary text-brand-on-secondary font-semibold text-base hover:opacity-90 transition-all flex items-center justify-center gap-2.5"
-              >
-                Solicitar préstamo
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              <Button asChild variant="default" size="lg">
+                <Link href="/register">
+                  Solicitar préstamo
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
               <Link
                 href="#como-funciona"
                 className="px-7 py-3 border border-brand-border text-gray-700 dark:text-gray-300 font-medium text-base hover:border-brand-primary hover:text-brand-primary dark:hover:border-brand-secondary dark:hover:text-brand-secondary transition-all flex items-center justify-center"

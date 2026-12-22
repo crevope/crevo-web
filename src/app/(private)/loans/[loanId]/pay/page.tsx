@@ -10,6 +10,7 @@ import { canPay } from '@/entities/loan'
 import { formatCurrency, loanRef, parseDate } from '@/shared/lib/utils'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Input } from '@/shared/ui/input'
+import { Button } from '@/shared/ui/button'
 
 const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
 
@@ -268,10 +269,12 @@ export default function PayLoanPage() {
           </div>
         )}
 
-        <button
+        <Button
+          variant="default"
+          size="lg"
           onClick={() => pay(loanId, paymentAmount, 'regular')}
           disabled={isProcessing || !user || paymentAmount <= 0 || isCustomTooLow}
-          className="w-full bg-brand-secondary text-brand-on-secondary font-semibold py-3 rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full"
         >
           {isProcessing ? (
             <>
@@ -284,7 +287,7 @@ export default function PayLoanPage() {
               Pagar {formatCurrency(paymentAmount)}
             </>
           )}
-        </button>
+        </Button>
 
         <p className="text-center text-xs text-brand-text-muted mt-3">
           <ShieldCheck className="inline h-3 w-3 mr-1" aria-hidden="true" />

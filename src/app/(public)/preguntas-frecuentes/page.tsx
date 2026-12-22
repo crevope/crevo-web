@@ -6,6 +6,7 @@ import { buildMetadata } from '@/shared/seo/buildMetadata'
 import { JsonLd } from '@/shared/seo/JsonLd'
 import { breadcrumbSchema } from '@/shared/seo/schemas/breadcrumb'
 import { FaqSection, faqJsonLd } from '@/features/faq'
+import { Button } from '@/shared/ui/button'
 
 /**
  * Dedicated FAQ page.
@@ -84,14 +85,12 @@ export default function FaqPage() {
             Usa nuestro simulador — sin registro, sin huella crediticia — para ver montos, cuotas,
             TEA y TCEA antes de decidir.
           </p>
-          <Link
-            href="/simulador"
-            data-surface="dark"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
-          >
-            Abrir simulador
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <Button asChild variant="default" size="lg">
+            <Link href="/simulador" data-surface="dark">
+              Abrir simulador
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Button>
         </section>
       </main>
 

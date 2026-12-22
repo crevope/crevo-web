@@ -1,0 +1,955 @@
+{
+  "converted": [
+    {
+      "file": "src/app/(private)/error.tsx",
+      "line": 49,
+      "variant": "default",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/kyc/page.tsx",
+      "line": 77,
+      "variant": "default",
+      "size": "lg",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/kyc/page.tsx",
+      "line": 114,
+      "variant": "outline",
+      "size": "default",
+      "className": "mx-auto"
+    },
+    {
+      "file": "src/app/(private)/kyc/page.tsx",
+      "line": 160,
+      "variant": "default",
+      "size": "lg",
+      "className": "w-full max-w-xs mx-auto"
+    },
+    {
+      "file": "src/app/(private)/learn/page.tsx",
+      "line": 392,
+      "variant": "default",
+      "size": "default",
+      "className": "shrink-0"
+    },
+    {
+      "file": "src/app/(private)/loans/page.tsx",
+      "line": 178,
+      "variant": "default",
+      "size": "default",
+      "className": "flex-1 lg:flex-none"
+    },
+    {
+      "file": "src/app/(private)/loans/page.tsx",
+      "line": 189,
+      "variant": "default",
+      "size": "default",
+      "className": "flex-1 lg:flex-none"
+    },
+    {
+      "file": "src/app/(private)/loans/page.tsx",
+      "line": 205,
+      "variant": "ghost",
+      "size": "default",
+      "className": "flex-1 lg:flex-none"
+    },
+    {
+      "file": "src/app/(private)/loans/page.tsx",
+      "line": 315,
+      "variant": "default",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/loans/page.tsx",
+      "line": 526,
+      "variant": "inverseOutline",
+      "size": "default",
+      "className": "w-full md:w-auto z-10"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 376,
+      "variant": "default",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 511,
+      "variant": "default",
+      "size": "default",
+      "className": "shrink-0"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 611,
+      "variant": "destructiveOutline",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 688,
+      "variant": "default",
+      "size": "default",
+      "className": "w-full"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 699,
+      "variant": "outline",
+      "size": "default",
+      "className": "w-full"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 710,
+      "variant": "outline",
+      "size": "default",
+      "className": "w-full"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 729,
+      "variant": "ghost",
+      "size": "default",
+      "className": "w-full"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1262,
+      "variant": "outline",
+      "size": "default",
+      "className": "flex-1 md:flex-none"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1270,
+      "variant": "default",
+      "size": "default",
+      "className": "flex-1 md:flex-none"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1398,
+      "variant": "outline",
+      "size": "default",
+      "className": "flex-1"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1406,
+      "variant": "default",
+      "size": "default",
+      "className": "flex-1"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1472,
+      "variant": "default",
+      "size": "default",
+      "className": "w-full"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1643,
+      "variant": "outline",
+      "size": "default",
+      "className": "flex-1"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1651,
+      "variant": "default",
+      "size": "default",
+      "className": "flex-1"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1712,
+      "variant": "default",
+      "size": "default",
+      "className": "w-full"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1826,
+      "variant": "outline",
+      "size": "default",
+      "className": "flex-1"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1834,
+      "variant": "default",
+      "size": "default",
+      "className": "flex-1"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/pay/page.tsx",
+      "line": 272,
+      "variant": "default",
+      "size": "lg",
+      "className": "w-full"
+    },
+    {
+      "file": "src/app/(private)/notifications/page.tsx",
+      "line": 67,
+      "variant": "outline",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/payments/page.tsx",
+      "line": 727,
+      "variant": "default",
+      "size": "default",
+      "className": "w-full mb-3"
+    },
+    {
+      "file": "src/app/(private)/payments/page.tsx",
+      "line": 861,
+      "variant": "destructive",
+      "size": "sm",
+      "className": "mt-1"
+    },
+    {
+      "file": "src/app/(private)/payments/return/page.tsx",
+      "line": 71,
+      "variant": "default",
+      "size": "default",
+      "className": "flex-1"
+    },
+    {
+      "file": "src/app/(private)/payments/return/page.tsx",
+      "line": 80,
+      "variant": "default",
+      "size": "default",
+      "className": "flex-1"
+    },
+    {
+      "file": "src/app/(private)/payments/return/page.tsx",
+      "line": 118,
+      "variant": "default",
+      "size": "default",
+      "className": "w-full"
+    },
+    {
+      "file": "src/app/(private)/payments/return/page.tsx",
+      "line": 150,
+      "variant": "default",
+      "size": "default",
+      "className": "flex-1"
+    },
+    {
+      "file": "src/app/(private)/payments/return/page.tsx",
+      "line": 159,
+      "variant": "default",
+      "size": "default",
+      "className": "flex-1"
+    },
+    {
+      "file": "src/app/(private)/profile/page.tsx",
+      "line": 856,
+      "variant": "outline",
+      "size": "sm",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/profile/page.tsx",
+      "line": 865,
+      "variant": "destructiveOutline",
+      "size": "sm",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/profile/page.tsx",
+      "line": 883,
+      "variant": "outline",
+      "size": "default",
+      "className": "w-full border-dashed hover:border-brand-primary dark:hover:border-brand-secondary"
+    },
+    {
+      "file": "src/app/(private)/profile/page.tsx",
+      "line": 961,
+      "variant": "default",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/profile/page.tsx",
+      "line": 973,
+      "variant": "outline",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/profile/page.tsx",
+      "line": 1024,
+      "variant": "outline",
+      "size": "default",
+      "className": "shrink-0"
+    },
+    {
+      "file": "src/app/(private)/profile/page.tsx",
+      "line": 1078,
+      "variant": "default",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/profile/page.tsx",
+      "line": 1090,
+      "variant": "outline",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/profile/page.tsx",
+      "line": 1170,
+      "variant": "destructive",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/profile/page.tsx",
+      "line": 1182,
+      "variant": "outline",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/profile/page.tsx",
+      "line": 1209,
+      "variant": "default",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/profile/page.tsx",
+      "line": 1238,
+      "variant": "default",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/profile/page.tsx",
+      "line": 1250,
+      "variant": "outline",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/profile/page.tsx",
+      "line": 1296,
+      "variant": "destructiveOutline",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/profile/page.tsx",
+      "line": 1322,
+      "variant": "destructive",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/profile/page.tsx",
+      "line": 1344,
+      "variant": "outline",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/request-loan/page.tsx",
+      "line": 466,
+      "variant": "default",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/request-loan/page.tsx",
+      "line": 510,
+      "variant": "default",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(private)/request-loan/page.tsx",
+      "line": 907,
+      "variant": "default",
+      "size": "default",
+      "className": "w-full"
+    },
+    {
+      "file": "src/app/(private)/request-loan/page.tsx",
+      "line": 1014,
+      "variant": "default",
+      "size": "default",
+      "className": "w-full sm:w-auto"
+    },
+    {
+      "file": "src/app/(private)/request-loan/page.tsx",
+      "line": 1157,
+      "variant": "default",
+      "size": "lg",
+      "className": "w-full mt-2"
+    },
+    {
+      "file": "src/app/(private)/security-info/page.tsx",
+      "line": 338,
+      "variant": "default",
+      "size": "default",
+      "className": "shrink-0"
+    },
+    {
+      "file": "src/app/(private)/support/my-tickets/page.tsx",
+      "line": 74,
+      "variant": "default",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(public)/blog/[slug]/page.tsx",
+      "line": 151,
+      "variant": "default",
+      "size": "lg",
+      "className": ""
+    },
+    {
+      "file": "src/app/(public)/error.tsx",
+      "line": 46,
+      "variant": "default",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(public)/forgot-password/page.tsx",
+      "line": 138,
+      "variant": "default",
+      "size": "lg",
+      "className": "w-full"
+    },
+    {
+      "file": "src/app/(public)/forgot-password/page.tsx",
+      "line": 181,
+      "variant": "default",
+      "size": "lg",
+      "className": "w-full"
+    },
+    {
+      "file": "src/app/(public)/page.tsx",
+      "line": 133,
+      "variant": "default",
+      "size": "lg",
+      "className": ""
+    },
+    {
+      "file": "src/app/(public)/preguntas-frecuentes/page.tsx",
+      "line": 88,
+      "variant": "default",
+      "size": "lg",
+      "className": ""
+    },
+    {
+      "file": "src/app/(public)/prestamos-en/[city]/page.tsx",
+      "line": 89,
+      "variant": "default",
+      "size": "lg",
+      "className": ""
+    },
+    {
+      "file": "src/app/(public)/prestamos-en/[city]/page.tsx",
+      "line": 194,
+      "variant": "default",
+      "size": "lg",
+      "className": ""
+    },
+    {
+      "file": "src/app/(public)/reset-password/page.tsx",
+      "line": 113,
+      "variant": "default",
+      "size": "lg",
+      "className": "w-full"
+    },
+    {
+      "file": "src/app/(public)/reset-password/page.tsx",
+      "line": 139,
+      "variant": "default",
+      "size": "lg",
+      "className": "w-full"
+    },
+    {
+      "file": "src/app/(public)/reset-password/page.tsx",
+      "line": 237,
+      "variant": "default",
+      "size": "lg",
+      "className": "w-full mt-2"
+    },
+    {
+      "file": "src/app/(public)/simulador/page.tsx",
+      "line": 121,
+      "variant": "default",
+      "size": "lg",
+      "className": ""
+    },
+    {
+      "file": "src/app/(public)/sobre-nosotros/page.tsx",
+      "line": 227,
+      "variant": "default",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/(public)/tarifas/page.tsx",
+      "line": 131,
+      "variant": "default",
+      "size": "lg",
+      "className": ""
+    },
+    {
+      "file": "src/app/(public)/verify-email/page.tsx",
+      "line": 103,
+      "variant": "default",
+      "size": "lg",
+      "className": "w-full"
+    },
+    {
+      "file": "src/app/(public)/verify-email/page.tsx",
+      "line": 153,
+      "variant": "default",
+      "size": "lg",
+      "className": "w-full"
+    },
+    {
+      "file": "src/app/global-error.tsx",
+      "line": 25,
+      "variant": "default",
+      "size": "default",
+      "className": ""
+    },
+    {
+      "file": "src/app/offline/page.tsx",
+      "line": 45,
+      "variant": "default",
+      "size": "lg",
+      "className": ""
+    },
+    {
+      "file": "src/features/auth/ui/LoginForm.tsx",
+      "line": 154,
+      "variant": "default",
+      "size": "lg",
+      "className": "w-full"
+    },
+    {
+      "file": "src/features/auth/ui/RecoveryCodesModal.tsx",
+      "line": 88,
+      "variant": "outline",
+      "size": "default",
+      "className": "flex-1"
+    },
+    {
+      "file": "src/features/auth/ui/RecoveryCodesModal.tsx",
+      "line": 97,
+      "variant": "outline",
+      "size": "default",
+      "className": "flex-1"
+    },
+    {
+      "file": "src/features/auth/ui/RecoveryCodesModal.tsx",
+      "line": 120,
+      "variant": "default",
+      "size": "lg",
+      "className": "w-full"
+    },
+    {
+      "file": "src/features/auth/ui/RegisterForm.tsx",
+      "line": 348,
+      "variant": "default",
+      "size": "lg",
+      "className": "w-full"
+    },
+    {
+      "file": "src/features/auth/ui/TwoFactorChallenge.tsx",
+      "line": 93,
+      "variant": "default",
+      "size": "lg",
+      "className": "w-full"
+    },
+    {
+      "file": "src/features/auth/ui/TwoFactorSetup.tsx",
+      "line": 186,
+      "variant": "default",
+      "size": "lg",
+      "className": "w-full"
+    },
+    {
+      "file": "src/features/request-loan/ui/EarlyPayoffCard.tsx",
+      "line": 54,
+      "variant": "outline",
+      "size": "default",
+      "className": "mt-3"
+    },
+    {
+      "file": "src/features/request-loan/ui/EarlyPayoffCard.tsx",
+      "line": 151,
+      "variant": "outline",
+      "size": "lg",
+      "className": "flex-1"
+    },
+    {
+      "file": "src/features/request-loan/ui/EarlyPayoffCard.tsx",
+      "line": 160,
+      "variant": "default",
+      "size": "lg",
+      "className": "flex-1"
+    },
+    {
+      "file": "src/widgets/dashboard/ui/NextCreditCard.tsx",
+      "line": 64,
+      "variant": "default",
+      "size": "default",
+      "className": "mt-5 w-full"
+    },
+    {
+      "file": "src/widgets/dashboard/ui/OnboardingSteps.tsx",
+      "line": 211,
+      "variant": "default",
+      "size": "sm",
+      "className": ""
+    },
+    {
+      "file": "src/widgets/dashboard/ui/OnboardingSteps.tsx",
+      "line": 229,
+      "variant": "default",
+      "size": "sm",
+      "className": ""
+    }
+  ],
+  "kept": [
+    {
+      "file": "src/app/(private)/layout.tsx",
+      "line": 96,
+      "variant": "inverse",
+      "reason": "icono"
+    },
+    {
+      "file": "src/app/(private)/learn/page.tsx",
+      "line": 296,
+      "variant": "control",
+      "reason": "control compuesto"
+    },
+    {
+      "file": "src/app/(private)/loans/page.tsx",
+      "line": 399,
+      "variant": "control",
+      "reason": "control compuesto"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 771,
+      "variant": "control",
+      "reason": "control compuesto"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 886,
+      "variant": "ghost",
+      "reason": "texto en linea"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 953,
+      "variant": "ghost",
+      "reason": "texto en linea"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1115,
+      "variant": "outline",
+      "reason": "tarjeta o contenido compuesto"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1162,
+      "variant": "outline",
+      "reason": "tarjeta o contenido compuesto"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1196,
+      "variant": "outline",
+      "reason": "tarjeta o contenido compuesto"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1301,
+      "variant": "secondary",
+      "reason": "icono"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1361,
+      "variant": "control",
+      "reason": "control compuesto"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1512,
+      "variant": "secondary",
+      "reason": "icono"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1746,
+      "variant": "inverse",
+      "reason": "texto en linea"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1793,
+      "variant": "ghost",
+      "reason": "texto en linea"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1803,
+      "variant": "ghost",
+      "reason": "texto en linea"
+    },
+    {
+      "file": "src/app/(private)/loans/[loanId]/page.tsx",
+      "line": 1856,
+      "variant": "link",
+      "reason": "texto en linea"
+    },
+    {
+      "file": "src/app/(private)/my-complaints/page.tsx",
+      "line": 119,
+      "variant": "control",
+      "reason": "control compuesto"
+    },
+    {
+      "file": "src/app/(private)/notifications/page.tsx",
+      "line": 96,
+      "variant": "control",
+      "reason": "control compuesto"
+    },
+    {
+      "file": "src/app/(private)/payments/page.tsx",
+      "line": 198,
+      "variant": "control",
+      "reason": "control compuesto"
+    },
+    {
+      "file": "src/app/(private)/payments/page.tsx",
+      "line": 355,
+      "variant": "ghost",
+      "reason": "texto en linea"
+    },
+    {
+      "file": "src/app/(private)/payments/page.tsx",
+      "line": 852,
+      "variant": "link",
+      "reason": "icono"
+    },
+    {
+      "file": "src/app/(private)/profile/page.tsx",
+      "line": 123,
+      "variant": "control",
+      "reason": "control compuesto"
+    },
+    {
+      "file": "src/app/(private)/profile/page.tsx",
+      "line": 480,
+      "variant": "control",
+      "reason": "control compuesto"
+    },
+    {
+      "file": "src/app/(private)/request-loan/page.tsx",
+      "line": 581,
+      "variant": "control",
+      "reason": "control compuesto"
+    },
+    {
+      "file": "src/app/(private)/request-loan/page.tsx",
+      "line": 721,
+      "variant": "control",
+      "reason": "control compuesto"
+    },
+    {
+      "file": "src/app/(private)/request-loan/page.tsx",
+      "line": 807,
+      "variant": "outline",
+      "reason": "tarjeta o contenido compuesto"
+    },
+    {
+      "file": "src/app/(private)/request-loan/page.tsx",
+      "line": 832,
+      "variant": "ghost",
+      "reason": "texto en linea"
+    },
+    {
+      "file": "src/app/(public)/reset-password/page.tsx",
+      "line": 178,
+      "variant": "ghost",
+      "reason": "icono"
+    },
+    {
+      "file": "src/app/(public)/reset-password/page.tsx",
+      "line": 212,
+      "variant": "ghost",
+      "reason": "icono"
+    },
+    {
+      "file": "src/features/auth/ui/LoginForm.tsx",
+      "line": 115,
+      "variant": "ghost",
+      "reason": "icono"
+    },
+    {
+      "file": "src/features/auth/ui/RecoveryCodesModal.tsx",
+      "line": 61,
+      "variant": "inverse",
+      "reason": "texto en linea"
+    },
+    {
+      "file": "src/features/auth/ui/RegisterForm.tsx",
+      "line": 242,
+      "variant": "ghost",
+      "reason": "icono"
+    },
+    {
+      "file": "src/features/auth/ui/TwoFactorChallenge.tsx",
+      "line": 110,
+      "variant": "link",
+      "reason": "icono"
+    },
+    {
+      "file": "src/features/auth/ui/TwoFactorChallenge.tsx",
+      "line": 123,
+      "variant": "ghost",
+      "reason": "icono"
+    },
+    {
+      "file": "src/features/auth/ui/TwoFactorSetup.tsx",
+      "line": 116,
+      "variant": "inverse",
+      "reason": "texto en linea"
+    },
+    {
+      "file": "src/features/auth/ui/TwoFactorSetup.tsx",
+      "line": 156,
+      "variant": "outline",
+      "reason": "tarjeta o contenido compuesto"
+    },
+    {
+      "file": "src/features/chat/ui/ChatBubble.tsx",
+      "line": 68,
+      "variant": "control",
+      "reason": "chat"
+    },
+    {
+      "file": "src/features/chat/ui/ChatComposer.tsx",
+      "line": 236,
+      "variant": "ghost",
+      "reason": "chat"
+    },
+    {
+      "file": "src/features/chat/ui/ChatComposer.tsx",
+      "line": 265,
+      "variant": "secondary",
+      "reason": "chat"
+    },
+    {
+      "file": "src/features/chat/ui/ChatComposer.tsx",
+      "line": 280,
+      "variant": "secondary",
+      "reason": "chat"
+    },
+    {
+      "file": "src/features/chat/ui/ChatComposer.tsx",
+      "line": 316,
+      "variant": "default",
+      "reason": "chat"
+    },
+    {
+      "file": "src/features/chat/ui/ChatLauncher.tsx",
+      "line": 70,
+      "variant": "default",
+      "reason": "chat"
+    },
+    {
+      "file": "src/features/chat/ui/ChatPanel.tsx",
+      "line": 84,
+      "variant": "inverse",
+      "reason": "chat"
+    },
+    {
+      "file": "src/features/chat/ui/EmojiPicker.tsx",
+      "line": 115,
+      "variant": "control",
+      "reason": "chat"
+    },
+    {
+      "file": "src/features/chat/ui/EmojiPicker.tsx",
+      "line": 140,
+      "variant": "secondary",
+      "reason": "chat"
+    },
+    {
+      "file": "src/features/chat/ui/ImageLightbox.tsx",
+      "line": 74,
+      "variant": "inverse",
+      "reason": "chat"
+    },
+    {
+      "file": "src/features/cookie-consent/ui/CookieBanner.tsx",
+      "line": 127,
+      "variant": "control",
+      "reason": "control compuesto"
+    },
+    {
+      "file": "src/shared/ui/landing-header.tsx",
+      "line": 152,
+      "variant": "secondary",
+      "reason": "icono"
+    },
+    {
+      "file": "src/shared/ui/landing-theme-toggle.tsx",
+      "line": 21,
+      "variant": "secondary",
+      "reason": "icono"
+    },
+    {
+      "file": "src/shared/ui/landing-theme-toggle.tsx",
+      "line": 35,
+      "variant": "control",
+      "reason": "control compuesto"
+    },
+    {
+      "file": "src/widgets/dashboard-sidebar/ui/DashboardSidebar.tsx",
+      "line": 159,
+      "variant": "inverse",
+      "reason": "item de navegacion"
+    },
+    {
+      "file": "src/widgets/dashboard-sidebar/ui/DashboardSidebar.tsx",
+      "line": 177,
+      "variant": "inverseDestructive",
+      "reason": "item de navegacion"
+    },
+    {
+      "file": "src/widgets/navbar/ui/Navbar.tsx",
+      "line": 77,
+      "variant": "link",
+      "reason": "texto en linea"
+    }
+  ],
+  "note": "Las lineas corresponden al inventario anterior a la conversion y al formateo."
+}
