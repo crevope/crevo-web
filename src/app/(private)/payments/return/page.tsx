@@ -69,14 +69,14 @@ export default function PaymentReturnPage() {
             {loanId ? (
               <Link
                 href={`/loans/${loanId}`}
-                className="flex-1 py-2.5 rounded-lg bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary font-semibold text-sm text-center hover:opacity-90 transition-opacity"
+                className="flex-1 py-2.5 rounded-lg bg-brand-secondary text-brand-on-secondary font-semibold text-sm text-center hover:opacity-90 transition-opacity"
               >
                 Ver mi préstamo
               </Link>
             ) : (
               <Link
                 href="/loans"
-                className="flex-1 py-2.5 rounded-lg bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary font-semibold text-sm text-center hover:opacity-90 transition-opacity"
+                className="flex-1 py-2.5 rounded-lg bg-brand-secondary text-brand-on-secondary font-semibold text-sm text-center hover:opacity-90 transition-opacity"
               >
                 Ver mis préstamos
               </Link>
@@ -112,7 +112,7 @@ export default function PaymentReturnPage() {
           </div>
           <Link
             href="/loans"
-            className="w-full py-2.5 rounded-lg bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary font-semibold text-sm hover:opacity-90 transition-opacity text-center"
+            className="w-full py-2.5 rounded-lg bg-brand-secondary text-brand-on-secondary font-semibold text-sm hover:opacity-90 transition-opacity text-center"
           >
             Ver mis préstamos
           </Link>
@@ -142,14 +142,14 @@ export default function PaymentReturnPage() {
           {loanId ? (
             <Link
               href={`/loans/${loanId}/pay`}
-              className="flex-1 py-2.5 rounded-lg bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary font-semibold text-sm text-center hover:opacity-90 transition-opacity"
+              className="flex-1 py-2.5 rounded-lg bg-brand-secondary text-brand-on-secondary font-semibold text-sm text-center hover:opacity-90 transition-opacity"
             >
               Intentar de nuevo
             </Link>
           ) : (
             <Link
               href="/payments"
-              className="flex-1 py-2.5 rounded-lg bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary font-semibold text-sm text-center hover:opacity-90 transition-opacity"
+              className="flex-1 py-2.5 rounded-lg bg-brand-secondary text-brand-on-secondary font-semibold text-sm text-center hover:opacity-90 transition-opacity"
             >
               Volver a pagos
             </Link>

@@ -86,6 +86,7 @@ export default function FaqPage() {
           </p>
           <Link
             href="/simulador"
+            data-surface="dark"
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
           >
             Abrir simulador

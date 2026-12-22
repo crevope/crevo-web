@@ -28,7 +28,7 @@ export function LoanRates({ loan }: LoanRatesProps) {
       </div>
       <Link
         href={`/loans/${loan.id}`}
-        className="mt-3 inline-block text-sm font-medium text-cyan-700 hover:underline dark:text-brand-accent"
+        className="mt-3 inline-block text-sm font-medium text-brand-secondary hover:underline dark:text-brand-accent"
       >
         Ver el detalle de tu préstamo
       </Link>

@@ -46,14 +46,17 @@ export default function LoginPage() {
 
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
-                <Lock className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary" aria-hidden="true" />
+                <Lock
+                  className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400"
+                  aria-hidden="true"
+                />
                 <span className="text-gray-200 leading-relaxed">
                   Tus datos viajan cifrados y su tratamiento se rige por la Ley 29733.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <ShieldCheck
-                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
+                  className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400"
                   aria-hidden="true"
                 />
                 <span className="text-gray-200 leading-relaxed">
@@ -63,7 +66,7 @@ export default function LoginPage() {
               </li>
               <li className="flex items-start gap-3">
                 <Landmark
-                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
+                  className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400"
                   aria-hidden="true"
                 />
                 <span className="text-gray-200 leading-relaxed">

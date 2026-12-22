@@ -146,10 +146,13 @@ export default function AboutPage() {
           <div className="p-8 sm:p-10">
             <div className="flex items-start gap-5">
               <div className="w-12 h-12 rounded-lg bg-brand-secondary/15 border border-brand-secondary/30 flex items-center justify-center shrink-0">
-                <Landmark className="h-6 w-6 text-brand-secondary" aria-hidden="true" />
+                <Landmark
+                  className="h-6 w-6 text-green-600 dark:text-green-400"
+                  aria-hidden="true"
+                />
               </div>
               <div>
-                <h2 className="text-xl sm:text-2xl font-semibold text-white mb-3 tracking-tight">
+                <h2 className="text-xl sm:text-2xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
                   Regulación y compliance
                 </h2>
                 <p className="max-w-prose text-white/75 text-sm sm:text-base leading-relaxed mb-5">
@@ -192,14 +195,14 @@ export default function AboutPage() {
               rayas cortaban antes que las tarjetas de arriba y de abajo, y ese
               borde corto se veia como un escalon en la columna.
 
-              El check en marino (dorado en oscuro) y no en cian: #00E5FF sobre
+              El check en marino (dorado en oscuro) y no en cian: #2DD4BF sobre
               blanco da ~1,8:1 de contraste y se leia como un fantasma. Antes
               se sostenia porque iba dentro de un circulo tenido; suelto, no. */}
           <ul className="divide-y divide-brand-border border-t border-b border-brand-border">
             {COMMITMENTS.map((c) => (
               <li key={c} className="flex items-start gap-3 py-4">
                 <Check
-                  className="h-4 w-4 text-brand-primary dark:text-brand-secondary shrink-0 mt-0.5"
+                  className="h-4 w-4 text-brand-primary dark:text-green-600 dark:text-green-400 shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <p className="max-w-prose text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
@@ -222,6 +225,7 @@ export default function AboutPage() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a
               href="mailto:hola@crevo.pe"
+              data-surface="dark"
               className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
             >
               hola@crevo.pe

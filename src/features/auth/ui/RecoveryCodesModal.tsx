@@ -114,7 +114,7 @@ export function RecoveryCodesModal({ open, codes, onClose }: Readonly<RecoveryCo
             type="button"
             onClick={handleClose}
             disabled={!saved}
-            className="w-full py-3 rounded-xl bg-brand-primary text-brand-secondary font-bold text-sm hover:bg-brand-primary-hover disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-xl bg-brand-secondary text-brand-on-secondary font-bold text-sm hover:bg-brand-secondary-hover disabled:opacity-50 transition-all flex items-center justify-center gap-2"
           >
             <Check className="h-4 w-4" aria-hidden="true" /> Entendido, continuar
           </button>

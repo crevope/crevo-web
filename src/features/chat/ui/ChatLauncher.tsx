@@ -77,10 +77,10 @@ function ChatLauncherButton() {
       className="
         fixed bottom-5 right-5 z-40
         h-14 w-14 rounded-full
-        bg-brand-primary text-brand-secondary
+        bg-brand-secondary text-brand-on-secondary
         flex items-center justify-center
         shadow-xl shadow-brand-primary/30
-        hover:bg-brand-primary-hover hover:scale-105
+        hover:bg-brand-secondary-hover hover:scale-105
         active:scale-95
         transition-all duration-150
         focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-secondary/40

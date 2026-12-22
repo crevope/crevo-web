@@ -311,7 +311,7 @@ export function ChatComposer({ isClosed }: Readonly<Props>) {
           onClick={handleSend}
           disabled={sendDisabled}
           aria-label="Enviar mensaje"
-          className="shrink-0 h-9 w-9 rounded-lg bg-brand-primary text-brand-secondary flex items-center justify-center hover:bg-brand-primary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+          className="shrink-0 h-9 w-9 rounded-lg bg-brand-secondary text-brand-on-secondary flex items-center justify-center hover:bg-brand-secondary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-all"
         >
           {isSending || isUploading ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

@@ -92,7 +92,7 @@ export default async function LandingPage() {
           {/* ── Texto ─────────────────────────────────────────────────────── */}
           <div className="w-full lg:w-[44%] max-w-2xl mx-auto lg:mx-0">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-brand-primary dark:text-white">
-              Préstamos online en todo el <span className="text-accent-gold">Perú</span>
+              Préstamos online en todo el <span className="text-accent-warm">Perú</span>
             </h1>
 
             <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
@@ -131,7 +131,7 @@ export default async function LandingPage() {
             <div className="flex flex-col sm:flex-row gap-3 mb-8">
               <Link
                 href="/register"
-                className="px-7 py-3 bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary font-semibold text-base hover:opacity-90 transition-all flex items-center justify-center gap-2.5"
+                className="px-7 py-3 bg-brand-secondary text-brand-on-secondary font-semibold text-base hover:opacity-90 transition-all flex items-center justify-center gap-2.5"
               >
                 Solicitar préstamo
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

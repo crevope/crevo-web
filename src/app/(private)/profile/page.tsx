@@ -950,7 +950,7 @@ export default function ProfilePage() {
                             <button
                               type="submit"
                               disabled={addLoading || addForm.cci.length !== 20}
-                              className="px-4 py-2 text-sm font-semibold rounded-xl bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-2"
+                              className="px-4 py-2 text-sm font-semibold rounded-xl bg-brand-secondary text-brand-on-secondary hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-2"
                             >
                               {addLoading && (
                                 <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
@@ -1061,7 +1061,7 @@ export default function ProfilePage() {
                         <button
                           type="submit"
                           disabled={pwLoading}
-                          className="px-4 py-2 text-sm font-semibold rounded-xl bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-2"
+                          className="px-4 py-2 text-sm font-semibold rounded-xl bg-brand-secondary text-brand-on-secondary hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-2"
                         >
                           {pwLoading && (
                             <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />

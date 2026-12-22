@@ -211,7 +211,7 @@ export function OnboardingSteps({
                             type="button"
                             disabled={resendLoading}
                             onClick={onResendEmail}
-                            className="text-xs font-semibold bg-brand-primary dark:bg-brand-accent text-white dark:text-brand-primary px-4 py-1.5 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-1.5"
+                            className="text-xs font-semibold bg-brand-secondary text-brand-on-secondary dark:text-brand-primary px-4 py-1.5 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-1.5"
                           >
                             {resendLoading ? (
                               <Loader2 className="h-3 w-3 animate-spin" />
@@ -225,7 +225,7 @@ export function OnboardingSteps({
                       {isActive && step.id === 'kyc' && (
                         <Link
                           href="/kyc"
-                          className="text-xs font-semibold bg-brand-primary dark:bg-brand-accent text-white dark:text-brand-primary px-4 py-1.5 rounded-lg hover:opacity-90 transition-opacity"
+                          className="text-xs font-semibold bg-brand-secondary text-brand-on-secondary dark:text-brand-primary px-4 py-1.5 rounded-lg hover:opacity-90 transition-opacity"
                         >
                           Verificar ahora
                         </Link>

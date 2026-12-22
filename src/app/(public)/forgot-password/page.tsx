@@ -66,14 +66,17 @@ export default function ForgotPasswordPage() {
 
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
-                <Lock className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary" aria-hidden="true" />
+                <Lock
+                  className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400"
+                  aria-hidden="true"
+                />
                 <span className="text-gray-200 leading-relaxed">
                   Tus datos viajan cifrados y su tratamiento se rige por la Ley 29733.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <ShieldCheck
-                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
+                  className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400"
                   aria-hidden="true"
                 />
                 <span className="text-gray-200 leading-relaxed">
@@ -83,7 +86,7 @@ export default function ForgotPasswordPage() {
               </li>
               <li className="flex items-start gap-3">
                 <Landmark
-                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
+                  className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400"
                   aria-hidden="true"
                 />
                 <span className="text-gray-200 leading-relaxed">
@@ -133,7 +136,7 @@ export default function ForgotPasswordPage() {
                   </div>
                   <Link
                     href="/login"
-                    className="inline-flex items-center justify-center w-full py-3 rounded-lg bg-brand-primary text-brand-secondary font-medium text-sm hover:bg-brand-primary-hover transition-all gap-2"
+                    className="inline-flex items-center justify-center w-full py-3 rounded-lg bg-brand-secondary text-brand-on-secondary font-medium text-sm hover:bg-brand-secondary-hover transition-all gap-2"
                   >
                     Volver a iniciar sesión
                   </Link>
@@ -175,7 +178,7 @@ export default function ForgotPasswordPage() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-3 rounded-lg bg-brand-primary text-brand-secondary font-medium text-sm hover:bg-brand-primary-hover disabled:opacity-60 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
+                      className="w-full py-3 rounded-lg bg-brand-secondary text-brand-on-secondary font-medium text-sm hover:bg-brand-secondary-hover disabled:opacity-60 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
                     >
                       {isSubmitting ? (
                         <>

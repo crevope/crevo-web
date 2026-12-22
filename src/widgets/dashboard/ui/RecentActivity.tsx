@@ -26,10 +26,7 @@ export function RecentActivity({ recentActivity, isLoading }: RecentActivityProp
         <h3 className="text-lg font-semibold text-brand-primary dark:text-white">
           Actividad Reciente
         </h3>
-        <Link
-          href="/loans"
-          className="text-sm text-cyan-700 dark:text-brand-accent font-medium hover:underline"
-        >
+        <Link href="/loans" className="text-sm text-brand-secondary font-medium hover:underline">
           Ver todo
         </Link>
       </div>

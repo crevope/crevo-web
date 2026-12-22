@@ -1,4 +1,5 @@
 import { apiClient } from '@/shared/api/client'
+import { publicApiClient } from '@/shared/api/publicClient'
 
 export type LoanProductType = 'EXPRESS' | 'FLEX' | 'PLUS'
 export type PaymentFrequency = 'QUINCENAL' | 'MENSUAL'
@@ -53,8 +54,17 @@ export interface SimulationResult {
   schedule: ScheduleItem[]
 }
 
-export async function simulate(params: SimulateParams): Promise<SimulationResult> {
-  const { data } = await apiClient.post('/loans/simulate', params)
+/**
+ * @param anonymous  Sin sesión, para lo que ve cualquiera. Lo usa el
+ *   simulador de la portada: ahi un 401 no puede acabar en una redirección a
+ *   /login, y la personalización por tier no debe aplicarse.
+ */
+export async function simulate(
+  params: SimulateParams,
+  { anonymous = false }: { anonymous?: boolean } = {},
+): Promise<SimulationResult> {
+  const client = anonymous ? publicApiClient : apiClient
+  const { data } = await client.post('/loans/simulate', params)
   return data.data
 }
 

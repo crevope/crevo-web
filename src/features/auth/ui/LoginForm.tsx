@@ -151,7 +151,7 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3 cursor-pointer rounded-lg bg-brand-primary text-brand-secondary font-bold text-base hover:bg-brand-primary-hover hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0 transition-all flex items-center justify-center gap-2"
+          className="w-full py-3 cursor-pointer rounded-lg bg-brand-secondary text-brand-on-secondary font-bold text-base hover:bg-brand-secondary-hover hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0 transition-all flex items-center justify-center gap-2"
         >
           {isSubmitting ? (
             <>

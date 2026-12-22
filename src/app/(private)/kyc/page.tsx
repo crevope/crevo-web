@@ -155,7 +155,7 @@ function KycStartAction({
       <button
         onClick={onStart}
         disabled={isStarting}
-        className="w-full max-w-xs mx-auto bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary font-semibold py-3.5 rounded-lg flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full max-w-xs mx-auto bg-brand-secondary text-brand-on-secondary font-semibold py-3.5 rounded-lg flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {isStarting ? (
           <>

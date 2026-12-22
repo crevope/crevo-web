@@ -139,6 +139,7 @@ export function LandingHeader() {
           ) : (
             <Link
               href="/login"
+              data-surface="dark"
               className="px-4 py-1.5 text-sm font-medium text-brand-primary dark:text-brand-secondary border border-brand-primary dark:border-brand-secondary rounded-lg hover:bg-brand-primary dark:hover:bg-brand-secondary hover:text-white dark:hover:text-brand-primary transition-all"
               onClick={closeMobile}
             >

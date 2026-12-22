@@ -9,7 +9,7 @@ import type { LoanStatus } from '../model/types'
  * distinguia de uno al dia.
  */
 const PALETTE = {
-  decision: 'bg-brand-accent/10 text-cyan-700 dark:text-brand-accent',
+  decision: 'bg-brand-accent/10 text-brand-secondary',
   inFlight: 'bg-brand-secondary/10 text-yellow-700 dark:text-brand-secondary',
   late: 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400',
   done: 'bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-400',

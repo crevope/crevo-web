@@ -102,7 +102,10 @@ export function TwoFactorSetup({ open, onClose, onConfirmed }: Readonly<TwoFacto
         <div className="bg-gradient-to-r from-brand-primary to-brand-primary-hover rounded-t-2xl px-6 py-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
-              <ShieldCheck className="h-6 w-6 text-brand-secondary" aria-hidden="true" />
+              <ShieldCheck
+                className="h-6 w-6 text-green-600 dark:text-green-400"
+                aria-hidden="true"
+              />
             </div>
             <div>
               <p className="font-bold text-white text-base">Activar 2FA</p>
@@ -178,7 +181,7 @@ export function TwoFactorSetup({ open, onClose, onConfirmed }: Readonly<TwoFacto
                 <button
                   type="submit"
                   disabled={confirming || code.length !== 6}
-                  className="w-full py-3 rounded-lg bg-brand-primary text-brand-secondary font-bold text-sm hover:bg-brand-primary-hover disabled:opacity-60 transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-lg bg-brand-secondary text-brand-on-secondary font-bold text-sm hover:bg-brand-secondary-hover disabled:opacity-60 transition-all flex items-center justify-center gap-2"
                 >
                   {confirming ? (
                     <>

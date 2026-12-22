@@ -1,5 +1,8 @@
 # Crevo brand assets
 
+> Colores de `docs/marca-colores.md`: petróleo `#042F2E`, jade `#2DD4BF`
+> (el peso claro, el que se ve sobre fondo oscuro) y arena `#E3C88F`.
+
 All variants of the **Forward-Arrow C** logo, ready to embed in
 emails, partner sites, presentations, etc.
 
@@ -18,10 +21,10 @@ logo adapts to light/dark themes automatically.
 
 | File | Color | When to use |
 |---|---|---|
-| `mark-navy.svg` | `#0A192F` | Default. Light backgrounds. |
-| `mark-white.svg` | `#FFFFFF` | Dark backgrounds (navy, slate, black). |
-| `mark-gold.svg` | `#D4AF37` | Premium contexts. Pair with light/cream backgrounds. |
-| `mark-cyan.svg` | `#00E5FF` | High-contrast tech / event materials. Use sparingly. |
+| `mark-petrol.svg` | `#042F2E` | Default. Light backgrounds. |
+| `mark-white.svg` | `#FFFFFF` | Dark backgrounds (petrol, slate, black). |
+| `mark-sand.svg` | `#E3C88F` | Premium contexts. Pair with light/cream backgrounds. |
+| `mark-jade.svg` | `#2DD4BF` | High-contrast tech / event materials. Use sparingly. |
 
 ## Wordmark (mark + "revo", 160×64 viewBox)
 
@@ -33,12 +36,12 @@ the "r" begins — they read as a single word, not "icon + label".
 
 | File | Mark color | "revo" color | When to use |
 |---|---|---|---|
-| `wordmark-navy.svg` | navy | navy | Default. Light backgrounds. |
+| `wordmark-petrol.svg` | petrol | petrol | Default. Light backgrounds. |
 | `wordmark-white.svg` | white | white | Dark backgrounds. |
-| `wordmark-gold.svg` | gold | gold | Premium / luxury feel. |
-| `wordmark-duo-gold.svg` | navy | gold | **Primary duo-tone.** Premium credit + speed. |
-| `wordmark-duo-cyan.svg` | navy | cyan | Tech/digital emphasis. |
-| `wordmark-on-dark.svg` | white | gold | For dark navy backgrounds (sidebars, hero panels). |
+| `wordmark-sand.svg` | sand | sand | Premium / luxury feel. |
+| `wordmark-duo-sand.svg` | petrol | sand | **Primary duo-tone.** Premium credit + speed. |
+| `wordmark-duo-jade.svg` | petrol | jade | Tech/digital emphasis. |
+| `wordmark-on-dark.svg` | white | sand | For dark petrol backgrounds (sidebars, hero panels). |
 
 ## Construction reference
 

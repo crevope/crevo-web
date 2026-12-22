@@ -2,7 +2,7 @@ import type { SauStatus } from '../model/types'
 import { SAU_STATUS_LABELS } from '../lib/sauConstants'
 
 const styles: Record<SauStatus, string> = {
-  OPEN: 'bg-brand-accent/10 text-cyan-700 dark:text-brand-accent border-brand-accent/30',
+  OPEN: 'bg-brand-accent/10 text-brand-secondary border-brand-accent/30',
   IN_REVIEW:
     'bg-brand-secondary/10 text-yellow-700 dark:text-brand-secondary border-brand-secondary/30',
   RESPONDED:

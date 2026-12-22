@@ -70,12 +70,18 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
   const calcular = useCallback(
     async (m: number, p: (typeof PLAZOS)[number], f: PaymentFrequency) => {
       try {
-        const r = await simulate({
-          amount: m,
-          productType: p.producto,
-          paymentFrequency: f,
-          numInstallments: p.cuotas,
-        })
+        // Anonimo a proposito: esto lo ve cualquiera que entre a la portada.
+        // Con el cliente de sesion, una cookie caducada acabaria redirigiendo
+        // al visitante a /login desde la pagina de inicio.
+        const r = await simulate(
+          {
+            amount: m,
+            productType: p.producto,
+            paymentFrequency: f,
+            numInstallments: p.cuotas,
+          },
+          { anonymous: true },
+        )
         setSim(r)
         setFallo(false)
       } catch {
@@ -294,7 +300,7 @@ export function HeroSimulator({ inicial }: Readonly<Props>) {
 
               <Link
                 href="/register"
-                className="mt-5 w-full py-3 bg-brand-primary dark:bg-brand-secondary text-white dark:text-brand-primary font-semibold text-base flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+                className="mt-5 w-full py-3 bg-brand-secondary text-brand-on-secondary font-semibold text-base flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
               >
                 Solicitar este préstamo
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
