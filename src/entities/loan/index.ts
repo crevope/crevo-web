@@ -2,6 +2,7 @@ export type {
   Loan,
   LoanStatus,
   LoanBalance,
+  LoanDetails,
   Payment,
   Installment,
   InstallmentStatus,

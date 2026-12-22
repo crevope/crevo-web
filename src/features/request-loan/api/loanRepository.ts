@@ -6,6 +6,7 @@ import type {
   Installment,
   EarlyPayoffQuote,
   LoanLimits,
+  LoanDetails,
 } from '@/entities/loan'
 
 export interface SimulateDTO {
@@ -54,6 +55,11 @@ export const loanRepository = {
   },
   async getMyLoans(): Promise<Loan[]> {
     const { data } = await apiClient.get('/loans')
+    return data.data
+  },
+  /** Prestamo, saldo, pagos y cronograma en una sola llamada. */
+  async getLoanDetails(loanId: string): Promise<LoanDetails> {
+    const { data } = await apiClient.get(`/loans/${loanId}/details`)
     return data.data
   },
   async getLoanById(loanId: string): Promise<Loan> {

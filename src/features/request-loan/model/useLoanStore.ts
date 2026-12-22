@@ -1,6 +1,13 @@
 import { create } from 'zustand'
 import { loanRepository } from '../api/loanRepository'
-import type { Loan, LoanBalance, Payment, Installment, EarlyPayoffQuote } from '@/entities/loan'
+import type {
+  Loan,
+  LoanBalance,
+  Payment,
+  Installment,
+  EarlyPayoffQuote,
+  LoanDetails,
+} from '@/entities/loan'
 
 /** Ventana en la que un detalle ya leido se reutiliza sin volver a la red.
  *  Es dinero: corta a proposito, y cualquier cobro la invalida al instante. */
@@ -10,12 +17,35 @@ const TTL_MS = 30_000
  *  dos componentes que piden a la vez salen antes de que la primera llegue,
  *  y sin esto se duplicaba cada llamada de la pantalla. Van fuera del estado
  *  porque son promesas en vuelo, no datos que se pinten. */
+/** Estados en los que el prestamo ya tiene cuotas que mostrar. */
+const WITH_SCHEDULE = ['ACTIVE', 'OVERDUE', 'DISBURSED', 'PAID']
+
+/** El backend devuelve la pantalla entera en una llamada. Si el desplegado
+ *  todavia no la tiene (404), se pide pieza a pieza como antes: asi un portal
+ *  nuevo contra un backend viejo sigue pintando el prestamo. */
+const fetchLoanDetails = async (loanId: string): Promise<LoanDetails> => {
+  try {
+    return await loanRepository.getLoanDetails(loanId)
+  } catch (err) {
+    if ((err as { status?: number }).status !== 404) throw err
+    const [loan, balance, payments] = await Promise.all([
+      loanRepository.getLoanById(loanId),
+      loanRepository.getLoanBalance(loanId),
+      loanRepository.getLoanPayments(loanId),
+    ])
+    const installments = WITH_SCHEDULE.includes(loan.status)
+      ? await loanRepository.getSchedule(loanId).catch(() => [])
+      : []
+    return { loan, balance, payments, installments }
+  }
+}
+
 const detailsInFlight = new Map<string, Promise<void>>()
 const paymentsInFlight = new Map<string, Promise<Payment[]>>()
 const balancesInFlight = new Map<string, Promise<LoanBalance | null>>()
 let listInFlight: Promise<void> | null = null
 
-interface LoanDetails {
+interface CachedLoanDetails {
   loan: Loan
   balance: LoanBalance | null
   payments: Payment[]
@@ -38,7 +68,7 @@ interface LoanState {
   loadFailed: boolean
   /** Lo ya leido de cada prestamo. Sin esto, ir del detalle a Pagos volvia a
    *  pedir el mismo saldo y el mismo historial segundos despues. */
-  detailsByLoan: Record<string, LoanDetails>
+  detailsByLoan: Record<string, CachedLoanDetails>
   paymentsByLoan: Record<string, { data: Payment[]; at: number }>
   balanceByLoan: Record<string, { data: LoanBalance | null; at: number }>
   loadMyLoans: () => Promise<void>
@@ -143,15 +173,7 @@ export const useLoanStore = create<LoanState>((set, get) => ({
     const request = (async () => {
       set({ isLoading: true })
       try {
-        const [loan, balance, payments] = await Promise.all([
-          loanRepository.getLoanById(loanId),
-          loanRepository.getLoanBalance(loanId),
-          loanRepository.getLoanPayments(loanId),
-        ])
-        let installments: Installment[] = []
-        if (['ACTIVE', 'OVERDUE', 'DISBURSED', 'PAID'].includes(loan.status)) {
-          installments = await loanRepository.getSchedule(loanId).catch(() => [])
-        }
+        const { loan, balance, payments, installments } = await fetchLoanDetails(loanId)
         const at = Date.now()
         set((state) => ({
           selectedLoan: loan,
@@ -179,11 +201,11 @@ export const useLoanStore = create<LoanState>((set, get) => ({
 
   loadPaymentsForLoans: async (loanIds) => {
     const now = Date.now()
-    const guardados = get().paymentsByLoan
+    const cachedPayments = get().paymentsByLoan
     // Una peticion por prestamo solo para los que no tenemos frescos: antes
     // se pedian todos cada vez, asi que el gasto crecia con la cartera.
     const missing = loanIds.filter((id) => {
-      const entry = guardados[id]
+      const entry = cachedPayments[id]
       return !entry || now - entry.at >= TTL_MS
     })
     const fetched = await Promise.all(

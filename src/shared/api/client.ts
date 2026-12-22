@@ -237,7 +237,11 @@ apiClient.interceptors.response.use(
       (error.response?.data as { message?: string })?.message ||
       error.message ||
       'Error inesperado. Intenta de nuevo.'
-    return Promise.reject(new Error(message))
+    // El codigo HTTP viaja con el error: sin el, quien llama no distingue
+    // «no existe» de «fallo la red», y no puede decidir un respaldo.
+    const failure: Error & { status?: number } = new Error(message)
+    failure.status = error.response?.status
+    return Promise.reject(failure)
   },
 )
 
