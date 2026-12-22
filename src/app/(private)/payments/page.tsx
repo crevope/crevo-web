@@ -1,7 +1,7 @@
 'use client'
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/shared/ui'
 import { portalCardCls } from '@/shared/ui'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { LoadError } from '@/shared/ui/LoadError'
 import Link from 'next/link'
 import { toast } from 'sonner'
@@ -64,7 +64,8 @@ type AmountType = 'full' | 'custom'
 const cardCls = portalCardCls
 
 export default function PaymentsPage() {
-  const { loans, isLoading, loadFailed, loadMyLoans } = useLoanStore()
+  const { loans, isLoading, loadFailed, loadMyLoans, loadPaymentsForLoans, loadBalanceFor } =
+    useLoanStore()
 
   const [pageTab, setPageTab] = useState<PageTab>('pay')
   const [selectedLoanId, setSelectedLoanId] = useState<string | null>(null)
@@ -95,26 +96,38 @@ export default function PaymentsPage() {
     }
   }, [payableLoans, selectedLoanId])
 
-  // Load full history across all loans when switching to history tab
+  // El historial reune los pagos de todos los prestamos. La lectura la hace el
+  // store, que reutiliza lo que ya tiene: antes se pedia uno por uno cada vez
+  // que se abria la pestana, asi que el gasto crecia con la cartera.
+  const loanIds = useMemo(() => loans.map((l) => l.id), [loans])
+  // La clave, y no el array, es la dependencia: el store devuelve una lista
+  // nueva en cada lectura y el efecto se repetia sin que cambiara nada.
+  const loanIdsKey = loanIds.join(',')
+
   useEffect(() => {
-    if (pageTab !== 'history' || loans.length === 0) return
+    if (pageTab !== 'history' || loanIds.length === 0) return
+    let active = true
     setHistoryLoading(true)
-    Promise.all(
-      loans.map(async (loan) => {
-        const pays = await loanRepository.getLoanPayments(loan.id).catch(() => [] as Payment[])
-        return pays.map((p) => ({ payment: p, loanRef: loanRef(loan.id), loanId: loan.id }))
-      }),
-    )
-      .then((results) => {
-        const all = results
-          .flat()
+    loadPaymentsForLoans(loanIds)
+      .then((byLoan) => {
+        if (!active) return
+        const all = loanIds
+          .flatMap((id) =>
+            (byLoan[id] ?? []).map((p) => ({ payment: p, loanRef: loanRef(id), loanId: id })),
+          )
           .sort(
             (a, b) => new Date(b.payment.paidAt).getTime() - new Date(a.payment.paidAt).getTime(),
           )
         setHistoryEntries(all)
       })
-      .finally(() => setHistoryLoading(false))
-  }, [pageTab, loans])
+      .finally(() => {
+        if (active) setHistoryLoading(false)
+      })
+    return () => {
+      active = false
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pageTab, loanIdsKey, loadPaymentsForLoans])
 
   // Carga balance/pagos/quote del préstamo seleccionado. Flag de cancelación:
   // si cambian de préstamo antes de que resuelva, se descarta la respuesta
@@ -126,15 +139,18 @@ export default function PaymentsPage() {
     }
     let active = true
     setIsLoadingBalance(true)
+    // Saldo e historial salen del store, que reutiliza lo leido en el detalle
+    // del prestamo. La cotizacion de pago anticipado si se pide siempre: es
+    // una oferta con fecha y no debe servirse de ayer.
     Promise.all([
-      loanRepository.getLoanBalance(selectedLoanId),
-      loanRepository.getLoanPayments(selectedLoanId),
+      loadBalanceFor(selectedLoanId),
+      loadPaymentsForLoans([selectedLoanId]),
       loanRepository.getEarlyPayoffQuote(selectedLoanId).catch(() => null),
     ])
-      .then(([bal, pays, quote]) => {
+      .then(([bal, byLoan, quote]) => {
         if (!active) return
         setBalance(bal)
-        setPayments(pays)
+        setPayments(byLoan[selectedLoanId] ?? [])
         setEarlyPayoffQuote(quote)
       })
       .catch(() => {
@@ -149,6 +165,7 @@ export default function PaymentsPage() {
     return () => {
       active = false
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedLoanId])
 
   const selectedLoan = loans.find((l) => l.id === selectedLoanId) ?? null
@@ -179,7 +196,7 @@ export default function PaymentsPage() {
         <div>
           <h1 className="text-2xl font-semibold text-brand-primary dark:text-white mb-1">Pagos</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            Realiza pagos y consulta tu historial de transacciones.
+            Realiza nextPayments y consulta tu historial de transacciones.
           </p>
         </div>
         <Link
@@ -271,7 +288,7 @@ export default function PaymentsPage() {
                 Sin transacciones registradas
               </p>
               <p className="text-xs text-brand-text-muted mt-1">
-                Los pagos que realices aparecerán aquí.
+                Los nextPayments que realices aparecerán aquí.
               </p>
             </div>
           ) : (
@@ -500,7 +517,7 @@ export default function PaymentsPage() {
                         <div className="text-right flex items-center gap-4">
                           <div>
                             <p className="text-xs text-gray-500 dark:text-gray-400 mb-0.5">
-                              Cuota actual
+                              Cuota current
                             </p>
                             <p className="text-brand-primary dark:text-white font-bold">
                               {formatCurrency(loan.installmentAmount)}
@@ -540,7 +557,7 @@ export default function PaymentsPage() {
                   {loadFailed
                     ? 'No pudimos leer tus préstamos. Reintenta arriba.'
                     : payableLoans.length === 0
-                      ? 'No hay nada que pagar por ahora.'
+                      ? 'No hay nada que pagar por now.'
                       : 'Elige un préstamo arriba para ver el detalle.'}
                 </p>
               ) : isLoadingBalance || !balance ? (
@@ -676,7 +693,7 @@ export default function PaymentsPage() {
                   {loadFailed
                     ? 'No pudimos leer tus préstamos. Reintenta arriba.'
                     : payableLoans.length === 0
-                      ? 'No hay nada que pagar por ahora.'
+                      ? 'No hay nada que pagar por now.'
                       : 'Elige un préstamo arriba para ver el detalle.'}
                 </p>
               ) : isLoadingBalance || !balance ? (
@@ -793,7 +810,7 @@ export default function PaymentsPage() {
                     href={`/loans/${selectedLoanId}`}
                     className="text-brand-primary dark:text-brand-secondary hover:underline text-sm transition-colors"
                   >
-                    Ver todos
+                    Ver all
                   </Link>
                 )}
               </div>
@@ -818,7 +835,7 @@ export default function PaymentsPage() {
                 </div>
               ) : payments.length === 0 ? (
                 <p className="text-sm text-brand-text-muted text-center py-4">
-                  Sin pagos registrados aún.
+                  Sin nextPayments registrados aún.
                 </p>
               ) : (
                 <div className="space-y-3">
