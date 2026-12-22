@@ -56,6 +56,19 @@ export interface LoanDetails {
   installments: Installment[]
 }
 
+/** La cuota que toca pagar ahora, tal como la resuelve el backend. */
+export interface CurrentInstallment {
+  installmentNumber: number
+  dueDate: string
+  /** Valor de la cuota. */
+  amount: number
+  /** Lo ya abonado a esta cuota. */
+  paidAmount: number
+  /** Lo que queda por pagar: es la cifra que se cobra. */
+  pendingAmount: number
+  isOverdue: boolean
+}
+
 export interface LoanBalance {
   loanId: string
   totalAmount: number
@@ -75,6 +88,8 @@ export interface LoanBalance {
   amountToCatchUp: number
   /** Ninguna cuota se pago tarde y ninguna esta vencida ahora. */
   paidOnTime: boolean
+  /** Ausente si el prestamo no tiene cuotas o ya esta pagado. */
+  currentInstallment?: CurrentInstallment
 }
 
 export type PaymentStatus = 'PENDING' | 'CONFIRMED' | 'FAILED'
