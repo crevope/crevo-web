@@ -60,10 +60,7 @@ export default function MyComplaintsPage() {
             Historial de los reclamos y quejas que has presentado en el Libro de Reclamaciones.
           </p>
         </div>
-        <Button
-          asChild
-          className="hidden sm:inline-flex bg-brand-primary hover:bg-brand-primary-hover text-white"
-        >
+        <Button variant="default" asChild className="hidden sm:inline-flex">
           <Link href="/libro-de-reclamaciones">
             <Plus className="h-3 w-3" aria-hidden="true" /> Nuevo reclamo
           </Link>
@@ -95,7 +92,7 @@ export default function MyComplaintsPage() {
             Si tienes una disconformidad con un producto o la atención recibida, puedes presentar un
             reclamo formal desde el Libro de Reclamaciones.
           </p>
-          <Button asChild className="bg-brand-primary hover:bg-brand-primary-hover text-white">
+          <Button variant="default" asChild className="">
             <Link href="/libro-de-reclamaciones">
               <Plus className="h-3 w-3" aria-hidden="true" /> Presentar reclamo
             </Link>
@@ -119,7 +116,9 @@ export default function MyComplaintsPage() {
             {complaints.map((c) => {
               const isClosed = c.status === 'CLOSED'
               return (
-                <button
+                <Button
+                  variant="control"
+                  size="content"
                   key={c.id}
                   type="button"
                   onClick={() => setSelectedId(c.id)}
@@ -180,7 +179,7 @@ export default function MyComplaintsPage() {
                     className="h-3 w-3 text-gray-300 dark:text-gray-600 mt-3"
                     aria-hidden="true"
                   />
-                </button>
+                </Button>
               )
             })}
           </div>

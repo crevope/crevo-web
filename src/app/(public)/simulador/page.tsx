@@ -7,6 +7,7 @@ import { LandingFooter } from '@/shared/ui/landing-footer'
 import { buildMetadata } from '@/shared/seo/buildMetadata'
 import { JsonLd } from '@/shared/seo/JsonLd'
 import { breadcrumbSchema } from '@/shared/seo/schemas/breadcrumb'
+import { Button } from '@/shared/ui/button'
 
 /**
  * Standalone simulator page.
@@ -117,13 +118,11 @@ export default function SimulatorPage() {
             desembolso a tu cuenta bancaria el mismo día.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
-              href="/register"
-              data-surface="dark"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
-            >
-              Crear mi cuenta
-            </Link>
+            <Button asChild variant="default" size="lg">
+              <Link href="/register" data-surface="dark">
+                Crear mi cuenta
+              </Link>
+            </Button>
             <Link
               href="/preguntas-frecuentes"
               className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface text-sm font-medium transition-colors"

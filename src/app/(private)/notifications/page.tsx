@@ -64,14 +64,10 @@ export default function NotificationsPage() {
           )}
         </div>
         {unreadCount > 0 && (
-          <button
-            type="button"
-            onClick={markAllAsRead}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-brand-border text-gray-500 dark:text-gray-400 font-medium text-sm hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
-          >
+          <Button variant="outline" size="default" type="button" onClick={markAllAsRead}>
             <CheckCheck className="h-4 w-4" aria-hidden="true" />
             Marcar todas como leídas
-          </button>
+          </Button>
         )}
       </div>
 
@@ -91,7 +87,9 @@ export default function NotificationsPage() {
           ].map((chip) => {
             const active = filter === chip.id
             return (
-              <button
+              <Button
+                variant="control"
+                size="content"
                 key={chip.id}
                 type="button"
                 role="tab"
@@ -99,7 +97,7 @@ export default function NotificationsPage() {
                 onClick={() => setFilter(chip.id)}
                 className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors border ${
                   active
-                    ? 'bg-brand-primary text-white border-brand-primary dark:bg-brand-secondary dark:text-brand-primary dark:border-brand-secondary'
+                    ? 'bg-brand-primary text-white border-brand-primary dark:bg-brand-secondary dark:text-brand-on-secondary dark:border-brand-secondary'
                     : 'bg-white dark:bg-brand-card text-gray-600 dark:text-gray-400 border-brand-border hover:bg-gray-50 dark:hover:bg-brand-surface'
                 }`}
               >
@@ -109,7 +107,7 @@ export default function NotificationsPage() {
                 >
                   {chip.count}
                 </span>
-              </button>
+              </Button>
             )
           })}
         </div>
@@ -166,6 +164,7 @@ export default function NotificationsPage() {
             <div className="divide-y divide-brand-border">
               {slice.map((n) => (
                 <div
+                  data-clickable
                   key={n.id}
                   onClick={() => !n.isRead && markAsRead(n.id)}
                   className={`flex items-start gap-4 p-5 cursor-pointer transition-colors

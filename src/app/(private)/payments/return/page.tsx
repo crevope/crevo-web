@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { CheckCircle2, XCircle, Clock, Loader2 } from 'lucide-react'
+import { Button } from '@/shared/ui/button'
 
 type ReturnStatus = 'loading' | 'success' | 'pending' | 'failed'
 
@@ -67,19 +68,17 @@ export default function PaymentReturnPage() {
           </div>
           <div className="flex flex-col sm:flex-row gap-3 w-full">
             {loanId ? (
-              <Link
-                href={`/loans/${loanId}`}
-                className="flex-1 py-2.5 rounded-lg bg-brand-secondary text-brand-on-secondary font-semibold text-sm text-center hover:opacity-90 transition-opacity"
-              >
-                Ver mi préstamo
-              </Link>
+              <Button asChild variant="default" size="default">
+                <Link href={`/loans/${loanId}`} className="flex-1">
+                  Ver mi préstamo
+                </Link>
+              </Button>
             ) : (
-              <Link
-                href="/loans"
-                className="flex-1 py-2.5 rounded-lg bg-brand-secondary text-brand-on-secondary font-semibold text-sm text-center hover:opacity-90 transition-opacity"
-              >
-                Ver mis préstamos
-              </Link>
+              <Button asChild variant="default" size="default">
+                <Link href="/loans" className="flex-1">
+                  Ver mis préstamos
+                </Link>
+              </Button>
             )}
             <Link
               href="/payments"
@@ -110,12 +109,11 @@ export default function PaymentReturnPage() {
               Tu pago está siendo procesado. Te notificaremos cuando se confirme.
             </p>
           </div>
-          <Link
-            href="/loans"
-            className="w-full py-2.5 rounded-lg bg-brand-secondary text-brand-on-secondary font-semibold text-sm hover:opacity-90 transition-opacity text-center"
-          >
-            Ver mis préstamos
-          </Link>
+          <Button asChild variant="default" size="default">
+            <Link href="/loans" className="w-full">
+              Ver mis préstamos
+            </Link>
+          </Button>
         </div>
       </div>
     )
@@ -140,19 +138,17 @@ export default function PaymentReturnPage() {
         </div>
         <div className="flex flex-col sm:flex-row gap-3 w-full">
           {loanId ? (
-            <Link
-              href={`/loans/${loanId}/pay`}
-              className="flex-1 py-2.5 rounded-lg bg-brand-secondary text-brand-on-secondary font-semibold text-sm text-center hover:opacity-90 transition-opacity"
-            >
-              Intentar de nuevo
-            </Link>
+            <Button asChild variant="default" size="default">
+              <Link href={`/loans/${loanId}/pay`} className="flex-1">
+                Intentar de nuevo
+              </Link>
+            </Button>
           ) : (
-            <Link
-              href="/payments"
-              className="flex-1 py-2.5 rounded-lg bg-brand-secondary text-brand-on-secondary font-semibold text-sm text-center hover:opacity-90 transition-opacity"
-            >
-              Volver a pagos
-            </Link>
+            <Button asChild variant="default" size="default">
+              <Link href="/payments" className="flex-1">
+                Volver a pagos
+              </Link>
+            </Button>
           )}
           <Link
             href="/loans"

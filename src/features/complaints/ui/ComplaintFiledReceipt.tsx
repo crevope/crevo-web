@@ -55,7 +55,10 @@ export function ComplaintFiledReceiptCard({ receipt, documentNumber }: Props) {
       </p>
 
       {/* Code card — uses brand-primary (navy) as the strong callout surface */}
-      <div className="mt-8 inline-flex flex-col items-center gap-2 px-6 py-5 rounded-xl bg-brand-primary text-white">
+      <div
+        data-surface="dark"
+        className="mt-8 inline-flex flex-col items-center gap-2 px-6 py-5 rounded-xl bg-brand-primary text-white"
+      >
         <span className="text-xs uppercase tracking-wider text-white/50">Código de reclamo</span>
         <code className="font-mono text-xl sm:text-2xl font-bold tracking-wider text-brand-secondary">
           {receipt.claimCode}
@@ -64,8 +67,8 @@ export function ComplaintFiledReceiptCard({ receipt, documentNumber }: Props) {
           type="button"
           onClick={copyCode}
           size="sm"
-          variant="ghost"
-          className="mt-1 bg-white/10 hover:bg-white/20 text-white/90 hover:text-white"
+          variant="inverseSecondary"
+          className="mt-1"
         >
           {copied ? (
             <CircleCheck className="h-4 w-4" aria-hidden="true" />
@@ -93,11 +96,7 @@ export function ComplaintFiledReceiptCard({ receipt, documentNumber }: Props) {
       </dl>
 
       <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-        <Button
-          asChild
-          size="lg"
-          className="bg-brand-secondary hover:bg-brand-secondary-hover text-brand-primary font-semibold"
-        >
+        <Button variant="default" asChild size="lg" className="font-semibold">
           <Link href={consultHref}>
             Consultar mi reclamo <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>

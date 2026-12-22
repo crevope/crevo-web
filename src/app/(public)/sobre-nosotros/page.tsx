@@ -5,6 +5,7 @@ import { LandingFooter } from '@/shared/ui/landing-footer'
 import { buildMetadata } from '@/shared/seo/buildMetadata'
 import { JsonLd } from '@/shared/seo/JsonLd'
 import { breadcrumbSchema } from '@/shared/seo/schemas/breadcrumb'
+import { Button } from '@/shared/ui/button'
 
 /**
  * About page — boost for E-E-A-T signals in Google's YMYL (Your Money
@@ -223,13 +224,11 @@ export default function AboutPage() {
             también puedes abrir un ticket SAU desde tu cuenta.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a
-              href="mailto:hola@crevo.pe"
-              data-surface="dark"
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
-            >
-              hola@crevo.pe
-            </a>
+            <Button asChild variant="default" size="default">
+              <a href="mailto:hola@crevo.pe" data-surface="dark">
+                hola@crevo.pe
+              </a>
+            </Button>
             <Link
               href="/preguntas-frecuentes"
               className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface text-sm font-medium transition-colors"

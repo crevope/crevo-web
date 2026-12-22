@@ -466,10 +466,11 @@ export function FileComplaintForm({ onFiled }: Props) {
           máximo de <strong>15 días hábiles</strong>.
         </p>
         <Button
+          variant="default"
           type="submit"
           size="lg"
           disabled={submitting}
-          className="w-full bg-brand-primary hover:bg-brand-primary-hover text-white shadow-lg"
+          className="w-full shadow-lg"
         >
           {submitting ? (
             <>

@@ -40,6 +40,7 @@ import {
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 import { Input } from '@/shared/ui/input'
+import { Button } from '@/shared/ui/button'
 
 type PageTab = 'pay' | 'history'
 
@@ -197,7 +198,9 @@ export default function PaymentsPage() {
         ].map((tab) => {
           const TabIcon = tab.icon
           return (
-            <button
+            <Button
+              variant="control"
+              size="content"
               key={tab.id}
               onClick={() => setPageTab(tab.id)}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
@@ -208,7 +211,7 @@ export default function PaymentsPage() {
             >
               <TabIcon className="h-3.5 w-3.5" aria-hidden="true" />
               {tab.label}
-            </button>
+            </Button>
           )
         })}
       </div>
@@ -352,17 +355,19 @@ export default function PaymentsPage() {
                         </TableCell>
                         <TableCell className="px-5 py-3.5 text-right">
                           {isOk && (
-                            <button
+                            <Button
+                              variant="ghost"
+                              size="content"
                               onClick={() =>
                                 loanRepository
                                   .downloadReceipt(p.id)
                                   .catch(() => toast.error('No se pudo descargar el comprobante'))
                               }
                               title="Descargar comprobante PDF"
-                              className="text-gray-400 hover:text-brand-primary dark:hover:text-white transition-colors"
+                              className="transition-colors"
                             >
                               <FileDown className="h-4 w-4" aria-hidden="true" />
-                            </button>
+                            </Button>
                           )}
                         </TableCell>
                       </TableRow>
@@ -736,12 +741,14 @@ export default function PaymentsPage() {
                     </div>
                   )}
 
-                  <button
+                  <Button
+                    variant="default"
+                    size="default"
                     onClick={handleSubmit}
                     disabled={
                       isProcessing || !selectedLoanId || paymentAmount <= 0 || isCustomTooLow
                     }
-                    className="w-full bg-brand-primary dark:bg-brand-secondary hover:opacity-90 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-white dark:text-brand-primary py-2.5 rounded-lg flex justify-center items-center gap-2 mb-3 font-semibold transition-all text-sm"
+                    className="w-full mb-3"
                   >
                     {isProcessing ? (
                       <>
@@ -754,7 +761,7 @@ export default function PaymentsPage() {
                         Pagar {paymentAmount > 0 ? formatCurrency(paymentAmount) : ''}
                       </>
                     )}
-                  </button>
+                  </Button>
 
                   <p className="text-xs text-brand-text-muted text-center flex items-center justify-center gap-1">
                     <ShieldCheck className="h-4 w-4" aria-hidden="true" />
@@ -859,14 +866,18 @@ export default function PaymentsPage() {
                             {formatCurrency(payment.amount)}
                           </p>
                           {isOk && (
-                            <button className="text-xs text-brand-primary dark:text-brand-secondary hover:underline flex items-center gap-1 justify-end mt-1">
+                            <Button
+                              variant="link"
+                              size="content"
+                              className="text-xs hover:underline flex items-center gap-1 justify-end mt-1"
+                            >
                               <Download className="h-4 w-4" aria-hidden="true" /> Recibo
-                            </button>
+                            </Button>
                           )}
                           {isFailed && (
-                            <button className="text-xs text-red-600 dark:text-red-400 bg-red-100 dark:bg-red-900/30 px-2 py-0.5 rounded mt-1 hover:bg-red-200 dark:hover:bg-red-900/40 transition-colors">
+                            <Button variant="destructive" size="sm" className="mt-1">
                               Reintentar
-                            </button>
+                            </Button>
                           )}
                         </div>
                       </div>

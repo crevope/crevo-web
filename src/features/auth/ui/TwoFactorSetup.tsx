@@ -5,6 +5,7 @@ import QRCode from 'qrcode'
 import { Loader2, Copy, ShieldCheck, X } from 'lucide-react'
 import { authRepository } from '../api/authRepository'
 import { inputCls } from '../lib/authStyles'
+import { Button } from '@/shared/ui/button'
 
 interface TwoFactorSetupProps {
   open: boolean
@@ -112,13 +113,15 @@ export function TwoFactorSetup({ open, onClose, onConfirmed }: Readonly<TwoFacto
               <p className="text-white/70 text-xs">Autenticación de dos factores</p>
             </div>
           </div>
-          <button
+          <Button
+            variant="inverse"
+            size="content"
             onClick={onClose}
-            className="text-white/60 hover:text-white transition-colors"
+            className="transition-colors"
             aria-label="Cerrar"
           >
             <X className="h-5 w-5" aria-hidden="true" />
-          </button>
+          </Button>
         </div>
 
         <div className="p-6 space-y-5">
@@ -150,16 +153,18 @@ export function TwoFactorSetup({ open, onClose, onConfirmed }: Readonly<TwoFacto
                 <label className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">
                   ¿No puedes escanear? Ingresa este código manualmente
                 </label>
-                <button
+                <Button
+                  variant="outline"
+                  size="content"
                   type="button"
                   onClick={handleCopySecret}
-                  className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg border border-brand-border bg-gray-50 dark:bg-brand-surface text-left"
+                  className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg border border-brand-border text-left"
                 >
                   <span className="font-mono text-sm text-brand-primary dark:text-white tracking-wider break-all">
                     {secret}
                   </span>
                   <Copy className="h-4 w-4 text-gray-400 shrink-0" aria-hidden="true" />
-                </button>
+                </Button>
               </div>
 
               <form onSubmit={handleConfirm} className="space-y-3">
@@ -178,10 +183,12 @@ export function TwoFactorSetup({ open, onClose, onConfirmed }: Readonly<TwoFacto
                     className={`${inputCls} text-center text-2xl font-bold tracking-[0.4em]`}
                   />
                 </div>
-                <button
+                <Button
+                  variant="default"
+                  size="lg"
                   type="submit"
                   disabled={confirming || code.length !== 6}
-                  className="w-full py-3 rounded-lg bg-brand-secondary text-brand-on-secondary font-bold text-sm hover:bg-brand-secondary-hover disabled:opacity-60 transition-all flex items-center justify-center gap-2"
+                  className="w-full"
                 >
                   {confirming ? (
                     <>
@@ -190,7 +197,7 @@ export function TwoFactorSetup({ open, onClose, onConfirmed }: Readonly<TwoFacto
                   ) : (
                     'Activar 2FA'
                   )}
-                </button>
+                </Button>
               </form>
             </>
           )}

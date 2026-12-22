@@ -20,6 +20,7 @@ import { authRepository } from '@/features/auth'
 import { toast } from 'sonner'
 import { AuthHeader } from '@/shared/ui/auth-header'
 import { CURRENT_YEAR } from '@/shared/lib/constants'
+import { Button } from '@/shared/ui/button'
 
 const resendSchema = z.object({
   email: z.string().email('Ingresa un email válido'),
@@ -99,12 +100,14 @@ function VerifyEmailContent() {
             {message}
           </p>
         </div>
-        <button
+        <Button
+          variant="default"
+          size="lg"
           onClick={() => router.push('/dashboard')}
-          className="w-full py-3 rounded-lg bg-brand-secondary text-brand-on-secondary font-medium text-sm hover:bg-brand-secondary-hover transition-all"
+          className="w-full"
         >
           Ir al panel
-        </button>
+        </Button>
       </div>
     )
   }
@@ -147,10 +150,12 @@ function VerifyEmailContent() {
             </p>
           )}
         </div>
-        <button
+        <Button
+          variant="default"
+          size="lg"
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3 rounded-lg bg-brand-secondary text-brand-on-secondary font-medium text-sm hover:bg-brand-secondary-hover disabled:opacity-60 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
+          className="w-full"
         >
           {isSubmitting ? (
             <>
@@ -161,7 +166,7 @@ function VerifyEmailContent() {
               <RotateCw className="h-3 w-3" aria-hidden="true" /> Reenviar correo de verificación
             </>
           )}
-        </button>
+        </Button>
       </form>
 
       <div className="text-center">

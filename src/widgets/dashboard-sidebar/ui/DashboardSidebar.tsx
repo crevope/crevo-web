@@ -21,6 +21,7 @@ import { useAuthStore } from '@/features/auth'
 import { useNotificationStore } from '@/features/notifications'
 import { Logo } from '@/shared/ui/Logo'
 import { shortName } from '@/shared/lib/utils'
+import { Button } from '@/shared/ui/button'
 
 interface NavItem {
   href: string
@@ -79,6 +80,7 @@ export function DashboardSidebar({ isOpen, onClose }: Props) {
       {/* Mobile backdrop */}
       {isOpen && (
         <div
+          data-clickable
           className="lg:hidden fixed inset-0 bg-black/60 z-30 backdrop-blur-sm"
           onClick={onClose}
         />
@@ -154,9 +156,11 @@ export function DashboardSidebar({ isOpen, onClose }: Props) {
 
         {/* Bottom */}
         <div className="mt-auto pt-5 border-t border-white/5 space-y-0.5">
-          <button
+          <Button
+            variant="inverse"
+            size="content"
             onClick={() => setTheme(isDark ? 'light' : 'dark')}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm cursor-pointer text-gray-400 hover:bg-white/5 hover:text-white transition-colors w-full"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm cursor-pointer transition-colors w-full"
           >
             {mounted ? (
               isDark ? (
@@ -168,15 +172,17 @@ export function DashboardSidebar({ isOpen, onClose }: Props) {
               <span className="w-4" />
             )}
             {mounted ? (isDark ? 'Modo Claro' : 'Modo Oscuro') : 'Tema'}
-          </button>
+          </Button>
 
-          <button
+          <Button
+            variant="inverseDestructive"
+            size="content"
             onClick={handleLogout}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm cursor-pointer text-red-400 hover:bg-red-400/10 transition-colors w-full"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm cursor-pointer transition-colors w-full"
           >
             <LogOut className="h-4 w-4" aria-hidden="true" />
             Cerrar Sesión
-          </button>
+          </Button>
         </div>
       </aside>
     </>

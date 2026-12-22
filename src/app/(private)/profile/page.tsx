@@ -40,6 +40,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Input } from '@/shared/ui/input'
 import type { AuthUser } from '@/entities/user'
 import type { LoanLimits } from '@/entities/loan'
+import { Button } from '@/shared/ui/button'
 
 const cardCls = portalCardCls
 
@@ -120,7 +121,9 @@ function Toggle({
   onChange,
 }: Readonly<{ checked: boolean; onChange: (v: boolean) => void }>) {
   return (
-    <button
+    <Button
+      variant="control"
+      size="content"
       type="button"
       onClick={() => onChange(!checked)}
       className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${checked ? 'bg-brand-primary dark:bg-brand-secondary' : 'bg-gray-200 dark:bg-gray-600'}`}
@@ -129,7 +132,7 @@ function Toggle({
       <span
         className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${checked ? 'translate-x-5' : 'translate-x-0.5'}`}
       />
-    </button>
+    </Button>
   )
 }
 
@@ -492,7 +495,9 @@ export default function ProfilePage() {
             {NAV_ITEMS.map((item) => {
               const ItemIcon = item.icon
               return (
-                <button
+                <Button
+                  variant="control"
+                  size="content"
                   key={item.id}
                   onClick={() => setActiveSection(item.id)}
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-left transition-colors ${
@@ -503,7 +508,7 @@ export default function ProfilePage() {
                 >
                   <ItemIcon className="h-4 w-4" aria-hidden="true" />
                   {item.label}
-                </button>
+                </Button>
               )
             })}
           </nav>
@@ -874,19 +879,21 @@ export default function ProfilePage() {
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
                             {!account.isDefault && (
-                              <button
+                              <Button
+                                variant="outline"
+                                size="sm"
                                 onClick={() => handleSetDefault(account.id)}
-                                className="text-xs px-2.5 py-1.5 rounded-lg border border-brand-border text-gray-600 dark:text-gray-400 hover:bg-white dark:hover:bg-brand-card transition-colors"
                               >
                                 Predeterminar
-                              </button>
+                              </Button>
                             )}
-                            <button
+                            <Button
+                              variant="destructiveOutline"
+                              size="sm"
                               onClick={() => handleDeleteAccount(account.id)}
-                              className="text-xs px-2.5 py-1.5 rounded-lg border border-red-100 dark:border-red-900/30 text-red-500 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors"
                             >
                               <Trash2 className="h-4 w-4" aria-hidden="true" />
-                            </button>
+                            </Button>
                           </div>
                         </div>
                       ))}
@@ -897,13 +904,15 @@ export default function ProfilePage() {
                   {bankAccounts.length < bankMaxAccounts && (
                     <div>
                       {!showAddForm ? (
-                        <button
+                        <Button
+                          variant="outline"
+                          size="default"
                           onClick={() => setShowAddForm(true)}
-                          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-dashed border-brand-border text-sm font-medium text-gray-600 dark:text-gray-400 hover:border-brand-primary dark:hover:border-brand-secondary hover:text-brand-primary dark:hover:text-brand-secondary transition-colors"
+                          className="w-full border-dashed hover:border-brand-primary dark:hover:border-brand-secondary"
                         >
                           <Plus className="h-3 w-3" aria-hidden="true" />
                           Agregar cuenta
-                        </button>
+                        </Button>
                       ) : (
                         <form
                           onSubmit={handleAddAccount}
@@ -973,17 +982,20 @@ export default function ProfilePage() {
                           </div>
 
                           <div className="flex gap-2 pt-1">
-                            <button
+                            <Button
+                              variant="default"
+                              size="default"
                               type="submit"
                               disabled={addLoading || addForm.cci.length !== 20}
-                              className="px-4 py-2 text-sm font-semibold rounded-xl bg-brand-secondary text-brand-on-secondary hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-2"
                             >
                               {addLoading && (
                                 <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
                               )}
                               Guardar cuenta
-                            </button>
-                            <button
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="default"
                               type="button"
                               onClick={() => {
                                 setShowAddForm(false)
@@ -993,10 +1005,9 @@ export default function ProfilePage() {
                                   alias: '',
                                 })
                               }}
-                              className="px-4 py-2 text-sm font-medium rounded-xl border border-brand-border text-gray-600 dark:text-gray-400 hover:bg-white dark:hover:bg-brand-card transition-colors"
                             >
                               Cancelar
-                            </button>
+                            </Button>
                           </div>
                         </form>
                       )}
@@ -1032,12 +1043,14 @@ export default function ProfilePage() {
                       )}
                     </div>
                     {!showPwForm && !pwDone && (
-                      <button
+                      <Button
+                        variant="outline"
+                        size="default"
                         onClick={() => setShowPwForm(true)}
-                        className="shrink-0 px-4 py-2 border border-brand-border rounded-xl text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
+                        className="shrink-0"
                       >
                         Cambiar
-                      </button>
+                      </Button>
                     )}
                   </div>
 
@@ -1084,17 +1097,15 @@ export default function ProfilePage() {
                         />
                       </div>
                       <div className="flex gap-2 pt-1">
-                        <button
-                          type="submit"
-                          disabled={pwLoading}
-                          className="px-4 py-2 text-sm font-semibold rounded-xl bg-brand-secondary text-brand-on-secondary hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-2"
-                        >
+                        <Button variant="default" size="default" type="submit" disabled={pwLoading}>
                           {pwLoading && (
                             <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
                           )}
                           Actualizar contraseña
-                        </button>
-                        <button
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="default"
                           type="button"
                           onClick={() => {
                             setShowPwForm(false)
@@ -1102,10 +1113,9 @@ export default function ProfilePage() {
                             setNewPw('')
                             setConfirmPw('')
                           }}
-                          className="px-4 py-2 text-sm font-medium rounded-xl border border-brand-border text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
                         >
                           Cancelar
-                        </button>
+                        </Button>
                       </div>
                     </form>
                   )}
@@ -1172,26 +1182,28 @@ export default function ProfilePage() {
                         />
                       </div>
                       <div className="flex gap-2 pt-1">
-                        <button
+                        <Button
+                          variant="destructive"
+                          size="default"
                           type="submit"
                           disabled={disableLoading || disableCode.length !== 6}
-                          className="px-4 py-2 text-sm font-semibold rounded-xl bg-red-600 text-white hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-2"
                         >
                           {disableLoading && (
                             <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
                           )}
                           Desactivar 2FA
-                        </button>
-                        <button
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="default"
                           type="button"
                           onClick={() => {
                             setShowDisableForm(false)
                             setDisableCode('')
                           }}
-                          className="px-4 py-2 text-sm font-medium rounded-xl border border-brand-border text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
                         >
                           Cancelar
-                        </button>
+                        </Button>
                       </div>
                     </form>
                   )}
@@ -1207,13 +1219,14 @@ export default function ProfilePage() {
                       . Regenera un nuevo set antes de quedarte sin ninguno.
                     </p>
                     {!showRegenerateForm ? (
-                      <button
+                      <Button
+                        variant="default"
+                        size="default"
                         type="button"
                         onClick={() => setShowRegenerateForm(true)}
-                        className="px-4 py-2 text-sm font-semibold rounded-xl bg-amber-600 text-white hover:opacity-90 transition-opacity"
                       >
                         Regenerar códigos
-                      </button>
+                      </Button>
                     ) : (
                       <form onSubmit={handleRegenerateCodes} className="space-y-3">
                         <div>
@@ -1234,26 +1247,28 @@ export default function ProfilePage() {
                           />
                         </div>
                         <div className="flex gap-2">
-                          <button
+                          <Button
+                            variant="default"
+                            size="default"
                             type="submit"
                             disabled={regenerateLoading || regenerateCode.length !== 6}
-                            className="px-4 py-2 text-sm font-semibold rounded-xl bg-amber-600 text-white hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-2"
                           >
                             {regenerateLoading && (
                               <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
                             )}
                             Confirmar
-                          </button>
-                          <button
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="default"
                             type="button"
                             onClick={() => {
                               setShowRegenerateForm(false)
                               setRegenerateCode('')
                             }}
-                            className="px-4 py-2 text-sm font-medium rounded-xl border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/30 transition-colors"
                           >
                             Cancelar
-                          </button>
+                          </Button>
                         </div>
                       </form>
                     )}
@@ -1288,14 +1303,15 @@ export default function ProfilePage() {
                 </div>
 
                 {!closeAccountOpen ? (
-                  <button
+                  <Button
+                    variant="destructiveOutline"
+                    size="default"
                     type="button"
                     onClick={() => setCloseAccountOpen(true)}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-red-300 dark:border-red-900/60 text-red-600 dark:text-red-400 text-sm font-medium hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     Cerrar mi cuenta
-                  </button>
+                  </Button>
                 ) : (
                   <div className="rounded-lg bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-900/40 p-4 space-y-3">
                     <p className="text-sm text-red-800 dark:text-red-300 leading-relaxed">
@@ -1312,13 +1328,14 @@ export default function ProfilePage() {
                       aria-label="Confirmación de cierre de cuenta"
                     />
                     <div className="flex flex-col sm:flex-row gap-2">
-                      <button
+                      <Button
+                        variant="destructive"
+                        size="default"
                         type="button"
                         onClick={handleCloseAccount}
                         disabled={
                           closeConfirmText.trim().toUpperCase() !== 'ELIMINAR' || closingAccount
                         }
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                       >
                         {closingAccount ? (
                           <>
@@ -1331,18 +1348,19 @@ export default function ProfilePage() {
                             definitivo
                           </>
                         )}
-                      </button>
-                      <button
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="default"
                         type="button"
                         onClick={() => {
                           setCloseAccountOpen(false)
                           setCloseConfirmText('')
                         }}
                         disabled={closingAccount}
-                        className="inline-flex items-center justify-center px-4 py-2 rounded-lg border border-brand-border text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface text-sm font-medium transition-colors"
                       >
                         Cancelar
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 )}

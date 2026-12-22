@@ -71,13 +71,12 @@ export default function MyTicketsPage() {
           <ArrowLeft className="h-3 w-3" aria-hidden="true" />
           Volver a Soporte
         </Link>
-        <Link
-          href="/support"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-medium transition-colors"
-        >
-          <Plus className="h-3 w-3" aria-hidden="true" />
-          Nueva solicitud
-        </Link>
+        <Button asChild variant="default" size="default">
+          <Link href="/support">
+            <Plus className="h-3 w-3" aria-hidden="true" />
+            Nueva solicitud
+          </Link>
+        </Button>
       </div>
 
       <div>
@@ -111,7 +110,7 @@ export default function MyTicketsPage() {
           <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
             Todavía no has abierto ningún ticket de soporte.
           </p>
-          <Button asChild className="bg-brand-primary hover:bg-brand-primary-hover text-white">
+          <Button variant="default" asChild className="">
             <Link href="/support">Abrir una solicitud</Link>
           </Button>
         </Card>

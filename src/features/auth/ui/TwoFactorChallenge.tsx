@@ -5,6 +5,7 @@ import { Loader2, ArrowLeft, KeyRound } from 'lucide-react'
 import { authRepository } from '../api/authRepository'
 import type { AuthUser } from '@/entities/user'
 import { inputCls } from '../lib/authStyles'
+import { Button } from '@/shared/ui/button'
 
 const EXPIRED_MESSAGE = 'La verificación expiró, iniciá sesión de nuevo'
 
@@ -89,10 +90,12 @@ export function TwoFactorChallenge({
         />
       </div>
 
-      <button
+      <Button
+        variant="default"
+        size="lg"
         type="submit"
         disabled={submitting || code.length < 6}
-        className="w-full py-3 cursor-pointer rounded-lg bg-brand-secondary text-brand-on-secondary font-bold text-base hover:bg-brand-secondary-hover disabled:opacity-60 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
+        className="w-full"
       >
         {submitting ? (
           <>
@@ -101,27 +104,31 @@ export function TwoFactorChallenge({
         ) : (
           'Verificar'
         )}
-      </button>
+      </Button>
 
       <div className="flex items-center justify-between pt-1 text-sm">
-        <button
+        <Button
+          variant="link"
+          size="content"
           type="button"
           onClick={() => {
             setUseRecoveryCode((v) => !v)
             setCode('')
           }}
-          className="flex items-center gap-1.5 font-semibold text-brand-primary dark:text-brand-secondary hover:underline"
+          className="flex items-center gap-1.5 font-semibold hover:underline"
         >
           <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
           {useRecoveryCode ? 'Usar código de la app' : 'Usar código de recuperación'}
-        </button>
-        <button
+        </Button>
+        <Button
+          variant="ghost"
+          size="content"
           type="button"
           onClick={onCancel}
-          className="flex items-center gap-1 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
+          className="flex items-center gap-1"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Volver
-        </button>
+        </Button>
       </div>
     </form>
   )

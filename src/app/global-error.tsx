@@ -1,6 +1,7 @@
 'use client'
 import * as Sentry from '@sentry/nextjs'
 import { useEffect } from 'react'
+import { Button } from '@/shared/ui/button'
 
 export default function GlobalError({
   error,
@@ -21,13 +22,15 @@ export default function GlobalError({
           <p className="text-muted-foreground text-sm">
             Ocurrió un error inesperado. Nuestro equipo ya fue notificado.
           </p>
-          <button
-            className="rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground"
+          <Button
+            variant="default"
+            size="default"
+
             onClick={reset}
             type="button"
           >
             Intentar de nuevo
-          </button>
+          </Button>
         </div>
       </body>
     </html>

@@ -45,6 +45,7 @@ import { canSign, canPay, LoanStatusBadge } from '@/entities/loan'
 import type { InstallmentStatus, EarlyPayoffQuote } from '@/entities/loan'
 import { formatCurrency, formatDate, formatDateTime, loanRef } from '@/shared/lib/utils'
 import { Skeleton } from '@/shared/ui/skeleton'
+import { Button } from '@/shared/ui/button'
 
 type TabId = 'calendario' | 'desglose' | 'documentos'
 
@@ -372,13 +373,12 @@ export default function LoanDetailPage() {
 
         <div className="flex items-center gap-3">
           {canPay(loan) && (
-            <Link
-              href={`/loans/${loan.id}/pay`}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-secondary text-brand-on-secondary text-sm font-medium hover:bg-brand-primary/90 dark:hover:bg-brand-secondary-hover transition-colors"
-            >
-              <Banknote className="h-4 w-4" aria-hidden="true" />
-              Pagar Cuota
-            </Link>
+            <Button asChild variant="default" size="default">
+              <Link href={`/loans/${loan.id}/pay`}>
+                <Banknote className="h-4 w-4" aria-hidden="true" />
+                Pagar Cuota
+              </Link>
+            </Button>
           )}
         </div>
       </div>
@@ -505,10 +505,12 @@ export default function LoanDetailPage() {
               </p>
             </div>
           </div>
-          <button
+          <Button
+            variant="default"
+            size="default"
             onClick={handleSign}
             disabled={otpSending}
-            className="bg-brand-secondary text-brand-primary font-semibold px-6 py-2.5 rounded-lg text-sm hover:bg-brand-secondary-hover transition-colors shrink-0 flex items-center gap-2 disabled:opacity-60"
+            className="shrink-0"
           >
             {otpSending ? (
               <>
@@ -519,7 +521,7 @@ export default function LoanDetailPage() {
                 <Signature className="h-4 w-4" aria-hidden="true" /> Firmar contrato
               </>
             )}
-          </button>
+          </Button>
         </div>
       )}
 
@@ -603,16 +605,17 @@ export default function LoanDetailPage() {
           {/* CTA row */}
           {loan.restructureCount < 3 && (
             <div className="px-5 pb-4 flex flex-wrap gap-3">
-              <button
+              <Button
+                variant="destructiveOutline"
+                size="default"
                 onClick={() => {
                   setRestructureStep('confirm')
                   setRestructureOpen(true)
                 }}
-                className="flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-lg bg-white dark:bg-brand-card border border-red-200 dark:border-red-800/50 text-red-700 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/50 transition-colors"
               >
                 <RefreshCw className="h-4 w-4" aria-hidden="true" />
                 Solicitar Reestructura
-              </button>
+              </Button>
               <span className="text-xs text-gray-500 dark:text-gray-400 self-center">
                 {3 - loan.restructureCount} de 3 disponibles
               </span>
@@ -678,28 +681,31 @@ export default function LoanDetailPage() {
             </h3>
             <div className="space-y-2.5">
               {canPay(loan) && (
-                <Link
-                  href={`/loans/${loan.id}/pay`}
-                  className="w-full bg-brand-secondary text-brand-primary py-2.5 rounded-lg text-center font-medium flex items-center justify-center gap-2 hover:bg-brand-secondary-hover transition-colors text-sm"
-                >
-                  <CreditCard className="h-4 w-4" aria-hidden="true" />
-                  Pagar Cuota Actual
-                </Link>
+                <Button asChild variant="default" size="default">
+                  <Link href={`/loans/${loan.id}/pay`} className="w-full">
+                    <CreditCard className="h-4 w-4" aria-hidden="true" />
+                    Pagar Cuota Actual
+                  </Link>
+                </Button>
               )}
               {canPay(loan) && (
-                <button
+                <Button
+                  variant="outline"
+                  size="default"
                   onClick={handleOpenEarlyPayoff}
-                  className="w-full bg-white dark:bg-brand-surface text-brand-primary dark:text-gray-200 py-2.5 rounded-lg font-medium flex items-center justify-center gap-2 border border-brand-border hover:bg-gray-50 dark:hover:bg-brand-border transition-colors text-sm"
+                  className="w-full"
                 >
                   <FastForward className="h-4 w-4" aria-hidden="true" />
                   Pago Anticipado
-                </button>
+                </Button>
               )}
               {canSign(loan) && (
-                <button
+                <Button
+                  variant="outline"
+                  size="default"
                   onClick={handleSign}
                   disabled={otpSending}
-                  className="w-full bg-white dark:bg-brand-surface text-brand-primary dark:text-gray-200 py-2.5 rounded-lg font-medium flex items-center justify-center gap-2 border border-brand-border hover:bg-gray-50 dark:hover:bg-brand-border transition-colors text-sm disabled:opacity-60"
+                  className="w-full"
                 >
                   {otpSending ? (
                     <>
@@ -710,16 +716,18 @@ export default function LoanDetailPage() {
                       <Signature className="h-4 w-4" aria-hidden="true" /> Firmar Contrato
                     </>
                   )}
-                </button>
+                </Button>
               )}
               {loan.contractUrl && (
-                <button
+                <Button
+                  variant="ghost"
+                  size="default"
                   onClick={handleDownloadContract}
-                  className="w-full text-gray-500 dark:text-gray-400 py-2.5 rounded-lg flex items-center justify-center gap-2 text-sm font-medium hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
+                  className="w-full"
                 >
                   <FileText className="h-4 w-4" aria-hidden="true" />
                   Ver Contrato
-                </button>
+                </Button>
               )}
             </div>
           </div>
@@ -753,7 +761,9 @@ export default function LoanDetailPage() {
         {/* Tab navigation */}
         <div className="flex flex-wrap border-b border-brand-border px-4">
           {TABS.map((tab) => (
-            <button
+            <Button
+              variant="control"
+              size="content"
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`py-4 px-5 text-sm font-medium border-b-2 -mb-px transition-colors ${
@@ -763,7 +773,7 @@ export default function LoanDetailPage() {
               }`}
             >
               {tab.label}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -866,17 +876,19 @@ export default function LoanDetailPage() {
                           </TableCell>
                           <TableCell className="py-4 px-3 text-right">
                             {inst.status === 'PAID' ? (
-                              <button
+                              <Button
+                                variant="ghost"
+                                size="content"
                                 onClick={() =>
                                   loanRepository
                                     .downloadInstallmentReceipt(inst.id)
                                     .catch(() => toast.error('No se pudo descargar el comprobante'))
                                 }
-                                className="text-brand-primary dark:text-brand-secondary hover:opacity-70 transition-opacity"
+                                className="hover:opacity-70 transition-opacity"
                                 title="Descargar comprobante de cuota"
                               >
                                 <FileText className="h-4 w-4" aria-hidden="true" />
-                              </button>
+                              </Button>
                             ) : inst.status === 'OVERDUE' ? (
                               <Link
                                 href={`/loans/${loan.id}/pay`}
@@ -931,13 +943,15 @@ export default function LoanDetailPage() {
                         <p className="text-green-600 dark:text-green-400 font-semibold text-sm">
                           +{formatCurrency(p.amount)}
                         </p>
-                        <button
+                        <Button
+                          variant="ghost"
+                          size="content"
                           onClick={() => loanRepository.downloadReceipt(p.id)}
-                          className="text-gray-400 hover:text-brand-primary dark:hover:text-white transition-colors"
+                          className="transition-colors"
                           title="Descargar comprobante"
                         >
                           <FileDown className="h-4 w-4" aria-hidden="true" />
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   ))}
@@ -1091,10 +1105,12 @@ export default function LoanDetailPage() {
                       : 'Firmado'
                     : 'Disponible para revisar — pendiente de firma'
                 return (
-                  <button
+                  <Button
+                    variant="outline"
+                    size="content"
                     onClick={loan.contractUrl ? handleDownloadContract : undefined}
                     disabled={!loan.contractUrl}
-                    className="bg-gray-50 dark:bg-brand-surface border border-brand-border p-4 rounded-lg flex items-center justify-between hover:bg-gray-100 dark:hover:bg-brand-surface/80 transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="border border-brand-border p-4 rounded-lg flex items-center justify-between transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <div className="flex items-center gap-3">
                       <div
@@ -1121,7 +1137,7 @@ export default function LoanDetailPage() {
                       className="h-4 w-4 text-gray-400 dark:text-gray-500"
                       aria-hidden="true"
                     />
-                  </button>
+                  </Button>
                 )
               })()}
 
@@ -1136,10 +1152,12 @@ export default function LoanDetailPage() {
                   'PAID',
                 ].includes(loan.status)
                 return (
-                  <button
+                  <Button
+                    variant="outline"
+                    size="content"
                     onClick={available ? handleDownloadSummary : undefined}
                     disabled={!available}
-                    className="bg-gray-50 dark:bg-brand-surface border border-brand-border p-4 rounded-lg flex items-center justify-between hover:bg-gray-100 dark:hover:bg-brand-surface/80 transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="border border-brand-border p-4 rounded-lg flex items-center justify-between transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 bg-amber-100 dark:bg-amber-900/30 text-amber-500 dark:text-amber-400 rounded-lg flex items-center justify-center shrink-0">
@@ -1160,7 +1178,7 @@ export default function LoanDetailPage() {
                       className="h-4 w-4 text-gray-400 dark:text-gray-500"
                       aria-hidden="true"
                     />
-                  </button>
+                  </Button>
                 )
               })()}
 
@@ -1168,7 +1186,9 @@ export default function LoanDetailPage() {
               {(() => {
                 const available = ['DISBURSED', 'ACTIVE', 'OVERDUE', 'PAID'].includes(loan.status)
                 return (
-                  <button
+                  <Button
+                    variant="outline"
+                    size="content"
                     onClick={
                       available
                         ? async () => {
@@ -1182,7 +1202,7 @@ export default function LoanDetailPage() {
                         : undefined
                     }
                     disabled={!available}
-                    className="bg-gray-50 dark:bg-brand-surface border border-brand-border p-4 rounded-lg flex items-center justify-between hover:bg-gray-100 dark:hover:bg-brand-surface/80 transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="border border-brand-border p-4 rounded-lg flex items-center justify-between transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 bg-green-100 dark:bg-green-900/30 text-green-500 dark:text-green-400 rounded-lg flex items-center justify-center shrink-0">
@@ -1203,7 +1223,7 @@ export default function LoanDetailPage() {
                       className="h-4 w-4 text-gray-400 dark:text-gray-500"
                       aria-hidden="true"
                     />
-                  </button>
+                  </Button>
                 )
               })()}
             </div>
@@ -1232,13 +1252,13 @@ export default function LoanDetailPage() {
           </div>
         </div>
         <div className="flex gap-3 w-full md:w-auto shrink-0">
-          <button className="flex-1 md:flex-none px-5 py-2 rounded-lg cursor-pointer border border-brand-border text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors text-sm font-medium flex items-center justify-center gap-2">
+          <Button variant="outline" size="default" className="flex-1 md:flex-none">
             <WhatsAppIcon className="h-4 w-4 text-green-500" />
             Chat
-          </button>
-          <button className="flex-1 md:flex-none px-5 py-2 rounded-lg cursor-pointer bg-brand-secondary text-brand-on-secondary hover:bg-brand-primary/90 dark:hover:bg-brand-secondary-hover transition-colors text-sm font-medium">
+          </Button>
+          <Button variant="default" size="default" className="flex-1 md:flex-none">
             Llamar a Soporte
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -1263,12 +1283,14 @@ export default function LoanDetailPage() {
                       </p>
                     </div>
                   </div>
-                  <button
+                  <Button
+                    variant="secondary"
+                    size="content"
                     onClick={() => setRestructureOpen(false)}
-                    className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-100 dark:hover:bg-white/8 transition-colors"
+                    className="w-7 h-7 rounded-lg flex items-center justify-center transition-colors"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
-                  </button>
+                  </Button>
                 </div>
 
                 {/* Body */}
@@ -1321,7 +1343,9 @@ export default function LoanDetailPage() {
                     </label>
                     <div className="flex gap-2 flex-wrap">
                       {[1, 2, 3, 4, 5, 6].map((n) => (
-                        <button
+                        <Button
+                          variant="control"
+                          size="content"
                           key={n}
                           onClick={() => setRestructureInstallments(n)}
                           className={`w-10 h-10 rounded-lg text-sm font-medium border transition-colors ${
@@ -1331,7 +1355,7 @@ export default function LoanDetailPage() {
                           }`}
                         >
                           {n}
-                        </button>
+                        </Button>
                       ))}
                     </div>
                   </div>
@@ -1356,16 +1380,20 @@ export default function LoanDetailPage() {
 
                 {/* Footer */}
                 <div className="flex gap-3 p-5 pt-0">
-                  <button
+                  <Button
+                    variant="outline"
+                    size="default"
                     onClick={() => setRestructureOpen(false)}
-                    className="flex-1 py-2.5 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/4 transition-colors"
+                    className="flex-1"
                   >
                     Cancelar
-                  </button>
-                  <button
+                  </Button>
+                  <Button
+                    variant="default"
+                    size="default"
                     onClick={handleRestructure}
                     disabled={restructureLoading}
-                    className="flex-1 py-2.5 rounded-lg bg-brand-secondary text-brand-on-secondary text-sm font-semibold hover:bg-brand-primary/90 dark:hover:bg-brand-secondary-hover transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+                    className="flex-1"
                   >
                     {restructureLoading ? (
                       <>
@@ -1378,7 +1406,7 @@ export default function LoanDetailPage() {
                         Confirmar reestructura
                       </>
                     )}
-                  </button>
+                  </Button>
                 </div>
               </>
             )}
@@ -1426,16 +1454,18 @@ export default function LoanDetailPage() {
                 </div>
 
                 <div className="p-5 pt-0">
-                  <button
+                  <Button
+                    variant="default"
+                    size="default"
                     onClick={() => {
                       setRestructureOpen(false)
                       setRestructureResult(null)
                       setRestructureStep('confirm')
                     }}
-                    className="w-full py-2.5 rounded-lg bg-brand-secondary text-brand-on-secondary text-sm font-semibold hover:bg-brand-primary/90 dark:hover:bg-brand-secondary-hover transition-colors"
+                    className="w-full"
                   >
                     Ver nuevo calendario
-                  </button>
+                  </Button>
                 </div>
               </>
             )}
@@ -1464,12 +1494,14 @@ export default function LoanDetailPage() {
                       </p>
                     </div>
                   </div>
-                  <button
+                  <Button
+                    variant="secondary"
+                    size="content"
                     onClick={() => setEarlyPayoffOpen(false)}
-                    className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-100 dark:hover:bg-white/8 transition-colors"
+                    className="w-7 h-7 rounded-lg flex items-center justify-center transition-colors"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
-                  </button>
+                  </Button>
                 </div>
 
                 {/* Body */}
@@ -1593,16 +1625,20 @@ export default function LoanDetailPage() {
                 {!earlyPayoffQuoteLoading && earlyPayoffQuote && (
                   <div className="p-5 pt-0 space-y-3">
                     <div className="flex gap-3">
-                      <button
+                      <Button
+                        variant="outline"
+                        size="default"
                         onClick={() => setEarlyPayoffOpen(false)}
-                        className="flex-1 py-2.5 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/4 transition-colors"
+                        className="flex-1"
                       >
                         Cancelar
-                      </button>
-                      <button
+                      </Button>
+                      <Button
+                        variant="default"
+                        size="default"
                         onClick={handleEarlyPayoff}
                         disabled={earlyPayoffLoading}
-                        className="flex-1 py-2.5 rounded-lg bg-brand-secondary text-brand-on-secondary font-semibold hover:opacity-90 transition-opacity disabled:opacity-60 flex items-center justify-center gap-2"
+                        className="flex-1"
                       >
                         {earlyPayoffLoading ? (
                           <>
@@ -1622,7 +1658,7 @@ export default function LoanDetailPage() {
                             </span>
                           </>
                         )}
-                      </button>
+                      </Button>
                     </div>
                     <p className="text-center text-xs text-brand-text-muted flex items-center justify-center gap-1">
                       <ShieldCheck className="h-4 w-4" aria-hidden="true" />
@@ -1658,16 +1694,18 @@ export default function LoanDetailPage() {
                   )}
                 </div>
                 <div className="px-5 pb-5">
-                  <button
+                  <Button
+                    variant="default"
+                    size="default"
                     onClick={() => {
                       setEarlyPayoffOpen(false)
                       setEarlyPayoffStep('quote')
                       setEarlyPayoffQuote(null)
                     }}
-                    className="w-full py-2.5 rounded-lg bg-brand-secondary text-brand-on-secondary text-sm font-semibold hover:bg-brand-primary/90 dark:hover:bg-brand-secondary-hover transition-colors"
+                    className="w-full"
                   >
                     Cerrar
-                  </button>
+                  </Button>
                 </div>
               </>
             )}
@@ -1690,12 +1728,14 @@ export default function LoanDetailPage() {
                   <p className="text-white/70 text-xs">Ley N° 27269 — Firma Simple</p>
                 </div>
               </div>
-              <button
+              <Button
+                variant="inverse"
+                size="content"
                 onClick={() => setOtpModalOpen(false)}
-                className="text-white/60 hover:text-white transition-colors"
+                className="transition-colors"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
-              </button>
+              </Button>
             </div>
 
             {/* Body */}
@@ -1735,21 +1775,25 @@ export default function LoanDetailPage() {
                 />
                 <span className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
                   He leído y acepto el{' '}
-                  <button
+                  <Button
+                    variant="ghost"
+                    size="content"
                     type="button"
                     onClick={handleDownloadContract}
-                    className="text-[#1A56FF] dark:text-blue-400 font-semibold underline underline-offset-2 hover:no-underline"
+                    className="font-semibold underline underline-offset-2 hover:no-underline"
                   >
                     Contrato de Préstamo
-                  </button>{' '}
+                  </Button>{' '}
                   y la{' '}
-                  <button
+                  <Button
+                    variant="ghost"
+                    size="content"
                     type="button"
                     onClick={handleDownloadSummary}
-                    className="text-[#1A56FF] dark:text-blue-400 font-semibold underline underline-offset-2 hover:no-underline"
+                    className="font-semibold underline underline-offset-2 hover:no-underline"
                   >
                     Hoja Resumen
-                  </button>
+                  </Button>
                 </span>
               </label>
 
@@ -1764,16 +1808,20 @@ export default function LoanDetailPage() {
 
               {/* Buttons */}
               <div className="flex gap-3 pt-1">
-                <button
+                <Button
+                  variant="outline"
+                  size="default"
                   onClick={() => setOtpModalOpen(false)}
-                  className="flex-1 py-2.5 rounded-xl border border-brand-border text-gray-600 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
+                  className="flex-1"
                 >
                   Cancelar
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="default"
+                  size="default"
                   onClick={handleConfirmSign}
                   disabled={otpConfirming || otpValue.length !== 6 || !contractAccepted}
-                  className="flex-1 py-2.5 rounded-xl bg-[#1A56FF] text-white text-sm font-bold hover:bg-[#0A40CC] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="flex-1"
                 >
                   {otpConfirming ? (
                     <>
@@ -1784,13 +1832,15 @@ export default function LoanDetailPage() {
                       <Check className="h-4 w-4" aria-hidden="true" /> Confirmar firma
                     </>
                   )}
-                </button>
+                </Button>
               </div>
 
               {/* Resend OTP */}
               <p className="text-center text-xs text-brand-text-muted">
                 ¿No recibiste el código?{' '}
-                <button
+                <Button
+                  variant="link"
+                  size="content"
                   onClick={async () => {
                     setOtpSending(true)
                     try {
@@ -1806,7 +1856,7 @@ export default function LoanDetailPage() {
                   className="text-[#1A56FF] font-semibold hover:underline disabled:opacity-50"
                 >
                   Reenviar
-                </button>
+                </Button>
               </p>
             </div>
           </div>

@@ -25,7 +25,10 @@ import { CITIES } from '@/features/city-landing/lib/cities'
  */
 export function LandingFooter() {
   return (
-    <footer className="w-full py-12 px-6 sm:px-10 lg:px-16 xl:px-24 bg-brand-primary dark:bg-brand-card border-t border-brand-primary/20 dark:border-brand-border">
+    <footer
+      data-surface="dark"
+      className="w-full py-12 px-6 sm:px-10 lg:px-16 xl:px-24 bg-brand-primary dark:bg-brand-card border-t border-brand-primary/20 dark:border-brand-border"
+    >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 mb-10">
           {/* Brand column — wider on desktop */}

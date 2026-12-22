@@ -21,6 +21,7 @@ import { LoanStatusBadge, type Loan } from '@/entities/loan'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Input } from '@/shared/ui/input'
+import { Button } from '@/shared/ui/button'
 
 const cardCls = portalCardCls
 
@@ -174,21 +175,19 @@ function LoanCard({ loan, summary }: Readonly<{ loan: Loan; summary?: LoanSummar
         {/* Right buttons */}
         <div className="flex flex-row lg:flex-col gap-2.5 justify-start lg:justify-center lg:w-44 lg:border-l lg:border-brand-border lg:pl-5">
           {isPayable && (
-            <Link
-              href={`/loans/${loan.id}/pay`}
-              className="flex-1 lg:flex-none bg-brand-secondary text-brand-primary font-medium py-2 px-4 rounded-lg text-sm text-center hover:bg-brand-secondary-hover transition-colors"
-            >
-              Pagar ahora
-            </Link>
+            <Button asChild variant="default" size="default">
+              <Link href={`/loans/${loan.id}/pay`} className="flex-1 lg:flex-none">
+                Pagar ahora
+              </Link>
+            </Button>
           )}
           {/* El contrato se firma en el detalle: ahi esta el paso con OTP. */}
           {needsSignature && (
-            <Link
-              href={`/loans/${loan.id}`}
-              className="flex-1 lg:flex-none bg-brand-secondary text-brand-primary font-medium py-2 px-4 rounded-lg text-sm text-center hover:bg-brand-secondary-hover transition-colors"
-            >
-              Firmar contrato
-            </Link>
+            <Button asChild variant="default" size="default">
+              <Link href={`/loans/${loan.id}`} className="flex-1 lg:flex-none">
+                Firmar contrato
+              </Link>
+            </Button>
           )}
           <Link
             href={`/loans/${loan.id}`}
@@ -197,9 +196,9 @@ function LoanCard({ loan, summary }: Readonly<{ loan: Loan; summary?: LoanSummar
             Ver detalle
           </Link>
           {isReview && (
-            <button className="flex-1 lg:flex-none bg-transparent text-gray-500 dark:text-gray-400 py-2 px-4 rounded-lg text-sm transition-colors flex items-center justify-center gap-2 font-medium hover:bg-gray-50 dark:hover:bg-brand-surface">
+            <Button variant="ghost" size="default" className="flex-1 lg:flex-none">
               <Download className="h-3 w-3" aria-hidden="true" /> Contrato
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -303,12 +302,11 @@ export default function LoansPage() {
           >
             <Bell className="h-4 w-4" aria-hidden="true" />
           </Link>
-          <Link
-            href="/request-loan"
-            className="bg-brand-secondary text-brand-primary font-medium px-6 py-2 rounded-lg cursor-pointer flex items-center gap-2 hover:bg-brand-secondary-hover transition-colors"
-          >
-            <Plus className="h-3 w-3" aria-hidden="true" /> Nuevo Préstamo
-          </Link>
+          <Button asChild variant="default" size="default">
+            <Link href="/request-loan">
+              <Plus className="h-3 w-3" aria-hidden="true" /> Nuevo Préstamo
+            </Link>
+          </Button>
         </div>
       </div>
 
@@ -385,7 +383,9 @@ export default function LoansPage() {
           {/* Tabs */}
           <div className="flex gap-6 w-full lg:w-auto border-b border-brand-border lg:border-none">
             {tabs.map((tab) => (
-              <button
+              <Button
+                variant="control"
+                size="content"
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={`pb-3 lg:pb-2 font-medium text-sm transition-all border-b-[1.5px] ${
@@ -398,7 +398,7 @@ export default function LoansPage() {
                 <span className={`ml-2 ${tab.countCls} text-xs py-0.5 px-2 rounded-full`}>
                   {tab.count}
                 </span>
-              </button>
+              </Button>
             ))}
           </div>
 
@@ -510,10 +510,10 @@ export default function LoansPage() {
             </p>
           </div>
         </div>
-        <button className="w-full md:w-auto px-6 py-2.5 rounded-lg cursor-pointer border border-white/20 text-white hover:bg-white/10 transition-colors text-sm font-medium z-10 flex items-center justify-center gap-2">
+        <Button variant="inverseOutline" size="default" className="w-full md:w-auto z-10">
           Contactar Soporte
           <ArrowRight className="h-3 w-3" aria-hidden="true" />
-        </button>
+        </Button>
       </div>
     </div>
   )

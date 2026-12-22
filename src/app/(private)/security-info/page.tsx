@@ -28,6 +28,7 @@ import {
   Settings,
   Clock,
 } from 'lucide-react'
+import { Button } from '@/shared/ui/button'
 
 // ─── Tipos ────────────────────────────────────────────────────────────────────
 
@@ -334,13 +335,12 @@ export default function SecurityInfoPage() {
             </p>
           </div>
         </div>
-        <Link
-          href="/profile?section=security"
-          className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-secondary text-brand-primary text-sm font-semibold hover:bg-brand-secondary-hover transition-colors shrink-0 whitespace-nowrap"
-        >
-          <Settings className="h-4 w-4" aria-hidden="true" />
-          Configurar mi seguridad
-        </Link>
+        <Button asChild variant="default" size="default">
+          <Link href="/profile?section=security" className="shrink-0">
+            <Settings className="h-4 w-4" aria-hidden="true" />
+            Configurar mi seguridad
+          </Link>
+        </Button>
       </div>
     </div>
   )

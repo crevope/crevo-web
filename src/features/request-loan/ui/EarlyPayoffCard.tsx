@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Sparkles, TrendingDown, PiggyBank, Lock, ShieldCheck, Loader2 } from 'lucide-react'
 import type { EarlyPayoffQuote } from '@/entities/loan'
 import { formatCurrency } from '@/shared/lib/utils'
+import { Button } from '@/shared/ui/button'
 
 const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
 
@@ -50,13 +51,15 @@ export function EarlyPayoffCard({
                 </span>
               )}
             </p>
-            <button
+            <Button
+              variant="outline"
+              size="default"
               onClick={() => setExpanded(true)}
-              className="mt-3 flex items-center gap-2 px-4 py-2 rounded-xl border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-400 text-sm font-medium hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors"
+              className="mt-3"
             >
               <TrendingDown className="h-4 w-4" />
               Pagar anticipado ({formatCurrency(quote.payoffAmount)})
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -145,17 +148,21 @@ export function EarlyPayoffCard({
       )}
 
       <div className="flex gap-3">
-        <button
+        <Button
+          variant="outline"
+          size="lg"
           type="button"
           onClick={() => setExpanded(false)}
-          className="flex-1 py-3 rounded-xl border border-brand-border text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors text-sm"
+          className="flex-1"
         >
           Cancelar
-        </button>
-        <button
+        </Button>
+        <Button
+          variant="default"
+          size="lg"
           onClick={onConfirm}
           disabled={isProcessing || disabled}
-          className="flex-1 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors disabled:opacity-60 text-sm flex items-center justify-center gap-2"
+          className="flex-1"
         >
           {isProcessing ? (
             <>
@@ -168,7 +175,7 @@ export function EarlyPayoffCard({
               Pagar {formatCurrency(quote.payoffAmount)}
             </>
           )}
-        </button>
+        </Button>
       </div>
       <p className="text-center text-xs text-brand-text-muted mt-3">
         <ShieldCheck className="inline h-3 w-3 mr-1" aria-hidden="true" />

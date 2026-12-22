@@ -4,6 +4,7 @@ import { useSearchParams, usePathname, useRouter } from 'next/navigation'
 import { MessageCircle } from 'lucide-react'
 import { useChatStore } from '../model/useChatStore'
 import { ChatPanel } from './ChatPanel'
+import { Button } from '@/shared/ui/button'
 
 /**
  * Floating action button anchored to the bottom-right + the slide-up
@@ -66,7 +67,9 @@ function ChatLauncherButton() {
   if (isPanelOpen) return null
 
   return (
-    <button
+    <Button
+      variant="default"
+      size="content"
       type="button"
       onClick={() => void togglePanel()}
       aria-label={
@@ -74,17 +77,7 @@ function ChatLauncherButton() {
           ? `Abrir chat de soporte (${unreadInPanel} mensajes nuevos)`
           : 'Abrir chat de soporte'
       }
-      className="
-        fixed bottom-5 right-5 z-40
-        h-14 w-14 rounded-full
-        bg-brand-secondary text-brand-on-secondary
-        flex items-center justify-center
-        shadow-xl shadow-brand-primary/30
-        hover:bg-brand-secondary-hover hover:scale-105
-        active:scale-95
-        transition-all duration-150
-        focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-secondary/40
-      "
+      className=" fixed bottom-5 right-5 z-40 h-14 w-14 rounded-full flex items-center justify-center shadow-xl shadow-brand-primary/30 hover:scale-105 active:scale-95 transition-all duration-150 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-secondary/40 "
     >
       <MessageCircle className="h-6 w-6" aria-hidden="true" />
       {unreadInPanel > 0 && (
@@ -102,6 +95,6 @@ function ChatLauncherButton() {
           {unreadInPanel > 9 ? '9+' : unreadInPanel}
         </span>
       )}
-    </button>
+    </Button>
   )
 }

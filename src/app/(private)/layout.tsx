@@ -10,6 +10,7 @@ import { ChatWidget, useChatStore } from '@/features/chat'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Logo } from '@/shared/ui/Logo'
 import { usePushNotifications } from '@/shared/hooks/usePushNotifications'
+import { Button } from '@/shared/ui/button'
 
 export default function PrivateLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const router = useRouter()
@@ -92,13 +93,15 @@ export default function PrivateLayout({ children }: Readonly<{ children: React.R
               </span>
             )}
           </Link>
-          <button
+          <Button
+            variant="inverse"
+            size="content"
             onClick={() => setSidebarOpen(true)}
-            className="text-gray-300 hover:text-white text-lg focus:outline-none p-1 transition-colors"
+            className="text-lg focus:outline-none p-1 transition-colors"
             aria-label="Abrir menú"
           >
             <Menu className="h-4 w-4" aria-hidden="true" />
-          </button>
+          </Button>
         </div>
       </header>
 

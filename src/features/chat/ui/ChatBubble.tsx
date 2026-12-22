@@ -5,6 +5,7 @@ import type { ChatMessageView } from '../types'
 import { isTempId, isImageMime } from '../types'
 import { ImageLightbox } from './ImageLightbox'
 import { AttachmentFileCard } from './AttachmentFileCard'
+import { Button } from '@/shared/ui/button'
 
 interface Props {
   message: ChatMessageView
@@ -64,7 +65,9 @@ export function ChatBubble({ message }: Readonly<Props>) {
               (click → open in new tab). Keeps the bubble's visual
               identity tight to the message type. */}
           {hasAttachment && attachmentIsImage && (
-            <button
+            <Button
+              variant="control"
+              size="content"
               type="button"
               onClick={() => message.attachmentUrl && setLightboxOpen(true)}
               disabled={!message.attachmentUrl}
@@ -83,7 +86,7 @@ export function ChatBubble({ message }: Readonly<Props>) {
                   <span>Imagen no disponible</span>
                 </div>
               )}
-            </button>
+            </Button>
           )}
           {hasAttachment && !attachmentIsImage && (
             <AttachmentFileCard
