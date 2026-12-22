@@ -163,10 +163,10 @@ const CATEGORIES: Category[] = [
     id: 'presupuesto',
     label: 'Presupuesto personal',
     icon: Receipt,
-    color: 'text-purple-600 dark:text-purple-400',
-    bg: 'bg-purple-100 dark:bg-purple-900/30',
-    border: 'border-purple-200 dark:border-purple-700/40',
-    cardBg: 'bg-purple-50/60 dark:bg-purple-900/20',
+    color: 'text-brand-premium-ink',
+    bg: 'bg-brand-premium/15',
+    border: 'border-brand-premium/40',
+    cardBg: 'bg-brand-premium/10',
     tips: [
       {
         icon: ListChecks,

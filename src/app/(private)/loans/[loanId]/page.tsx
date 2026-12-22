@@ -73,7 +73,7 @@ const INSTALLMENT_STATUS_CONFIG: Record<
   RESTRUCTURED: {
     label: 'Reestructurada',
     icon: RefreshCw,
-    badge: 'bg-purple-100 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400',
+    badge: 'bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400',
   },
 }
 

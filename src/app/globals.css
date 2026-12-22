@@ -70,6 +70,8 @@
   --color-brand-secondary-soft: var(--brand-secondary-soft);
   --color-brand-on-secondary: var(--brand-on-secondary);
   --color-brand-accent: var(--brand-accent); /* #2DD4BF jade */
+  --color-brand-premium: var(--brand-premium); /* arena: el tercer acento */
+  --color-brand-premium-ink: var(--brand-premium-ink);
   --color-brand-surface: var(--brand-surface); /* page background */
   --color-brand-card: var(--brand-card); /* card background */
   --color-brand-text: var(--brand-text); /* primary text */
@@ -124,6 +126,10 @@
      #e3c88f sobre blanco da 1,6:1 y no se lee. */
   --crevo-sand: #e3c88f;
   --crevo-sand-ink: #8a6a2f;
+  /* El tercer acento de la marca, para lo que no es accion ni estado:
+     hoy el producto Plus. Sobre claro, el texto va con el peso oscuro. */
+  --brand-premium: var(--crevo-sand);
+  --brand-premium-ink: var(--crevo-sand-ink);
 
   --crevo-amber: #f59e0b;
   --crevo-amber-ink: #b45309;
@@ -210,6 +216,8 @@
   --crevo-jade-live: #5eead4;
   --crevo-sand: #e3c88f;
   --crevo-sand-ink: #e3c88f;
+  --brand-premium: var(--crevo-sand);
+  --brand-premium-ink: var(--crevo-sand);
   --crevo-amber: #fbbf24;
   --crevo-amber-ink: #fbbf24;
   --crevo-terracotta: #fb923c;

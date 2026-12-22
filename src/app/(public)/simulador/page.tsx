@@ -1,3 +1,4 @@
+import presentation from '@/shared/ui/public-presentation.module.css'
 import Link from 'next/link'
 import { Calculator, Lock, ShieldCheck } from 'lucide-react'
 import { LoanSimulator } from '@/features/simulator/ui/LoanSimulator'
@@ -40,11 +41,15 @@ export default function SimulatorPage() {
   const breadcrumb = breadcrumbSchema([{ name: 'Simulador', path: '/simulador' }])
 
   return (
-    <div className="bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased">
+    <div
+      className={`bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased ${presentation.motion}`}
+    >
       <JsonLd id="ld-breadcrumb" data={breadcrumb} />
       <LandingHeader />
 
-      <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-12">
+      <main
+        className={`flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-12 ${presentation.page}`}
+      >
         {/* Hero */}
         <header>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/30 text-xs font-semibold text-brand-primary dark:text-brand-accent uppercase tracking-wider mb-5">

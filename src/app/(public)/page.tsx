@@ -1,3 +1,5 @@
+import { PublicPhoto } from '@/shared/ui/public-photo'
+import presentation from '@/shared/ui/public-presentation.module.css'
 import Link from 'next/link'
 import { Check, ArrowRight, Lock, Landmark } from 'lucide-react'
 import { HeroSimulator } from '@/widgets/landing-hero'
@@ -72,24 +74,17 @@ export default async function LandingPage() {
   const simulacionInicial = await fetchSimulation(PARAMS_INICIALES)
 
   return (
-    <div className="bg-brand-surface w-full min-h-screen m-0 p-0 text-gray-800 dark:text-brand-text antialiased overflow-x-hidden flex flex-col transition-colors duration-300 ease-in-out">
+    <div
+      className={`bg-brand-surface w-full min-h-screen m-0 p-0 text-gray-800 dark:text-brand-text antialiased overflow-x-hidden flex flex-col transition-colors duration-300 ease-in-out ${presentation.motion}`}
+    >
       {/* ═══════════════════════════ HEADER ═══════════════════════════════════ */}
       <LandingHeader />
 
       {/* ═══════════════════════════ MAIN ═════════════════════════════════════ */}
-      <main className="grow w-full flex flex-col pt-20">
+      <main className={`grow w-full flex flex-col pt-20 ${presentation.page} ${presentation.home}`}>
         {/* ─── HERO ─────────────────────────────────────────────────────────── */}
-        {/* ─── HÉROE + SIMULADOR ────────────────────────────────────────────
-            El simulador es la primera pantalla, como en toda la categoría en
-            Perú (Solventa, Apurata, Merite, DoctorSol): quien llega quiere
-            saber cuánto paga, y el producto se enseña funcionando.
-
-            Conserva el id `simulador` porque el encabezado y varios enlaces
-            internos apuntan a #simulador. */}
-        <section
-          id="simulador"
-          className="w-full flex flex-col lg:flex-row lg:items-start gap-12 px-6 sm:px-10 lg:px-16 xl:px-24 pt-28 pb-16 lg:pt-24 lg:pb-20"
-        >
+        {/* La foto abre la portada; el simulador real conserva su ancla en la siguiente sección. */}
+        <section className={presentation.hero}>
           {/* ── Texto ─────────────────────────────────────────────────────── */}
           <div className="w-full lg:w-[44%] max-w-2xl mx-auto lg:mx-0">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-brand-primary dark:text-white">
@@ -155,22 +150,26 @@ export default async function LandingPage() {
             </p>
           </div>
 
-          {/* ── Simulador ─────────────────────────────────────────────────── */}
-          <div className="w-full lg:w-[56%]">
+          <PublicPhoto preload />
+        </section>
+
+        {/* Ejemplo representativo exigido por SBS Res. 3274-2017 y Ley 28587.
+            Da un caso concreto con TEA y TCEA incluso a quien no toca los
+            controles del simulador. */}
+        <section id="simulador">
+          <div className={presentation.simulator}>
             <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-1">
               Simula tu préstamo
             </h2>
             <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">
               Sin registrarte y sin afectar tu historial crediticio.
             </p>
+            {/* Sin marco de movil: el simulador se reparte en dos columnas
+                —controles y resumen— y para eso necesita el ancho. Metido en
+                un telefono nunca alcanza el @xl y se queda en una columna
+                estrecha con la pantalla vacia al lado. */}
             <HeroSimulator inicial={simulacionInicial} />
           </div>
-        </section>
-
-        {/* Ejemplo representativo exigido por SBS Res. 3274-2017 y Ley 28587.
-            Da un caso concreto con TEA y TCEA incluso a quien no toca los
-            controles del simulador. */}
-        <section className="w-full px-6 sm:px-10 lg:px-16 xl:px-24 pb-16">
           <RepresentativeExample />
         </section>
 

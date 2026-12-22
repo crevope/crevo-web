@@ -1,3 +1,5 @@
+import { PublicPhoto } from '@/shared/ui/public-photo'
+import presentation from '@/shared/ui/public-presentation.module.css'
 import Link from 'next/link'
 import { Zap, ShieldCheck, HandCoins, Landmark, Scale, Rocket, Check } from 'lucide-react'
 import { LandingHeader } from '@/shared/ui/landing-header'
@@ -73,11 +75,15 @@ export default function AboutPage() {
   const breadcrumb = breadcrumbSchema([{ name: 'Sobre nosotros', path: '/sobre-nosotros' }])
 
   return (
-    <div className="bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased">
+    <div
+      className={`bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased ${presentation.motion}`}
+    >
       <JsonLd id="ld-breadcrumb" data={breadcrumb} />
       <LandingHeader />
 
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-16">
+      <main
+        className={`flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-16 ${presentation.page}`}
+      >
         {/* Hero */}
         <section>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/30 text-xs font-semibold text-brand-primary dark:text-brand-accent uppercase tracking-wider mb-5">
@@ -96,6 +102,7 @@ export default function AboutPage() {
             habríamos querido usar nosotros mismos: digital de punta a punta, con precios claros y
             cobranza civilizada.
           </p>
+          <PublicPhoto wide preload />
         </section>
 
         {/* Values */}
@@ -141,19 +148,16 @@ export default function AboutPage() {
 
         {/* Regulatory posture */}
         <section
-          className="rounded-lg overflow-hidden border border-white/10"
-          style={{ background: 'linear-gradient(135deg, var(--brand-primary) 0%, #1A365D 100%)' }}
+          data-surface="dark"
+          className="rounded-lg overflow-hidden border border-white/10 bg-brand-primary"
         >
           <div className="p-8 sm:p-10">
             <div className="flex items-start gap-5">
               <div className="w-12 h-12 rounded-lg bg-brand-secondary/15 border border-brand-secondary/30 flex items-center justify-center shrink-0">
-                <Landmark
-                  className="h-6 w-6 text-green-600 dark:text-green-400"
-                  aria-hidden="true"
-                />
+                <Landmark className="h-6 w-6 text-brand-secondary" aria-hidden="true" />
               </div>
               <div>
-                <h2 className="text-xl sm:text-2xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
+                <h2 className="text-xl sm:text-2xl font-semibold text-white mb-3 tracking-tight">
                   Regulación y compliance
                 </h2>
                 <p className="max-w-prose text-white/75 text-sm sm:text-base leading-relaxed mb-5">
@@ -203,7 +207,7 @@ export default function AboutPage() {
             {COMMITMENTS.map((c) => (
               <li key={c} className="flex items-start gap-3 py-4">
                 <Check
-                  className="h-4 w-4 text-brand-primary dark:text-green-600 dark:text-green-400 shrink-0 mt-0.5"
+                  className="h-4 w-4 text-brand-primary dark:text-brand-secondary shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <p className="max-w-prose text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
