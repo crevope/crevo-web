@@ -10,8 +10,9 @@ import { canPay } from '@/entities/loan'
 import { formatCurrency, loanRef, parseDate } from '@/shared/lib/utils'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Input } from '@/shared/ui/input'
+import { Button } from '@/shared/ui/button'
 
-const cardCls = 'bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg'
+const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
 
 type AmountType = 'full' | 'custom'
 
@@ -88,12 +89,12 @@ export default function PayLoanPage() {
       <div className="flex items-center gap-4">
         <Link
           href={`/loans/${loanId}`}
-          className="w-10 h-10 rounded-xl bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors"
+          className="w-10 h-10 rounded-xl bg-white dark:bg-brand-card border border-brand-border flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         </Link>
         <div>
-          <h1 className="text-2xl font-bold text-[#0A192F] dark:text-white">Realizar Pago</h1>
+          <h1 className="text-2xl font-bold text-brand-primary dark:text-white">Realizar Pago</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400">Préstamo #{loanRef(loanId)}</p>
         </div>
       </div>
@@ -101,9 +102,9 @@ export default function PayLoanPage() {
       {/* Balance summary */}
       <div
         className="rounded-lg p-6 relative overflow-hidden shadow-lg"
-        style={{ background: 'linear-gradient(135deg, #0A192F 0%, #1A365D 100%)' }}
+        style={{ background: 'linear-gradient(135deg, var(--brand-primary) 0%, #1A365D 100%)' }}
       >
-        <div className="absolute -right-8 -top-8 w-32 h-32 bg-[#00E5FF]/20 rounded-full blur-2xl" />
+        <div className="absolute -right-8 -top-8 w-32 h-32 bg-brand-accent/20 rounded-full blur-2xl" />
         <div className="relative z-10">
           <p className="text-gray-300 text-sm mb-1">Saldo Pendiente</p>
           <p className="text-4xl font-bold text-white mb-4">{formatCurrency(balance.remaining)}</p>
@@ -139,11 +140,11 @@ export default function PayLoanPage() {
       {/* Regular payment */}
       <div className={`${cardCls} p-6`}>
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-9 h-9 rounded-lg bg-[#0A192F]/5 dark:bg-[#D4AF37]/10 flex items-center justify-center text-[#0A192F] dark:text-[#D4AF37]">
+          <div className="w-9 h-9 rounded-lg bg-brand-primary/5 dark:bg-brand-secondary/10 flex items-center justify-center text-brand-primary dark:text-brand-secondary">
             <CreditCard className="h-4 w-4" aria-hidden="true" />
           </div>
           <div>
-            <h3 className="font-semibold text-[#0A192F] dark:text-white text-sm">
+            <h3 className="font-semibold text-brand-primary dark:text-white text-sm">
               Pagar con tarjeta
             </h3>
             <p className="text-xs text-gray-500 dark:text-gray-400">
@@ -166,22 +167,24 @@ export default function PayLoanPage() {
               className={`p-4 rounded-lg border-2 transition-all flex items-center justify-between
               ${
                 amountType === 'full'
-                  ? 'border-[#0A192F] dark:border-[#D4AF37] bg-[#0A192F]/5 dark:bg-[#D4AF37]/5'
-                  : 'border-gray-100 dark:border-white/6 bg-white dark:bg-[#0F172A] hover:bg-gray-50 dark:hover:bg-[#334155]/30'
+                  ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/5 dark:bg-brand-secondary/5'
+                  : 'border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
               }`}
             >
               <div>
-                <h3 className="text-sm font-medium text-[#0A192F] dark:text-white">Pagar cuota</h3>
-                <p className="text-sm font-semibold text-[#0A192F] dark:text-[#D4AF37] mt-0.5">
+                <h3 className="text-sm font-medium text-brand-primary dark:text-white">
+                  Pagar cuota
+                </h3>
+                <p className="text-sm font-semibold text-brand-primary dark:text-brand-secondary mt-0.5">
                   {formatCurrency(cuotaAmount)}
                 </p>
               </div>
               <div
                 className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors
-                ${amountType === 'full' ? 'border-[#0A192F] dark:border-[#D4AF37]' : 'border-gray-300 dark:border-gray-500'}`}
+                ${amountType === 'full' ? 'border-brand-primary dark:border-brand-secondary' : 'border-gray-300 dark:border-gray-500'}`}
               >
                 {amountType === 'full' && (
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#0A192F] dark:bg-[#D4AF37]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-brand-primary dark:bg-brand-secondary" />
                 )}
               </div>
             </div>
@@ -199,22 +202,24 @@ export default function PayLoanPage() {
               className={`p-4 rounded-lg border-2 transition-all flex items-center justify-between
               ${
                 amountType === 'custom'
-                  ? 'border-[#0A192F] dark:border-[#D4AF37] bg-[#0A192F]/5 dark:bg-[#D4AF37]/5'
-                  : 'border-gray-100 dark:border-white/6 bg-white dark:bg-[#0F172A] hover:bg-gray-50 dark:hover:bg-[#334155]/30'
+                  ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/5 dark:bg-brand-secondary/5'
+                  : 'border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
               }`}
             >
               <div>
-                <h3 className="text-sm font-medium text-[#0A192F] dark:text-white">Otro monto</h3>
+                <h3 className="text-sm font-medium text-brand-primary dark:text-white">
+                  Otro monto
+                </h3>
                 <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
                   Pago parcial o adelantado
                 </p>
               </div>
               <div
                 className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors
-                ${amountType === 'custom' ? 'border-[#0A192F] dark:border-[#D4AF37]' : 'border-gray-300 dark:border-gray-500'}`}
+                ${amountType === 'custom' ? 'border-brand-primary dark:border-brand-secondary' : 'border-gray-300 dark:border-gray-500'}`}
               >
                 {amountType === 'custom' && (
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#0A192F] dark:bg-[#D4AF37]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-brand-primary dark:bg-brand-secondary" />
                 )}
               </div>
             </div>
@@ -244,14 +249,14 @@ export default function PayLoanPage() {
             </p>
           </div>
         ) : (
-          <div className="p-4 rounded-lg bg-gray-50 dark:bg-[#0F172A] border border-gray-100 dark:border-white/6 flex justify-between items-center mb-5">
+          <div className="p-4 rounded-lg bg-gray-50 dark:bg-brand-surface border border-brand-border flex justify-between items-center mb-5">
             <span className="text-sm text-gray-600 dark:text-gray-400">Cuota a pagar</span>
             <div className="text-right">
-              <span className="text-xl font-bold text-[#0A192F] dark:text-[#D4AF37]">
+              <span className="text-xl font-bold text-brand-primary dark:text-brand-secondary">
                 {formatCurrency(cuotaAmount)}
               </span>
               {balance.dueDate && (
-                <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+                <p className="text-xs text-brand-text-muted mt-0.5">
                   Vence el{' '}
                   {parseDate(balance.dueDate).toLocaleDateString('es-PE', {
                     day: 'numeric',
@@ -264,10 +269,12 @@ export default function PayLoanPage() {
           </div>
         )}
 
-        <button
+        <Button
+          variant="default"
+          size="lg"
           onClick={() => pay(loanId, paymentAmount, 'regular')}
           disabled={isProcessing || !user || paymentAmount <= 0 || isCustomTooLow}
-          className="w-full bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] font-semibold py-3 rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full"
         >
           {isProcessing ? (
             <>
@@ -280,9 +287,9 @@ export default function PayLoanPage() {
               Pagar {formatCurrency(paymentAmount)}
             </>
           )}
-        </button>
+        </Button>
 
-        <p className="text-center text-xs text-gray-400 dark:text-gray-500 mt-3">
+        <p className="text-center text-xs text-brand-text-muted mt-3">
           <ShieldCheck className="inline h-3 w-3 mr-1" aria-hidden="true" />
           Pago seguro procesado por Culqi · Cifrado 256-bit
         </p>

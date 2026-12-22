@@ -26,6 +26,9 @@ interface AuthState {
  * revoked or expired, the first API call will 401 → the refresh interceptor
  * will either renew transparently or redirect to /login.
  */
+/** Lectura del perfil lanzada y aun sin respuesta, para no repetirla. */
+let profileInFlight: Promise<void> | null = null
+
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,
   isAuthenticated: false,
@@ -53,13 +56,22 @@ export const useAuthStore = create<AuthState>((set) => ({
    * a real auth failure, redirects to /login.
    */
   refreshUser: async () => {
+    // Misma lectura pedida dos veces a la vez: una sola peticion.
+    if (profileInFlight) return profileInFlight
+    profileInFlight = (async () => {
+      try {
+        const fresh = await authRepository.getMyProfile()
+        authRepository.saveUser(fresh)
+        set({ user: fresh, isAuthenticated: true, isLoading: false })
+      } catch {
+        // keep the hydrated cache; see doc comment above
+        set({ isLoading: false })
+      }
+    })()
     try {
-      const fresh = await authRepository.getMyProfile()
-      authRepository.saveUser(fresh)
-      set({ user: fresh, isAuthenticated: true, isLoading: false })
-    } catch {
-      // keep the hydrated cache; see doc comment above
-      set({ isLoading: false })
+      await profileInFlight
+    } finally {
+      profileInFlight = null
     }
   },
 

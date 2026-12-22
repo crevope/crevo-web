@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { Check, Copy, Download, ShieldAlert, X } from 'lucide-react'
+import { Button } from '@/shared/ui/button'
 
 interface RecoveryCodesModalProps {
   open: boolean
@@ -57,13 +58,15 @@ export function RecoveryCodesModal({ open, codes, onClose }: Readonly<RecoveryCo
             </div>
           </div>
           {saved && (
-            <button
+            <Button
+              variant="inverse"
+              size="content"
               onClick={handleClose}
-              className="text-white/60 hover:text-white transition-colors"
+              className="transition-colors"
               aria-label="Cerrar"
             >
               <X className="h-5 w-5" aria-hidden="true" />
-            </button>
+            </Button>
           )}
         </div>
 
@@ -73,7 +76,7 @@ export function RecoveryCodesModal({ open, codes, onClose }: Readonly<RecoveryCo
             app autenticadora. Solo se muestran <strong>ahora</strong>: no podrás volver a verlos.
           </p>
 
-          <div className="grid grid-cols-2 gap-2 bg-gray-50 dark:bg-brand-surface border border-gray-200 dark:border-white/10 rounded-xl p-4 font-mono text-sm text-brand-primary dark:text-white">
+          <div className="grid grid-cols-2 gap-2 bg-gray-50 dark:bg-brand-surface border border-brand-border rounded-xl p-4 font-mono text-sm text-brand-primary dark:text-white">
             {codes.map((c) => (
               <span key={c} className="tracking-wider">
                 {c}
@@ -82,20 +85,24 @@ export function RecoveryCodesModal({ open, codes, onClose }: Readonly<RecoveryCo
           </div>
 
           <div className="flex gap-3">
-            <button
+            <Button
+              variant="outline"
+              size="default"
               type="button"
               onClick={handleCopy}
-              className="flex-1 py-2.5 rounded-xl border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-2"
+              className="flex-1"
             >
               <Copy className="h-4 w-4" aria-hidden="true" /> Copiar
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="outline"
+              size="default"
               type="button"
               onClick={handleDownload}
-              className="flex-1 py-2.5 rounded-xl border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-2"
+              className="flex-1"
             >
               <Download className="h-4 w-4" aria-hidden="true" /> Descargar
-            </button>
+            </Button>
           </div>
 
           <label className="flex items-start gap-3 cursor-pointer select-none">
@@ -110,14 +117,16 @@ export function RecoveryCodesModal({ open, codes, onClose }: Readonly<RecoveryCo
             </span>
           </label>
 
-          <button
+          <Button
+            variant="default"
+            size="lg"
             type="button"
             onClick={handleClose}
             disabled={!saved}
-            className="w-full py-3 rounded-xl bg-brand-primary text-brand-secondary font-bold text-sm hover:bg-brand-primary-hover disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+            className="w-full"
           >
             <Check className="h-4 w-4" aria-hidden="true" /> Entendido, continuar
-          </button>
+          </Button>
         </div>
       </div>
     </div>

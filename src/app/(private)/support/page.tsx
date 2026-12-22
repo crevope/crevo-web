@@ -42,7 +42,7 @@ export default function SupportPage() {
       {/* Shortcut to existing tickets */}
       <Link
         href="/support/my-tickets"
-        className="block p-4 rounded-lg bg-brand-card border border-gray-100 dark:border-white/6 hover:border-brand-primary/40 dark:hover:border-brand-secondary/40 transition-colors"
+        className="block p-4 rounded-lg bg-brand-card border border-brand-border hover:border-brand-primary/40 dark:hover:border-brand-secondary/40 transition-colors"
       >
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-full bg-brand-primary/5 dark:bg-brand-secondary/10 flex items-center justify-center shrink-0">
@@ -63,7 +63,7 @@ export default function SupportPage() {
       <OpenSauTicketForm onOpened={handleOpened} />
 
       {/* Regulatory note — SAU complements (does not replace) Libro de Reclamaciones. */}
-      <div className="flex items-start gap-3 p-4 rounded-lg bg-brand-surface border border-gray-100 dark:border-white/6">
+      <div className="flex items-start gap-3 p-4 rounded-lg bg-brand-surface border border-brand-border">
         <ShieldCheck
           className="h-4 w-4 text-brand-primary dark:text-brand-secondary mt-0.5 shrink-0"
           aria-hidden="true"

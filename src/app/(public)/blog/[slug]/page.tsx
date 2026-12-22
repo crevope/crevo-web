@@ -9,6 +9,7 @@ import { breadcrumbSchema } from '@/shared/seo/schemas/breadcrumb'
 import { SITE, SITE_URL } from '@/shared/config/seo'
 import { formatDate } from '@/shared/lib/utils'
 import { getPostBySlug, listPostSlugs } from '@/features/blog/lib/loader'
+import { Button } from '@/shared/ui/button'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -139,7 +140,7 @@ export default async function BlogPostPage({ params }: Props) {
             styles; lives in globals.css alongside `.legal-prose`. */}
         <article className="blog-prose" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
 
-        <section className="bg-brand-card border border-gray-100 dark:border-white/6 rounded-lg p-8 text-center">
+        <section className="bg-brand-card border border-brand-border rounded-lg p-8 text-center">
           <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
             ¿Te sirvió este artículo?
           </h2>
@@ -147,12 +148,11 @@ export default async function BlogPostPage({ params }: Props) {
             Prueba el simulador y descubre cuánto podrías recibir sin compromiso ni huella
             crediticia.
           </p>
-          <Link
-            href="/simulador"
-            className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
-          >
-            Abrir simulador
-          </Link>
+          <Button asChild variant="default" size="lg">
+            <Link href="/simulador" data-surface="dark">
+              Abrir simulador
+            </Link>
+          </Button>
         </section>
       </main>
 

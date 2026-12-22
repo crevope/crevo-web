@@ -3,8 +3,9 @@ import { useState } from 'react'
 import { Sparkles, TrendingDown, PiggyBank, Lock, ShieldCheck, Loader2 } from 'lucide-react'
 import type { EarlyPayoffQuote } from '@/entities/loan'
 import { formatCurrency } from '@/shared/lib/utils'
+import { Button } from '@/shared/ui/button'
 
-const cardCls = 'bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg'
+const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg'
 
 interface EarlyPayoffCardProps {
   quote: EarlyPayoffQuote
@@ -36,12 +37,12 @@ export function EarlyPayoffCard({
         <div className="flex items-start gap-3">
           <Sparkles className="h-5 w-5 text-emerald-500 dark:text-emerald-400 shrink-0 mt-0.5" />
           <div className="flex-1">
-            <p className="font-semibold text-[#0A192F] dark:text-white text-sm">
+            <p className="font-semibold text-brand-primary dark:text-white text-sm">
               Cancela hoy y ahorra en intereses
             </p>
             <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">
               Solo pagas el capital:{' '}
-              <strong className="text-[#0A192F] dark:text-[#D4AF37]">
+              <strong className="text-brand-primary dark:text-brand-secondary">
                 {formatCurrency(quote.payoffAmount)}
               </strong>
               {quote.interestSaved > 0 && (
@@ -50,13 +51,15 @@ export function EarlyPayoffCard({
                 </span>
               )}
             </p>
-            <button
+            <Button
+              variant="outline"
+              size="default"
               onClick={() => setExpanded(true)}
-              className="mt-3 flex items-center gap-2 px-4 py-2 rounded-xl border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-400 text-sm font-medium hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors"
+              className="mt-3"
             >
               <TrendingDown className="h-4 w-4" />
               Pagar anticipado ({formatCurrency(quote.payoffAmount)})
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -73,7 +76,7 @@ export function EarlyPayoffCard({
       </div>
 
       {/* Desglose */}
-      <div className="bg-gray-50 dark:bg-white/4 border border-gray-200 dark:border-white/8 rounded-lg p-4 space-y-2 mb-4">
+      <div className="bg-gray-50 dark:bg-white/4 border border-brand-border rounded-lg p-4 space-y-2 mb-4">
         <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1">
           Desglose
         </p>
@@ -88,9 +91,7 @@ export function EarlyPayoffCard({
         <div className="flex justify-between text-sm">
           <span className="text-gray-600 dark:text-gray-400">
             Interés devengado
-            <span className="ml-1 text-xs text-gray-400 dark:text-gray-500">
-              ({quote.daysElapsed} días)
-            </span>
+            <span className="ml-1 text-xs text-brand-text-muted">({quote.daysElapsed} días)</span>
           </span>
           <span className="font-medium text-gray-800 dark:text-gray-200">
             {formatCurrency(quote.accruedInterest)}
@@ -126,7 +127,7 @@ export function EarlyPayoffCard({
           </div>
         )}
 
-        <div className="flex justify-between text-sm pt-2 border-t border-gray-200 dark:border-white/10">
+        <div className="flex justify-between text-sm pt-2 border-t border-brand-border">
           <span className="font-bold text-gray-800 dark:text-gray-100">Total a pagar hoy</span>
           <span className="font-bold text-emerald-700 dark:text-emerald-300 text-base">
             {formatCurrency(quote.payoffAmount)}
@@ -147,17 +148,21 @@ export function EarlyPayoffCard({
       )}
 
       <div className="flex gap-3">
-        <button
+        <Button
+          variant="outline"
+          size="lg"
           type="button"
           onClick={() => setExpanded(false)}
-          className="flex-1 py-3 rounded-xl border border-gray-100 dark:border-white/6 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors text-sm"
+          className="flex-1"
         >
           Cancelar
-        </button>
-        <button
+        </Button>
+        <Button
+          variant="default"
+          size="lg"
           onClick={onConfirm}
           disabled={isProcessing || disabled}
-          className="flex-1 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors disabled:opacity-60 text-sm flex items-center justify-center gap-2"
+          className="flex-1"
         >
           {isProcessing ? (
             <>
@@ -170,9 +175,9 @@ export function EarlyPayoffCard({
               Pagar {formatCurrency(quote.payoffAmount)}
             </>
           )}
-        </button>
+        </Button>
       </div>
-      <p className="text-center text-xs text-gray-400 dark:text-gray-500 mt-3">
+      <p className="text-center text-xs text-brand-text-muted mt-3">
         <ShieldCheck className="inline h-3 w-3 mr-1" aria-hidden="true" />
         Pago seguro procesado por Culqi · Cifrado 256-bit
       </p>

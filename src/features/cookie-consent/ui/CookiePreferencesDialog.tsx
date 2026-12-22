@@ -159,10 +159,7 @@ export function CookiePreferencesDialog() {
           <Button variant="outline" onClick={rejectAll} className="sm:order-1">
             Rechazar opcionales
           </Button>
-          <Button
-            onClick={() => savePreferences(draft)}
-            className="bg-brand-primary hover:bg-brand-primary-hover dark:bg-brand-secondary dark:hover:bg-[#B8932D] dark:text-brand-primary sm:order-2"
-          >
+          <Button variant="default" onClick={() => savePreferences(draft)} className="sm:order-2">
             Guardar preferencias
           </Button>
         </div>

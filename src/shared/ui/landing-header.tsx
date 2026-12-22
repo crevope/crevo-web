@@ -8,6 +8,7 @@ import { LandingThemeToggle } from './landing-theme-toggle'
 import { Logo } from './Logo'
 import { shortName } from '@/shared/lib/utils'
 import { useIsClient } from '@/shared/hooks/useIsClient'
+import { Button } from '@/shared/ui/button'
 
 /**
  * Public navigation entries. Order is the funnel order — calculator first
@@ -85,7 +86,7 @@ export function LandingHeader() {
   const showAuthedCta = mounted && isAuthenticated && user
 
   return (
-    <header className="w-full fixed top-0 left-0 z-50 bg-white/95 dark:bg-brand-surface/95 backdrop-blur-md border-b border-gray-200/50 dark:border-brand-border/50">
+    <header className="w-full fixed top-0 left-0 z-50 bg-white/95 dark:bg-brand-surface/95 backdrop-blur-md border-b border-brand-border/50">
       <div className="w-full py-4 px-4 sm:px-8 lg:px-16 xl:px-20 flex justify-between items-center">
         {/* Logo */}
         <Link
@@ -126,7 +127,7 @@ export function LandingHeader() {
           {showAuthedCta ? (
             <Link
               href="/dashboard"
-              className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-brand-primary dark:text-white border border-gray-200 dark:border-white/10 rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 transition-all"
+              className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-brand-primary dark:text-white border border-brand-border rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 transition-all"
               onClick={closeMobile}
             >
               <div className="w-6 h-6 rounded-full bg-brand-primary dark:bg-brand-secondary flex items-center justify-center">
@@ -139,6 +140,7 @@ export function LandingHeader() {
           ) : (
             <Link
               href="/login"
+              data-surface="dark"
               className="px-4 py-1.5 text-sm font-medium text-brand-primary dark:text-brand-secondary border border-brand-primary dark:border-brand-secondary rounded-lg hover:bg-brand-primary dark:hover:bg-brand-secondary hover:text-white dark:hover:text-brand-primary transition-all"
               onClick={closeMobile}
             >
@@ -147,20 +149,22 @@ export function LandingHeader() {
           )}
 
           {/* Mobile hamburger — only renders below `md` */}
-          <button
+          <Button
+            variant="secondary"
+            size="content"
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
-            className="md:hidden w-11 h-11 rounded-lg flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors"
+            className="md:hidden w-11 h-11 rounded-lg flex items-center justify-center transition-colors"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
             ) : (
               <Menu className="h-5 w-5" aria-hidden="true" />
             )}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -170,7 +174,7 @@ export function LandingHeader() {
         <nav
           id="mobile-nav"
           aria-label="Navegación móvil"
-          className="md:hidden border-t border-gray-200/50 dark:border-brand-border/50 px-4 py-3"
+          className="md:hidden border-t border-brand-border/50 px-4 py-3"
         >
           <ul className="flex flex-col">
             {NAV_LINKS.map((l) => (

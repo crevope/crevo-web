@@ -16,6 +16,7 @@ import {
 import { authRepository } from '@/features/auth'
 import { AuthHeader } from '@/shared/ui/auth-header'
 import { CURRENT_YEAR } from '@/shared/lib/constants'
+import { Button } from '@/shared/ui/button'
 
 const schema = z.object({
   email: z.string().email('Ingresa un email válido'),
@@ -23,7 +24,7 @@ const schema = z.object({
 type FormValues = z.infer<typeof schema>
 
 const inputCls =
-  'w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-white/10 bg-brand-card text-brand-text text-sm placeholder-gray-400 dark:placeholder-[#64748B] focus:outline-none focus:border-brand-accent dark:focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/10 transition-all'
+  'w-full px-4 py-3 rounded-lg border border-brand-border bg-brand-card text-brand-text text-sm placeholder-gray-400 dark:placeholder-brand-text-muted focus:outline-none focus:border-brand-accent dark:focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/10 transition-all'
 
 export default function ForgotPasswordPage() {
   const [sent, setSent] = useState(false)
@@ -45,7 +46,7 @@ export default function ForgotPasswordPage() {
       <AuthHeader />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 flex items-center justify-center min-h-screen">
-        <div className="w-full max-w-[1000px] flex flex-col lg:flex-row bg-brand-card shadow-sm overflow-hidden border border-gray-200 dark:border-white/6 min-h-[560px]">
+        <div className="w-full max-w-[1000px] flex flex-col lg:flex-row bg-brand-card shadow-sm overflow-hidden border border-brand-border min-h-[560px]">
           {/* ── Left Hero ─────────────────────────────────────────────── */}
           {/* Antes era una tarjeta flotante con DOS BARRAS DE PROGRESO fijas
               (w-3/4 y w-1/2) que no median nada: interfaz de adorno simulando
@@ -66,14 +67,17 @@ export default function ForgotPasswordPage() {
 
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
-                <Lock className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary" aria-hidden="true" />
+                <Lock
+                  className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400"
+                  aria-hidden="true"
+                />
                 <span className="text-gray-200 leading-relaxed">
                   Tus datos viajan cifrados y su tratamiento se rige por la Ley 29733.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <ShieldCheck
-                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
+                  className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400"
                   aria-hidden="true"
                 />
                 <span className="text-gray-200 leading-relaxed">
@@ -83,7 +87,7 @@ export default function ForgotPasswordPage() {
               </li>
               <li className="flex items-start gap-3">
                 <Landmark
-                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
+                  className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400"
                   aria-hidden="true"
                 />
                 <span className="text-gray-200 leading-relaxed">
@@ -123,7 +127,7 @@ export default function ForgotPasswordPage() {
                     <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-2">
                       ¡Revisa tu correo!
                     </h2>
-                    <p className="text-gray-400 dark:text-gray-500 text-sm leading-relaxed max-w-xs mx-auto">
+                    <p className="text-brand-text-muted text-sm leading-relaxed max-w-xs mx-auto">
                       Si el correo{' '}
                       <span className="font-medium text-brand-primary dark:text-brand-secondary">
                         {getValues('email')}
@@ -131,12 +135,11 @@ export default function ForgotPasswordPage() {
                       está registrado, recibirás un enlace en los próximos minutos.
                     </p>
                   </div>
-                  <Link
-                    href="/login"
-                    className="inline-flex items-center justify-center w-full py-3 rounded-lg bg-brand-primary text-brand-secondary font-medium text-sm hover:bg-brand-primary-hover transition-all gap-2"
-                  >
-                    Volver a iniciar sesión
-                  </Link>
+                  <Button asChild variant="default" size="lg">
+                    <Link href="/login" className="w-full">
+                      Volver a iniciar sesión
+                    </Link>
+                  </Button>
                 </div>
               ) : (
                 <>
@@ -147,7 +150,7 @@ export default function ForgotPasswordPage() {
                     <h2 className="text-2xl font-semibold text-brand-primary dark:text-white mb-2">
                       ¿Olvidaste tu contraseña?
                     </h2>
-                    <p className="text-gray-400 dark:text-gray-500 text-sm leading-relaxed">
+                    <p className="text-brand-text-muted text-sm leading-relaxed">
                       Ingresa tu correo Crevo y te enviaremos un enlace para restablecerla.
                     </p>
                   </div>
@@ -172,10 +175,12 @@ export default function ForgotPasswordPage() {
                       )}
                     </div>
 
-                    <button
+                    <Button
+                      variant="default"
+                      size="lg"
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-3 rounded-lg bg-brand-primary text-brand-secondary font-medium text-sm hover:bg-brand-primary-hover disabled:opacity-60 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
+                      className="w-full"
                     >
                       {isSubmitting ? (
                         <>
@@ -184,7 +189,7 @@ export default function ForgotPasswordPage() {
                       ) : (
                         'Enviar enlace'
                       )}
-                    </button>
+                    </Button>
                   </form>
                 </>
               )}
@@ -194,7 +199,7 @@ export default function ForgotPasswordPage() {
       </main>
 
       <footer className="w-full py-6 px-4 text-center">
-        <p className="text-xs text-gray-400 dark:text-gray-500">
+        <p className="text-xs text-brand-text-muted">
           © {CURRENT_YEAR} Crevo. Sujeto Obligado UIF-Perú. Conexión segura 256-bits.
         </p>
       </footer>

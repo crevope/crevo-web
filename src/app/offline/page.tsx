@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { CloudOff } from 'lucide-react'
+import { Button } from '@/shared/ui/button'
 
 export const metadata: Metadata = {
   title: 'Sin conexión',
@@ -41,17 +42,14 @@ export default function OfflinePage() {
             en el Service Worker. Sin JS no se puede recargar la URL que fallo,
             asi que apunta al inicio: si la red volvio, entra; si no, el SW
             vuelve a servir esta misma pagina. */}
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages --
-            La regla pide <Link>, que hace transicion de cliente con prefetch.
-            Aqui queremos lo contrario: una recarga completa que reintente la
-            red de verdad. Y el prefetch seria trafico tirado, porque si esta
-            pagina se ve es que no hay conexion. */}
-        <a
-          href="/"
-          className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-brand-primary text-brand-secondary font-medium text-sm hover:bg-brand-primary-hover transition-colors"
-        >
-          Reintentar
-        </a>
+        <Button asChild variant="default" size="lg">
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages --
+              La regla pide <Link>, que hace transicion de cliente con prefetch.
+              Aqui queremos lo contrario: una recarga completa que reintente la
+              red de verdad. Y el prefetch seria trafico tirado, porque si esta
+              pagina se ve es que no hay conexion. */}
+          <a href="/">Reintentar</a>
+        </Button>
       </div>
     </div>
   )

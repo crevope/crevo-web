@@ -15,7 +15,7 @@ import {
   COMPLAINT_STATUS_LABELS,
 } from '@/features/complaints'
 
-const cardCls = 'bg-brand-card border-gray-100 dark:border-white/6 rounded-lg shadow-none'
+const cardCls = 'bg-brand-card border-brand-border rounded-lg shadow-none'
 
 /**
  * Authed history view — lists every complaint the current user has filed so
@@ -60,10 +60,7 @@ export default function MyComplaintsPage() {
             Historial de los reclamos y quejas que has presentado en el Libro de Reclamaciones.
           </p>
         </div>
-        <Button
-          asChild
-          className="hidden sm:inline-flex bg-brand-primary hover:bg-brand-primary-hover text-white"
-        >
+        <Button variant="default" asChild className="hidden sm:inline-flex">
           <Link href="/libro-de-reclamaciones">
             <Plus className="h-3 w-3" aria-hidden="true" /> Nuevo reclamo
           </Link>
@@ -73,7 +70,7 @@ export default function MyComplaintsPage() {
       {/* Content */}
       {loading ? (
         <Card className={`${cardCls} overflow-hidden p-0 gap-0`}>
-          <div className="divide-y divide-gray-100 dark:divide-white/6">
+          <div className="divide-y divide-brand-border">
             {[1, 2, 3].map((i) => (
               <div key={i} className="p-5 space-y-3">
                 <Skeleton className="h-4 w-40" />
@@ -95,7 +92,7 @@ export default function MyComplaintsPage() {
             Si tienes una disconformidad con un producto o la atención recibida, puedes presentar un
             reclamo formal desde el Libro de Reclamaciones.
           </p>
-          <Button asChild className="bg-brand-primary hover:bg-brand-primary-hover text-white">
+          <Button variant="default" asChild className="">
             <Link href="/libro-de-reclamaciones">
               <Plus className="h-3 w-3" aria-hidden="true" /> Presentar reclamo
             </Link>
@@ -115,11 +112,13 @@ export default function MyComplaintsPage() {
         </div>
       ) : (
         <Card className={`${cardCls} overflow-hidden p-0 gap-0`}>
-          <div className="divide-y divide-gray-100 dark:divide-white/6">
+          <div className="divide-y divide-brand-border">
             {complaints.map((c) => {
               const isClosed = c.status === 'CLOSED'
               return (
-                <button
+                <Button
+                  variant="control"
+                  size="content"
                   key={c.id}
                   type="button"
                   onClick={() => setSelectedId(c.id)}
@@ -180,7 +179,7 @@ export default function MyComplaintsPage() {
                     className="h-3 w-3 text-gray-300 dark:text-gray-600 mt-3"
                     aria-hidden="true"
                   />
-                </button>
+                </Button>
               )
             })}
           </div>

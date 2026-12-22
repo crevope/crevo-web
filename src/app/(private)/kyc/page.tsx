@@ -1,4 +1,5 @@
 'use client'
+import { portalCardCls } from '@/shared/ui'
 import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { toast } from 'sonner'
@@ -22,8 +23,9 @@ import {
   type KycVerificationStatus,
   type KycProviderStatus,
 } from '@/features/upload-kyc'
+import { Button } from '@/shared/ui/button'
 
-const cardCls = 'bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg'
+const cardCls = portalCardCls
 
 // Didit returns here once the borrower finishes; the webhook may still be in flight.
 const RETURN_POLL_INTERVAL_MS = 3000
@@ -65,23 +67,22 @@ function KycVerified() {
       <div className="w-24 h-24 rounded-full bg-green-50 dark:bg-green-900/30 flex items-center justify-center mx-auto mb-6">
         <ShieldCheck className="h-10 w-10 text-green-500" aria-hidden="true" />
       </div>
-      <h2 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-3 tracking-tight">
+      <h2 className="text-2xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
         ¡Identidad Verificada!
       </h2>
       <p className="text-gray-500 dark:text-gray-400 max-w-sm mx-auto">
-        Tu cuenta está completamente verificada. Ya puedes solicitar préstamos de hasta S/ 2,000.
+        Tu cuenta está completamente verificada. Ya puedes solicitar préstamos de S/ 100 a S/ 500.
       </p>
       <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-        <a
-          href="/request-loan"
-          className="bg-[#D4AF37] text-[#0A192F] font-semibold px-8 py-3 rounded-lg hover:bg-[#B8941F] transition-colors flex items-center justify-center gap-2"
-        >
-          <HandCoins className="h-4 w-4" aria-hidden="true" />
-          Solicitar préstamo
-        </a>
+        <Button asChild variant="default" size="lg">
+          <a href="/request-loan">
+            <HandCoins className="h-4 w-4" aria-hidden="true" />
+            Solicitar préstamo
+          </a>
+        </Button>
         <a
           href="/dashboard"
-          className="bg-white dark:bg-[#0F172A] text-[#0A192F] dark:text-gray-200 font-medium px-8 py-3 rounded-lg border border-gray-100 dark:border-white/6 hover:bg-gray-50 dark:hover:bg-[#334155] transition-colors flex items-center justify-center gap-2"
+          className="bg-white dark:bg-brand-surface text-brand-primary dark:text-gray-200 font-medium px-8 py-3 rounded-lg border border-brand-border hover:bg-gray-50 dark:hover:bg-brand-border transition-colors flex items-center justify-center gap-2"
         >
           <Home className="h-4 w-4" aria-hidden="true" />
           Ir al dashboard
@@ -101,19 +102,16 @@ function KycWaiting({
       <div className="w-20 h-20 rounded-full bg-yellow-50 dark:bg-yellow-900/30 flex items-center justify-center mx-auto mb-5">
         <Clock className="h-9 w-9 text-yellow-500" aria-hidden="true" />
       </div>
-      <h2 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-2 tracking-tight">
+      <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-2 tracking-tight">
         {title}
       </h2>
       <p className="text-gray-500 dark:text-gray-400 text-sm mb-6 max-w-sm mx-auto">
         {description}
       </p>
-      <button
-        onClick={onRefresh}
-        className="flex items-center gap-2 mx-auto px-5 py-2.5 rounded-lg border border-gray-100 dark:border-white/6 text-gray-700 dark:text-gray-300 font-medium text-sm hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors"
-      >
+      <Button variant="outline" size="default" onClick={onRefresh} className="mx-auto">
         <RefreshCw className="h-4 w-4" />
         Verificar estado
-      </button>
+      </Button>
     </div>
   )
 }
@@ -136,25 +134,27 @@ function KycStartAction({
     <div className={`${cardCls} p-8 text-center ${isDanger ? 'border-l-2 border-l-red-400' : ''}`}>
       <div
         className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5 ${
-          isDanger ? 'bg-red-50 dark:bg-red-900/30' : 'bg-[#D4AF37]/10'
+          isDanger ? 'bg-red-50 dark:bg-red-900/30' : 'bg-brand-secondary/10'
         }`}
       >
         {isDanger ? (
           <CircleX className="h-9 w-9 text-red-500" aria-hidden="true" />
         ) : (
-          <IdCard className="h-9 w-9 text-[#D4AF37]" aria-hidden="true" />
+          <IdCard className="h-9 w-9 text-brand-secondary" aria-hidden="true" />
         )}
       </div>
-      <h2 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-2 tracking-tight">
+      <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-2 tracking-tight">
         {title}
       </h2>
       <p className="text-gray-500 dark:text-gray-400 text-sm mb-6 max-w-sm mx-auto">
         {description}
       </p>
-      <button
+      <Button
+        variant="default"
+        size="lg"
         onClick={onStart}
         disabled={isStarting}
-        className="w-full max-w-xs mx-auto bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] font-semibold py-3.5 rounded-lg flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full max-w-xs mx-auto"
       >
         {isStarting ? (
           <>
@@ -167,8 +167,8 @@ function KycStartAction({
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </>
         )}
-      </button>
-      <p className="mt-4 text-center text-xs text-gray-400 dark:text-gray-500">
+      </Button>
+      <p className="mt-4 text-center text-xs text-brand-text-muted">
         <Lock className="inline h-3 w-3 mr-1" aria-hidden="true" />
         Te llevaremos a una plataforma segura para completar la verificación
       </p>
@@ -179,10 +179,10 @@ function KycStartAction({
 function KycPolling() {
   return (
     <div className={`${cardCls} p-8 text-center`}>
-      <div className="w-20 h-20 rounded-full bg-[#D4AF37]/10 flex items-center justify-center mx-auto mb-5">
-        <Loader2 className="h-9 w-9 text-[#D4AF37] animate-spin" aria-hidden="true" />
+      <div className="w-20 h-20 rounded-full bg-brand-secondary/10 flex items-center justify-center mx-auto mb-5">
+        <Loader2 className="h-9 w-9 text-brand-secondary animate-spin" aria-hidden="true" />
       </div>
-      <h2 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-2 tracking-tight">
+      <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-2 tracking-tight">
         Estamos procesando tu verificación
       </h2>
       <p className="text-gray-500 dark:text-gray-400 text-sm mb-6 max-w-sm mx-auto">
@@ -267,7 +267,7 @@ function KycPageContent() {
   if (!kycStatus) {
     return (
       <div className="flex items-center justify-center min-h-[50vh]">
-        <Loader2 className="h-10 w-10 animate-spin text-[#0A192F] dark:text-[#D4AF37]" />
+        <Loader2 className="h-10 w-10 animate-spin text-brand-primary dark:text-brand-secondary" />
       </div>
     )
   }
@@ -282,10 +282,10 @@ function KycPageContent() {
   const isWaiting = !kycStatus.isIdentityVerified && (!message.canStart || unconfirmedAfterPoll)
 
   return (
-    <div className="space-y-8 max-w-2xl">
+    <div className="space-y-8 max-w-2xl mx-auto">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-1 tracking-tight">
+        <h1 className="text-2xl font-semibold text-brand-primary dark:text-white mb-1 tracking-tight">
           Verificación de Identidad
         </h1>
         <p className="text-gray-500 dark:text-gray-400">
@@ -306,8 +306,8 @@ function KycPageContent() {
               s.done
                 ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800/50'
                 : s.active
-                  ? 'bg-[#D4AF37]/10 dark:bg-[#D4AF37]/10 border-[#D4AF37]/30'
-                  : 'bg-gray-50 dark:bg-[#0F172A] border-gray-100 dark:border-white/6'
+                  ? 'bg-brand-secondary/10 dark:bg-brand-secondary/10 border-brand-secondary/30'
+                  : 'bg-gray-50 dark:bg-brand-surface border-brand-border'
             }`}
           >
             <div
@@ -315,14 +315,14 @@ function KycPageContent() {
                 s.done
                   ? 'bg-green-500 text-white'
                   : s.active
-                    ? 'bg-[#D4AF37] text-[#0A192F]'
-                    : 'bg-gray-200 dark:bg-[#334155] text-gray-500 dark:text-gray-400'
+                    ? 'bg-brand-secondary text-brand-primary'
+                    : 'bg-gray-200 dark:bg-brand-border text-gray-500 dark:text-gray-400'
               }`}
             >
               {s.done ? <Check className="h-3 w-3" aria-hidden="true" /> : s.step}
             </div>
             <p
-              className={`text-xs font-medium ${s.done ? 'text-green-700 dark:text-green-400' : s.active ? 'text-[#0A192F] dark:text-[#D4AF37]' : 'text-gray-500 dark:text-gray-400'}`}
+              className={`text-xs font-medium ${s.done ? 'text-green-700 dark:text-green-400' : s.active ? 'text-brand-primary dark:text-brand-secondary' : 'text-gray-500 dark:text-gray-400'}`}
             >
               {s.label}
             </p>
@@ -367,7 +367,7 @@ export default function KycPage() {
     <Suspense
       fallback={
         <div className="flex items-center justify-center min-h-[50vh]">
-          <Loader2 className="h-10 w-10 animate-spin text-[#0A192F] dark:text-[#D4AF37]" />
+          <Loader2 className="h-10 w-10 animate-spin text-brand-primary dark:text-brand-secondary" />
         </div>
       }
     >

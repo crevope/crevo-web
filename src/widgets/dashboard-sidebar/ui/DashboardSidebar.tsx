@@ -21,6 +21,7 @@ import { useAuthStore } from '@/features/auth'
 import { useNotificationStore } from '@/features/notifications'
 import { Logo } from '@/shared/ui/Logo'
 import { shortName } from '@/shared/lib/utils'
+import { Button } from '@/shared/ui/button'
 
 interface NavItem {
   href: string
@@ -79,16 +80,20 @@ export function DashboardSidebar({ isOpen, onClose }: Props) {
       {/* Mobile backdrop */}
       {isOpen && (
         <div
+          data-clickable
           className="lg:hidden fixed inset-0 bg-black/60 z-30 backdrop-blur-sm"
           onClick={onClose}
         />
       )}
 
       {/* Sidebar */}
+      {/* data-surface="dark": la barra es oscura en los dos modos, asi que el
+          acento tiene que ser el jade claro tambien de dia. Ver globals.css. */}
       <aside
+        data-surface="dark"
         className={`
           fixed top-0 left-0 h-screen w-64 z-40
-          bg-[#0A192F] border-r border-white/5
+          bg-brand-primary border-r border-white/5
           flex flex-col py-6 px-5 overflow-y-auto
           transition-transform duration-300 ease-in-out
           ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
@@ -102,14 +107,14 @@ export function DashboardSidebar({ isOpen, onClose }: Props) {
           href="/dashboard"
           onClick={onClose}
           aria-label="Ir al dashboard"
-          className="hidden lg:flex items-center mb-8 px-1 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]/60"
+          className="hidden lg:flex items-center mb-8 px-1 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent/60"
         >
-          <Logo size={28} markColor="#FFFFFF" textColor="#D4AF37" />
+          <Logo size={28} markColor="#FFFFFF" textColor="var(--brand-secondary)" />
         </Link>
 
         {/* User card */}
         <div className="flex items-center gap-3 mb-7 px-3 py-3 rounded-lg bg-white/5">
-          <div className="w-9 h-9 rounded-full bg-linear-to-br from-[#D4AF37] to-[#D4AF37]/80 flex items-center justify-center text-[#0A192F] text-sm font-bold shrink-0">
+          <div className="w-9 h-9 rounded-full bg-linear-to-br from-brand-secondary to-brand-secondary/80 flex items-center justify-center text-brand-primary text-sm font-bold shrink-0">
             {initials}
           </div>
           <div className="min-w-0">
@@ -132,7 +137,7 @@ export function DashboardSidebar({ isOpen, onClose }: Props) {
                   flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors
                   ${
                     active
-                      ? 'bg-[#00E5FF]/10 text-[#00E5FF] font-medium'
+                      ? 'bg-brand-accent/10 text-brand-accent font-medium'
                       : 'text-gray-400 hover:bg-white/5 hover:text-white'
                   }
                 `}
@@ -140,7 +145,7 @@ export function DashboardSidebar({ isOpen, onClose }: Props) {
                 <ItemIcon className="h-4 w-4" aria-hidden="true" />
                 {item.label}
                 {item.href === '/notifications' && unreadCount > 0 && (
-                  <span className="ml-auto w-[18px] h-[18px] rounded-full bg-[#00E5FF] text-[#0A192F] text-[10px] font-bold inline-flex items-center justify-center leading-none shrink-0">
+                  <span className="ml-auto w-[18px] h-[18px] rounded-full bg-brand-accent text-brand-primary text-[10px] font-bold inline-flex items-center justify-center leading-none shrink-0">
                     {unreadCount > 9 ? '9+' : unreadCount}
                   </span>
                 )}
@@ -151,9 +156,11 @@ export function DashboardSidebar({ isOpen, onClose }: Props) {
 
         {/* Bottom */}
         <div className="mt-auto pt-5 border-t border-white/5 space-y-0.5">
-          <button
+          <Button
+            variant="inverse"
+            size="content"
             onClick={() => setTheme(isDark ? 'light' : 'dark')}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm cursor-pointer text-gray-400 hover:bg-white/5 hover:text-white transition-colors w-full"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm cursor-pointer transition-colors w-full"
           >
             {mounted ? (
               isDark ? (
@@ -165,15 +172,17 @@ export function DashboardSidebar({ isOpen, onClose }: Props) {
               <span className="w-4" />
             )}
             {mounted ? (isDark ? 'Modo Claro' : 'Modo Oscuro') : 'Tema'}
-          </button>
+          </Button>
 
-          <button
+          <Button
+            variant="inverseDestructive"
+            size="content"
             onClick={handleLogout}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm cursor-pointer text-red-400 hover:bg-red-400/10 transition-colors w-full"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm cursor-pointer transition-colors w-full"
           >
             <LogOut className="h-4 w-4" aria-hidden="true" />
             Cerrar Sesión
-          </button>
+          </Button>
         </div>
       </aside>
     </>

@@ -10,6 +10,7 @@ import { ChatWidget, useChatStore } from '@/features/chat'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Logo } from '@/shared/ui/Logo'
 import { usePushNotifications } from '@/shared/hooks/usePushNotifications'
+import { Button } from '@/shared/ui/button'
 
 export default function PrivateLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const router = useRouter()
@@ -61,7 +62,7 @@ export default function PrivateLayout({ children }: Readonly<{ children: React.R
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] dark:bg-[#0F172A]">
+      <div className="min-h-screen flex items-center justify-center bg-brand-surface">
         <div className="space-y-4 w-full max-w-md px-4">
           <Skeleton className="h-12 w-32 mx-auto" />
           <Skeleton className="h-64 w-full rounded-lg" />
@@ -72,13 +73,13 @@ export default function PrivateLayout({ children }: Readonly<{ children: React.R
   if (!isAuthenticated) return null
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0F172A]">
+    <div className="min-h-screen bg-brand-surface">
       <DashboardSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       {/* Mobile Header */}
-      <header className="lg:hidden w-full py-3.5 px-5 flex justify-between items-center bg-[#0A192F] border-b border-white/5 sticky top-0 z-30">
+      <header className="lg:hidden w-full py-3.5 px-5 flex justify-between items-center bg-brand-primary border-b border-white/5 sticky top-0 z-30">
         {/* Mobile header is always navy bg → white mark + gold "revo" */}
-        <Logo size={28} markColor="#FFFFFF" textColor="#D4AF37" />
+        <Logo size={28} markColor="#FFFFFF" textColor="var(--brand-secondary)" />
 
         <div className="flex items-center gap-1">
           <Link
@@ -87,18 +88,20 @@ export default function PrivateLayout({ children }: Readonly<{ children: React.R
           >
             <Bell className="h-5 w-5" aria-hidden="true" />
             {unreadCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 rounded-full bg-[#00E5FF] text-[#0A192F] text-[9px] font-bold flex items-center justify-center px-1">
+              <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 rounded-full bg-brand-accent text-brand-primary text-[9px] font-bold flex items-center justify-center px-1">
                 {unreadCount > 9 ? '9+' : unreadCount}
               </span>
             )}
           </Link>
-          <button
+          <Button
+            variant="inverse"
+            size="content"
             onClick={() => setSidebarOpen(true)}
-            className="text-gray-300 hover:text-white text-lg focus:outline-none p-1 transition-colors"
+            className="text-lg focus:outline-none p-1 transition-colors"
             aria-label="Abrir menú"
           >
             <Menu className="h-4 w-4" aria-hidden="true" />
-          </button>
+          </Button>
         </div>
       </header>
 

@@ -10,7 +10,9 @@ import { Checkbox } from '@/shared/ui/checkbox'
 import { loginSchema, type LoginInput } from '../lib/authSchemas'
 import { inputCls } from '../lib/authStyles'
 import { useAuthStore } from '../model/useAuthStore'
+import { getAdminPanelUrl } from '../lib/adminPanel'
 import { TwoFactorChallenge } from './TwoFactorChallenge'
+import { Button } from '@/shared/ui/button'
 
 export function LoginForm() {
   const router = useRouter()
@@ -35,13 +37,21 @@ export function LoginForm() {
         setChallengeToken(result.challengeToken)
         return
       }
-      // 'requires_2fa_setup' is staff-only mandatory enrollment
-      // (crevo-admin's job) — a borrower should never hit this, but fail
-      // loud instead of silently retrying or crashing. See
-      // docs/superpowers/specs/2026-07-28-crevo-2fa-totp-design.md.
-      toast.error(
-        'Esta cuenta requiere configurar la verificación en dos pasos desde el panel de administración. Contacta a soporte.',
-      )
+      // 'requires_2fa_setup' is the backend saying "this is a STAFF account":
+      // LoginUser only returns it for user.isStaff() (crevo-backend,
+      // application/auth/use-cases/LoginUser.ts). Staff enroll in 2FA from the
+      // panel, which this site does not host, so name the actual situation and
+      // point there — the previous copy sent them to support for something
+      // support cannot fix.
+      const panelUrl = getAdminPanelUrl()
+      toast.error('Esta cuenta es del panel de administración', {
+        description:
+          'Las cuentas del equipo inician sesión en el panel, no en el portal de clientes. Si querías entrar como cliente, usa tu cuenta de cliente.',
+        duration: 10000,
+        ...(panelUrl
+          ? { action: { label: 'Ir al panel', onClick: () => window.location.assign(panelUrl) } }
+          : {}),
+      })
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : 'Credenciales incorrectas')
     }
@@ -102,19 +112,21 @@ export function LoginForm() {
             className={`${inputCls} pr-12`}
             {...register('password')}
           />
-          <button
+          <Button
+            variant="ghost"
+            size="content"
             type="button"
             onClick={() => setShowPass((p) => !p)}
             aria-label={showPass ? 'Ocultar contraseña' : 'Mostrar contraseña'}
             aria-pressed={showPass}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+            className="absolute right-4 top-1/2 -translate-y-1/2"
           >
             {showPass ? (
               <EyeOff className="h-4 w-4" aria-hidden="true" />
             ) : (
               <Eye className="h-4 w-4" aria-hidden="true" />
             )}
-          </button>
+          </Button>
         </div>
         {errors.password && (
           <p className="text-xs text-red-500 dark:text-red-400 flex items-center gap-1 mt-1">
@@ -139,10 +151,12 @@ export function LoginForm() {
 
       {/* Submit */}
       <div className="pt-2">
-        <button
+        <Button
+          variant="default"
+          size="lg"
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3 cursor-pointer rounded-lg bg-brand-primary text-brand-secondary font-bold text-base hover:bg-brand-primary-hover hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0 transition-all flex items-center justify-center gap-2"
+          className="w-full"
         >
           {isSubmitting ? (
             <>
@@ -154,7 +168,7 @@ export function LoginForm() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </>
           )}
-        </button>
+        </Button>
       </div>
     </form>
   )

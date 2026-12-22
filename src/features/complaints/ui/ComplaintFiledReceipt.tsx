@@ -44,7 +44,7 @@ export function ComplaintFiledReceiptCard({ receipt, documentNumber }: Props) {
     `?documentNumber=${encodeURIComponent(documentNumber)}`
 
   return (
-    <Card className="bg-brand-card rounded-lg border-gray-100 dark:border-white/6 p-8 sm:p-10 text-center shadow-none">
+    <Card className="bg-brand-card rounded-lg border-brand-border p-8 sm:p-10 text-center shadow-none">
       <div className="w-16 h-16 mx-auto rounded-full bg-green-100 dark:bg-green-900/20 flex items-center justify-center mb-5">
         <Check className="h-7 w-7 text-green-600 dark:text-green-400" aria-hidden="true" />
       </div>
@@ -55,7 +55,10 @@ export function ComplaintFiledReceiptCard({ receipt, documentNumber }: Props) {
       </p>
 
       {/* Code card — uses brand-primary (navy) as the strong callout surface */}
-      <div className="mt-8 inline-flex flex-col items-center gap-2 px-6 py-5 rounded-xl bg-brand-primary text-white">
+      <div
+        data-surface="dark"
+        className="mt-8 inline-flex flex-col items-center gap-2 px-6 py-5 rounded-xl bg-brand-primary text-white"
+      >
         <span className="text-xs uppercase tracking-wider text-white/50">Código de reclamo</span>
         <code className="font-mono text-xl sm:text-2xl font-bold tracking-wider text-brand-secondary">
           {receipt.claimCode}
@@ -64,8 +67,8 @@ export function ComplaintFiledReceiptCard({ receipt, documentNumber }: Props) {
           type="button"
           onClick={copyCode}
           size="sm"
-          variant="ghost"
-          className="mt-1 bg-white/10 hover:bg-white/20 text-white/90 hover:text-white"
+          variant="inverseSecondary"
+          className="mt-1"
         >
           {copied ? (
             <CircleCheck className="h-4 w-4" aria-hidden="true" />
@@ -78,13 +81,13 @@ export function ComplaintFiledReceiptCard({ receipt, documentNumber }: Props) {
 
       {/* Meta */}
       <dl className="mt-8 max-w-md mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-        <Card className="bg-brand-surface rounded-lg p-4 border-gray-100 dark:border-white/5 shadow-none">
+        <Card className="bg-brand-surface rounded-lg p-4 border-brand-border shadow-none">
           <dt className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
             Presentado
           </dt>
           <dd className="text-sm text-brand-text font-medium">{filedAt}</dd>
         </Card>
-        <Card className="bg-brand-surface rounded-lg p-4 border-gray-100 dark:border-white/5 shadow-none">
+        <Card className="bg-brand-surface rounded-lg p-4 border-brand-border shadow-none">
           <dt className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
             Plazo de respuesta
           </dt>
@@ -93,11 +96,7 @@ export function ComplaintFiledReceiptCard({ receipt, documentNumber }: Props) {
       </dl>
 
       <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-        <Button
-          asChild
-          size="lg"
-          className="bg-brand-secondary hover:bg-brand-secondary-hover text-brand-primary font-semibold"
-        >
+        <Button variant="default" asChild size="lg" className="font-semibold">
           <Link href={consultHref}>
             Consultar mi reclamo <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>

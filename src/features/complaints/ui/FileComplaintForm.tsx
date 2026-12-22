@@ -32,13 +32,12 @@ import { complaintsRepository, type FiledComplaintReceipt } from '../api/complai
 // tokens declared in globals.css so the navy (light) / gold (dark) focus
 // palette and surface colors stay in sync across the whole product.
 const fieldBrandCls =
-  'h-auto px-4 py-3 rounded-lg border-brand-border bg-brand-surface text-brand-text placeholder-gray-400 dark:placeholder-[#64748B] focus-visible:border-brand-primary dark:focus-visible:border-brand-secondary focus-visible:ring-brand-primary/20 dark:focus-visible:ring-brand-secondary/20 focus-visible:bg-brand-card'
+  'h-auto px-4 py-3 rounded-lg border-brand-border bg-brand-surface text-brand-text placeholder-gray-400 dark:placeholder-brand-text-muted focus-visible:border-brand-primary dark:focus-visible:border-brand-secondary focus-visible:ring-brand-primary/20 dark:focus-visible:ring-brand-secondary/20 focus-visible:bg-brand-card'
 
 const labelCls = 'mb-1.5 text-sm text-gray-700 dark:text-gray-300'
 const errorCls = 'text-xs text-red-500 mt-1'
 
-const sectionCardCls =
-  'bg-brand-card rounded-lg border-gray-100 dark:border-white/6 p-6 sm:p-8 shadow-none'
+const sectionCardCls = 'bg-brand-card rounded-lg border-brand-border p-6 sm:p-8 shadow-none'
 const sectionTitleCls = 'text-lg font-semibold text-brand-text mb-1'
 const sectionDescCls = 'text-sm text-gray-500 dark:text-gray-400 mb-6'
 
@@ -255,7 +254,7 @@ export function FileComplaintForm({ onFiled }: Props) {
         </div>
 
         {/* Minor + guardian */}
-        <div className="mt-6 pt-6 border-t border-gray-100 dark:border-white/5">
+        <div className="mt-6 pt-6 border-t border-brand-border">
           <div className="flex items-start gap-3">
             <Controller
               name="consumerIsMinor"
@@ -467,10 +466,11 @@ export function FileComplaintForm({ onFiled }: Props) {
           máximo de <strong>15 días hábiles</strong>.
         </p>
         <Button
+          variant="default"
           type="submit"
           size="lg"
           disabled={submitting}
-          className="w-full bg-brand-primary hover:bg-brand-primary-hover text-white shadow-lg"
+          className="w-full shadow-lg"
         >
           {submitting ? (
             <>

@@ -1,3 +1,5 @@
+import { PublicPhoto } from '@/shared/ui/public-photo'
+import presentation from '@/shared/ui/public-presentation.module.css'
 import Link from 'next/link'
 import { Zap, ShieldCheck, HandCoins, Landmark, Scale, Rocket, Check } from 'lucide-react'
 import { LandingHeader } from '@/shared/ui/landing-header'
@@ -5,6 +7,7 @@ import { LandingFooter } from '@/shared/ui/landing-footer'
 import { buildMetadata } from '@/shared/seo/buildMetadata'
 import { JsonLd } from '@/shared/seo/JsonLd'
 import { breadcrumbSchema } from '@/shared/seo/schemas/breadcrumb'
+import { Button } from '@/shared/ui/button'
 
 /**
  * About page — boost for E-E-A-T signals in Google's YMYL (Your Money
@@ -72,11 +75,15 @@ export default function AboutPage() {
   const breadcrumb = breadcrumbSchema([{ name: 'Sobre nosotros', path: '/sobre-nosotros' }])
 
   return (
-    <div className="bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased">
+    <div
+      className={`bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased ${presentation.motion}`}
+    >
       <JsonLd id="ld-breadcrumb" data={breadcrumb} />
       <LandingHeader />
 
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-16">
+      <main
+        className={`flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-16 ${presentation.page}`}
+      >
         {/* Hero */}
         <section>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/30 text-xs font-semibold text-brand-primary dark:text-brand-accent uppercase tracking-wider mb-5">
@@ -95,6 +102,7 @@ export default function AboutPage() {
             habríamos querido usar nosotros mismos: digital de punta a punta, con precios claros y
             cobranza civilizada.
           </p>
+          <PublicPhoto wide preload />
         </section>
 
         {/* Values */}
@@ -108,7 +116,7 @@ export default function AboutPage() {
               return (
                 <article
                   key={v.title}
-                  className="bg-brand-card border border-gray-100 dark:border-white/6 rounded-lg p-6"
+                  className="bg-brand-card border border-brand-border rounded-lg p-6"
                 >
                   <div className="w-10 h-10 rounded-lg bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-brand-accent mb-4">
                     <Icon className="h-5 w-5" aria-hidden="true" />
@@ -140,8 +148,8 @@ export default function AboutPage() {
 
         {/* Regulatory posture */}
         <section
-          className="rounded-lg overflow-hidden border border-white/10"
-          style={{ background: 'linear-gradient(135deg, #0A192F 0%, #1A365D 100%)' }}
+          data-surface="dark"
+          className="rounded-lg overflow-hidden border border-white/10 bg-brand-primary"
         >
           <div className="p-8 sm:p-10">
             <div className="flex items-start gap-5">
@@ -192,7 +200,7 @@ export default function AboutPage() {
               rayas cortaban antes que las tarjetas de arriba y de abajo, y ese
               borde corto se veia como un escalon en la columna.
 
-              El check en marino (dorado en oscuro) y no en cian: #00E5FF sobre
+              El check en marino (dorado en oscuro) y no en cian: #2DD4BF sobre
               blanco da ~1,8:1 de contraste y se leia como un fantasma. Antes
               se sostenia porque iba dentro de un circulo tenido; suelto, no. */}
           <ul className="divide-y divide-brand-border border-t border-b border-brand-border">
@@ -211,7 +219,7 @@ export default function AboutPage() {
         </section>
 
         {/* Contact CTA */}
-        <section className="text-center bg-brand-card border border-gray-100 dark:border-white/6 rounded-lg p-10">
+        <section className="text-center bg-brand-card border border-brand-border rounded-lg p-10">
           <h2 className="text-2xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
             ¿Tienes preguntas o quieres contactar al equipo?
           </h2>
@@ -220,15 +228,14 @@ export default function AboutPage() {
             también puedes abrir un ticket SAU desde tu cuenta.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a
-              href="mailto:hola@crevo.pe"
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
-            >
-              hola@crevo.pe
-            </a>
+            <Button asChild variant="default" size="default">
+              <a href="mailto:hola@crevo.pe" data-surface="dark">
+                hola@crevo.pe
+              </a>
+            </Button>
             <Link
               href="/preguntas-frecuentes"
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface text-sm font-medium transition-colors"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface text-sm font-medium transition-colors"
             >
               Ver preguntas frecuentes
             </Link>

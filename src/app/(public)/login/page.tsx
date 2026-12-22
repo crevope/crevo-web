@@ -21,7 +21,7 @@ export default function LoginPage() {
       <AuthHeader />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 flex items-center justify-center min-h-screen">
-        <div className="w-full max-w-[1100px] flex flex-col lg:flex-row bg-brand-card shadow-sm overflow-hidden border border-gray-200 dark:border-white/6 min-h-[640px]">
+        <div className="w-full max-w-[1100px] flex flex-col lg:flex-row bg-brand-card shadow-sm overflow-hidden border border-brand-border min-h-[640px]">
           {/* ── Left Hero ─────────────────────────────────────────────── */}
           {/* Panel plano, sin manchas difuminadas ni ilustración. La que
               había era un dibujo de un personaje con monedas de DÓLAR, en
@@ -46,14 +46,17 @@ export default function LoginPage() {
 
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
-                <Lock className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary" aria-hidden="true" />
+                <Lock
+                  className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400"
+                  aria-hidden="true"
+                />
                 <span className="text-gray-200 leading-relaxed">
                   Tus datos viajan cifrados y su tratamiento se rige por la Ley 29733.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <ShieldCheck
-                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
+                  className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400"
                   aria-hidden="true"
                 />
                 <span className="text-gray-200 leading-relaxed">
@@ -63,7 +66,7 @@ export default function LoginPage() {
               </li>
               <li className="flex items-start gap-3">
                 <Landmark
-                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
+                  className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400"
                   aria-hidden="true"
                 />
                 <span className="text-gray-200 leading-relaxed">
@@ -87,14 +90,14 @@ export default function LoginPage() {
                 <h2 className="text-2xl font-semibold text-brand-primary dark:text-white mb-1">
                   Iniciar sesión
                 </h2>
-                <p className="text-sm text-gray-400 dark:text-gray-500">
+                <p className="text-sm text-brand-text-muted">
                   Accede a tu cuenta para gestionar tus préstamos.
                 </p>
               </div>
 
               <LoginForm />
 
-              <div className="text-center mt-7 pt-5 border-t border-gray-100 dark:border-white/6">
+              <div className="text-center mt-7 pt-5 border-t border-brand-border">
                 <p className="text-sm text-gray-600 dark:text-gray-300">
                   ¿No tienes cuenta?{' '}
                   <Link
@@ -104,7 +107,7 @@ export default function LoginPage() {
                     Regístrate
                   </Link>
                 </p>
-                <p className="text-xs text-gray-400 dark:text-gray-500 mt-3">
+                <p className="text-xs text-brand-text-muted mt-3">
                   Al continuar, aceptas nuestros{' '}
                   <Link
                     href="/terminos-y-condiciones"
@@ -128,7 +131,7 @@ export default function LoginPage() {
       </main>
 
       <footer className="w-full py-6 px-4 text-center">
-        <p className="text-xs text-gray-400 dark:text-gray-500 flex items-center justify-center gap-2">
+        <p className="text-xs text-brand-text-muted flex items-center justify-center gap-2">
           <Lock className="h-3 w-3" aria-hidden="true" />© {CURRENT_YEAR} Crevo · Sujeto Obligado
           ante la UIF-Perú
         </p>

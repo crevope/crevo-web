@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation'
 import { Bell, LayoutDashboard, CreditCard, FileText, User } from 'lucide-react'
 import { useAuthStore } from '@/features/auth'
 import { useNotificationStore } from '@/features/notifications'
+import { Button } from '@/shared/ui/button'
 
 const NAV_LINKS = [
   { href: '/dashboard', label: 'Inicio', icon: LayoutDashboard },
@@ -25,7 +26,7 @@ export function Navbar() {
           {/* Logo */}
           <Link
             href="/dashboard"
-            className="text-xl font-extrabold tracking-tight text-gradient-brand"
+            className="text-xl font-extrabold tracking-tight text-brand-secondary"
           >
             CREVO
           </Link>
@@ -62,23 +63,25 @@ export function Navbar() {
             >
               <Bell className="h-5 w-5" />
               {unreadCount > 0 && (
-                <span className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-gradient-brand text-[9px] text-white font-bold">
+                <span className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-secondary text-[9px] text-brand-on-secondary font-bold">
                   {unreadCount > 9 ? '9+' : unreadCount}
                 </span>
               )}
             </Link>
 
             <div className="hidden md:flex items-center gap-2 pl-2 border-l border-border/50">
-              <div className="h-7 w-7 rounded-full bg-gradient-brand flex items-center justify-center text-xs font-bold text-white shrink-0">
+              <div className="h-7 w-7 rounded-full bg-brand-secondary flex items-center justify-center text-xs font-bold text-brand-on-secondary shrink-0">
                 {user?.firstName?.charAt(0).toUpperCase()}
               </div>
               <span className="text-sm text-muted-foreground font-medium">{user?.firstName}</span>
-              <button
+              <Button
+                variant="link"
+                size="content"
                 onClick={logout}
                 className="text-xs text-muted-foreground hover:text-foreground transition-colors ml-1 hover:underline"
               >
                 Salir
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -107,7 +110,7 @@ export function Navbar() {
         >
           <Bell className="h-5 w-5" />
           {unreadCount > 0 && (
-            <span className="absolute top-1.5 right-1/2 translate-x-3 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-gradient-brand text-[8px] text-white font-bold">
+            <span className="absolute top-1.5 right-1/2 translate-x-3 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-brand-secondary text-[8px] text-brand-on-secondary font-bold">
               {unreadCount > 9 ? '9+' : unreadCount}
             </span>
           )}

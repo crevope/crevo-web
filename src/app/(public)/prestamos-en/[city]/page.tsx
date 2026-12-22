@@ -1,3 +1,4 @@
+import presentation from '@/shared/ui/public-presentation.module.css'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, Building2, MapPin, ShieldCheck, Zap } from 'lucide-react'
@@ -7,6 +8,7 @@ import { buildMetadata } from '@/shared/seo/buildMetadata'
 import { JsonLd } from '@/shared/seo/JsonLd'
 import { breadcrumbSchema } from '@/shared/seo/schemas/breadcrumb'
 import { CITIES, findCity } from '@/features/city-landing/lib/cities'
+import { Button } from '@/shared/ui/button'
 
 interface Props {
   params: Promise<{ city: string }>
@@ -66,11 +68,15 @@ export default async function CityLandingPage({ params }: Props) {
   ])
 
   return (
-    <div className="bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased">
+    <div
+      className={`bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased ${presentation.motion}`}
+    >
       <JsonLd id="ld-breadcrumb" data={breadcrumb} />
       <LandingHeader />
 
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-14">
+      <main
+        className={`flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-14 ${presentation.page}`}
+      >
         {/* Hero */}
         <section>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/30 text-xs font-semibold text-brand-primary dark:text-brand-accent uppercase tracking-wider mb-5">
@@ -85,16 +91,15 @@ export default async function CityLandingPage({ params }: Props) {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 mt-8">
-            <Link
-              href="/simulador"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
-            >
-              Simular mi préstamo
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <Button asChild variant="default" size="lg">
+              <Link href="/simulador" data-surface="dark">
+                Simular mi préstamo
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
             <Link
               href="/register"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface text-sm font-medium transition-colors"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface text-sm font-medium transition-colors"
             >
               Crear cuenta gratis
             </Link>
@@ -106,7 +111,7 @@ export default async function CityLandingPage({ params }: Props) {
           {data.stats.map((s) => (
             <div
               key={s.label}
-              className="bg-brand-card border border-gray-100 dark:border-white/6 rounded-lg p-5 text-center"
+              className="bg-brand-card border border-brand-border rounded-lg p-5 text-center"
             >
               <p className="text-2xl sm:text-3xl font-semibold text-brand-primary dark:text-brand-secondary mb-1">
                 {s.value}
@@ -139,7 +144,7 @@ export default async function CityLandingPage({ params }: Props) {
             return (
               <div
                 key={f.title}
-                className="bg-brand-card border border-gray-100 dark:border-white/6 rounded-lg p-5"
+                className="bg-brand-card border border-brand-border rounded-lg p-5"
               >
                 <div className="w-9 h-9 rounded-lg bg-brand-accent/10 border border-brand-accent/20 text-brand-accent flex items-center justify-center mb-3">
                   <Icon className="h-4 w-4" aria-hidden="true" />
@@ -179,7 +184,7 @@ export default async function CityLandingPage({ params }: Props) {
         </section>
 
         {/* CTA */}
-        <section className="text-center bg-brand-card border border-gray-100 dark:border-white/6 rounded-lg p-10">
+        <section className="text-center bg-brand-card border border-brand-border rounded-lg p-10">
           <h2 className="text-2xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
             Listo para solicitar tu préstamo {data.locativeName}
           </h2>
@@ -187,13 +192,12 @@ export default async function CityLandingPage({ params }: Props) {
             Crear tu cuenta toma menos de 2 minutos. Aprobación automática, firma digital y
             desembolso el mismo día a tu cuenta bancaria.
           </p>
-          <Link
-            href="/simulador"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
-          >
-            Empezar ahora
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <Button asChild variant="default" size="lg">
+            <Link href="/simulador" data-surface="dark">
+              Empezar ahora
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Button>
         </section>
 
         {/* Related cities — internal linking boosts SEO */}
@@ -206,7 +210,7 @@ export default async function CityLandingPage({ params }: Props) {
               <li key={c.slug}>
                 <Link
                   href={`/prestamos-en/${c.slug}`}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-brand-card border border-gray-100 dark:border-white/6 text-sm text-gray-700 dark:text-gray-300 hover:border-brand-accent/40 transition-colors"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-brand-card border border-brand-border text-sm text-gray-700 dark:text-gray-300 hover:border-brand-accent/40 transition-colors"
                 >
                   <MapPin className="h-3 w-3" aria-hidden="true" />
                   {c.name}

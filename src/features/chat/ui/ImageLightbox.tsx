@@ -1,6 +1,7 @@
 'use client'
 import { useEffect } from 'react'
 import { X, Download } from 'lucide-react'
+import { Button } from '@/shared/ui/button'
 
 interface Props {
   /** Signed download URL of the image. */
@@ -48,6 +49,7 @@ export function ImageLightbox({ url, filename, onClose }: Readonly<Props>) {
 
   return (
     <div
+      data-clickable
       role="dialog"
       aria-modal="true"
       aria-label="Vista de imagen"
@@ -57,6 +59,7 @@ export function ImageLightbox({ url, filename, onClose }: Readonly<Props>) {
       {/* Action bar — close + download. Stop click propagation so
           interacting with the buttons doesn't dismiss the dialog. */}
       <div
+        data-clickable
         className="absolute top-4 right-4 flex items-center gap-2"
         onClick={(e) => e.stopPropagation()}
       >
@@ -68,20 +71,23 @@ export function ImageLightbox({ url, filename, onClose }: Readonly<Props>) {
         >
           <Download className="h-4 w-4" aria-hidden="true" />
         </a>
-        <button
+        <Button
+          variant="inverse"
+          size="content"
           type="button"
           onClick={onClose}
           aria-label="Cerrar"
-          className="h-10 w-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+          className="h-10 w-10 rounded-full flex items-center justify-center transition-colors"
         >
           <X className="h-5 w-5" aria-hidden="true" />
-        </button>
+        </Button>
       </div>
 
       {/* Image — clicking the IMAGE itself shouldn't close (only the
           backdrop). Stop propagation here so a click on the image
           doesn't bubble up to the dialog onClick. */}
       <img
+        data-clickable
         src={url}
         alt={filename ?? ''}
         onClick={(e) => e.stopPropagation()}

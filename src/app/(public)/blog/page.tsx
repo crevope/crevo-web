@@ -1,3 +1,4 @@
+import presentation from '@/shared/ui/public-presentation.module.css'
 import Link from 'next/link'
 import { ArrowRight, BookOpen, Clock } from 'lucide-react'
 import { LandingHeader } from '@/shared/ui/landing-header'
@@ -36,11 +37,15 @@ export default async function BlogIndexPage() {
   const breadcrumb = breadcrumbSchema([{ name: 'Blog', path: '/blog' }])
 
   return (
-    <div className="bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased">
+    <div
+      className={`bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased ${presentation.motion}`}
+    >
       <JsonLd id="ld-breadcrumb" data={breadcrumb} />
       <LandingHeader />
 
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-10">
+      <main
+        className={`flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-10 ${presentation.page}`}
+      >
         <header>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/30 text-xs font-semibold text-brand-primary dark:text-brand-accent uppercase tracking-wider mb-5">
             <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
@@ -56,7 +61,7 @@ export default async function BlogIndexPage() {
         </header>
 
         {posts.length === 0 ? (
-          <div className="text-center py-16 rounded-lg bg-brand-card border border-gray-100 dark:border-white/6">
+          <div className="text-center py-16 rounded-lg bg-brand-card border border-brand-border">
             <p className="text-gray-500 dark:text-gray-400 text-sm">
               Estamos preparando contenido nuevo. Vuelve pronto.
             </p>
@@ -67,7 +72,7 @@ export default async function BlogIndexPage() {
               <li key={post.slug}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group block p-6 rounded-lg bg-brand-card border border-gray-100 dark:border-white/6 hover:border-brand-secondary/50 transition-colors"
+                  className="group block p-6 rounded-lg bg-brand-card border border-brand-border hover:border-brand-secondary/50 transition-colors"
                 >
                   <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400 mb-2">
                     <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
@@ -85,7 +90,7 @@ export default async function BlogIndexPage() {
                       </>
                     )}
                   </div>
-                  {/* Al pasar el cursor el titulo se volvia cian (#00E5FF): 1,8:1
+                  {/* Al pasar el cursor el titulo se volvia cian (#2DD4BF): 1,8:1
                       sobre blanco. En un indice de blog eso deja ILEGIBLE justo
                       el titulo que vas a pulsar. El subrayado dorado es el mismo
                       gesto que marca el enlace activo de la cabecera, y el color

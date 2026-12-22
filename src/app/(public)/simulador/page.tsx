@@ -1,3 +1,4 @@
+import presentation from '@/shared/ui/public-presentation.module.css'
 import Link from 'next/link'
 import { Calculator, Lock, ShieldCheck } from 'lucide-react'
 import { LoanSimulator } from '@/features/simulator/ui/LoanSimulator'
@@ -7,6 +8,7 @@ import { LandingFooter } from '@/shared/ui/landing-footer'
 import { buildMetadata } from '@/shared/seo/buildMetadata'
 import { JsonLd } from '@/shared/seo/JsonLd'
 import { breadcrumbSchema } from '@/shared/seo/schemas/breadcrumb'
+import { Button } from '@/shared/ui/button'
 
 /**
  * Standalone simulator page.
@@ -39,11 +41,15 @@ export default function SimulatorPage() {
   const breadcrumb = breadcrumbSchema([{ name: 'Simulador', path: '/simulador' }])
 
   return (
-    <div className="bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased">
+    <div
+      className={`bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased ${presentation.motion}`}
+    >
       <JsonLd id="ld-breadcrumb" data={breadcrumb} />
       <LandingHeader />
 
-      <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-12">
+      <main
+        className={`flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-12 ${presentation.page}`}
+      >
         {/* Hero */}
         <header>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/30 text-xs font-semibold text-brand-primary dark:text-brand-accent uppercase tracking-wider mb-5">
@@ -93,7 +99,7 @@ export default function SimulatorPage() {
             return (
               <div
                 key={f.title}
-                className="bg-brand-card border border-gray-100 dark:border-white/6 rounded-lg p-5"
+                className="bg-brand-card border border-brand-border rounded-lg p-5"
               >
                 <div className="w-9 h-9 rounded-lg bg-brand-accent/10 border border-brand-accent/20 text-brand-accent flex items-center justify-center mb-3">
                   <Icon className="h-4 w-4" aria-hidden="true" />
@@ -108,7 +114,7 @@ export default function SimulatorPage() {
         </section>
 
         {/* CTA */}
-        <section className="bg-brand-card border border-gray-100 dark:border-white/6 rounded-lg p-8 text-center">
+        <section className="bg-brand-card border border-brand-border rounded-lg p-8 text-center">
           <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-3 tracking-tight">
             ¿Te convence el monto? Solicita tu préstamo en minutos.
           </h2>
@@ -117,15 +123,14 @@ export default function SimulatorPage() {
             desembolso a tu cuenta bancaria el mismo día.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
-              href="/register"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary text-sm font-medium transition-colors"
-            >
-              Crear mi cuenta
-            </Link>
+            <Button asChild variant="default" size="lg">
+              <Link href="/register" data-surface="dark">
+                Crear mi cuenta
+              </Link>
+            </Button>
             <Link
               href="/preguntas-frecuentes"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface text-sm font-medium transition-colors"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-brand-surface text-sm font-medium transition-colors"
             >
               Ver preguntas frecuentes
             </Link>

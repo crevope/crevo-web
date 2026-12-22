@@ -20,6 +20,7 @@ import { authRepository } from '@/features/auth'
 import { toast } from 'sonner'
 import { AuthHeader } from '@/shared/ui/auth-header'
 import { CURRENT_YEAR } from '@/shared/lib/constants'
+import { Button } from '@/shared/ui/button'
 
 const schema = z
   .object({
@@ -33,7 +34,7 @@ const schema = z
 type FormValues = z.infer<typeof schema>
 
 const inputCls =
-  'w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-white/10 bg-brand-card text-brand-text text-sm placeholder-gray-400 dark:placeholder-[#64748B] focus:outline-none focus:border-brand-accent dark:focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/10 transition-all'
+  'w-full px-4 py-3 rounded-lg border border-brand-border bg-brand-card text-brand-text text-sm placeholder-gray-400 dark:placeholder-brand-text-muted focus:outline-none focus:border-brand-accent dark:focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/10 transition-all'
 
 function PasswordStrength({ password }: { password: string }) {
   const len = password.length
@@ -108,13 +109,12 @@ function ResetPasswordContent() {
         <div className="w-14 h-14 rounded-full bg-red-100 dark:bg-red-500/20 flex items-center justify-center mx-auto">
           <TriangleAlert className="h-6 w-6 text-red-500" aria-hidden="true" />
         </div>
-        <p className="text-gray-400 dark:text-gray-500 text-sm">Enlace inválido o expirado.</p>
-        <Link
-          href="/forgot-password"
-          className="inline-flex items-center justify-center w-full py-3 rounded-lg bg-brand-primary text-brand-secondary font-medium text-sm hover:bg-brand-primary-hover transition-all"
-        >
-          Solicitar nuevo enlace
-        </Link>
+        <p className="text-brand-text-muted text-sm">Enlace inválido o expirado.</p>
+        <Button asChild variant="default" size="lg">
+          <Link href="/forgot-password" className="w-full">
+            Solicitar nuevo enlace
+          </Link>
+        </Button>
       </div>
     )
   }
@@ -129,16 +129,18 @@ function ResetPasswordContent() {
           <h2 className="text-xl font-semibold text-brand-primary dark:text-white mb-2">
             ¡Contraseña actualizada!
           </h2>
-          <p className="text-gray-400 dark:text-gray-500 text-sm leading-relaxed max-w-xs mx-auto">
+          <p className="text-brand-text-muted text-sm leading-relaxed max-w-xs mx-auto">
             Ahora puedes iniciar sesión con tu nueva credencial.
           </p>
         </div>
-        <button
+        <Button
+          variant="default"
+          size="lg"
           onClick={() => router.push('/login')}
-          className="w-full py-3 rounded-lg bg-brand-primary text-brand-secondary font-medium text-sm hover:bg-brand-primary-hover transition-all"
+          className="w-full"
         >
           Ir a iniciar sesión
-        </button>
+        </Button>
       </div>
     )
   }
@@ -152,7 +154,7 @@ function ResetPasswordContent() {
         <h2 className="text-2xl font-semibold text-brand-primary dark:text-white mb-2">
           Crea una nueva contraseña
         </h2>
-        <p className="text-gray-400 dark:text-gray-500 text-sm leading-relaxed">
+        <p className="text-brand-text-muted text-sm leading-relaxed">
           Tu nueva contraseña debe ser diferente a las utilizadas anteriormente.
         </p>
       </div>
@@ -170,19 +172,21 @@ function ResetPasswordContent() {
               className={`${inputCls} pr-12`}
               {...register('newPassword')}
             />
-            <button
+            <Button
+              variant="ghost"
+              size="content"
               type="button"
               onClick={() => setShowNew((p) => !p)}
               aria-label={showNew ? 'Ocultar nueva contraseña' : 'Mostrar nueva contraseña'}
               aria-pressed={showNew}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2"
             >
               {showNew ? (
                 <EyeOff className="h-4 w-4" aria-hidden="true" />
               ) : (
                 <Eye className="h-4 w-4" aria-hidden="true" />
               )}
-            </button>
+            </Button>
           </div>
           {errors.newPassword && (
             <p className="text-xs text-red-500 mt-1">{errors.newPassword.message}</p>
@@ -202,7 +206,9 @@ function ResetPasswordContent() {
               className={`${inputCls} pr-12`}
               {...register('confirmPassword')}
             />
-            <button
+            <Button
+              variant="ghost"
+              size="content"
               type="button"
               onClick={() => setShowConfirm((p) => !p)}
               aria-label={
@@ -211,24 +217,26 @@ function ResetPasswordContent() {
                   : 'Mostrar confirmación de contraseña'
               }
               aria-pressed={showConfirm}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2"
             >
               {showConfirm ? (
                 <EyeOff className="h-4 w-4" aria-hidden="true" />
               ) : (
                 <Eye className="h-4 w-4" aria-hidden="true" />
               )}
-            </button>
+            </Button>
           </div>
           {errors.confirmPassword && (
             <p className="text-xs text-red-500 mt-1">{errors.confirmPassword.message}</p>
           )}
         </div>
 
-        <button
+        <Button
+          variant="default"
+          size="lg"
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3 rounded-lg bg-brand-primary text-brand-secondary font-medium text-sm hover:bg-brand-primary-hover disabled:opacity-60 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 mt-2"
+          className="w-full mt-2"
         >
           {isSubmitting ? (
             <>
@@ -237,7 +245,7 @@ function ResetPasswordContent() {
           ) : (
             'Guardar y Continuar'
           )}
-        </button>
+        </Button>
       </form>
     </>
   )
@@ -249,7 +257,7 @@ export default function ResetPasswordPage() {
       <AuthHeader />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 flex items-center justify-center min-h-screen">
-        <div className="w-full max-w-250 flex flex-col lg:flex-row bg-brand-card shadow-sm overflow-hidden border border-gray-200 dark:border-white/6 min-h-[560px]">
+        <div className="w-full max-w-250 flex flex-col lg:flex-row bg-brand-card shadow-sm overflow-hidden border border-brand-border min-h-[560px]">
           {/* ── Left Hero ─────────────────────────────────────────────── */}
           {/* Antes era una tarjeta flotante con DOS BARRAS DE PROGRESO fijas
               (w-3/4 y w-1/2) que no median nada: interfaz de adorno simulando
@@ -270,14 +278,17 @@ export default function ResetPasswordPage() {
 
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
-                <Lock className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary" aria-hidden="true" />
+                <Lock
+                  className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400"
+                  aria-hidden="true"
+                />
                 <span className="text-gray-200 leading-relaxed">
                   Tus datos viajan cifrados y su tratamiento se rige por la Ley 29733.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <ShieldCheck
-                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
+                  className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400"
                   aria-hidden="true"
                 />
                 <span className="text-gray-200 leading-relaxed">
@@ -287,7 +298,7 @@ export default function ResetPasswordPage() {
               </li>
               <li className="flex items-start gap-3">
                 <Landmark
-                  className="h-4 w-4 mt-0.5 shrink-0 text-brand-secondary"
+                  className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400"
                   aria-hidden="true"
                 />
                 <span className="text-gray-200 leading-relaxed">
@@ -333,7 +344,7 @@ export default function ResetPasswordPage() {
       </main>
 
       <footer className="w-full py-6 px-4 text-center">
-        <p className="text-xs text-gray-400 dark:text-gray-500">
+        <p className="text-xs text-brand-text-muted">
           © {CURRENT_YEAR} Crevo. Sujeto Obligado UIF-Perú. Conexión segura 256-bits.
         </p>
       </footer>

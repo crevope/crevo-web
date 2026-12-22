@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import Link from 'next/link'
 import * as Sentry from '@sentry/nextjs'
 import { TriangleAlert, RotateCw, Home } from 'lucide-react'
+import { Button } from '@/shared/ui/button'
 
 /**
  * Error boundary for every page inside the `(public)` route group.
@@ -42,17 +43,19 @@ export default function PublicError({
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <button
+          <Button
+            variant="default"
+            size="default"
             type="button"
             onClick={reset}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-brand-secondary font-medium text-sm transition-colors"
+            data-surface="dark"
           >
             <RotateCw className="h-4 w-4" aria-hidden="true" />
             Intentar de nuevo
-          </button>
+          </Button>
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 font-medium text-sm transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 font-medium text-sm transition-colors"
           >
             <Home className="h-4 w-4" aria-hidden="true" />
             Volver al inicio

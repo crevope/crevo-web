@@ -1,5 +1,8 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/shared/ui'
+import { portalCardCls } from '@/shared/ui'
+import { useEffect, useMemo, useState } from 'react'
+import { LoadError } from '@/shared/ui/LoadError'
 import Link from 'next/link'
 import { toast } from 'sonner'
 import {
@@ -37,6 +40,7 @@ import {
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 import { Input } from '@/shared/ui/input'
+import { Button } from '@/shared/ui/button'
 
 type PageTab = 'pay' | 'history'
 
@@ -57,10 +61,11 @@ interface HistoryEntry {
 
 type AmountType = 'full' | 'custom'
 
-const cardCls = 'bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg'
+const cardCls = portalCardCls
 
 export default function PaymentsPage() {
-  const { loans, isLoading, loadMyLoans } = useLoanStore()
+  const { loans, isLoading, loadFailed, loadMyLoans, loadPaymentsForLoans, loadBalanceFor } =
+    useLoanStore()
 
   const [pageTab, setPageTab] = useState<PageTab>('pay')
   const [selectedLoanId, setSelectedLoanId] = useState<string | null>(null)
@@ -78,7 +83,9 @@ export default function PaymentsPage() {
   const [historyLoanFilter, setHistoryLoanFilter] = useState<string>('all')
 
   useEffect(() => {
-    loadMyLoans()
+    // El rechazo se traga aqui a proposito: el store ya guarda loadFailed y
+    // la pantalla lo pinta. Sin el catch, ademas, quedaria sin manejar.
+    loadMyLoans().catch(() => {})
   }, [loadMyLoans])
 
   const payableLoans = loans.filter(canPay)
@@ -89,43 +96,61 @@ export default function PaymentsPage() {
     }
   }, [payableLoans, selectedLoanId])
 
-  // Load full history across all loans when switching to history tab
+  // El historial reune los pagos de todos los prestamos. La lectura la hace el
+  // store, que reutiliza lo que ya tiene: antes se pedia uno por uno cada vez
+  // que se abria la pestana, asi que el gasto crecia con la cartera.
+  const loanIds = useMemo(() => loans.map((l) => l.id), [loans])
+  // La clave, y no el array, es la dependencia: el store devuelve una lista
+  // nueva en cada lectura y el efecto se repetia sin que cambiara nada.
+  const loanIdsKey = loanIds.join(',')
+
   useEffect(() => {
-    if (pageTab !== 'history' || loans.length === 0) return
+    if (pageTab !== 'history' || loanIds.length === 0) return
+    let active = true
     setHistoryLoading(true)
-    Promise.all(
-      loans.map(async (loan) => {
-        const pays = await loanRepository.getLoanPayments(loan.id).catch(() => [] as Payment[])
-        return pays.map((p) => ({ payment: p, loanRef: loanRef(loan.id), loanId: loan.id }))
-      }),
-    )
-      .then((results) => {
-        const all = results
-          .flat()
+    loadPaymentsForLoans(loanIds)
+      .then((byLoan) => {
+        if (!active) return
+        const all = loanIds
+          .flatMap((id) =>
+            (byLoan[id] ?? []).map((p) => ({ payment: p, loanRef: loanRef(id), loanId: id })),
+          )
           .sort(
             (a, b) => new Date(b.payment.paidAt).getTime() - new Date(a.payment.paidAt).getTime(),
           )
         setHistoryEntries(all)
       })
-      .finally(() => setHistoryLoading(false))
-  }, [pageTab, loans])
+      .finally(() => {
+        if (active) setHistoryLoading(false)
+      })
+    return () => {
+      active = false
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pageTab, loanIdsKey, loadPaymentsForLoans])
 
   // Carga balance/pagos/quote del préstamo seleccionado. Flag de cancelación:
   // si cambian de préstamo antes de que resuelva, se descarta la respuesta
   // vieja para no mezclar el monto de un préstamo con otro (race de red).
   useEffect(() => {
-    if (!selectedLoanId) return
+    if (!selectedLoanId) {
+      setIsLoadingBalance(false)
+      return
+    }
     let active = true
     setIsLoadingBalance(true)
+    // Saldo e historial salen del store, que reutiliza lo leido en el detalle
+    // del prestamo. La cotizacion de pago anticipado si se pide siempre: es
+    // una oferta con fecha y no debe servirse de ayer.
     Promise.all([
-      loanRepository.getLoanBalance(selectedLoanId),
-      loanRepository.getLoanPayments(selectedLoanId),
+      loadBalanceFor(selectedLoanId),
+      loadPaymentsForLoans([selectedLoanId]),
       loanRepository.getEarlyPayoffQuote(selectedLoanId).catch(() => null),
     ])
-      .then(([bal, pays, quote]) => {
+      .then(([bal, byLoan, quote]) => {
         if (!active) return
         setBalance(bal)
-        setPayments(pays)
+        setPayments(byLoan[selectedLoanId] ?? [])
         setEarlyPayoffQuote(quote)
       })
       .catch(() => {
@@ -140,6 +165,7 @@ export default function PaymentsPage() {
     return () => {
       active = false
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedLoanId])
 
   const selectedLoan = loans.find((l) => l.id === selectedLoanId) ?? null
@@ -168,14 +194,14 @@ export default function PaymentsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-1">Pagos</h1>
+          <h1 className="text-2xl font-semibold text-brand-primary dark:text-white mb-1">Pagos</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            Realiza pagos y consulta tu historial de transacciones.
+            Realiza nextPayments y consulta tu historial de transacciones.
           </p>
         </div>
         <Link
           href="/notifications"
-          className="w-9 h-9 rounded-lg bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors"
+          className="w-9 h-9 rounded-lg bg-white dark:bg-brand-card border border-brand-border flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
         >
           <Bell className="h-4 w-4" aria-hidden="true" />
         </Link>
@@ -189,18 +215,20 @@ export default function PaymentsPage() {
         ].map((tab) => {
           const TabIcon = tab.icon
           return (
-            <button
+            <Button
+              variant="control"
+              size="content"
               key={tab.id}
               onClick={() => setPageTab(tab.id)}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                 pageTab === tab.id
-                  ? 'bg-white dark:bg-[#1E293B] text-[#0A192F] dark:text-white shadow-sm'
+                  ? 'bg-white dark:bg-brand-card text-brand-primary dark:text-white shadow-sm'
                   : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
               }`}
             >
               <TabIcon className="h-3.5 w-3.5" aria-hidden="true" />
               {tab.label}
-            </button>
+            </Button>
           )
         })}
       </div>
@@ -209,8 +237,8 @@ export default function PaymentsPage() {
       {pageTab === 'history' && (
         <div className={`${cardCls}`}>
           {/* Filters */}
-          <div className="flex flex-wrap items-center justify-between gap-3 p-5 border-b border-gray-100 dark:border-white/6">
-            <h2 className="text-base font-semibold text-[#0A192F] dark:text-white">
+          <div className="flex flex-wrap items-center justify-between gap-3 p-5 border-b border-brand-border">
+            <h2 className="text-base font-semibold text-brand-primary dark:text-white">
               Historial de Transacciones
             </h2>
             {loans.length > 1 && (
@@ -259,65 +287,65 @@ export default function PaymentsPage() {
               <p className="text-sm font-medium text-gray-600 dark:text-gray-300">
                 Sin transacciones registradas
               </p>
-              <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
-                Los pagos que realices aparecerán aquí.
+              <p className="text-xs text-brand-text-muted mt-1">
+                Los nextPayments que realices aparecerán aquí.
               </p>
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-gray-100 dark:border-white/6">
-                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
+              <Table className="w-full text-sm">
+                <TableHeader>
+                  <TableRow className="border-b border-brand-border hover:bg-transparent">
+                    <TableHead className="h-auto px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                       Fecha
-                    </th>
-                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
+                    </TableHead>
+                    <TableHead className="h-auto px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                       Referencia
-                    </th>
-                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
+                    </TableHead>
+                    <TableHead className="h-auto px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                       Préstamo
-                    </th>
-                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
+                    </TableHead>
+                    <TableHead className="h-auto px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                       Método
-                    </th>
-                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
+                    </TableHead>
+                    <TableHead className="h-auto px-5 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                       Estado
-                    </th>
-                    <th className="px-5 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400">
+                    </TableHead>
+                    <TableHead className="h-auto px-5 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400">
                       Monto
-                    </th>
-                    <th className="px-5 py-3" />
-                  </tr>
-                </thead>
-                <tbody>
+                    </TableHead>
+                    <TableHead className="h-auto px-5 py-3" />
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {filteredHistory.map(({ payment: p, loanRef: ref }) => {
                     const isOk = p.status === 'CONFIRMED'
                     const isFailed = p.status === 'FAILED'
                     return (
-                      <tr
+                      <TableRow
                         key={p.id}
-                        className="border-b border-gray-100 dark:border-white/6 last:border-0 hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors"
+                        className="border-b border-brand-border last:border-0 hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
                       >
-                        <td className="px-5 py-3.5 text-gray-600 dark:text-gray-300 whitespace-nowrap">
+                        <TableCell className="px-5 py-3.5 text-gray-600 dark:text-gray-300 whitespace-nowrap">
                           {formatDateTime(p.paidAt)}
-                        </td>
-                        <td className="px-5 py-3.5 font-mono text-xs text-gray-500 dark:text-gray-400">
+                        </TableCell>
+                        <TableCell className="px-5 py-3.5 font-mono text-xs text-gray-500 dark:text-gray-400">
                           {p.reference ? `#${p.reference.slice(0, 10)}` : `#${loanRef(p.id)}`}
-                        </td>
-                        <td className="px-5 py-3.5">
+                        </TableCell>
+                        <TableCell className="px-5 py-3.5">
                           <Link
                             href={`/loans/${p.loanId}`}
-                            className="text-[#0A192F] dark:text-[#D4AF37] hover:underline text-xs font-medium"
+                            className="text-brand-primary dark:text-brand-secondary hover:underline text-xs font-medium"
                           >
                             #{ref}
                           </Link>
-                        </td>
-                        <td className="px-5 py-3.5">
+                        </TableCell>
+                        <TableCell className="px-5 py-3.5">
                           <span className="inline-flex items-center gap-1 text-xs bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 px-2 py-0.5 rounded-full">
                             {METHOD_LABELS[p.method] ?? p.method}
                           </span>
-                        </td>
-                        <td className="px-5 py-3.5">
+                        </TableCell>
+                        <TableCell className="px-5 py-3.5">
                           {isFailed ? (
                             <span className="inline-flex items-center gap-1 text-xs font-medium bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 px-2 py-0.5 rounded-full">
                               <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -334,45 +362,47 @@ export default function PaymentsPage() {
                               Pendiente
                             </span>
                           )}
-                        </td>
-                        <td className="px-5 py-3.5 text-right">
+                        </TableCell>
+                        <TableCell className="px-5 py-3.5 text-right">
                           <span
-                            className={`font-semibold ${isFailed ? 'text-red-500 dark:text-red-400 line-through' : 'text-[#0A192F] dark:text-white'}`}
+                            className={`font-semibold ${isFailed ? 'text-red-500 dark:text-red-400 line-through' : 'text-brand-primary dark:text-white'}`}
                           >
                             {formatCurrency(p.amount)}
                           </span>
-                        </td>
-                        <td className="px-5 py-3.5 text-right">
+                        </TableCell>
+                        <TableCell className="px-5 py-3.5 text-right">
                           {isOk && (
-                            <button
+                            <Button
+                              variant="ghost"
+                              size="content"
                               onClick={() =>
                                 loanRepository
                                   .downloadReceipt(p.id)
                                   .catch(() => toast.error('No se pudo descargar el comprobante'))
                               }
                               title="Descargar comprobante PDF"
-                              className="text-gray-400 hover:text-[#0A192F] dark:hover:text-white transition-colors"
+                              className="transition-colors"
                             >
                               <FileDown className="h-4 w-4" aria-hidden="true" />
-                            </button>
+                            </Button>
                           )}
-                        </td>
-                      </tr>
+                        </TableCell>
+                      </TableRow>
                     )
                   })}
-                </tbody>
-              </table>
+                </TableBody>
+              </Table>
 
               {/* Summary row */}
               {filteredHistory.length > 0 && (
-                <div className="px-5 py-3 bg-gray-50 dark:bg-[#0F172A] border-t border-gray-100 dark:border-white/6 flex justify-between items-center">
+                <div className="px-5 py-3 bg-gray-50 dark:bg-brand-surface border-t border-brand-border flex justify-between items-center">
                   <span className="text-xs text-gray-500 dark:text-gray-400">
                     {filteredHistory.length} transacción{filteredHistory.length !== 1 ? 'es' : ''}
                     {' · '}
                     {filteredHistory.filter((e) => e.payment.status === 'CONFIRMED').length}{' '}
                     exitosas
                   </span>
-                  <span className="text-sm font-bold text-[#0A192F] dark:text-white">
+                  <span className="text-sm font-bold text-brand-primary dark:text-white">
                     Total pagado:{' '}
                     {formatCurrency(
                       filteredHistory
@@ -394,8 +424,8 @@ export default function PaymentsPage() {
           <div className="lg:col-span-2 space-y-5">
             {/* Step 1 – Select loan */}
             <section className={`${cardCls} p-5`}>
-              <h2 className="text-sm font-semibold text-[#0A192F] dark:text-white flex items-center gap-2.5 mb-4">
-                <span className="w-5 h-5 rounded-full bg-[#0A192F]/10 dark:bg-[#D4AF37]/20 text-[#0A192F] dark:text-[#D4AF37] flex items-center justify-center text-[10px] font-semibold shrink-0">
+              <h2 className="text-sm font-semibold text-brand-primary dark:text-white flex items-center gap-2.5 mb-4">
+                <span className="w-5 h-5 rounded-full bg-brand-primary/10 dark:bg-brand-secondary/20 text-brand-primary dark:text-brand-secondary flex items-center justify-center text-[10px] font-semibold shrink-0">
                   1
                 </span>
                 Seleccionar Préstamo
@@ -406,7 +436,7 @@ export default function PaymentsPage() {
                   {[1, 2].map((i) => (
                     <div
                       key={i}
-                      className="p-4 rounded-lg border border-gray-100 dark:border-white/6 flex items-center justify-between"
+                      className="p-4 rounded-lg border border-brand-border flex items-center justify-between"
                     >
                       <div className="flex items-center gap-3">
                         <Skeleton className="w-9 h-9 rounded-lg shrink-0" />
@@ -422,6 +452,16 @@ export default function PaymentsPage() {
                     </div>
                   ))}
                 </div>
+              ) : loadFailed ? (
+                /* Antes de este caso, un fallo de red se leia como "no debes
+                   nada": a quien tiene una cuota viva eso le cuesta una mora. */
+                <LoadError
+                  title="No pudimos cargar tus préstamos"
+                  description="El problema es nuestro. Si tienes una cuota por pagar, sigue ahí: vuelve a intentarlo en un momento."
+                  onRetry={() => {
+                    loadMyLoans().catch(() => {})
+                  }}
+                />
               ) : payableLoans.length === 0 ? (
                 <div className="text-center py-8">
                   <FolderOpen
@@ -433,7 +473,7 @@ export default function PaymentsPage() {
                   </p>
                   <Link
                     href="/request-loan"
-                    className="mt-4 inline-block text-sm font-medium text-[#0A192F] dark:text-[#D4AF37] underline"
+                    className="mt-4 inline-block text-sm font-medium text-brand-primary dark:text-brand-secondary underline"
                   >
                     Solicitar un préstamo
                   </Link>
@@ -457,16 +497,16 @@ export default function PaymentsPage() {
                         className={`p-4 rounded-lg border-2 transition-all flex items-center justify-between
                       ${
                         selectedLoanId === loan.id
-                          ? 'border-[#0A192F] dark:border-[#D4AF37] bg-[#0A192F]/5 dark:bg-[#D4AF37]/5'
-                          : 'border-gray-100 dark:border-white/6 bg-white dark:bg-[#0F172A] hover:bg-gray-50 dark:hover:bg-[#334155]/30'
+                          ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/5 dark:bg-brand-secondary/5'
+                          : 'border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
                       }`}
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-lg bg-[#00E5FF]/15 text-[#00E5FF] flex items-center justify-center shrink-0">
+                          <div className="w-9 h-9 rounded-lg bg-brand-accent/15 text-brand-accent flex items-center justify-center shrink-0">
                             <Zap className="h-4 w-4" aria-hidden="true" />
                           </div>
                           <div>
-                            <h3 className="text-[#0A192F] dark:text-white font-medium">
+                            <h3 className="text-brand-primary dark:text-white font-medium">
                               Préstamo Crevo
                             </h3>
                             <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -477,9 +517,9 @@ export default function PaymentsPage() {
                         <div className="text-right flex items-center gap-4">
                           <div>
                             <p className="text-xs text-gray-500 dark:text-gray-400 mb-0.5">
-                              Cuota actual
+                              Cuota current
                             </p>
-                            <p className="text-[#0A192F] dark:text-white font-bold">
+                            <p className="text-brand-primary dark:text-white font-bold">
                               {formatCurrency(loan.installmentAmount)}
                             </p>
                           </div>
@@ -487,12 +527,12 @@ export default function PaymentsPage() {
                             className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors
                           ${
                             selectedLoanId === loan.id
-                              ? 'border-[#0A192F] dark:border-[#D4AF37]'
+                              ? 'border-brand-primary dark:border-brand-secondary'
                               : 'border-gray-300 dark:border-gray-500'
                           }`}
                           >
                             {selectedLoanId === loan.id && (
-                              <div className="w-2.5 h-2.5 rounded-full bg-[#0A192F] dark:bg-[#D4AF37]" />
+                              <div className="w-2.5 h-2.5 rounded-full bg-brand-primary dark:bg-brand-secondary" />
                             )}
                           </div>
                         </div>
@@ -505,19 +545,27 @@ export default function PaymentsPage() {
 
             {/* Step 2 – Amount */}
             <section className={`${cardCls} p-5`}>
-              <h2 className="text-sm font-semibold text-[#0A192F] dark:text-white flex items-center gap-2.5 mb-4">
-                <span className="w-5 h-5 rounded-full bg-[#0A192F]/10 dark:bg-[#D4AF37]/20 text-[#0A192F] dark:text-[#D4AF37] flex items-center justify-center text-[10px] font-semibold shrink-0">
+              <h2 className="text-sm font-semibold text-brand-primary dark:text-white flex items-center gap-2.5 mb-4">
+                <span className="w-5 h-5 rounded-full bg-brand-primary/10 dark:bg-brand-secondary/20 text-brand-primary dark:text-brand-secondary flex items-center justify-center text-[10px] font-semibold shrink-0">
                   2
                 </span>
                 Monto a Pagar
               </h2>
 
-              {isLoadingBalance || !balance ? (
+              {!selectedLoanId ? (
+                <p className="text-sm text-brand-text-muted">
+                  {loadFailed
+                    ? 'No pudimos leer tus préstamos. Reintenta arriba.'
+                    : payableLoans.length === 0
+                      ? 'No hay nada que pagar por now.'
+                      : 'Elige un préstamo arriba para ver el detalle.'}
+                </p>
+              ) : isLoadingBalance || !balance ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {[1, 2].map((i) => (
                     <div
                       key={i}
-                      className="p-4 rounded-lg border border-gray-100 dark:border-white/6 flex items-center justify-between"
+                      className="p-4 rounded-lg border border-brand-border flex items-center justify-between"
                     >
                       <div className="space-y-2">
                         <Skeleton className="h-4 w-32" />
@@ -543,24 +591,24 @@ export default function PaymentsPage() {
                         className={`p-4 rounded-lg border-2 transition-all flex items-center justify-between
                       ${
                         amountType === 'full'
-                          ? 'border-[#0A192F] dark:border-[#D4AF37] bg-[#0A192F]/5 dark:bg-[#D4AF37]/5'
-                          : 'border-gray-100 dark:border-white/6 bg-white dark:bg-[#0F172A] hover:bg-gray-50 dark:hover:bg-[#334155]/30'
+                          ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/5 dark:bg-brand-secondary/5'
+                          : 'border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
                       }`}
                       >
                         <div>
-                          <h3 className="text-sm font-medium text-[#0A192F] dark:text-white">
+                          <h3 className="text-sm font-medium text-brand-primary dark:text-white">
                             Pagar cuota
                           </h3>
-                          <p className="text-sm font-semibold text-[#0A192F] dark:text-[#D4AF37] mt-0.5">
+                          <p className="text-sm font-semibold text-brand-primary dark:text-brand-secondary mt-0.5">
                             {formatCurrency(selectedLoan!.installmentAmount)}
                           </p>
                         </div>
                         <div
                           className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors
-                        ${amountType === 'full' ? 'border-[#0A192F] dark:border-[#D4AF37]' : 'border-gray-300 dark:border-gray-500'}`}
+                        ${amountType === 'full' ? 'border-brand-primary dark:border-brand-secondary' : 'border-gray-300 dark:border-gray-500'}`}
                         >
                           {amountType === 'full' && (
-                            <div className="w-2.5 h-2.5 rounded-full bg-[#0A192F] dark:bg-[#D4AF37]" />
+                            <div className="w-2.5 h-2.5 rounded-full bg-brand-primary dark:bg-brand-secondary" />
                           )}
                         </div>
                       </div>
@@ -579,12 +627,12 @@ export default function PaymentsPage() {
                         className={`p-4 rounded-lg border-2 transition-all flex items-center justify-between
                       ${
                         amountType === 'custom'
-                          ? 'border-[#0A192F] dark:border-[#D4AF37] bg-[#0A192F]/5 dark:bg-[#D4AF37]/5'
-                          : 'border-gray-100 dark:border-white/6 bg-white dark:bg-[#0F172A] hover:bg-gray-50 dark:hover:bg-[#334155]/30'
+                          ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/5 dark:bg-brand-secondary/5'
+                          : 'border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
                       }`}
                       >
                         <div>
-                          <h3 className="text-sm font-medium text-[#0A192F] dark:text-white">
+                          <h3 className="text-sm font-medium text-brand-primary dark:text-white">
                             Otro monto
                           </h3>
                           <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
@@ -593,10 +641,10 @@ export default function PaymentsPage() {
                         </div>
                         <div
                           className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors
-                        ${amountType === 'custom' ? 'border-[#0A192F] dark:border-[#D4AF37]' : 'border-gray-300 dark:border-gray-500'}`}
+                        ${amountType === 'custom' ? 'border-brand-primary dark:border-brand-secondary' : 'border-gray-300 dark:border-gray-500'}`}
                         >
                           {amountType === 'custom' && (
-                            <div className="w-2.5 h-2.5 rounded-full bg-[#0A192F] dark:bg-[#D4AF37]" />
+                            <div className="w-2.5 h-2.5 rounded-full bg-brand-primary dark:bg-brand-secondary" />
                           )}
                         </div>
                       </div>
@@ -636,11 +684,19 @@ export default function PaymentsPage() {
           <div className="space-y-5">
             {/* Payment summary */}
             <section className={`${cardCls} p-5`}>
-              <h3 className="text-base font-semibold text-[#0A192F] dark:text-white mb-4 border-b border-gray-100 dark:border-white/6 pb-4">
+              <h3 className="text-base font-semibold text-brand-primary dark:text-white mb-4 border-b border-brand-border pb-4">
                 Resumen de Pago
               </h3>
 
-              {isLoadingBalance || !balance ? (
+              {!selectedLoanId ? (
+                <p className="text-sm text-brand-text-muted">
+                  {loadFailed
+                    ? 'No pudimos leer tus préstamos. Reintenta arriba.'
+                    : payableLoans.length === 0
+                      ? 'No hay nada que pagar por now.'
+                      : 'Elige un préstamo arriba para ver el detalle.'}
+                </p>
+              ) : isLoadingBalance || !balance ? (
                 <div className="space-y-3">
                   {[1, 2, 3].map((i) => (
                     <div key={i} className="flex justify-between items-center">
@@ -648,7 +704,7 @@ export default function PaymentsPage() {
                       <Skeleton className="h-4 w-20" />
                     </div>
                   ))}
-                  <div className="flex justify-between items-center border-t border-gray-100 dark:border-white/6 pt-3">
+                  <div className="flex justify-between items-center border-t border-brand-border pt-3">
                     <Skeleton className="h-5 w-24" />
                     <Skeleton className="h-6 w-24" />
                   </div>
@@ -660,7 +716,7 @@ export default function PaymentsPage() {
                   <div className="space-y-3 mb-4">
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-500 dark:text-gray-400">Préstamo</span>
-                      <span className="text-[#0A192F] dark:text-white font-medium text-right">
+                      <span className="text-brand-primary dark:text-white font-medium text-right">
                         <>
                           Préstamo Crevo
                           <br />
@@ -672,24 +728,24 @@ export default function PaymentsPage() {
                     </div>
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-500 dark:text-gray-400">Saldo pendiente</span>
-                      <span className="text-[#0A192F] dark:text-white font-medium">
+                      <span className="text-brand-primary dark:text-white font-medium">
                         {formatCurrency(balance.remaining)}
                       </span>
                     </div>
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-500 dark:text-gray-400">Monto a pagar</span>
-                      <span className="text-[#0A192F] dark:text-white font-medium">
+                      <span className="text-brand-primary dark:text-white font-medium">
                         {paymentAmount > 0 ? formatCurrency(paymentAmount) : '—'}
                       </span>
                     </div>
                   </div>
 
-                  <div className="border-t border-gray-100 dark:border-white/6 pt-3 mb-5">
+                  <div className="border-t border-brand-border pt-3 mb-5">
                     <div className="flex justify-between items-center">
-                      <span className="text-sm font-semibold text-[#0A192F] dark:text-white">
+                      <span className="text-sm font-semibold text-brand-primary dark:text-white">
                         Total a Pagar
                       </span>
-                      <span className="text-xl font-semibold text-[#0A192F] dark:text-[#D4AF37]">
+                      <span className="text-xl font-semibold text-brand-primary dark:text-brand-secondary">
                         {paymentAmount > 0 ? formatCurrency(paymentAmount) : '—'}
                       </span>
                     </div>
@@ -702,12 +758,14 @@ export default function PaymentsPage() {
                     </div>
                   )}
 
-                  <button
+                  <Button
+                    variant="default"
+                    size="default"
                     onClick={handleSubmit}
                     disabled={
                       isProcessing || !selectedLoanId || paymentAmount <= 0 || isCustomTooLow
                     }
-                    className="w-full bg-[#0A192F] dark:bg-[#D4AF37] hover:opacity-90 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-white dark:text-[#0A192F] py-2.5 rounded-lg flex justify-center items-center gap-2 mb-3 font-semibold transition-all text-sm"
+                    className="w-full mb-3"
                   >
                     {isProcessing ? (
                       <>
@@ -720,9 +778,9 @@ export default function PaymentsPage() {
                         Pagar {paymentAmount > 0 ? formatCurrency(paymentAmount) : ''}
                       </>
                     )}
-                  </button>
+                  </Button>
 
-                  <p className="text-xs text-gray-400 dark:text-gray-500 text-center flex items-center justify-center gap-1">
+                  <p className="text-xs text-brand-text-muted text-center flex items-center justify-center gap-1">
                     <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                     Pago seguro procesado por Culqi · Cifrado 256-bit
                   </p>
@@ -744,15 +802,15 @@ export default function PaymentsPage() {
             {/* Recent payments */}
             <section className={`${cardCls} p-5`}>
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-base font-semibold text-[#0A192F] dark:text-white">
+                <h3 className="text-base font-semibold text-brand-primary dark:text-white">
                   Últimos Pagos
                 </h3>
                 {selectedLoanId && (
                   <Link
                     href={`/loans/${selectedLoanId}`}
-                    className="text-[#0A192F] dark:text-[#D4AF37] hover:underline text-sm transition-colors"
+                    className="text-brand-primary dark:text-brand-secondary hover:underline text-sm transition-colors"
                   >
-                    Ver todos
+                    Ver all
                   </Link>
                 )}
               </div>
@@ -762,7 +820,7 @@ export default function PaymentsPage() {
                   {[1, 2, 3].map((i) => (
                     <div
                       key={i}
-                      className="flex items-center justify-between p-3 rounded-lg border border-gray-100 dark:border-white/6"
+                      className="flex items-center justify-between p-3 rounded-lg border border-brand-border"
                     >
                       <div className="flex items-center gap-3">
                         <Skeleton className="w-8 h-8 rounded-lg shrink-0" />
@@ -776,8 +834,8 @@ export default function PaymentsPage() {
                   ))}
                 </div>
               ) : payments.length === 0 ? (
-                <p className="text-sm text-gray-400 dark:text-gray-500 text-center py-4">
-                  Sin pagos registrados aún.
+                <p className="text-sm text-brand-text-muted text-center py-4">
+                  Sin nextPayments registrados aún.
                 </p>
               ) : (
                 <div className="space-y-3">
@@ -791,7 +849,7 @@ export default function PaymentsPage() {
                         ${
                           isFailed
                             ? 'bg-red-50 dark:bg-red-900/20 border-red-100 dark:border-red-800/30'
-                            : 'bg-gray-50 dark:bg-[#0F172A] border-gray-100 dark:border-white/6'
+                            : 'bg-gray-50 dark:bg-brand-surface border-brand-border'
                         }`}
                       >
                         <div className="flex items-center gap-3">
@@ -810,7 +868,7 @@ export default function PaymentsPage() {
                             )}
                           </div>
                           <div>
-                            <p className="text-[#0A192F] dark:text-white font-medium text-sm">
+                            <p className="text-brand-primary dark:text-white font-medium text-sm">
                               {isFailed ? 'Pago Fallido' : 'Pago Exitoso'}
                             </p>
                             <p
@@ -821,18 +879,22 @@ export default function PaymentsPage() {
                           </div>
                         </div>
                         <div className="text-right">
-                          <p className="text-[#0A192F] dark:text-white font-bold text-sm">
+                          <p className="text-brand-primary dark:text-white font-bold text-sm">
                             {formatCurrency(payment.amount)}
                           </p>
                           {isOk && (
-                            <button className="text-xs text-[#0A192F] dark:text-[#D4AF37] hover:underline flex items-center gap-1 justify-end mt-1">
+                            <Button
+                              variant="link"
+                              size="content"
+                              className="text-xs hover:underline flex items-center gap-1 justify-end mt-1"
+                            >
                               <Download className="h-4 w-4" aria-hidden="true" /> Recibo
-                            </button>
+                            </Button>
                           )}
                           {isFailed && (
-                            <button className="text-xs text-red-600 dark:text-red-400 bg-red-100 dark:bg-red-900/30 px-2 py-0.5 rounded mt-1 hover:bg-red-200 dark:hover:bg-red-900/40 transition-colors">
+                            <Button variant="destructive" size="sm" className="mt-1">
                               Reintentar
-                            </button>
+                            </Button>
                           )}
                         </div>
                       </div>

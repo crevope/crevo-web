@@ -78,7 +78,7 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
               key={product.type}
               className="rounded-lg border border-brand-border bg-brand-card overflow-hidden"
             >
-              <div className="p-5 border-b border-gray-100 dark:border-brand-border">
+              <div className="p-5 border-b border-brand-border">
                 <div className="flex flex-wrap items-baseline gap-3 mb-2">
                   <h3 className="text-lg font-semibold text-brand-primary dark:text-white">
                     {product.displayName}
@@ -176,7 +176,7 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="rounded-lg border border-brand-border bg-brand-card overflow-hidden">
-            <div className="p-4 border-b border-gray-100 dark:border-brand-border">
+            <div className="p-4 border-b border-brand-border">
               <h3 className="text-sm font-semibold text-brand-primary dark:text-white">
                 Comisión de desembolso
               </h3>
@@ -291,7 +291,7 @@ export function TariffTable({ tariff }: { tariff: PublicTariff }) {
         </div>
       </section>
 
-      <p className="text-[11px] text-gray-400 dark:text-gray-500 leading-relaxed border-t border-gray-100 dark:border-brand-border pt-6">
+      <p className="text-[11px] text-brand-text-muted leading-relaxed border-t border-brand-border pt-6">
         El techo BCRP se sincroniza de forma automática con la serie PD38590DD que publica el Banco
         Central. Para casos particulares que no aparezcan aquí, escríbenos a{' '}
         <a href="mailto:soporte@crevo.pe" className="underline">

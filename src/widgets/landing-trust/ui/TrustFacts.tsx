@@ -76,17 +76,17 @@ export function TrustFacts() {
           </p>
         </div>
 
-        <dl className="border-t border-gray-200 dark:border-white/10">
+        <dl className="border-t border-brand-border">
           {NORMAS.map(({ norma, materia, texto }) => (
             <div
               key={norma}
-              className="grid grid-cols-1 sm:grid-cols-[13rem_1fr] gap-x-8 gap-y-1 py-6 border-b border-gray-200 dark:border-white/10"
+              className="grid grid-cols-1 sm:grid-cols-[13rem_1fr] gap-x-8 gap-y-1 py-6 border-b border-brand-border"
             >
               <dt>
                 <span className="block text-sm font-semibold text-brand-primary dark:text-brand-secondary tabular-nums">
                   {norma}
                 </span>
-                <span className="block text-sm text-gray-500 dark:text-gray-500">{materia}</span>
+                <span className="block text-sm text-brand-text-muted">{materia}</span>
               </dt>
               <dd className="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
                 {texto}

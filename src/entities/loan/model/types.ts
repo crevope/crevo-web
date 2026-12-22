@@ -38,6 +38,7 @@ export interface Loan {
 
 export type LoanStatus =
   | 'PENDING'
+  | 'EVALUATING'
   | 'APPROVED'
   | 'REJECTED'
   | 'SIGNED'
@@ -46,6 +47,14 @@ export type LoanStatus =
   | 'OVERDUE'
   | 'PAID'
   | 'CANCELLED'
+
+/** Lo que devuelve GET /loans/:id/details: la pantalla entera de un golpe. */
+export interface LoanDetails {
+  loan: Loan
+  balance: LoanBalance
+  payments: Payment[]
+  installments: Installment[]
+}
 
 export interface LoanBalance {
   loanId: string
@@ -60,6 +69,12 @@ export interface LoanBalance {
   moraAccrued: number
   collectionFeesAccrued: number
   daysOverdue: number
+  /** Lo que el cliente debe pagar para ponerse al dia: cuotas vencidas sin
+   *  pagar, mas mora y cobranza. Lo calcula el backend a proposito — el
+   *  portal no suma importes que luego se cobran. */
+  amountToCatchUp: number
+  /** Ninguna cuota se pago tarde y ninguna esta vencida ahora. */
+  paidOnTime: boolean
 }
 
 export type PaymentStatus = 'PENDING' | 'CONFIRMED' | 'FAILED'

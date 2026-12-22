@@ -153,7 +153,7 @@ export default function OpenGraphImage() {
               gap: 12,
               padding: '14px 24px',
               borderRadius: 999,
-              background: 'rgba(0, 229, 255, 0.10)',
+              background: 'rgba(45, 212, 191, 0.10)',
               border: `1px solid ${BRAND_COLORS.accent}33`,
             }}
           >

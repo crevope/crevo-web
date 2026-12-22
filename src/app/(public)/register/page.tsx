@@ -32,7 +32,7 @@ export default async function RegisterPage() {
       <AuthHeader cta={{ label: 'Iniciar sesión', href: '/login' }} />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 flex items-center justify-center">
-        <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-0 bg-brand-card shadow-sm overflow-hidden border border-gray-200 dark:border-white/6">
+        <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-0 bg-brand-card shadow-sm overflow-hidden border border-brand-border">
           {/* Panel plano. Fuera las dos manchas difuminadas, la cápsula con
               puntito que late, el degradado dorado sobre «Soles», los
               círculos de icono, y sobre todo el «+1M · Más de 1 millón de
@@ -98,7 +98,7 @@ export default async function RegisterPage() {
               <h2 className="text-xl sm:text-2xl font-semibold text-brand-primary dark:text-white mb-1">
                 Crear tu cuenta
               </h2>
-              <p className="text-sm text-gray-400 dark:text-gray-500">
+              <p className="text-sm text-brand-text-muted">
                 Toma un par de minutos. Necesitas tu DNI y una cuenta bancaria a tu nombre.
               </p>
             </div>
@@ -121,7 +121,7 @@ export default async function RegisterPage() {
       </main>
 
       <footer className="w-full py-5 px-4 text-center">
-        <p className="text-xs text-gray-400 dark:text-gray-500 flex items-center justify-center gap-2">
+        <p className="text-xs text-brand-text-muted flex items-center justify-center gap-2">
           <Lock className="h-3 w-3" aria-hidden="true" />© {CURRENT_YEAR} Crevo · Sujeto Obligado
           ante la UIF-Perú
         </p>

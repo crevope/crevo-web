@@ -11,7 +11,7 @@ import { fetchPublicTariff } from '@/features/tariff/api/publicTariff.server'
  *
  * Va oscura en los dos temas a propósito: corta la página en seco justo
  * después del ejemplo representativo y es lo único de la portada que no se
- * puede pasar por alto haciendo scroll. Sobre #0A192F el dorado #D4AF37 da
+ * puede pasar por alto haciendo scroll. Sobre #042F2E el dorado #E3C88F da
  * 8,2:1 de contraste; sobre fondo claro da 2,0:1 y no se puede usar para
  * cifras. Esa es la razón de que la banda sea oscura y no al revés.
  *
@@ -69,9 +69,12 @@ export async function CostsBand() {
 
   return (
     /* El borde no es decorativo: en tema oscuro el fondo de la página es
-       #0F172A y la banda #0A192F, demasiado parecidos para que se lea como
+       #0F172A y la banda #042F2E, demasiado parecidos para que se lea como
        un bloque aparte sin una línea que lo marque. */
+    // data-surface="dark": isla oscura dentro del modo claro; los tokens de
+    // marca pasan al peso que corresponde al fondo. Ver globals.css.
     <section
+      data-surface="dark"
       id="que-cuesta"
       className="w-full bg-brand-primary text-white border-y border-white/10 py-20 lg:py-24 px-6 sm:px-10 lg:px-16 xl:px-24"
     >

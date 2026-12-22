@@ -28,6 +28,7 @@ import {
   Settings,
   Clock,
 } from 'lucide-react'
+import { Button } from '@/shared/ui/button'
 
 // ─── Tipos ────────────────────────────────────────────────────────────────────
 
@@ -111,10 +112,10 @@ const SECTIONS: SecuritySection[] = [
     icon: DoorClosed,
     title: 'Control de acceso',
     subtitle: 'Tu cuenta solo puede ser tuya.',
-    color: 'text-purple-600 dark:text-purple-400',
-    bg: 'bg-purple-100 dark:bg-purple-900/30',
-    border: 'border-purple-200 dark:border-purple-700/40',
-    cardBg: 'bg-purple-50/50 dark:bg-purple-900/10',
+    color: 'text-brand-premium-ink',
+    bg: 'bg-brand-premium/15',
+    border: 'border-brand-premium/40',
+    cardBg: 'bg-brand-premium/10',
     items: [
       {
         icon: Ticket,
@@ -175,10 +176,10 @@ const SECTIONS: SecuritySection[] = [
     icon: Eye,
     title: 'Monitoreo y trazabilidad',
     subtitle: 'Registramos toda acción importante para tu protección.',
-    color: 'text-cyan-600 dark:text-cyan-400',
-    bg: 'bg-cyan-100 dark:bg-cyan-900/30',
-    border: 'border-cyan-200 dark:border-cyan-700/40',
-    cardBg: 'bg-cyan-50/50 dark:bg-cyan-900/10',
+    color: 'text-brand-secondary dark:text-brand-secondary',
+    bg: 'bg-brand-secondary/10 dark:bg-brand-secondary/10',
+    border: 'border-brand-secondary/30 dark:border-brand-secondary/40',
+    cardBg: 'bg-brand-secondary/5 dark:bg-brand-secondary/10',
     items: [
       {
         icon: List,
@@ -220,21 +221,21 @@ export default function SecurityInfoPage() {
             Dashboard
           </Link>
           <ChevronRight className="h-3 w-3" aria-hidden="true" />
-          <span className="text-[#0A192F] dark:text-white">Seguridad y privacidad</span>
+          <span className="text-brand-primary dark:text-white">Seguridad y privacidad</span>
         </div>
 
         {/* Hero card */}
         <div
           className="rounded-lg overflow-hidden border border-white/10"
-          style={{ background: 'linear-gradient(135deg, #0A192F 0%, #1A365D 100%)' }}
+          style={{ background: 'linear-gradient(135deg, var(--brand-primary) 0%, #1A365D 100%)' }}
         >
           <div className="p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6">
-            <div className="w-14 h-14 rounded-lg bg-[#00E5FF]/10 border border-[#00E5FF]/20 flex items-center justify-center shrink-0">
-              <ShieldCheck className="h-7 w-7 text-[#00E5FF]" aria-hidden="true" />
+            <div className="w-14 h-14 rounded-lg bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center shrink-0">
+              <ShieldCheck className="h-7 w-7 text-brand-accent" aria-hidden="true" />
             </div>
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/20 uppercase tracking-wide">
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-accent/10 text-brand-accent border border-brand-accent/20 uppercase tracking-wide">
                   Protección activa
                 </span>
               </div>
@@ -257,7 +258,7 @@ export default function SecurityInfoPage() {
                   key={stat.label}
                   className={`px-6 py-4 flex flex-col items-center gap-1 ${i < STATS.length - 1 ? 'border-r border-white/8' : ''}`}
                 >
-                  <StatIcon className="h-5 w-5 text-[#00E5FF] mb-0.5" aria-hidden="true" />
+                  <StatIcon className="h-5 w-5 text-brand-accent mb-0.5" aria-hidden="true" />
                   <p className="text-white font-semibold text-lg leading-none">{stat.value}</p>
                   <p className="text-white/50 text-xs text-center">{stat.label}</p>
                 </div>
@@ -280,10 +281,10 @@ export default function SecurityInfoPage() {
                 <SectionIcon className={`h-4 w-4 ${section.color}`} aria-hidden="true" />
               </div>
               <div>
-                <h2 className="text-base font-semibold text-[#0A192F] dark:text-white">
+                <h2 className="text-base font-semibold text-brand-primary dark:text-white">
                   {section.title}
                 </h2>
-                <p className="text-xs text-gray-400 dark:text-gray-500">{section.subtitle}</p>
+                <p className="text-xs text-brand-text-muted">{section.subtitle}</p>
               </div>
             </div>
 
@@ -301,7 +302,7 @@ export default function SecurityInfoPage() {
                     >
                       <ItemIcon className={`h-4 w-4 ${section.color}`} aria-hidden="true" />
                     </div>
-                    <h3 className="font-semibold text-[#0A192F] dark:text-white text-sm mb-2">
+                    <h3 className="font-semibold text-brand-primary dark:text-white text-sm mb-2">
                       {item.title}
                     </h3>
                     <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
@@ -318,7 +319,7 @@ export default function SecurityInfoPage() {
       {/* Footer CTA */}
       <div
         className="rounded-lg p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-white/10"
-        style={{ background: 'linear-gradient(135deg, #0A192F 0%, #1A365D 100%)' }}
+        style={{ background: 'linear-gradient(135deg, var(--brand-primary) 0%, #1A365D 100%)' }}
       >
         <div className="flex items-start gap-4">
           <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
@@ -328,19 +329,18 @@ export default function SecurityInfoPage() {
             <p className="font-semibold text-white text-sm">¿Tienes dudas sobre tu privacidad?</p>
             <p className="text-xs text-white/60 mt-0.5">
               Puedes solicitar la eliminación de tus datos o hacer consultas escribiéndonos a{' '}
-              <a href="mailto:privacidad@crevo.pe" className="text-[#00E5FF] hover:underline">
+              <a href="mailto:privacidad@crevo.pe" className="text-brand-accent hover:underline">
                 privacidad@crevo.pe
               </a>
             </p>
           </div>
         </div>
-        <Link
-          href="/profile?section=security"
-          className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#D4AF37] text-[#0A192F] text-sm font-semibold hover:bg-[#B8941F] transition-colors shrink-0 whitespace-nowrap"
-        >
-          <Settings className="h-4 w-4" aria-hidden="true" />
-          Configurar mi seguridad
-        </Link>
+        <Button asChild variant="default" size="default">
+          <Link href="/profile?section=security" className="shrink-0">
+            <Settings className="h-4 w-4" aria-hidden="true" />
+            Configurar mi seguridad
+          </Link>
+        </Button>
       </div>
     </div>
   )

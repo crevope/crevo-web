@@ -3,11 +3,11 @@ import { useEffect, useState } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { CheckCircle2, XCircle, Clock, Loader2 } from 'lucide-react'
+import { Button } from '@/shared/ui/button'
 
 type ReturnStatus = 'loading' | 'success' | 'pending' | 'failed'
 
-const cardCls =
-  'bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg shadow-sm'
+const cardCls = 'bg-white dark:bg-brand-card border border-brand-border rounded-lg shadow-sm'
 
 export default function PaymentReturnPage() {
   const searchParams = useSearchParams()
@@ -40,7 +40,7 @@ export default function PaymentReturnPage() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] px-4">
         <div className={`${cardCls} w-full max-w-md p-10 flex flex-col items-center gap-4`}>
-          <Loader2 className="h-9 w-9 animate-spin text-[#0A192F] dark:text-[#D4AF37]" />
+          <Loader2 className="h-9 w-9 animate-spin text-brand-primary dark:text-brand-secondary" />
           <p className="text-sm text-gray-500 dark:text-gray-400">Verificando estado del pago…</p>
         </div>
       </div>
@@ -57,36 +57,32 @@ export default function PaymentReturnPage() {
             <CheckCircle2 className="h-9 w-9 text-green-600 dark:text-green-400" />
           </div>
           <div>
-            <h1 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-2 tracking-tight">
+            <h1 className="text-xl font-semibold text-brand-primary dark:text-white mb-2 tracking-tight">
               ¡Pago exitoso!
             </h1>
             <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
               Tu pago fue procesado correctamente. Puede tomar unos momentos en reflejarse en tu
               préstamo.
             </p>
-            {orderId && (
-              <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">Referencia: {orderId}</p>
-            )}
+            {orderId && <p className="text-xs text-brand-text-muted mt-2">Referencia: {orderId}</p>}
           </div>
           <div className="flex flex-col sm:flex-row gap-3 w-full">
             {loanId ? (
-              <Link
-                href={`/loans/${loanId}`}
-                className="flex-1 py-2.5 rounded-lg bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] font-semibold text-sm text-center hover:opacity-90 transition-opacity"
-              >
-                Ver mi préstamo
-              </Link>
+              <Button asChild variant="default" size="default">
+                <Link href={`/loans/${loanId}`} className="flex-1">
+                  Ver mi préstamo
+                </Link>
+              </Button>
             ) : (
-              <Link
-                href="/loans"
-                className="flex-1 py-2.5 rounded-lg bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] font-semibold text-sm text-center hover:opacity-90 transition-opacity"
-              >
-                Ver mis préstamos
-              </Link>
+              <Button asChild variant="default" size="default">
+                <Link href="/loans" className="flex-1">
+                  Ver mis préstamos
+                </Link>
+              </Button>
             )}
             <Link
               href="/payments"
-              className="flex-1 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 font-medium text-sm text-center hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors"
+              className="flex-1 py-2.5 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 font-medium text-sm text-center hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
             >
               Historial de pagos
             </Link>
@@ -106,19 +102,18 @@ export default function PaymentReturnPage() {
             <Clock className="h-9 w-9 text-yellow-600 dark:text-yellow-400" />
           </div>
           <div>
-            <h1 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-2 tracking-tight">
+            <h1 className="text-xl font-semibold text-brand-primary dark:text-white mb-2 tracking-tight">
               Pago en proceso
             </h1>
             <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
               Tu pago está siendo procesado. Te notificaremos cuando se confirme.
             </p>
           </div>
-          <Link
-            href="/loans"
-            className="w-full py-2.5 rounded-lg bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] font-semibold text-sm hover:opacity-90 transition-opacity text-center"
-          >
-            Ver mis préstamos
-          </Link>
+          <Button asChild variant="default" size="default">
+            <Link href="/loans" className="w-full">
+              Ver mis préstamos
+            </Link>
+          </Button>
         </div>
       </div>
     )
@@ -134,7 +129,7 @@ export default function PaymentReturnPage() {
           <XCircle className="h-9 w-9 text-red-600 dark:text-red-400" />
         </div>
         <div>
-          <h1 className="text-xl font-semibold text-[#0A192F] dark:text-white mb-2 tracking-tight">
+          <h1 className="text-xl font-semibold text-brand-primary dark:text-white mb-2 tracking-tight">
             Pago no completado
           </h1>
           <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
@@ -143,23 +138,21 @@ export default function PaymentReturnPage() {
         </div>
         <div className="flex flex-col sm:flex-row gap-3 w-full">
           {loanId ? (
-            <Link
-              href={`/loans/${loanId}/pay`}
-              className="flex-1 py-2.5 rounded-lg bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] font-semibold text-sm text-center hover:opacity-90 transition-opacity"
-            >
-              Intentar de nuevo
-            </Link>
+            <Button asChild variant="default" size="default">
+              <Link href={`/loans/${loanId}/pay`} className="flex-1">
+                Intentar de nuevo
+              </Link>
+            </Button>
           ) : (
-            <Link
-              href="/payments"
-              className="flex-1 py-2.5 rounded-lg bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] font-semibold text-sm text-center hover:opacity-90 transition-opacity"
-            >
-              Volver a pagos
-            </Link>
+            <Button asChild variant="default" size="default">
+              <Link href="/payments" className="flex-1">
+                Volver a pagos
+              </Link>
+            </Button>
           )}
           <Link
             href="/loans"
-            className="flex-1 py-2.5 rounded-lg border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 font-medium text-sm text-center hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors"
+            className="flex-1 py-2.5 rounded-lg border border-brand-border text-gray-700 dark:text-gray-300 font-medium text-sm text-center hover:bg-gray-50 dark:hover:bg-brand-surface transition-colors"
           >
             Ver mis préstamos
           </Link>

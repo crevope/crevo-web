@@ -71,13 +71,12 @@ export default function MyTicketsPage() {
           <ArrowLeft className="h-3 w-3" aria-hidden="true" />
           Volver a Soporte
         </Link>
-        <Link
-          href="/support"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-medium transition-colors"
-        >
-          <Plus className="h-3 w-3" aria-hidden="true" />
-          Nueva solicitud
-        </Link>
+        <Button asChild variant="default" size="default">
+          <Link href="/support">
+            <Plus className="h-3 w-3" aria-hidden="true" />
+            Nueva solicitud
+          </Link>
+        </Button>
       </div>
 
       <div>
@@ -95,7 +94,7 @@ export default function MyTicketsPage() {
           {[1, 2, 3].map((i) => (
             <Card
               key={i}
-              className="bg-brand-card rounded-lg border-gray-100 dark:border-white/6 p-5 shadow-none space-y-3"
+              className="bg-brand-card rounded-lg border-brand-border p-5 shadow-none space-y-3"
             >
               <Skeleton className="h-4 w-48" />
               <Skeleton className="h-3 w-32" />
@@ -104,14 +103,14 @@ export default function MyTicketsPage() {
           ))}
         </div>
       ) : tickets.length === 0 ? (
-        <Card className="bg-brand-card rounded-lg border-gray-100 dark:border-white/6 p-10 text-center shadow-none">
+        <Card className="bg-brand-card rounded-lg border-brand-border p-10 text-center shadow-none">
           <div className="w-14 h-14 rounded-full bg-brand-surface flex items-center justify-center mx-auto mb-4">
             <FolderOpen className="h-6 w-6 text-gray-400 dark:text-gray-500" aria-hidden="true" />
           </div>
           <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
             Todavía no has abierto ningún ticket de soporte.
           </p>
-          <Button asChild className="bg-brand-primary hover:bg-brand-primary-hover text-white">
+          <Button variant="default" asChild className="">
             <Link href="/support">Abrir una solicitud</Link>
           </Button>
         </Card>
@@ -122,7 +121,7 @@ export default function MyTicketsPage() {
               <Link
                 key={ticket.id}
                 href={`/support/my-tickets/${ticket.id}`}
-                className="group block p-5 rounded-lg bg-brand-card border border-gray-100 dark:border-white/6 hover:border-brand-primary/40 dark:hover:border-brand-secondary/40 transition-colors"
+                className="group block p-5 rounded-lg bg-brand-card border border-brand-border hover:border-brand-primary/40 dark:hover:border-brand-secondary/40 transition-colors"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0 flex-1">
@@ -136,7 +135,7 @@ export default function MyTicketsPage() {
                       {SAU_CATEGORY_LABELS[ticket.category]} · Recibido el{' '}
                       {formatDate(ticket.filedAt)}
                     </p>
-                    <code className="font-mono text-[10px] text-gray-400 dark:text-gray-500">
+                    <code className="font-mono text-[10px] text-brand-text-muted">
                       {ticket.ticketCode}
                     </code>
                   </div>
@@ -155,7 +154,7 @@ export default function MyTicketsPage() {
                 variant="outline"
                 onClick={loadMore}
                 disabled={loadingMore}
-                className="border-gray-200 dark:border-[#334155]"
+                className="border-brand-border"
               >
                 {loadingMore ? 'Cargando...' : 'Cargar más'}
               </Button>

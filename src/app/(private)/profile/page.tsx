@@ -1,4 +1,6 @@
 'use client'
+import { portalCardCls } from '@/shared/ui'
+import { LoadError } from '@/shared/ui/LoadError'
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { toast } from 'sonner'
@@ -38,8 +40,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Input } from '@/shared/ui/input'
 import type { AuthUser } from '@/entities/user'
 import type { LoanLimits } from '@/entities/loan'
+import { Button } from '@/shared/ui/button'
 
-const cardCls = 'bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-white/6 rounded-lg'
+const cardCls = portalCardCls
 
 type Section = 'personal' | 'banking' | 'security' | 'notifications'
 
@@ -79,7 +82,7 @@ const TIER_CONFIG: Record<string, { label: string; desc: string; color: string }
     desc: 'Aprobación automática',
     color: 'text-green-600 dark:text-green-400',
   },
-  TIER_B: { label: 'Tier B', desc: 'Revisión estándar', color: 'text-[#D4AF37]' },
+  TIER_B: { label: 'Tier B', desc: 'Revisión estándar', color: 'text-brand-secondary' },
   TIER_C: { label: 'Tier C', desc: 'Revisión detallada', color: 'text-orange-500' },
   TIER_D: { label: 'Tier D', desc: 'Revisión restrictiva', color: 'text-red-500' },
   UNKNOWN: { label: '—', desc: 'Sin evaluación', color: 'text-gray-400' },
@@ -118,16 +121,18 @@ function Toggle({
   onChange,
 }: Readonly<{ checked: boolean; onChange: (v: boolean) => void }>) {
   return (
-    <button
+    <Button
+      variant="control"
+      size="content"
       type="button"
       onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${checked ? 'bg-[#0A192F] dark:bg-[#D4AF37]' : 'bg-gray-200 dark:bg-gray-600'}`}
+      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${checked ? 'bg-brand-primary dark:bg-brand-secondary' : 'bg-gray-200 dark:bg-gray-600'}`}
       title="Toggle"
     >
       <span
         className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${checked ? 'translate-x-5' : 'translate-x-0.5'}`}
       />
-    </button>
+    </Button>
   )
 }
 
@@ -143,6 +148,9 @@ export default function ProfilePage() {
   const [profile, setProfile] = useState<AuthUser | null>(null)
   const [score, setScore] = useState<CreditScoreData | null>(null)
   const [scoreLoading, setScoreLoading] = useState(false)
+  // Un 404 significa "todavia no hay score"; una caida significa "no lo
+  // pudimos preguntar". La pantalla afirmaba lo primero en los dos casos.
+  const [scoreFailed, setScoreFailed] = useState(false)
   const [loanLimits, setLoanLimits] = useState<LoanLimits | null>(null)
 
   // 6-B: inline change-password state
@@ -238,6 +246,25 @@ export default function ProfilePage() {
     }
   }, [activeSection, loadTwoFactorStatus])
 
+  const loadScore = useCallback(() => {
+    setScoreLoading(true)
+    setScoreFailed(false)
+    apiClient
+      .get('/scoring/me')
+      .then((res) => {
+        setScore(res.data.data)
+        setScoreFailed(false)
+      })
+      .catch((err) => {
+        // 404 = aun no evaluado, que es un estado real del cliente.
+        // Cualquier otra cosa es un fallo nuestro y se dice como tal.
+        const status = err?.response?.status
+        setScore(null)
+        setScoreFailed(status !== 404)
+      })
+      .finally(() => setScoreLoading(false))
+  }, [])
+
   // Load full profile (phone + DNI), credit score, and notification prefs on mount
   useEffect(() => {
     authRepository
@@ -247,12 +274,7 @@ export default function ProfilePage() {
         /* fallback to auth store user */
       })
 
-    setScoreLoading(true)
-    apiClient
-      .get('/scoring/me')
-      .then((res) => setScore(res.data.data))
-      .catch(() => setScore(null))
-      .finally(() => setScoreLoading(false))
+    loadScore()
 
     loanRepository
       .getMyLimits()
@@ -457,8 +479,8 @@ export default function ProfilePage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="pb-6 border-b border-gray-100 dark:border-white/6">
-        <h1 className="text-2xl font-semibold text-[#0A192F] dark:text-white mb-2 tracking-tight">
+      <div className="pb-6 border-b border-brand-border">
+        <h1 className="text-2xl font-semibold text-brand-primary dark:text-white mb-2 tracking-tight">
           Mi Perfil
         </h1>
         <p className="text-gray-500 dark:text-gray-400">
@@ -473,18 +495,20 @@ export default function ProfilePage() {
             {NAV_ITEMS.map((item) => {
               const ItemIcon = item.icon
               return (
-                <button
+                <Button
+                  variant="control"
+                  size="content"
                   key={item.id}
                   onClick={() => setActiveSection(item.id)}
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-left transition-colors ${
                     activeSection === item.id
-                      ? 'bg-[#0A192F]/5 dark:bg-[#00E5FF]/10 text-[#0A192F] dark:text-[#D4AF37]'
-                      : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#0F172A] hover:text-[#0A192F] dark:hover:text-white'
+                      ? 'bg-brand-primary/5 dark:bg-brand-accent/10 text-brand-primary dark:text-brand-secondary'
+                      : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-surface hover:text-brand-primary dark:hover:text-white'
                   }`}
                 >
                   <ItemIcon className="h-4 w-4" aria-hidden="true" />
                   {item.label}
-                </button>
+                </Button>
               )
             })}
           </nav>
@@ -496,19 +520,19 @@ export default function ProfilePage() {
           {activeSection === 'personal' && (
             <>
               <div className={cardCls}>
-                <div className="p-6 border-b border-gray-100 dark:border-white/6">
-                  <h2 className="text-xl font-bold text-[#0A192F] dark:text-white">
+                <div className="p-6 border-b border-brand-border">
+                  <h2 className="text-xl font-bold text-brand-primary dark:text-white">
                     Información Personal
                   </h2>
                 </div>
                 <div className="p-6">
                   {/* Avatar + name */}
-                  <div className="flex items-center gap-6 mb-8 pb-8 border-b border-gray-100 dark:border-white/6">
-                    <div className="w-20 h-20 rounded-full bg-linear-to-br from-[#0A192F] to-[#00E5FF] flex items-center justify-center text-white text-3xl font-semibold shadow-md shrink-0">
+                  <div className="flex items-center gap-6 mb-8 pb-8 border-b border-brand-border">
+                    <div className="w-20 h-20 rounded-full bg-linear-to-br from-brand-primary to-brand-accent flex items-center justify-center text-white text-3xl font-semibold shadow-md shrink-0">
                       {initials}
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold text-[#0A192F] dark:text-white">
+                      <h3 className="text-lg font-semibold text-brand-primary dark:text-white">
                         {displayUser.firstName} {displayUser.lastName}
                       </h3>
                       <p className="text-sm mt-0.5">
@@ -564,8 +588,8 @@ export default function ProfilePage() {
 
               {/* Credit score card */}
               <div className={cardCls}>
-                <div className="p-6 border-b border-gray-100 dark:border-white/6">
-                  <h2 className="text-xl font-bold text-[#0A192F] dark:text-white">
+                <div className="p-6 border-b border-brand-border">
+                  <h2 className="text-xl font-bold text-brand-primary dark:text-white">
                     Perfil Crediticio
                   </h2>
                   <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
@@ -578,6 +602,14 @@ export default function ProfilePage() {
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                     <span className="text-sm">Cargando evaluación...</span>
                   </div>
+                ) : scoreFailed ? (
+                  <div className="p-6">
+                    <LoadError
+                      title="No pudimos cargar tu evaluación"
+                      description="El problema es nuestro. Tu score no ha cambiado; vuelve a intentarlo en un momento."
+                      onRetry={loadScore}
+                    />
+                  </div>
                 ) : !score ? (
                   <div className="p-6 text-center">
                     <div className="w-12 h-12 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center mx-auto mb-3">
@@ -587,14 +619,20 @@ export default function ProfilePage() {
                       Sin evaluación crediticia
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                      Completa la verificación de identidad para obtener tu score.
+                      {/* El score se evalua al aprobarse el KYC
+                          (ProcessTruoraWebhook). Pedir la verificacion a quien
+                          ya la paso se contradice con el «Identidad
+                          verificada» que esta tres lineas mas arriba. */}
+                      {displayUser.isIdentityVerified
+                        ? 'Tu evaluación está en proceso. Aparecerá aquí en cuanto esté lista.'
+                        : 'Completa la verificación de identidad para obtener tu score.'}
                     </p>
                   </div>
                 ) : (
                   <div className="p-6">
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                       {/* Score */}
-                      <div className="flex flex-col items-center justify-center bg-gray-50 dark:bg-[#0F172A] rounded-xl p-5 text-center">
+                      <div className="flex flex-col items-center justify-center bg-gray-50 dark:bg-brand-surface rounded-xl p-5 text-center">
                         <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">
                           Score interno
                         </p>
@@ -618,10 +656,10 @@ export default function ProfilePage() {
                               strokeWidth="2.5"
                               strokeDasharray={`${(score.internalScore / 999) * 100} 100`}
                               strokeLinecap="round"
-                              className="text-[#00E5FF]"
+                              className="text-brand-accent"
                             />
                           </svg>
-                          <span className="absolute inset-0 flex items-center justify-center text-xl font-bold text-[#0A192F] dark:text-white">
+                          <span className="absolute inset-0 flex items-center justify-center text-xl font-bold text-brand-primary dark:text-white">
                             {score.internalScore}
                           </span>
                         </div>
@@ -671,7 +709,7 @@ export default function ProfilePage() {
                             Tope aprobado
                           </p>
                           {loanLimits ? (
-                            <p className="text-lg font-bold text-[#0A192F] dark:text-white">
+                            <p className="text-lg font-bold text-brand-primary dark:text-white">
                               S/{' '}
                               {Math.max(
                                 loanLimits.limits.EXPRESS.available
@@ -693,7 +731,7 @@ export default function ProfilePage() {
                           <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1.5">
                             Préstamos pagados
                           </p>
-                          <p className="text-lg font-bold text-[#0A192F] dark:text-white">
+                          <p className="text-lg font-bold text-brand-primary dark:text-white">
                             {loanLimits?.paidLoansCount ?? '—'}
                           </p>
                         </div>
@@ -709,8 +747,8 @@ export default function ProfilePage() {
           {activeSection === 'banking' && (
             <div className="space-y-6">
               <div className={cardCls}>
-                <div className="p-6 border-b border-gray-100 dark:border-white/6">
-                  <h2 className="text-xl font-bold text-[#0A192F] dark:text-white">
+                <div className="p-6 border-b border-brand-border">
+                  <h2 className="text-xl font-bold text-brand-primary dark:text-white">
                     Datos Bancarios
                   </h2>
                   <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
@@ -742,9 +780,9 @@ export default function ProfilePage() {
                                 ${
                                   unlocked
                                     ? isActive
-                                      ? 'border-[#0A192F] dark:border-[#D4AF37] bg-[#0A192F]/5 dark:bg-[#D4AF37]/10'
+                                      ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/5 dark:bg-brand-secondary/10'
                                       : 'border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/10'
-                                    : 'border-gray-100 dark:border-white/6 bg-gray-50 dark:bg-[#0F172A] opacity-60'
+                                    : 'border-brand-border bg-gray-50 dark:bg-brand-surface opacity-60'
                                 }`}
                               >
                                 <div className="flex items-center justify-center gap-1.5 mb-0.5">
@@ -757,13 +795,13 @@ export default function ProfilePage() {
                                     <Lock className="h-3 w-3 text-gray-400" aria-hidden="true" />
                                   )}
                                   <span
-                                    className={`text-xs font-semibold ${unlocked ? 'text-[#0A192F] dark:text-white' : 'text-gray-400'}`}
+                                    className={`text-xs font-semibold ${unlocked ? 'text-brand-primary dark:text-white' : 'text-gray-400'}`}
                                   >
                                     {tier.label}
                                   </span>
                                 </div>
                                 {tier.required > 0 && (
-                                  <p className="text-[10px] text-gray-400 dark:text-gray-500">
+                                  <p className="text-[10px] text-brand-text-muted">
                                     {tier.required} préstamos pagados
                                   </p>
                                 )}
@@ -773,11 +811,11 @@ export default function ProfilePage() {
                         </div>
                         <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
                           Tienes{' '}
-                          <span className="font-semibold text-[#0A192F] dark:text-white">
+                          <span className="font-semibold text-brand-primary dark:text-white">
                             {bankPaidLoans}
                           </span>{' '}
                           préstamo(s) pagado(s) · Puedes registrar hasta{' '}
-                          <span className="font-semibold text-[#0A192F] dark:text-white">
+                          <span className="font-semibold text-brand-primary dark:text-white">
                             {bankMaxAccounts}
                           </span>{' '}
                           cuenta(s)
@@ -812,22 +850,22 @@ export default function ProfilePage() {
                       {bankAccounts.map((account) => (
                         <div
                           key={account.id}
-                          className="flex items-center justify-between gap-4 p-4 rounded-xl border border-gray-100 dark:border-white/6 bg-gray-50 dark:bg-[#0F172A]"
+                          className="flex items-center justify-between gap-4 p-4 rounded-xl border border-brand-border bg-gray-50 dark:bg-brand-surface"
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <div className="w-9 h-9 rounded-lg bg-[#0A192F]/5 dark:bg-[#D4AF37]/10 flex items-center justify-center shrink-0">
+                            <div className="w-9 h-9 rounded-lg bg-brand-primary/5 dark:bg-brand-secondary/10 flex items-center justify-center shrink-0">
                               <Landmark
-                                className="h-4 w-4 text-[#0A192F] dark:text-[#D4AF37]"
+                                className="h-4 w-4 text-brand-primary dark:text-brand-secondary"
                                 aria-hidden="true"
                               />
                             </div>
                             <div className="min-w-0">
                               <div className="flex items-center gap-2 flex-wrap">
-                                <span className="font-semibold text-[#0A192F] dark:text-white text-sm">
+                                <span className="font-semibold text-brand-primary dark:text-white text-sm">
                                   {account.bankName}
                                 </span>
                                 {account.isDefault && (
-                                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-[#0A192F]/10 dark:bg-[#D4AF37]/15 text-[#0A192F] dark:text-[#D4AF37]">
+                                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-brand-primary/10 dark:bg-brand-secondary/15 text-brand-primary dark:text-brand-secondary">
                                     <Star className="h-2 w-2 fill-current" aria-hidden="true" />
                                     Predeterminada
                                   </span>
@@ -841,19 +879,21 @@ export default function ProfilePage() {
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
                             {!account.isDefault && (
-                              <button
+                              <Button
+                                variant="outline"
+                                size="sm"
                                 onClick={() => handleSetDefault(account.id)}
-                                className="text-xs px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:bg-white dark:hover:bg-[#1E293B] transition-colors"
                               >
                                 Predeterminar
-                              </button>
+                              </Button>
                             )}
-                            <button
+                            <Button
+                              variant="destructiveOutline"
+                              size="sm"
                               onClick={() => handleDeleteAccount(account.id)}
-                              className="text-xs px-2.5 py-1.5 rounded-lg border border-red-100 dark:border-red-900/30 text-red-500 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors"
                             >
                               <Trash2 className="h-4 w-4" aria-hidden="true" />
-                            </button>
+                            </Button>
                           </div>
                         </div>
                       ))}
@@ -864,19 +904,21 @@ export default function ProfilePage() {
                   {bankAccounts.length < bankMaxAccounts && (
                     <div>
                       {!showAddForm ? (
-                        <button
+                        <Button
+                          variant="outline"
+                          size="default"
                           onClick={() => setShowAddForm(true)}
-                          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-dashed border-gray-200 dark:border-white/10 text-sm font-medium text-gray-600 dark:text-gray-400 hover:border-[#0A192F] dark:hover:border-[#D4AF37] hover:text-[#0A192F] dark:hover:text-[#D4AF37] transition-colors"
+                          className="w-full border-dashed hover:border-brand-primary dark:hover:border-brand-secondary"
                         >
                           <Plus className="h-3 w-3" aria-hidden="true" />
                           Agregar cuenta
-                        </button>
+                        </Button>
                       ) : (
                         <form
                           onSubmit={handleAddAccount}
-                          className="space-y-3 p-4 rounded-xl border border-gray-100 dark:border-white/6 bg-gray-50 dark:bg-[#0F172A]"
+                          className="space-y-3 p-4 rounded-xl border border-brand-border bg-gray-50 dark:bg-brand-surface"
                         >
-                          <p className="text-sm font-semibold text-[#0A192F] dark:text-white mb-1">
+                          <p className="text-sm font-semibold text-brand-primary dark:text-white mb-1">
                             Nueva cuenta bancaria
                           </p>
 
@@ -940,17 +982,20 @@ export default function ProfilePage() {
                           </div>
 
                           <div className="flex gap-2 pt-1">
-                            <button
+                            <Button
+                              variant="default"
+                              size="default"
                               type="submit"
                               disabled={addLoading || addForm.cci.length !== 20}
-                              className="px-4 py-2 text-sm font-semibold rounded-xl bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-2"
                             >
                               {addLoading && (
                                 <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
                               )}
                               Guardar cuenta
-                            </button>
-                            <button
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="default"
                               type="button"
                               onClick={() => {
                                 setShowAddForm(false)
@@ -960,10 +1005,9 @@ export default function ProfilePage() {
                                   alias: '',
                                 })
                               }}
-                              className="px-4 py-2 text-sm font-medium rounded-xl border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:bg-white dark:hover:bg-[#1E293B] transition-colors"
                             >
                               Cancelar
-                            </button>
+                            </Button>
                           </div>
                         </form>
                       )}
@@ -977,15 +1021,15 @@ export default function ProfilePage() {
           {/* ── Security ───────────────────────────────────────────────── */}
           {activeSection === 'security' && (
             <div className={cardCls}>
-              <div className="p-6 border-b border-gray-100 dark:border-white/6">
-                <h2 className="text-xl font-bold text-[#0A192F] dark:text-white">Seguridad</h2>
+              <div className="p-6 border-b border-brand-border">
+                <h2 className="text-xl font-bold text-brand-primary dark:text-white">Seguridad</h2>
               </div>
               <div className="p-6 space-y-6">
                 {/* Change password */}
-                <div className="pb-6 border-b border-gray-100 dark:border-white/6">
+                <div className="pb-6 border-b border-brand-border">
                   <div className="flex justify-between items-start gap-4">
                     <div>
-                      <h3 className="font-semibold text-[#0A192F] dark:text-white text-sm">
+                      <h3 className="font-semibold text-brand-primary dark:text-white text-sm">
                         Contraseña
                       </h3>
                       <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
@@ -999,12 +1043,14 @@ export default function ProfilePage() {
                       )}
                     </div>
                     {!showPwForm && !pwDone && (
-                      <button
+                      <Button
+                        variant="outline"
+                        size="default"
                         onClick={() => setShowPwForm(true)}
-                        className="shrink-0 px-4 py-2 border border-gray-100 dark:border-white/6 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors"
+                        className="shrink-0"
                       >
                         Cambiar
-                      </button>
+                      </Button>
                     )}
                   </div>
 
@@ -1051,17 +1097,15 @@ export default function ProfilePage() {
                         />
                       </div>
                       <div className="flex gap-2 pt-1">
-                        <button
-                          type="submit"
-                          disabled={pwLoading}
-                          className="px-4 py-2 text-sm font-semibold rounded-xl bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-2"
-                        >
+                        <Button variant="default" size="default" type="submit" disabled={pwLoading}>
                           {pwLoading && (
                             <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
                           )}
                           Actualizar contraseña
-                        </button>
-                        <button
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="default"
                           type="button"
                           onClick={() => {
                             setShowPwForm(false)
@@ -1069,19 +1113,18 @@ export default function ProfilePage() {
                             setNewPw('')
                             setConfirmPw('')
                           }}
-                          className="px-4 py-2 text-sm font-medium rounded-xl border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors"
                         >
                           Cancelar
-                        </button>
+                        </Button>
                       </div>
                     </form>
                   )}
                 </div>
 
                 {/* Biometric */}
-                <div className="flex justify-between items-center pb-6 border-b border-gray-100 dark:border-white/6">
+                <div className="flex justify-between items-center pb-6 border-b border-brand-border">
                   <div>
-                    <h3 className="font-semibold text-[#0A192F] dark:text-white text-sm">
+                    <h3 className="font-semibold text-brand-primary dark:text-white text-sm">
                       Autenticación Biométrica
                     </h3>
                     <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
@@ -1095,7 +1138,7 @@ export default function ProfilePage() {
                 <div className={twoFactorLoading ? 'opacity-50 pointer-events-none' : ''}>
                   <div className="flex justify-between items-center">
                     <div>
-                      <h3 className="font-semibold text-[#0A192F] dark:text-white text-sm">
+                      <h3 className="font-semibold text-brand-primary dark:text-white text-sm">
                         Autenticación de Dos Factores (2FA)
                       </h3>
                       <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
@@ -1139,26 +1182,28 @@ export default function ProfilePage() {
                         />
                       </div>
                       <div className="flex gap-2 pt-1">
-                        <button
+                        <Button
+                          variant="destructive"
+                          size="default"
                           type="submit"
                           disabled={disableLoading || disableCode.length !== 6}
-                          className="px-4 py-2 text-sm font-semibold rounded-xl bg-red-600 text-white hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-2"
                         >
                           {disableLoading && (
                             <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
                           )}
                           Desactivar 2FA
-                        </button>
-                        <button
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="default"
                           type="button"
                           onClick={() => {
                             setShowDisableForm(false)
                             setDisableCode('')
                           }}
-                          className="px-4 py-2 text-sm font-medium rounded-xl border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#0F172A] transition-colors"
                         >
                           Cancelar
-                        </button>
+                        </Button>
                       </div>
                     </form>
                   )}
@@ -1174,13 +1219,14 @@ export default function ProfilePage() {
                       . Regenera un nuevo set antes de quedarte sin ninguno.
                     </p>
                     {!showRegenerateForm ? (
-                      <button
+                      <Button
+                        variant="default"
+                        size="default"
                         type="button"
                         onClick={() => setShowRegenerateForm(true)}
-                        className="px-4 py-2 text-sm font-semibold rounded-xl bg-amber-600 text-white hover:opacity-90 transition-opacity"
                       >
                         Regenerar códigos
-                      </button>
+                      </Button>
                     ) : (
                       <form onSubmit={handleRegenerateCodes} className="space-y-3">
                         <div>
@@ -1201,26 +1247,28 @@ export default function ProfilePage() {
                           />
                         </div>
                         <div className="flex gap-2">
-                          <button
+                          <Button
+                            variant="default"
+                            size="default"
                             type="submit"
                             disabled={regenerateLoading || regenerateCode.length !== 6}
-                            className="px-4 py-2 text-sm font-semibold rounded-xl bg-amber-600 text-white hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center gap-2"
                           >
                             {regenerateLoading && (
                               <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
                             )}
                             Confirmar
-                          </button>
-                          <button
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="default"
                             type="button"
                             onClick={() => {
                               setShowRegenerateForm(false)
                               setRegenerateCode('')
                             }}
-                            className="px-4 py-2 text-sm font-medium rounded-xl border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/30 transition-colors"
                           >
                             Cancelar
-                          </button>
+                          </Button>
                         </div>
                       </form>
                     )}
@@ -1229,7 +1277,7 @@ export default function ProfilePage() {
               </div>
 
               {/* Danger zone — account closure (Ley 29733 Art. 19) */}
-              <div className="bg-white dark:bg-[#1E293B] border border-red-200 dark:border-red-900/40 rounded-lg p-6">
+              <div className="bg-white dark:bg-brand-card border border-red-200 dark:border-red-900/40 rounded-lg p-6">
                 <div className="flex items-start gap-3 mb-4">
                   <div className="w-9 h-9 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center shrink-0">
                     <TriangleAlert
@@ -1238,7 +1286,7 @@ export default function ProfilePage() {
                     />
                   </div>
                   <div>
-                    <h2 className="text-base font-semibold text-[#0A192F] dark:text-white">
+                    <h2 className="text-base font-semibold text-brand-primary dark:text-white">
                       Cerrar mi cuenta
                     </h2>
                     <p className="text-sm text-gray-600 dark:text-gray-400 mt-1 leading-relaxed">
@@ -1247,7 +1295,7 @@ export default function ProfilePage() {
                       por 5 años por obligación regulatoria PLAFT (UIF-Perú), pero ningún operador
                       humano podrá asociarlo a ti. <strong>Esta acción es irreversible.</strong>
                     </p>
-                    <p className="text-xs text-gray-500 dark:text-gray-500 mt-2">
+                    <p className="text-xs text-brand-text-muted mt-2">
                       Importante: solo puedes cerrar tu cuenta si no tienes préstamos activos ni
                       deudas pendientes con Crevo.
                     </p>
@@ -1255,14 +1303,15 @@ export default function ProfilePage() {
                 </div>
 
                 {!closeAccountOpen ? (
-                  <button
+                  <Button
+                    variant="destructiveOutline"
+                    size="default"
                     type="button"
                     onClick={() => setCloseAccountOpen(true)}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-red-300 dark:border-red-900/60 text-red-600 dark:text-red-400 text-sm font-medium hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     Cerrar mi cuenta
-                  </button>
+                  </Button>
                 ) : (
                   <div className="rounded-lg bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-900/40 p-4 space-y-3">
                     <p className="text-sm text-red-800 dark:text-red-300 leading-relaxed">
@@ -1274,18 +1323,19 @@ export default function ProfilePage() {
                       value={closeConfirmText}
                       onChange={(e) => setCloseConfirmText(e.target.value)}
                       placeholder="ELIMINAR"
-                      className="font-mono bg-white dark:bg-[#0F172A] border-red-300 dark:border-red-900/60"
+                      className="font-mono bg-white dark:bg-brand-surface border-red-300 dark:border-red-900/60"
                       disabled={closingAccount}
                       aria-label="Confirmación de cierre de cuenta"
                     />
                     <div className="flex flex-col sm:flex-row gap-2">
-                      <button
+                      <Button
+                        variant="destructive"
+                        size="default"
                         type="button"
                         onClick={handleCloseAccount}
                         disabled={
                           closeConfirmText.trim().toUpperCase() !== 'ELIMINAR' || closingAccount
                         }
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                       >
                         {closingAccount ? (
                           <>
@@ -1298,18 +1348,19 @@ export default function ProfilePage() {
                             definitivo
                           </>
                         )}
-                      </button>
-                      <button
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="default"
                         type="button"
                         onClick={() => {
                           setCloseAccountOpen(false)
                           setCloseConfirmText('')
                         }}
                         disabled={closingAccount}
-                        className="inline-flex items-center justify-center px-4 py-2 rounded-lg border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#0F172A] text-sm font-medium transition-colors"
                       >
                         Cancelar
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 )}
@@ -1328,10 +1379,10 @@ export default function ProfilePage() {
               ) : (
                 <>
                   <div className={cardCls}>
-                    <div className="p-6 border-b border-gray-100 dark:border-white/6">
+                    <div className="p-6 border-b border-brand-border">
                       <div className="flex items-center justify-between">
                         <div>
-                          <h2 className="text-xl font-bold text-[#0A192F] dark:text-white mb-0.5">
+                          <h2 className="text-xl font-bold text-brand-primary dark:text-white mb-0.5">
                             Preferencias de Notificación
                           </h2>
                           <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -1375,15 +1426,13 @@ export default function ProfilePage() {
                         ].map((item) => (
                           <div
                             key={item.key}
-                            className="flex justify-between items-center p-4 rounded-xl border border-gray-100 dark:border-white/6 bg-gray-50 dark:bg-[#0F172A]"
+                            className="flex justify-between items-center p-4 rounded-xl border border-brand-border bg-gray-50 dark:bg-brand-surface"
                           >
                             <div>
-                              <h3 className="font-semibold text-[#0A192F] dark:text-white text-sm">
+                              <h3 className="font-semibold text-brand-primary dark:text-white text-sm">
                                 {item.label}
                               </h3>
-                              <p className="text-xs text-gray-400 dark:text-gray-500">
-                                {item.desc}
-                              </p>
+                              <p className="text-xs text-brand-text-muted">{item.desc}</p>
                             </div>
                             <Toggle
                               checked={notifs[item.key]}
@@ -1420,15 +1469,13 @@ export default function ProfilePage() {
                         ].map((item) => (
                           <div
                             key={item.key}
-                            className="flex justify-between items-center p-4 rounded-xl border border-gray-100 dark:border-white/6 bg-gray-50 dark:bg-[#0F172A]"
+                            className="flex justify-between items-center p-4 rounded-xl border border-brand-border bg-gray-50 dark:bg-brand-surface"
                           >
                             <div>
-                              <h3 className="font-semibold text-[#0A192F] dark:text-white text-sm">
+                              <h3 className="font-semibold text-brand-primary dark:text-white text-sm">
                                 {item.label}
                               </h3>
-                              <p className="text-xs text-gray-400 dark:text-gray-500">
-                                {item.desc}
-                              </p>
+                              <p className="text-xs text-brand-text-muted">{item.desc}</p>
                             </div>
                             <Toggle
                               checked={notifs[item.key]}

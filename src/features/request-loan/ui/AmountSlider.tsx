@@ -14,8 +14,8 @@ const THUMB_CLASSES = `
   [&::-webkit-slider-thumb]:w-5
   [&::-webkit-slider-thumb]:h-5
   [&::-webkit-slider-thumb]:rounded-full
-  [&::-webkit-slider-thumb]:bg-[#0A192F]
-  dark:[&::-webkit-slider-thumb]:bg-[#D4AF37]
+  [&::-webkit-slider-thumb]:bg-brand-primary
+  dark:[&::-webkit-slider-thumb]:bg-brand-secondary
   [&::-webkit-slider-thumb]:border-2
   [&::-webkit-slider-thumb]:border-white
   [&::-webkit-slider-thumb]:shadow-md
@@ -23,8 +23,8 @@ const THUMB_CLASSES = `
   [&::-moz-range-thumb]:w-5
   [&::-moz-range-thumb]:h-5
   [&::-moz-range-thumb]:rounded-full
-  [&::-moz-range-thumb]:bg-[#0A192F]
-  dark:[&::-moz-range-thumb]:bg-[#D4AF37]
+  [&::-moz-range-thumb]:bg-brand-primary
+  dark:[&::-moz-range-thumb]:bg-brand-secondary
   [&::-moz-range-thumb]:border-2
   [&::-moz-range-thumb]:border-white
   [&::-moz-range-thumb]:border-solid
@@ -124,10 +124,10 @@ export function AmountSlider({
   return (
     <div>
       <div className="flex justify-between items-end mb-1">
-        <p className="text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
+        <p className="text-[10px] font-semibold text-brand-text-muted uppercase tracking-wider">
           ¿Cuánto necesitas?
         </p>
-        <span className="text-2xl font-bold text-[#0A192F] dark:text-white">
+        <span className="text-2xl font-bold text-brand-primary dark:text-white">
           S/ {formatAmount(amount)}
         </span>
       </div>

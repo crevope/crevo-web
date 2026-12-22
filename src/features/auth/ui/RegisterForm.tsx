@@ -21,9 +21,10 @@ import { Checkbox } from '@/shared/ui/checkbox'
 import { buildRegisterSchema, type RegisterInput } from '../lib/authSchemas'
 import { useAuthStore } from '../model/useAuthStore'
 import { legalRepository, LEGAL_DOCUMENT_TYPES, LEGAL_VERSIONS, LEGAL_URLS } from '@/features/legal'
+import { Button } from '@/shared/ui/button'
 
 const inputCls =
-  'w-full px-4 py-3 rounded-lg border border-brand-border bg-brand-surface dark:bg-brand-card text-brand-text text-sm placeholder-gray-400 dark:placeholder-[#64748B] focus:outline-none focus:border-brand-primary dark:focus:border-brand-secondary focus:ring-2 focus:ring-brand-primary/20 dark:focus:ring-brand-secondary/20 focus:bg-white dark:focus:bg-brand-surface transition-all'
+  'w-full px-4 py-3 rounded-lg border border-brand-border bg-brand-surface dark:bg-brand-card text-brand-text text-sm placeholder-gray-400 dark:placeholder-brand-text-muted focus:outline-none focus:border-brand-primary dark:focus:border-brand-secondary focus:ring-2 focus:ring-brand-primary/20 dark:focus:ring-brand-secondary/20 focus:bg-white dark:focus:bg-brand-surface transition-all'
 
 interface RegisterFormProps {
   /**
@@ -238,19 +239,21 @@ export function RegisterForm({ edadMinima }: RegisterFormProps) {
               className={`${inputCls} pl-10 pr-10`}
               {...register('password')}
             />
-            <button
+            <Button
+              variant="ghost"
+              size="content"
               type="button"
               onClick={() => setShowPass((p) => !p)}
               aria-label={showPass ? 'Ocultar contraseña' : 'Mostrar contraseña'}
               aria-pressed={showPass}
-              className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+              className="absolute inset-y-0 right-0 pr-3 flex items-center"
             >
               {showPass ? (
                 <EyeOff className="h-4 w-4" aria-hidden="true" />
               ) : (
                 <Eye className="h-4 w-4" aria-hidden="true" />
               )}
-            </button>
+            </Button>
           </div>
           {errors.password && (
             <p className="text-xs text-red-500 mt-1">{errors.password.message}</p>
@@ -342,10 +345,12 @@ export function RegisterForm({ edadMinima }: RegisterFormProps) {
 
       {/* Submit */}
       <div className="pt-2">
-        <button
+        <Button
+          variant="default"
+          size="lg"
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3 cursor-pointer bg-brand-primary hover:bg-brand-primary-hover hover:opacity-90 text-white font-semibold rounded-lg transition-all shadow-lg flex justify-center items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full"
         >
           {isSubmitting ? (
             <>
@@ -356,7 +361,7 @@ export function RegisterForm({ edadMinima }: RegisterFormProps) {
               Crear cuenta <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </>
           )}
-        </button>
+        </Button>
       </div>
     </form>
   )

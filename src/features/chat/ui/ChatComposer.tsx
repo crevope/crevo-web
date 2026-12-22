@@ -11,6 +11,7 @@ import {
   isImageMime,
   type ChatAttachmentMimeType,
 } from '../types'
+import { Button } from '@/shared/ui/button'
 
 const MAX_LEN = 4000
 /** Hard cap on auto-grow: 4 visible rows. After this, scroll appears. */
@@ -113,7 +114,7 @@ export function ChatComposer({ isClosed }: Readonly<Props>) {
 
   if (isClosed) {
     return (
-      <div className="border-t border-gray-200 dark:border-[#334155] px-4 py-3 bg-gray-50 dark:bg-[#0F172A]">
+      <div className="border-t border-brand-border px-4 py-3 bg-gray-50 dark:bg-brand-surface">
         <p className="text-xs text-gray-500 dark:text-gray-400 text-center">
           Esta conversación se cerró. Vuelve a abrir el chat para iniciar una nueva.
         </p>
@@ -203,12 +204,12 @@ export function ChatComposer({ isClosed }: Readonly<Props>) {
   const sendDisabled = (!value.trim() && !staged) || isSending || isUploading || overLimit
 
   return (
-    <div className="border-t border-gray-200 dark:border-[#334155] bg-white dark:bg-[#0F172A] px-3 py-2.5">
+    <div className="border-t border-brand-border bg-white dark:bg-brand-surface px-3 py-2.5">
       {/* Staged-attachment preview row. Images use a thumbnail; PDFs
           use a generic document icon (rendering a PDF page thumb would
           require pdf.js which is heavy + overkill). Click X to discard. */}
       {staged && (
-        <div className="mb-2 inline-flex items-start gap-2 rounded-lg border border-gray-200 dark:border-[#334155] bg-gray-50 dark:bg-[#1E293B] p-1.5 max-w-full">
+        <div className="mb-2 inline-flex items-start gap-2 rounded-lg border border-brand-border bg-gray-50 dark:bg-brand-card p-1.5 max-w-full">
           {isImageMime(staged.file.type) ? (
             <img
               src={staged.localUrl}
@@ -222,7 +223,7 @@ export function ChatComposer({ isClosed }: Readonly<Props>) {
           )}
           <div className="min-w-0 flex-1 pr-1 py-0.5">
             <p
-              className="text-xs text-[#0A192F] dark:text-[#F1F5F9] truncate"
+              className="text-xs text-brand-primary dark:text-brand-text truncate"
               title={staged.file.name}
             >
               {staged.file.name}
@@ -232,7 +233,9 @@ export function ChatComposer({ isClosed }: Readonly<Props>) {
               {isUploading && ' · subiendo…'}
             </p>
           </div>
-          <button
+          <Button
+            variant="ghost"
+            size="content"
             type="button"
             onClick={() => {
               if (staged.localUrl) URL.revokeObjectURL(staged.localUrl)
@@ -240,10 +243,10 @@ export function ChatComposer({ isClosed }: Readonly<Props>) {
             }}
             disabled={isUploading}
             aria-label="Quitar archivo"
-            className="shrink-0 h-6 w-6 rounded hover:bg-gray-200 dark:hover:bg-[#334155] flex items-center justify-center text-gray-500 hover:text-gray-700 disabled:opacity-50"
+            className="shrink-0 h-6 w-6 rounded flex items-center justify-center disabled:opacity-50"
           >
             <XIcon className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
+          </Button>
         </div>
       )}
 
@@ -259,28 +262,32 @@ export function ChatComposer({ isClosed }: Readonly<Props>) {
         />
 
         {/* Paperclip — file picker trigger. */}
-        <button
+        <Button
+          variant="secondary"
+          size="content"
           type="button"
           onClick={() => fileInputRef.current?.click()}
           disabled={isUploading || isSending}
           aria-label="Adjuntar archivo"
-          className="shrink-0 h-9 w-9 rounded-lg flex items-center justify-center text-gray-500 hover:text-[#0A192F] hover:bg-gray-100 dark:text-gray-400 dark:hover:text-[#D4AF37] dark:hover:bg-[#1E293B] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="shrink-0 h-9 w-9 rounded-lg flex items-center justify-center transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Paperclip className="h-4 w-4" aria-hidden="true" />
-        </button>
+        </Button>
 
         {/* Emoji button + popover. The wrapper is `position: relative`
             so the picker (absolute, bottom-full) anchors to it. */}
         <div className="relative shrink-0">
-          <button
+          <Button
+            variant="secondary"
+            size="content"
             type="button"
             onClick={() => setPickerOpen((p) => !p)}
             aria-label={pickerOpen ? 'Cerrar selector de emojis' : 'Abrir selector de emojis'}
             aria-expanded={pickerOpen}
-            className="h-9 w-9 rounded-lg flex items-center justify-center text-gray-500 hover:text-[#0A192F] hover:bg-gray-100 dark:text-gray-400 dark:hover:text-[#D4AF37] dark:hover:bg-[#1E293B] transition-colors"
+            className="h-9 w-9 rounded-lg flex items-center justify-center transition-colors"
           >
             <Smile className="h-4 w-4" aria-hidden="true" />
-          </button>
+          </Button>
           {pickerOpen && (
             <EmojiPicker
               onSelect={(emoji) => insertAtCursor(emoji)}
@@ -304,21 +311,23 @@ export function ChatComposer({ isClosed }: Readonly<Props>) {
           rows={1}
           maxLength={MAX_LEN + 100} // soft cap; visual warning kicks in at MAX_LEN
           aria-label="Mensaje al soporte"
-          className="flex-1 resize-none rounded-lg border border-gray-200 dark:border-[#334155] bg-white dark:bg-[#0A192F] px-3 py-2 text-sm text-[#0A192F] dark:text-[#F1F5F9] placeholder-gray-400 dark:placeholder-[#64748B] focus:outline-none focus:border-[#0A192F] dark:focus:border-[#D4AF37] focus:ring-2 focus:ring-[#0A192F]/10 dark:focus:ring-[#D4AF37]/15 transition-colors leading-snug"
+          className="flex-1 resize-none rounded-lg border border-brand-border bg-white dark:bg-brand-primary px-3 py-2 text-sm text-brand-primary dark:text-brand-text placeholder-gray-400 dark:placeholder-brand-text-muted focus:outline-none focus:border-brand-primary dark:focus:border-brand-secondary focus:ring-2 focus:ring-brand-primary/10 dark:focus:ring-brand-secondary/15 transition-colors leading-snug"
         />
-        <button
+        <Button
+          variant="default"
+          size="content"
           type="button"
           onClick={handleSend}
           disabled={sendDisabled}
           aria-label="Enviar mensaje"
-          className="shrink-0 h-9 w-9 rounded-lg bg-[#0A192F] text-[#D4AF37] flex items-center justify-center hover:bg-[#112240] disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+          className="shrink-0 h-9 w-9 rounded-lg flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed transition-all"
         >
           {isSending || isUploading ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
           ) : (
             <Send className="h-4 w-4" aria-hidden="true" />
           )}
-        </button>
+        </Button>
       </div>
       {/* Soft remaining-chars hint, only when close to / over the limit. */}
       {value.length > MAX_LEN - 200 && (

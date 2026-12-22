@@ -1,11 +1,7 @@
 import { apiClient } from '@/shared/api/client'
 
 export type KycUserStatus =
-  | 'PENDING_VERIFICATION'
-  | 'KYC_UNDER_REVIEW'
-  | 'VERIFIED'
-  | 'KYC_REJECTED'
-  | 'SUSPENDED'
+  'PENDING_VERIFICATION' | 'KYC_UNDER_REVIEW' | 'VERIFIED' | 'KYC_REJECTED' | 'SUSPENDED'
 
 /**
  * Business status of the latest verification attempt (mirrors the backend's

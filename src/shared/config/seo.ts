@@ -53,14 +53,23 @@ export const OG_IMAGE_ALT = `${SITE.name} — ${SITE.tagline}`
 
 /** Brand color tokens — kept in sync with globals.css. Used by Satori
  *  (ImageResponse) which can't read CSS variables, only literal values. */
+/**
+ * La paleta de docs/marca-colores.md, repetida aqui por necesidad: estos
+ * valores pintan imagenes —favicon, iconos PWA, la tarjeta social— que se
+ * generan en el servidor, donde no hay CSS ni variables que leer.
+ *
+ * Es el unico duplicado permitido de la paleta. Si cambia un color de marca,
+ * cambia en globals.css y AQUI. Los pesos son los claros porque todo esto se
+ * pinta sobre el petroleo.
+ */
 export const BRAND_COLORS = {
-  primary: '#0A192F', // navy
-  primaryHover: '#112240',
-  secondary: '#D4AF37', // gold
-  secondaryHover: '#B8932D',
-  accent: '#00E5FF', // cyan
+  primary: '#042F2E', // petroleo
+  primaryHover: '#0B3B38',
+  secondary: '#2DD4BF', // jade, en su peso para fondo oscuro
+  secondaryHover: '#5EEAD4',
+  accent: '#E3C88F', // arena
   surface: '#F8FAFC',
-  text: '#0A192F',
+  text: '#042F2E',
   textMuted: '#64748B',
   white: '#FFFFFF',
 } as const

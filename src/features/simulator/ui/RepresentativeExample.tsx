@@ -48,8 +48,8 @@ export async function RepresentativeExample() {
   if (!result) return null
 
   return (
-    <div className="max-w-7xl mx-auto bg-brand-card shadow-sm border border-gray-200 dark:border-white/6 p-6 md:p-8">
-      <div className="flex items-start gap-3 mb-6 pb-4 border-b border-gray-100 dark:border-white/10">
+    <div className="max-w-7xl mx-auto bg-brand-card shadow-sm border border-brand-border p-6 md:p-8">
+      <div className="flex items-start gap-3 mb-6 pb-4 border-b border-brand-border">
         <div className="w-10 h-10 shrink-0 rounded-lg bg-brand-primary/8 dark:bg-brand-secondary/10 flex items-center justify-center">
           <Info className="h-5 w-5 text-brand-primary dark:text-brand-secondary" />
         </div>
@@ -103,7 +103,7 @@ export async function RepresentativeExample() {
         </div>
       </div>
 
-      <p className="mt-5 text-[11px] text-gray-400 dark:text-gray-500 leading-relaxed">
+      <p className="mt-5 text-[11px] text-brand-text-muted leading-relaxed">
         La TCEA incluye intereses, comisiones, portes e IGV y es el indicador que permite comparar
         el costo total entre diferentes ofertas de crédito. La TEA compensatoria respeta en todo
         momento el techo vigente publicado por el BCRP (Circular 0008-2021). El ejemplo se calcula

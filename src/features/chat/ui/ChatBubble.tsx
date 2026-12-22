@@ -5,6 +5,7 @@ import type { ChatMessageView } from '../types'
 import { isTempId, isImageMime } from '../types'
 import { ImageLightbox } from './ImageLightbox'
 import { AttachmentFileCard } from './AttachmentFileCard'
+import { Button } from '@/shared/ui/button'
 
 interface Props {
   message: ChatMessageView
@@ -28,8 +29,8 @@ export function ChatBubble({ message }: Readonly<Props>) {
   if (message.senderType === 'system') {
     return (
       <li className="my-3 flex justify-center">
-        <div className="max-w-[85%] inline-flex items-start gap-2 rounded-lg bg-gray-100 dark:bg-[#1E293B] px-3 py-2 text-xs text-gray-600 dark:text-gray-400">
-          <Info className="h-3.5 w-3.5 shrink-0 mt-0.5 text-[#00E5FF]" aria-hidden="true" />
+        <div className="max-w-[85%] inline-flex items-start gap-2 rounded-lg bg-gray-100 dark:bg-brand-card px-3 py-2 text-xs text-gray-600 dark:text-gray-400">
+          <Info className="h-3.5 w-3.5 shrink-0 mt-0.5 text-brand-accent" aria-hidden="true" />
           <span className="leading-snug">{message.body}</span>
         </div>
       </li>
@@ -54,8 +55,8 @@ export function ChatBubble({ message }: Readonly<Props>) {
             max-w-[85%] rounded-2xl text-sm leading-snug whitespace-pre-wrap break-words overflow-hidden
             ${
               isUser
-                ? 'bg-[#0A192F] text-white rounded-br-sm dark:bg-[#1E293B]'
-                : 'bg-white text-[#0A192F] rounded-bl-sm border border-gray-200 dark:bg-[#0F172A] dark:text-[#F1F5F9] dark:border-[#334155]'
+                ? 'bg-brand-primary text-white rounded-br-sm dark:bg-brand-card'
+                : 'bg-white text-brand-primary rounded-bl-sm border border-brand-border dark:bg-brand-surface dark:text-brand-text'
             }
           `}
         >
@@ -64,7 +65,9 @@ export function ChatBubble({ message }: Readonly<Props>) {
               (click → open in new tab). Keeps the bubble's visual
               identity tight to the message type. */}
           {hasAttachment && attachmentIsImage && (
-            <button
+            <Button
+              variant="control"
+              size="content"
               type="button"
               onClick={() => message.attachmentUrl && setLightboxOpen(true)}
               disabled={!message.attachmentUrl}
@@ -78,12 +81,12 @@ export function ChatBubble({ message }: Readonly<Props>) {
                   className="block w-full h-auto max-h-[280px] object-cover"
                 />
               ) : (
-                <div className="flex items-center justify-center gap-2 h-[120px] bg-gray-200 dark:bg-[#334155] text-gray-500 text-xs">
+                <div className="flex items-center justify-center gap-2 h-[120px] bg-gray-200 dark:bg-brand-border text-gray-500 text-xs">
                   <ImageOff className="h-4 w-4" aria-hidden="true" />
                   <span>Imagen no disponible</span>
                 </div>
               )}
-            </button>
+            </Button>
           )}
           {hasAttachment && !attachmentIsImage && (
             <AttachmentFileCard
@@ -106,7 +109,7 @@ export function ChatBubble({ message }: Readonly<Props>) {
             className={`
               flex items-center gap-1 justify-end text-[10px] px-3.5 pb-1.5
               ${hasBody ? 'pt-1' : 'pt-1.5'}
-              ${isUser ? 'text-white/60' : 'text-gray-400 dark:text-gray-500'}
+              ${isUser ? 'text-white/60' : 'text-brand-text-muted'}
             `}
           >
             <span>{formatTime(message.createdAt)}</span>
@@ -117,7 +120,7 @@ export function ChatBubble({ message }: Readonly<Props>) {
                 </span>
               ) : seen ? (
                 <span aria-label="Leído" title="Leído">
-                  <CheckCheck className="h-3 w-3 text-[#00E5FF]" />
+                  <CheckCheck className="h-3 w-3 text-brand-accent" />
                 </span>
               ) : (
                 <span aria-label="Enviado" title="Enviado">
