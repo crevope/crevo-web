@@ -1,3 +1,4 @@
+import presentation from '@/shared/ui/public-presentation.module.css'
 import Link from 'next/link'
 import { ArrowRight, MessagesSquare } from 'lucide-react'
 import { LandingHeader } from '@/shared/ui/landing-header'
@@ -40,7 +41,9 @@ export default function FaqPage() {
   ])
 
   return (
-    <div className="bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased">
+    <div
+      className={`bg-brand-surface min-h-screen flex flex-col text-gray-800 dark:text-brand-text antialiased ${presentation.motion}`}
+    >
       {/* Both JSON-LD blocks surface the same 10 Q&A: the FAQPage schema
           is what Google uses for rich results in search; the breadcrumb
           adds the "Crevo › Preguntas frecuentes" trail on the SERP. */}
@@ -48,7 +51,9 @@ export default function FaqPage() {
       <JsonLd id="ld-faq" data={faqJsonLd()} />
       <LandingHeader />
 
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-12">
+      <main
+        className={`flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-12 ${presentation.page}`}
+      >
         {/* Hero */}
         <header>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/30 text-xs font-semibold text-brand-primary dark:text-brand-accent uppercase tracking-wider mb-5">
