@@ -1,5 +1,6 @@
 'use client'
 import { portalCardCls } from '@/shared/ui'
+import { LoadError } from '@/shared/ui/LoadError'
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { toast } from 'sonner'
@@ -144,6 +145,9 @@ export default function ProfilePage() {
   const [profile, setProfile] = useState<AuthUser | null>(null)
   const [score, setScore] = useState<CreditScoreData | null>(null)
   const [scoreLoading, setScoreLoading] = useState(false)
+  // Un 404 significa "todavia no hay score"; una caida significa "no lo
+  // pudimos preguntar". La pantalla afirmaba lo primero en los dos casos.
+  const [scoreFailed, setScoreFailed] = useState(false)
   const [loanLimits, setLoanLimits] = useState<LoanLimits | null>(null)
 
   // 6-B: inline change-password state
@@ -239,6 +243,25 @@ export default function ProfilePage() {
     }
   }, [activeSection, loadTwoFactorStatus])
 
+  const loadScore = useCallback(() => {
+    setScoreLoading(true)
+    setScoreFailed(false)
+    apiClient
+      .get('/scoring/me')
+      .then((res) => {
+        setScore(res.data.data)
+        setScoreFailed(false)
+      })
+      .catch((err) => {
+        // 404 = aun no evaluado, que es un estado real del cliente.
+        // Cualquier otra cosa es un fallo nuestro y se dice como tal.
+        const status = err?.response?.status
+        setScore(null)
+        setScoreFailed(status !== 404)
+      })
+      .finally(() => setScoreLoading(false))
+  }, [])
+
   // Load full profile (phone + DNI), credit score, and notification prefs on mount
   useEffect(() => {
     authRepository
@@ -248,12 +271,7 @@ export default function ProfilePage() {
         /* fallback to auth store user */
       })
 
-    setScoreLoading(true)
-    apiClient
-      .get('/scoring/me')
-      .then((res) => setScore(res.data.data))
-      .catch(() => setScore(null))
-      .finally(() => setScoreLoading(false))
+    loadScore()
 
     loanRepository
       .getMyLimits()
@@ -578,6 +596,14 @@ export default function ProfilePage() {
                   <div className="p-6 flex items-center justify-center gap-3 text-gray-400">
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                     <span className="text-sm">Cargando evaluación...</span>
+                  </div>
+                ) : scoreFailed ? (
+                  <div className="p-6">
+                    <LoadError
+                      title="No pudimos cargar tu evaluación"
+                      description="El problema es nuestro. Tu score no ha cambiado; vuelve a intentarlo en un momento."
+                      onRetry={loadScore}
+                    />
                   </div>
                 ) : !score ? (
                   <div className="p-6 text-center">

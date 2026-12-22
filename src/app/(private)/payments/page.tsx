@@ -2,6 +2,7 @@
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/shared/ui'
 import { portalCardCls } from '@/shared/ui'
 import { useEffect, useState } from 'react'
+import { LoadError } from '@/shared/ui/LoadError'
 import Link from 'next/link'
 import { toast } from 'sonner'
 import {
@@ -62,7 +63,7 @@ type AmountType = 'full' | 'custom'
 const cardCls = portalCardCls
 
 export default function PaymentsPage() {
-  const { loans, isLoading, loadMyLoans } = useLoanStore()
+  const { loans, isLoading, loadFailed, loadMyLoans } = useLoanStore()
 
   const [pageTab, setPageTab] = useState<PageTab>('pay')
   const [selectedLoanId, setSelectedLoanId] = useState<string | null>(null)
@@ -80,7 +81,9 @@ export default function PaymentsPage() {
   const [historyLoanFilter, setHistoryLoanFilter] = useState<string>('all')
 
   useEffect(() => {
-    loadMyLoans()
+    // El rechazo se traga aqui a proposito: el store ya guarda loadFailed y
+    // la pantalla lo pinta. Sin el catch, ademas, quedaria sin manejar.
+    loadMyLoans().catch(() => {})
   }, [loadMyLoans])
 
   const payableLoans = loans.filter(canPay)
@@ -427,6 +430,16 @@ export default function PaymentsPage() {
                     </div>
                   ))}
                 </div>
+              ) : loadFailed ? (
+                /* Antes de este caso, un fallo de red se leia como "no debes
+                   nada": a quien tiene una cuota viva eso le cuesta una mora. */
+                <LoadError
+                  title="No pudimos cargar tus préstamos"
+                  description="El problema es nuestro. Si tienes una cuota por pagar, sigue ahí: vuelve a intentarlo en un momento."
+                  onRetry={() => {
+                    loadMyLoans().catch(() => {})
+                  }}
+                />
               ) : payableLoans.length === 0 ? (
                 <div className="text-center py-8">
                   <FolderOpen
@@ -519,9 +532,11 @@ export default function PaymentsPage() {
 
               {!selectedLoanId ? (
                 <p className="text-sm text-brand-text-muted">
-                  {payableLoans.length === 0
-                    ? 'No hay nada que pagar por ahora.'
-                    : 'Elige un préstamo arriba para ver el detalle.'}
+                  {loadFailed
+                    ? 'No pudimos leer tus préstamos. Reintenta arriba.'
+                    : payableLoans.length === 0
+                      ? 'No hay nada que pagar por ahora.'
+                      : 'Elige un préstamo arriba para ver el detalle.'}
                 </p>
               ) : isLoadingBalance || !balance ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -653,9 +668,11 @@ export default function PaymentsPage() {
 
               {!selectedLoanId ? (
                 <p className="text-sm text-brand-text-muted">
-                  {payableLoans.length === 0
-                    ? 'No hay nada que pagar por ahora.'
-                    : 'Elige un préstamo arriba para ver el detalle.'}
+                  {loadFailed
+                    ? 'No pudimos leer tus préstamos. Reintenta arriba.'
+                    : payableLoans.length === 0
+                      ? 'No hay nada que pagar por ahora.'
+                      : 'Elige un préstamo arriba para ver el detalle.'}
                 </p>
               ) : isLoadingBalance || !balance ? (
                 <div className="space-y-3">
