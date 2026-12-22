@@ -36,6 +36,7 @@ import {
   type LoanBalance,
   type EarlyPayoffQuote,
   type Payment,
+  resolveInstallmentDue,
 } from '@/entities/loan'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
@@ -170,11 +171,12 @@ export default function PaymentsPage() {
 
   const selectedLoan = loans.find((l) => l.id === selectedLoanId) ?? null
 
-  // Cuota completa: nunca mayor al saldo pendiente (la última cuota no sobrecobra).
-  const paymentAmount =
-    amountType === 'full'
-      ? Math.min(selectedLoan?.installmentAmount ?? 0, balance?.remaining ?? Infinity)
-      : parseFloat(customAmount) || 0
+  // Lo que se cobra lo decide el backend: tras un abono parcial, el pendiente
+  // de la cuota no es ni la cuota entera ni el saldo del prestamo. El respaldo
+  // solo cubre un backend aun sin desplegar.
+  const installmentDue = resolveInstallmentDue(balance, selectedLoan?.installmentAmount)
+
+  const paymentAmount = amountType === 'full' ? installmentDue.due : parseFloat(customAmount) || 0
 
   // "Otro monto": mínimo S/50, igual que /pay. Enforzado en el botón de pago.
   const isCustomTooLow = amountType === 'custom' && paymentAmount < 50
@@ -516,9 +518,7 @@ export default function PaymentsPage() {
                         </div>
                         <div className="text-right flex items-center gap-4">
                           <div>
-                            <p className="text-xs text-gray-500 dark:text-gray-400 mb-0.5">
-                              Cuota actual
-                            </p>
+                            <p className="text-xs text-gray-500 dark:text-gray-400 mb-0.5">Cuota</p>
                             <p className="text-brand-primary dark:text-white font-bold">
                               {formatCurrency(loan.installmentAmount)}
                             </p>
@@ -554,11 +554,13 @@ export default function PaymentsPage() {
 
               {!selectedLoanId ? (
                 <p className="text-sm text-brand-text-muted">
-                  {loadFailed
-                    ? 'No pudimos leer tus préstamos. Reintenta arriba.'
-                    : payableLoans.length === 0
-                      ? 'No hay nada que pagar por now.'
-                      : 'Elige un préstamo arriba para ver el detalle.'}
+                  {isLoading
+                    ? 'Cargando tus préstamos…'
+                    : loadFailed
+                      ? 'No pudimos leer tus préstamos. Reintenta arriba.'
+                      : payableLoans.length === 0
+                        ? 'No hay nada que pagar por ahora.'
+                        : 'Elige un préstamo arriba para ver el detalle.'}
                 </p>
               ) : isLoadingBalance || !balance ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -597,11 +599,17 @@ export default function PaymentsPage() {
                       >
                         <div>
                           <h3 className="text-sm font-medium text-brand-primary dark:text-white">
-                            Pagar cuota
+                            {installmentDue.hasPartialPayment ? 'Completar cuota' : 'Pagar cuota'}
                           </h3>
                           <p className="text-sm font-semibold text-brand-primary dark:text-brand-secondary mt-0.5">
-                            {formatCurrency(selectedLoan!.installmentAmount)}
+                            {formatCurrency(installmentDue.due)}
                           </p>
+                          {installmentDue.hasPartialPayment && (
+                            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                              Cuota {formatCurrency(installmentDue.amount!)} · ya abonaste{' '}
+                              {formatCurrency(installmentDue.paidAmount)}
+                            </p>
+                          )}
                         </div>
                         <div
                           className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors
@@ -690,11 +698,13 @@ export default function PaymentsPage() {
 
               {!selectedLoanId ? (
                 <p className="text-sm text-brand-text-muted">
-                  {loadFailed
-                    ? 'No pudimos leer tus préstamos. Reintenta arriba.'
-                    : payableLoans.length === 0
-                      ? 'No hay nada que pagar por now.'
-                      : 'Elige un préstamo arriba para ver el detalle.'}
+                  {isLoading
+                    ? 'Cargando tus préstamos…'
+                    : loadFailed
+                      ? 'No pudimos leer tus préstamos. Reintenta arriba.'
+                      : payableLoans.length === 0
+                        ? 'No hay nada que pagar por ahora.'
+                        : 'Elige un préstamo arriba para ver el detalle.'}
                 </p>
               ) : isLoadingBalance || !balance ? (
                 <div className="space-y-3">
