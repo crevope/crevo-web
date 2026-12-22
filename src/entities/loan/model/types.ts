@@ -48,6 +48,14 @@ export type LoanStatus =
   | 'PAID'
   | 'CANCELLED'
 
+/** Lo que devuelve GET /loans/:id/details: la pantalla entera de un golpe. */
+export interface LoanDetails {
+  loan: Loan
+  balance: LoanBalance
+  payments: Payment[]
+  installments: Installment[]
+}
+
 export interface LoanBalance {
   loanId: string
   totalAmount: number
