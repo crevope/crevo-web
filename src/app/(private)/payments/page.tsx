@@ -28,6 +28,7 @@ import {
   useLoanStore,
   usePaymentCheckout,
   EarlyPayoffCard,
+  PaymentMethodSelector,
 } from '@/features/request-loan'
 import { formatCurrency, formatDate, formatDateTime, loanRef } from '@/shared/lib/utils'
 import {
@@ -768,32 +769,39 @@ export default function PaymentsPage() {
                     </div>
                   )}
 
-                  <Button
-                    variant="default"
-                    size="default"
-                    onClick={handleSubmit}
-                    disabled={
-                      isProcessing || !selectedLoanId || paymentAmount <= 0 || isCustomTooLow
-                    }
-                    className="w-full mb-3"
+                  <PaymentMethodSelector
+                    key={selectedLoanId}
+                    loanId={selectedLoanId}
+                    amount={paymentAmount}
+                    onDeclared={() => useLoanStore.getState().invalidateLoan(selectedLoanId)}
                   >
-                    {isProcessing ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                        Procesando...
-                      </>
-                    ) : (
-                      <>
-                        <Lock className="h-4 w-4" aria-hidden="true" />
-                        Pagar {paymentAmount > 0 ? formatCurrency(paymentAmount) : ''}
-                      </>
-                    )}
-                  </Button>
+                    <Button
+                      variant="default"
+                      size="default"
+                      onClick={handleSubmit}
+                      disabled={
+                        isProcessing || !selectedLoanId || paymentAmount <= 0 || isCustomTooLow
+                      }
+                      className="w-full mb-3"
+                    >
+                      {isProcessing ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                          Procesando...
+                        </>
+                      ) : (
+                        <>
+                          <Lock className="h-4 w-4" aria-hidden="true" />
+                          Pagar {paymentAmount > 0 ? formatCurrency(paymentAmount) : ''}
+                        </>
+                      )}
+                    </Button>
 
-                  <p className="text-xs text-brand-text-muted text-center flex items-center justify-center gap-1">
-                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                    Pago seguro procesado por Culqi · Cifrado 256-bit
-                  </p>
+                    <p className="text-xs text-brand-text-muted text-center flex items-center justify-center gap-1">
+                      <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                      Pago seguro procesado por Culqi · Cifrado 256-bit
+                    </p>
+                  </PaymentMethodSelector>
                 </>
               )}
             </section>
