@@ -31,7 +31,7 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { href: '/dashboard', icon: Home, label: 'Dashboard' },
+  { href: '/dashboard', icon: Home, label: 'Inicio' },
   { href: '/request-loan', icon: HandCoins, label: 'Solicitar Préstamo' },
   { href: '/loans', icon: Wallet, label: 'Mis Préstamos', matchPrefix: '/loans' },
   { href: '/payments', icon: ArrowLeftRight, label: 'Pagos' },
@@ -106,7 +106,7 @@ export function DashboardSidebar({ isOpen, onClose }: Props) {
         <Link
           href="/dashboard"
           onClick={onClose}
-          aria-label="Ir al dashboard"
+          aria-label="Ir al inicio"
           className="hidden lg:flex items-center mb-8 px-1 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent/60"
         >
           <Logo size={28} markColor="#FFFFFF" textColor="var(--brand-secondary)" />
