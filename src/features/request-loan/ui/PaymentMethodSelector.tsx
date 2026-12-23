@@ -5,11 +5,13 @@ import type {
   CollectionAccount,
   DeclarablePaymentMethod,
   PaymentDeclaration,
+  Payment,
 } from '@/entities/loan/model/types'
 import { Button } from '@/shared/ui/button'
 import { paymentDeclarationRepository } from '../api/paymentDeclarationRepository'
 import { CollectionAccountCard } from './CollectionAccountCard'
 import { DeclarePaymentForm } from './DeclarePaymentForm'
+import { formatDate } from '@/shared/lib/utils'
 
 const methods = [
   { id: 'CARD', label: 'Tarjeta' },
@@ -23,12 +25,21 @@ interface Props {
   amount: number
   children: ReactNode
   onDeclared: (declaration: PaymentDeclaration) => void
+  pendingPayment?: Payment
 }
 
-export function PaymentMethodSelector({ loanId, amount, children, onDeclared }: Props) {
+export function PaymentMethodSelector({
+  loanId,
+  amount,
+  children,
+  onDeclared,
+  pendingPayment,
+}: Props) {
   const [accounts, setAccounts] = useState<CollectionAccount[]>([])
   const [method, setMethod] = useState<'CARD' | DeclarablePaymentMethod>('CARD')
   const [error, setError] = useState('')
+  const [declaration, setDeclaration] = useState<PaymentDeclaration | null>(null)
+  const operationDate = declaration?.operationDate ?? pendingPayment?.paidAt
 
   useEffect(() => {
     let active = true
@@ -77,6 +88,16 @@ export function PaymentMethodSelector({ loanId, amount, children, onDeclared }: 
           {error}
         </p>
       )}
+      {operationDate && (
+        <div
+          role="status"
+          className="p-3 rounded-lg border border-brand-border space-y-2 text-sm text-brand-primary dark:text-white"
+        >
+          <p className="font-semibold">En revisión</p>
+          <p>Fecha de la operación: {formatDate(operationDate)}</p>
+          <p>El pago se aplica cuando se verifica. Se toma la fecha de tu operación.</p>
+        </div>
+      )}
       {method === 'CARD' ? (
         children
       ) : (
@@ -84,13 +105,18 @@ export function PaymentMethodSelector({ loanId, amount, children, onDeclared }: 
           {accountsFor(method).map((account) => (
             <CollectionAccountCard key={account.id} account={account} />
           ))}
-          <DeclarePaymentForm
-            key={method}
-            loanId={loanId}
-            amount={amount}
-            method={method}
-            onDeclared={onDeclared}
-          />
+          {!operationDate && (
+            <DeclarePaymentForm
+              key={method}
+              loanId={loanId}
+              amount={amount}
+              method={method}
+              onDeclared={(result) => {
+                setDeclaration(result)
+                onDeclared(result)
+              }}
+            />
+          )}
         </div>
       )}
     </div>
