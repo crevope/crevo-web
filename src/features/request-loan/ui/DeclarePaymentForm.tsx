@@ -5,6 +5,8 @@ import type { DeclarablePaymentMethod, PaymentDeclaration } from '@/entities/loa
 import { catalogRepository, type BankEntry } from '@/shared/api/catalogRepository'
 import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
+import { FileInput } from '@/shared/ui/file-input'
+import { DatePicker } from '@/shared/ui/date-picker'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 import { paymentDeclarationRepository } from '../api/paymentDeclarationRepository'
 import { formatCurrency } from '@/shared/lib/utils'
@@ -86,19 +88,21 @@ export function DeclarePaymentForm({ loanId, amount, method, onDeclared }: Props
         <span>Número de operación</span>
         <Input name="reference" />
       </label>
-      <label className="block text-sm text-brand-primary dark:text-white space-y-1">
-        <span>Fecha de la operación</span>
-        <Input type="date" name="operationDate" />
-      </label>
-      <label className="block text-sm text-brand-primary dark:text-white space-y-1">
-        <span>Comprobante (JPG, PNG o PDF, hasta 5 MB)</span>
-        <Input
-          type="file"
+      <div className="block text-sm text-brand-primary dark:text-white space-y-1">
+        <label htmlFor="operation-date">Fecha de la operación</label>
+        {/* No se puede haber transferido mañana: el calendario corta en hoy. */}
+        <DatePicker id="operation-date" name="operationDate" disabled={{ after: new Date() }} />
+      </div>
+      <div className="block text-sm text-brand-primary dark:text-white space-y-1">
+        {/* El label apunta al input por id: envolverlo abriria el dialogo dos veces. */}
+        <label htmlFor="voucher">Comprobante (JPG, PNG o PDF, hasta 5 MB)</label>
+        <FileInput
+          id="voucher"
+          label="Elegir archivo"
           name="voucher"
           accept="image/jpeg,image/png,application/pdf"
-          className="cursor-pointer"
         />
-      </label>
+      </div>
       <p className="text-xs text-gray-500 dark:text-gray-400">
         El pago se aplica cuando se verifica. Se toma la fecha de tu operación.
       </p>

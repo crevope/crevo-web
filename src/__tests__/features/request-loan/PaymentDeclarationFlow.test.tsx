@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { PaymentMethodSelector } from '@/features/request-loan/ui/PaymentMethodSelector'
+import { PaymentMethodPicker } from '@/features/request-loan/ui/PaymentMethodPicker'
 import { DeclarePaymentStep } from '@/features/request-loan/ui/DeclarePaymentStep'
 import {
   useCollectionAccounts,
@@ -37,14 +38,13 @@ const accounts: CollectionAccount[] = [
     currency: 'PEN',
   })),
 ]
-// Monta las dos piezas como lo hace la pantalla: el selector vive en el resumen
-// y el paso de confirmación en la columna ancha.
+// Monta las piezas como la pantalla: el selector de medio y el paso de confirmación.
 function PaymentHarness() {
   const { error, accountsFor, availableMethods } = useCollectionAccounts()
   const [method, setMethod] = useState<SelectablePaymentMethod>('CARD')
   return (
     <>
-      <PaymentMethodSelector method={method} methods={availableMethods} onChange={setMethod} />
+      <PaymentMethodPicker method={method} methods={availableMethods} onChange={setMethod} />
       {error && <p role="alert">{error}</p>}
       {method === 'CARD' ? (
         <span>Checkout actual</span>
@@ -63,6 +63,14 @@ function PaymentHarness() {
 
 const mount = () => render(<PaymentHarness />)
 
+// El calendario abre en el mes de hoy; hoy siempre existe y nunca es futuro.
+const today = new Date()
+const isoToday = [
+  today.getFullYear(),
+  String(today.getMonth() + 1).padStart(2, '0'),
+  String(today.getDate()).padStart(2, '0'),
+].join('-')
+
 describe('Medios de pago y declaración con comprobante', () => {
   beforeEach(() => {
     vi.clearAllMocks()
@@ -77,8 +85,8 @@ describe('Medios de pago y declaración con comprobante', () => {
       expect(paymentDeclarationRepository.listCollectionAccounts).toHaveBeenCalled(),
     )
     expect(screen.getByText('Checkout actual')).toBeVisible()
-    expect(screen.queryByRole('button', { name: 'Transferencia' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Yape' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('radio', { name: 'Transferencia' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('radio', { name: 'Yape' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Plin' })).not.toBeInTheDocument()
   })
 
@@ -98,19 +106,20 @@ describe('Medios de pago y declaración con comprobante', () => {
         declarationId: 'declaration',
         status: 'PENDING' as const,
         amount: 63.08,
-        operationDate: '2026-12-22',
+        operationDate: isoToday,
       }
       vi.mocked(paymentDeclarationRepository.declarePayment).mockResolvedValue(result)
       mount()
-      fireEvent.click(await screen.findByRole('button', { name: label }))
+      const user = userEvent.setup()
+      await user.click(await screen.findByRole('radio', { name: label }))
       expect(screen.getByText('999999999')).toBeVisible()
       expect(screen.queryByText('Banco de origen')).not.toBeInTheDocument()
       fireEvent.change(screen.getByLabelText('Número de operación'), {
         target: { value: 'REF-123' },
       })
-      fireEvent.change(screen.getByLabelText('Fecha de la operación'), {
-        target: { value: '2026-12-22' },
-      })
+      await user.click(screen.getByLabelText('Fecha de la operación'))
+      const celda = await screen.findByRole('gridcell', { name: String(today.getDate()) })
+      await user.click(celda.querySelector('button') ?? celda)
       const file = new File(['%PDF'], 'voucher.pdf', { type: 'application/pdf' })
       fireEvent.change(screen.getByLabelText(/Comprobante/), { target: { files: [file] } })
       fireEvent.click(screen.getByRole('button', { name: 'Enviar comprobante' }))
@@ -121,8 +130,10 @@ describe('Medios de pago y declaración con comprobante', () => {
       expect(body.has('sourceBank')).toBe(false)
       expect(body.get('reference')).toBe('REF-123')
       expect(body.get('voucher')).toBeInstanceOf(File)
+      expect(body.get('operationDate')).toBe(isoToday)
       expect(screen.getByText(/El pago se aplica cuando se verifica/)).toBeVisible()
     },
+    20000,
   )
 
   it('muestra CCI, cuenta, titular y banco de origen para transferencia; conserva errores del backend', async () => {
@@ -130,16 +141,17 @@ describe('Medios de pago y declaración con comprobante', () => {
       new Error('Ya existe una declaración pendiente para este préstamo'),
     )
     mount()
-    fireEvent.click(await screen.findByRole('button', { name: 'Transferencia' }))
+    const user = userEvent.setup()
+    await user.click(await screen.findByRole('radio', { name: 'Transferencia' }))
     expect(screen.getByText('12345678901234567890')).toBeVisible()
     expect(screen.getByText('123456')).toBeVisible()
-    expect(screen.getByText('Titular: Empresa de prueba')).toBeVisible()
+    expect(screen.getByText('Empresa de prueba')).toBeVisible()
     expect(screen.getByText('Banco de origen')).toBeVisible()
     fireEvent.click(screen.getByRole('button', { name: 'Enviar comprobante' }))
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'Ya existe una declaración pendiente para este préstamo',
     )
-  })
+  }, 20000)
 
   it('distingue una declaración rechazada y su motivo de un fallo de pasarela', () => {
     render(

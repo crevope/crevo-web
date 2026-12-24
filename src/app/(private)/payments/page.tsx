@@ -24,12 +24,14 @@ import {
   useLoanStore,
   usePaymentCheckout,
   EarlyPayoffCard,
-  PaymentMethodSelector,
+  PaymentMethodPicker,
+  CompletedStep,
   DeclarePaymentStep,
   useCollectionAccounts,
   type SelectablePaymentMethod,
 } from '@/features/request-loan'
 import { formatCurrency, formatDateTime, loanRef } from '@/shared/lib/utils'
+import { sanitizeAmountInput, parseAmountInput } from '@/shared/lib/amount-input'
 import {
   canPay,
   type Loan,
@@ -39,6 +41,7 @@ import {
   resolveInstallmentDue,
 } from '@/entities/loan'
 import { Skeleton } from '@/shared/ui/skeleton'
+import { RadioGroup, RadioCard } from '@/shared/ui/radio-group'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 import { Input } from '@/shared/ui/input'
 import { Button } from '@/shared/ui/button'
@@ -79,6 +82,9 @@ export default function PaymentsPage() {
   const [payments, setPayments] = useState<Payment[]>([])
   const [declarationVersion, setDeclarationVersion] = useState(0)
   const [method, setMethod] = useState<SelectablePaymentMethod>('CARD')
+  const [editingStep, setEditingStep] = useState<'loan' | 'amount' | null>(null)
+  const [amountTouched, setAmountTouched] = useState(false)
+  const [customCommitted, setCustomCommitted] = useState(false)
   const { error: accountsError, accountsFor, availableMethods } = useCollectionAccounts()
   const [earlyPayoffQuote, setEarlyPayoffQuote] = useState<EarlyPayoffQuote | null>(null)
   const [isLoadingBalance, setIsLoadingBalance] = useState(true)
@@ -182,10 +188,14 @@ export default function PaymentsPage() {
   // solo cubre un backend aun sin desplegar.
   const installmentDue = resolveInstallmentDue(balance, selectedLoan?.installmentAmount)
 
-  const paymentAmount = amountType === 'full' ? installmentDue.due : parseFloat(customAmount) || 0
+  const paymentAmount = amountType === 'full' ? installmentDue.due : parseAmountInput(customAmount)
 
-  // "Otro monto": mínimo S/50, igual que /pay. Enforzado en el botón de pago.
+  // Pago parcial: mínimo S/50, igual que /pay. Enforzado en el botón de pago.
   const isCustomTooLow = amountType === 'custom' && paymentAmount < 50
+
+  const loanCollapsed = !!selectedLoanId && editingStep !== 'loan'
+  const amountReady = amountType === 'full' ? amountTouched : customCommitted && !isCustomTooLow
+  const amountCollapsed = !!selectedLoanId && amountReady && editingStep !== 'amount'
 
   const handleSubmit = () => {
     if (!selectedLoanId) return
@@ -417,291 +427,308 @@ export default function PaymentsPage() {
           <div className="lg:col-span-2 space-y-5">
             {/* Step 1 – Select loan */}
             <section className={`${cardCls} p-5`}>
-              <h2 className="text-sm font-semibold text-brand-primary dark:text-white flex items-center gap-2.5 mb-4">
-                <span className="w-5 h-5 rounded-full bg-brand-primary/10 dark:bg-brand-secondary/20 text-brand-primary dark:text-brand-secondary flex items-center justify-center text-[10px] font-semibold shrink-0">
-                  1
-                </span>
-                Seleccionar Préstamo
-              </h2>
-
-              {isLoading ? (
-                <div className="space-y-3">
-                  {[1, 2].map((i) => (
-                    <div
-                      key={i}
-                      className="p-4 rounded-lg border border-brand-border flex items-center justify-between"
-                    >
-                      <div className="flex items-center gap-3">
-                        <Skeleton className="w-9 h-9 rounded-lg shrink-0" />
-                        <div className="space-y-2">
-                          <Skeleton className="h-4 w-28" />
-                          <Skeleton className="h-3 w-36" />
-                        </div>
-                      </div>
-                      <div className="space-y-2 text-right">
-                        <Skeleton className="h-3 w-16 ml-auto" />
-                        <Skeleton className="h-4 w-20 ml-auto" />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : loadFailed ? (
-                /* Antes de este caso, un fallo de red se leia como "no debes
-                   nada": a quien tiene una cuota viva eso le cuesta una mora. */
-                <LoadError
-                  title="No pudimos cargar tus préstamos"
-                  description="El problema es nuestro. Si tienes una cuota por pagar, sigue ahí: vuelve a intentarlo en un momento."
-                  onRetry={() => {
-                    loadMyLoans().catch(() => {})
-                  }}
+              {loanCollapsed ? (
+                <CompletedStep
+                  title="Préstamo"
+                  value={selectedLoan ? `Ref: ${loanRef(selectedLoan.id)}` : ''}
+                  onEdit={() => setEditingStep('loan')}
                 />
-              ) : payableLoans.length === 0 ? (
-                <div className="text-center py-8">
-                  <FolderOpen
-                    className="h-10 w-10 text-gray-300 dark:text-gray-600 mb-3"
-                    aria-hidden="true"
-                  />
-                  <p className="text-gray-500 dark:text-gray-400">
-                    No tienes préstamos activos para pagar.
-                  </p>
-                  <Link
-                    href="/request-loan"
-                    className="mt-4 inline-block text-sm font-medium text-brand-primary dark:text-brand-secondary underline"
-                  >
-                    Solicitar un préstamo
-                  </Link>
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  {payableLoans.map((loan: Loan) => (
-                    <label key={loan.id} className="cursor-pointer block">
-                      <input
-                        type="radio"
-                        name="loan-selection"
-                        className="sr-only peer"
-                        checked={selectedLoanId === loan.id}
-                        onChange={() => {
-                          setSelectedLoanId(loan.id)
-                          setAmountType('full')
-                          setCustomAmount('')
-                        }}
-                      />
-                      <div
-                        className={`p-4 rounded-lg border-2 transition-all flex items-center justify-between
-                      ${
-                        selectedLoanId === loan.id
-                          ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/5 dark:bg-brand-secondary/5'
-                          : 'border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
-                      }`}
-                      >
-                        <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-lg bg-brand-accent/15 text-brand-accent flex items-center justify-center shrink-0">
-                            <Zap className="h-4 w-4" aria-hidden="true" />
-                          </div>
-                          <div>
-                            <h3 className="text-brand-primary dark:text-white font-medium">
-                              Préstamo Crevo
-                            </h3>
-                            <p className="text-sm text-gray-500 dark:text-gray-400">
-                              Ref: #{loanRef(loan.id)}
-                            </p>
-                          </div>
-                        </div>
-                        <div className="text-right flex items-center gap-4">
-                          <div>
-                            <p className="text-xs text-gray-500 dark:text-gray-400 mb-0.5">Cuota</p>
-                            <p className="text-brand-primary dark:text-white font-bold">
-                              {formatCurrency(loan.installmentAmount)}
-                            </p>
-                          </div>
-                          <div
-                            className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors
-                          ${
-                            selectedLoanId === loan.id
-                              ? 'border-brand-primary dark:border-brand-secondary'
-                              : 'border-gray-300 dark:border-gray-500'
-                          }`}
-                          >
-                            {selectedLoanId === loan.id && (
-                              <div className="w-2.5 h-2.5 rounded-full bg-brand-primary dark:bg-brand-secondary" />
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    </label>
-                  ))}
-                </div>
-              )}
-            </section>
-
-            {/* Step 2 – Amount */}
-            <section className={`${cardCls} p-5`}>
-              <h2 className="text-sm font-semibold text-brand-primary dark:text-white flex items-center gap-2.5 mb-4">
-                <span className="w-5 h-5 rounded-full bg-brand-primary/10 dark:bg-brand-secondary/20 text-brand-primary dark:text-brand-secondary flex items-center justify-center text-[10px] font-semibold shrink-0">
-                  2
-                </span>
-                Monto a Pagar
-              </h2>
-
-              {!selectedLoanId ? (
-                <p className="text-sm text-brand-text-muted">
-                  {isLoading
-                    ? 'Cargando tus préstamos…'
-                    : loadFailed
-                      ? 'No pudimos leer tus préstamos. Reintenta arriba.'
-                      : payableLoans.length === 0
-                        ? 'No hay nada que pagar por ahora.'
-                        : 'Elige un préstamo arriba para ver el detalle.'}
-                </p>
-              ) : isLoadingBalance || !balance ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {[1, 2].map((i) => (
-                    <div
-                      key={i}
-                      className="p-4 rounded-lg border border-brand-border flex items-center justify-between"
-                    >
-                      <div className="space-y-2">
-                        <Skeleton className="h-4 w-32" />
-                        <Skeleton className="h-4 w-20" />
-                      </div>
-                      <Skeleton className="w-5 h-5 rounded-full shrink-0" />
-                    </div>
-                  ))}
-                </div>
               ) : (
                 <>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                    {/* Full installment */}
-                    <label className="cursor-pointer block">
-                      <input
-                        type="radio"
-                        name="amount-type"
-                        className="sr-only peer"
-                        checked={amountType === 'full'}
-                        onChange={() => setAmountType('full')}
-                      />
-                      <div
-                        className={`p-4 rounded-lg border-2 transition-all flex items-center justify-between
-                      ${
-                        amountType === 'full'
-                          ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/5 dark:bg-brand-secondary/5'
-                          : 'border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
-                      }`}
-                      >
-                        <div>
-                          <h3 className="text-sm font-medium text-brand-primary dark:text-white">
-                            {installmentDue.hasPartialPayment ? 'Completar cuota' : 'Pagar cuota'}
-                          </h3>
-                          <p className="text-sm font-semibold text-brand-primary dark:text-brand-secondary mt-0.5">
-                            {formatCurrency(installmentDue.due)}
-                          </p>
-                          {installmentDue.hasPartialPayment && (
-                            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                              Cuota {formatCurrency(installmentDue.amount!)} · ya abonaste{' '}
-                              {formatCurrency(installmentDue.paidAmount)}
-                            </p>
-                          )}
-                        </div>
-                        <div
-                          className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors
-                        ${amountType === 'full' ? 'border-brand-primary dark:border-brand-secondary' : 'border-gray-300 dark:border-gray-500'}`}
-                        >
-                          {amountType === 'full' && (
-                            <div className="w-2.5 h-2.5 rounded-full bg-brand-primary dark:bg-brand-secondary" />
-                          )}
-                        </div>
-                      </div>
-                    </label>
+                  <h2 className="text-sm font-semibold text-brand-primary dark:text-white flex items-center gap-2.5 mb-4">
+                    <span className="w-5 h-5 rounded-full bg-brand-primary/10 dark:bg-brand-secondary/20 text-brand-primary dark:text-brand-secondary flex items-center justify-center text-[10px] font-semibold shrink-0">
+                      1
+                    </span>
+                    Seleccionar Préstamo
+                  </h2>
 
-                    {/* Custom amount */}
-                    <label className="cursor-pointer block">
-                      <input
-                        type="radio"
-                        name="amount-type"
-                        className="sr-only peer"
-                        checked={amountType === 'custom'}
-                        onChange={() => setAmountType('custom')}
-                      />
-                      <div
-                        className={`p-4 rounded-lg border-2 transition-all flex items-center justify-between
-                      ${
-                        amountType === 'custom'
-                          ? 'border-brand-primary dark:border-brand-secondary bg-brand-primary/5 dark:bg-brand-secondary/5'
-                          : 'border-brand-border bg-white dark:bg-brand-surface hover:bg-gray-50 dark:hover:bg-brand-border/30'
-                      }`}
-                      >
-                        <div>
-                          <h3 className="text-sm font-medium text-brand-primary dark:text-white">
-                            Otro monto
-                          </h3>
-                          <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                            Pago parcial o adelantado
-                          </p>
-                        </div>
+                  {isLoading ? (
+                    <div className="space-y-3">
+                      {[1, 2].map((i) => (
                         <div
-                          className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors
-                        ${amountType === 'custom' ? 'border-brand-primary dark:border-brand-secondary' : 'border-gray-300 dark:border-gray-500'}`}
+                          key={i}
+                          className="p-4 rounded-lg border border-brand-border flex items-center justify-between"
                         >
-                          {amountType === 'custom' && (
-                            <div className="w-2.5 h-2.5 rounded-full bg-brand-primary dark:bg-brand-secondary" />
-                          )}
+                          <div className="flex items-center gap-3">
+                            <Skeleton className="w-9 h-9 rounded-lg shrink-0" />
+                            <div className="space-y-2">
+                              <Skeleton className="h-4 w-28" />
+                              <Skeleton className="h-3 w-36" />
+                            </div>
+                          </div>
+                          <div className="space-y-2 text-right">
+                            <Skeleton className="h-3 w-16 ml-auto" />
+                            <Skeleton className="h-4 w-20 ml-auto" />
+                          </div>
                         </div>
-                      </div>
-                    </label>
-                  </div>
-
-                  {/* Custom amount input */}
-                  {amountType === 'custom' && (
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Ingresa el monto a pagar
-                      </label>
-                      <div className="relative">
-                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400 font-bold z-10">
-                          S/
-                        </span>
-                        <Input
-                          type="number"
-                          placeholder="0.00"
-                          value={customAmount}
-                          onChange={(e) => setCustomAmount(e.target.value)}
-                          className="pl-9 text-lg"
-                        />
-                      </div>
-                      <p className="text-xs text-yellow-600 dark:text-yellow-500 mt-2 flex items-center gap-1">
-                        <TriangleAlert className="h-4 w-4" aria-hidden="true" />
-                        El monto mínimo aceptado es de S/ 50.00
+                      ))}
+                    </div>
+                  ) : loadFailed ? (
+                    /* Antes de este caso, un fallo de red se leia como "no debes
+                   nada": a quien tiene una cuota viva eso le cuesta una mora. */
+                    <LoadError
+                      title="No pudimos cargar tus préstamos"
+                      description="El problema es nuestro. Si tienes una cuota por pagar, sigue ahí: vuelve a intentarlo en un momento."
+                      onRetry={() => {
+                        loadMyLoans().catch(() => {})
+                      }}
+                    />
+                  ) : payableLoans.length === 0 ? (
+                    <div className="text-center py-8">
+                      <FolderOpen
+                        className="h-10 w-10 text-gray-300 dark:text-gray-600 mb-3"
+                        aria-hidden="true"
+                      />
+                      <p className="text-gray-500 dark:text-gray-400">
+                        No tienes préstamos activos para pagar.
                       </p>
+                      <Link
+                        href="/request-loan"
+                        className="mt-4 inline-block text-sm font-medium text-brand-primary dark:text-brand-secondary underline"
+                      >
+                        Solicitar un préstamo
+                      </Link>
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      <RadioGroup
+                        value={selectedLoanId ?? ''}
+                        onValueChange={(value) => {
+                          setSelectedLoanId(String(value))
+                          setAmountType('full')
+                          setEditingStep(null)
+                          setAmountTouched(false)
+                          setCustomCommitted(false)
+                          setCustomAmount('')
+                        }}
+                        aria-label="Préstamo a pagar"
+                      >
+                        {payableLoans.map((loan: Loan) => (
+                          <RadioCard key={loan.id} value={loan.id}>
+                            <span className="flex items-center gap-3">
+                              <span className="w-9 h-9 rounded-lg bg-brand-accent/15 text-brand-accent flex items-center justify-center shrink-0">
+                                <Zap className="h-4 w-4" aria-hidden="true" />
+                              </span>
+                              <span className="min-w-0">
+                                <span className="block text-brand-primary dark:text-white font-medium">
+                                  Préstamo Crevo
+                                </span>
+                                <span className="block text-sm text-brand-text-muted">
+                                  Cuota {formatCurrency(loan.installmentAmount)} · Ref:{' '}
+                                  {loanRef(loan.id)}
+                                </span>
+                              </span>
+                            </span>
+                          </RadioCard>
+                        ))}
+                      </RadioGroup>
                     </div>
                   )}
                 </>
               )}
             </section>
 
-            {/* Step 3 - Declared payment: needs the wide column, not the sidebar */}
-            {method !== 'CARD' && selectedLoanId && (
+            {/* Step 2 – Amount */}
+            <section className={`${cardCls} p-5`}>
+              {amountCollapsed ? (
+                <CompletedStep
+                  title="Monto"
+                  value={formatCurrency(paymentAmount)}
+                  onEdit={() => setEditingStep('amount')}
+                />
+              ) : (
+                <>
+                  <h2 className="text-sm font-semibold text-brand-primary dark:text-white flex items-center gap-2.5 mb-4">
+                    <span className="w-5 h-5 rounded-full bg-brand-primary/10 dark:bg-brand-secondary/20 text-brand-primary dark:text-brand-secondary flex items-center justify-center text-[10px] font-semibold shrink-0">
+                      2
+                    </span>
+                    Monto a Pagar
+                  </h2>
+
+                  {!selectedLoanId ? (
+                    <p className="text-sm text-brand-text-muted">
+                      {isLoading
+                        ? 'Cargando tus préstamos…'
+                        : loadFailed
+                          ? 'No pudimos leer tus préstamos. Reintenta arriba.'
+                          : payableLoans.length === 0
+                            ? 'No hay nada que pagar por ahora.'
+                            : 'Elige un préstamo arriba para ver el detalle.'}
+                    </p>
+                  ) : isLoadingBalance || !balance ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {[1, 2].map((i) => (
+                        <div
+                          key={i}
+                          className="p-4 rounded-lg border border-brand-border flex items-center justify-between"
+                        >
+                          <div className="space-y-2">
+                            <Skeleton className="h-4 w-32" />
+                            <Skeleton className="h-4 w-20" />
+                          </div>
+                          <Skeleton className="w-5 h-5 rounded-full shrink-0" />
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <>
+                      <RadioGroup
+                        value={amountType}
+                        onValueChange={(value) => {
+                          const next = value as AmountType
+                          setAmountType(next)
+                          setAmountTouched(true)
+                          if (next === 'custom') {
+                            setCustomCommitted(false)
+                            setEditingStep('amount')
+                          } else {
+                            setEditingStep(null)
+                          }
+                        }}
+                        aria-label="Cuánto quieres pagar"
+                        className="grid-cols-1 md:grid-cols-2 mb-4"
+                      >
+                        <RadioCard value="full">
+                          <span className="block text-sm font-medium text-brand-primary dark:text-white">
+                            {installmentDue.hasPartialPayment ? 'Completar cuota' : 'Pagar cuota'}
+                          </span>
+                          <span className="block text-sm font-semibold text-brand-primary dark:text-brand-secondary mt-0.5">
+                            {formatCurrency(installmentDue.due)}
+                          </span>
+                          {installmentDue.hasPartialPayment && (
+                            <span className="block text-xs text-brand-text-muted mt-0.5">
+                              Cuota {formatCurrency(installmentDue.amount!)} · ya abonaste{' '}
+                              {formatCurrency(installmentDue.paidAmount)}
+                            </span>
+                          )}
+                        </RadioCard>
+
+                        <RadioCard value="custom">
+                          <span className="block text-sm font-medium text-brand-primary dark:text-white">
+                            Pago parcial
+                          </span>
+                          <span className="block text-sm text-brand-text-muted mt-0.5">
+                            Abonas una parte de tu cuota
+                          </span>
+                        </RadioCard>
+                      </RadioGroup>
+
+                      {/* Custom amount input */}
+                      {amountType === 'custom' && (
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Ingresa cuánto quieres abonar
+                          </label>
+                          <div className="relative">
+                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400 font-bold z-10">
+                              S/
+                            </span>
+                            <Input
+                              type="text"
+                              inputMode="decimal"
+                              autoComplete="off"
+                              aria-describedby="custom-amount-hint"
+                              placeholder="0.00"
+                              value={customAmount}
+                              onChange={(e) => setCustomAmount(sanitizeAmountInput(e.target.value))}
+                              onBlur={() => {
+                                setCustomCommitted(true)
+                                setEditingStep(null)
+                              }}
+                              className="pl-9 text-lg"
+                            />
+                          </div>
+                          <p
+                            id="custom-amount-hint"
+                            className="text-xs text-yellow-600 dark:text-yellow-500 mt-2 flex items-center gap-1"
+                          >
+                            <TriangleAlert className="h-4 w-4" aria-hidden="true" />
+                            El monto mínimo aceptado es de S/ 50.00
+                          </p>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </>
+              )}
+            </section>
+
+            {/* Step 3 - Method gets its own section, not a corner of the summary */}
+            {selectedLoanId && (
               <section className={`${cardCls} p-5`}>
                 <h2 className="text-sm font-semibold text-brand-primary dark:text-white flex items-center gap-2.5 mb-4">
                   <span className="w-5 h-5 rounded-full bg-brand-primary/10 dark:bg-brand-secondary/20 text-brand-primary dark:text-brand-secondary flex items-center justify-center text-[10px] font-semibold shrink-0">
                     3
                   </span>
+                  Medio de Pago
+                </h2>
+                <PaymentMethodPicker
+                  method={method}
+                  methods={availableMethods}
+                  onChange={setMethod}
+                />
+                {accountsError && (
+                  <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">
+                    {accountsError}
+                  </p>
+                )}
+              </section>
+            )}
+
+            {/* Step 4 - The closing action, whatever the method */}
+            {selectedLoanId && (
+              <section className={`${cardCls} p-5`}>
+                <h2 className="text-sm font-semibold text-brand-primary dark:text-white flex items-center gap-2.5 mb-4">
+                  <span className="w-5 h-5 rounded-full bg-brand-primary/10 dark:bg-brand-secondary/20 text-brand-primary dark:text-brand-secondary flex items-center justify-center text-[10px] font-semibold shrink-0">
+                    4
+                  </span>
                   Confirmar Pago
                 </h2>
-                <DeclarePaymentStep
-                  key={selectedLoanId}
-                  loanId={selectedLoanId}
-                  amount={paymentAmount}
-                  method={method}
-                  accounts={accountsFor(method)}
-                  pendingPayment={payments.find(
-                    (payment) =>
-                      payment.origin === 'CLIENT_DECLARED' && payment.status === 'PENDING',
-                  )}
-                  onDeclared={() => {
-                    useLoanStore.getState().invalidateLoan(selectedLoanId)
-                    setDeclarationVersion((version) => version + 1)
-                  }}
-                />
+                {method === 'CARD' ? (
+                  <div className="max-w-sm">
+                    <Button
+                      variant="default"
+                      size="default"
+                      onClick={handleSubmit}
+                      disabled={
+                        isProcessing || !selectedLoanId || paymentAmount <= 0 || isCustomTooLow
+                      }
+                      className="w-full mb-3"
+                    >
+                      {isProcessing ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                          Procesando...
+                        </>
+                      ) : (
+                        <>
+                          <Lock className="h-4 w-4" aria-hidden="true" />
+                          Pagar {paymentAmount > 0 ? formatCurrency(paymentAmount) : ''}
+                        </>
+                      )}
+                    </Button>
+                    <p className="text-xs text-brand-text-muted flex items-center gap-1">
+                      <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                      Pago seguro procesado por Culqi · Cifrado 256-bit
+                    </p>
+                  </div>
+                ) : (
+                  <DeclarePaymentStep
+                    key={selectedLoanId}
+                    loanId={selectedLoanId}
+                    amount={paymentAmount}
+                    method={method}
+                    accounts={accountsFor(method)}
+                    pendingPayment={payments.find(
+                      (payment) =>
+                        payment.origin === 'CLIENT_DECLARED' && payment.status === 'PENDING',
+                    )}
+                    onDeclared={() => {
+                      useLoanStore.getState().invalidateLoan(selectedLoanId)
+                      setDeclarationVersion((version) => version + 1)
+                    }}
+                  />
+                )}
               </section>
             )}
           </div>
@@ -743,27 +770,9 @@ export default function PaymentsPage() {
                 <>
                   <div className="space-y-3 mb-4">
                     <div className="flex justify-between text-sm">
-                      <span className="text-gray-500 dark:text-gray-400">Préstamo</span>
-                      <span className="text-brand-primary dark:text-white font-medium text-right">
-                        <>
-                          Préstamo Crevo
-                          <br />
-                          <span className="text-xs text-gray-400">
-                            #{loanRef(selectedLoan!.id)}
-                          </span>
-                        </>
-                      </span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span className="text-gray-500 dark:text-gray-400">Saldo pendiente</span>
+                      <span className="text-brand-text-muted">Saldo pendiente</span>
                       <span className="text-brand-primary dark:text-white font-medium">
                         {formatCurrency(balance.remaining)}
-                      </span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span className="text-gray-500 dark:text-gray-400">Monto a pagar</span>
-                      <span className="text-brand-primary dark:text-white font-medium">
-                        {paymentAmount > 0 ? formatCurrency(paymentAmount) : '—'}
                       </span>
                     </div>
                   </div>
@@ -786,52 +795,10 @@ export default function PaymentsPage() {
                     </div>
                   )}
 
-                  <PaymentMethodSelector
-                    method={method}
-                    methods={availableMethods}
-                    onChange={setMethod}
-                  />
-
-                  {accountsError && (
-                    <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">
-                      {accountsError}
-                    </p>
-                  )}
-
-                  {method === 'CARD' ? (
-                    <div className="mt-3">
-                      <Button
-                        variant="default"
-                        size="default"
-                        onClick={handleSubmit}
-                        disabled={
-                          isProcessing || !selectedLoanId || paymentAmount <= 0 || isCustomTooLow
-                        }
-                        className="w-full mb-3"
-                      >
-                        {isProcessing ? (
-                          <>
-                            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                            Procesando...
-                          </>
-                        ) : (
-                          <>
-                            <Lock className="h-4 w-4" aria-hidden="true" />
-                            Pagar {paymentAmount > 0 ? formatCurrency(paymentAmount) : ''}
-                          </>
-                        )}
-                      </Button>
-
-                      <p className="text-xs text-brand-text-muted text-center flex items-center justify-center gap-1">
-                        <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                        Pago seguro procesado por Culqi · Cifrado 256-bit
-                      </p>
-                    </div>
-                  ) : (
-                    <p className="mt-3 text-sm text-brand-text-muted">
-                      Completa el paso 3 para enviar tu comprobante.
-                    </p>
-                  )}
+                  <p className="text-sm text-brand-text-muted">
+                    Termina en el paso 4 para{' '}
+                    {method === 'CARD' ? 'pagar' : 'enviar tu comprobante'}.
+                  </p>
                 </>
               )}
             </section>
