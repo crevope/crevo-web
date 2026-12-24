@@ -208,10 +208,10 @@ export default function PayLoanPage() {
             >
               <div>
                 <h3 className="text-sm font-medium text-brand-primary dark:text-white">
-                  Otro monto
+                  Pago parcial
                 </h3>
                 <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                  Pago parcial o adelantado
+                  Abonas una parte de tu cuota
                 </p>
               </div>
               <div
@@ -229,7 +229,7 @@ export default function PayLoanPage() {
         {amountType === 'custom' ? (
           <div className="mb-5">
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Ingresa el monto a pagar
+              Ingresa cuánto quieres abonar
             </label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400 font-bold z-10">

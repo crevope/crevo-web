@@ -1,8 +1,8 @@
 'use client'
 
+import { Copy } from 'lucide-react'
 import { toast } from 'sonner'
 import type { CollectionAccount } from '@/entities/loan/model/types'
-import { Button } from '@/shared/ui/button'
 
 export function CollectionAccountCard({ account }: { account: CollectionAccount }) {
   const fields =
@@ -24,26 +24,28 @@ export function CollectionAccountCard({ account }: { account: CollectionAccount 
 
   return (
     <div className="p-3 rounded-lg border border-brand-border space-y-2 text-sm text-brand-primary dark:text-white">
-      <p className="font-semibold">
-        {account.bankId} · {account.currency}
-      </p>
-      <p>Titular: {account.holder}</p>
+      <div className="flex items-baseline justify-between gap-2">
+        <p className="font-semibold">{account.bankId}</p>
+        <p className="text-xs text-brand-text-muted">{account.currency}</p>
+      </div>
+      <p className="text-xs text-brand-text-muted">{account.holder}</p>
       {fields.map(
         ([label, value]) =>
           value && (
-            <div key={label} className="space-y-1">
-              <p className="text-xs text-gray-500 dark:text-gray-400">{label}</p>
-              <p className="break-all">{value}</p>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="cursor-pointer"
-                onClick={() => copy(value)}
-              >
-                Copiar {label?.toLowerCase()}
-              </Button>
-            </div>
+            // La fila entera copia: un objetivo grande y sin botón que robe alto.
+            <button
+              key={label}
+              type="button"
+              onClick={() => copy(value)}
+              aria-label={`Copiar ${label?.toLowerCase()}`}
+              className="w-full flex items-center justify-between gap-3 rounded-md border border-brand-border px-3 py-2 text-left cursor-pointer transition-colors hover:border-brand-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+            >
+              <span className="min-w-0">
+                <span className="block text-xs text-brand-text-muted">{label}</span>
+                <span className="block break-all font-medium">{value}</span>
+              </span>
+              <Copy className="h-4 w-4 shrink-0 text-brand-text-muted" aria-hidden="true" />
+            </button>
           ),
       )}
     </div>
