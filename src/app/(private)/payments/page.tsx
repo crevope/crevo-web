@@ -10,9 +10,6 @@ import {
   CreditCard,
   History,
   Receipt,
-  X,
-  Check,
-  Clock,
   FileDown,
   FolderOpen,
   Zap,
@@ -21,15 +18,15 @@ import {
   Loader2,
   Lock,
   ShieldCheck,
-  Download,
 } from 'lucide-react'
 import {
   loanRepository,
   useLoanStore,
   usePaymentCheckout,
   EarlyPayoffCard,
+  PaymentMethodSelector,
 } from '@/features/request-loan'
-import { formatCurrency, formatDate, formatDateTime, loanRef } from '@/shared/lib/utils'
+import { formatCurrency, formatDateTime, loanRef } from '@/shared/lib/utils'
 import {
   canPay,
   type Loan,
@@ -43,11 +40,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Input } from '@/shared/ui/input'
 import { Button } from '@/shared/ui/button'
 
+import { PaymentStatusLabel } from '@/features/request-loan/ui/PaymentStatusLabel'
+import { RecentPayments } from '@/features/request-loan/ui/RecentPayments'
+
 type PageTab = 'pay' | 'history'
 
 const METHOD_LABELS: Record<string, string> = {
   CARD: 'Tarjeta',
-  TRANSFER: 'Transferencia',
+  BANK_TRANSFER: 'Transferencia',
   YAPE: 'Yape',
   PLIN: 'Plin',
   BBVA: 'BBVA',
@@ -74,6 +74,7 @@ export default function PaymentsPage() {
   const [customAmount, setCustomAmount] = useState('')
   const [balance, setBalance] = useState<LoanBalance | null>(null)
   const [payments, setPayments] = useState<Payment[]>([])
+  const [declarationVersion, setDeclarationVersion] = useState(0)
   const [earlyPayoffQuote, setEarlyPayoffQuote] = useState<EarlyPayoffQuote | null>(null)
   const [isLoadingBalance, setIsLoadingBalance] = useState(true)
   const { pay, isProcessing, error } = usePaymentCheckout()
@@ -128,7 +129,7 @@ export default function PaymentsPage() {
       active = false
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pageTab, loanIdsKey, loadPaymentsForLoans])
+  }, [pageTab, loanIdsKey, loadPaymentsForLoans, declarationVersion])
 
   // Carga balance/pagos/quote del préstamo seleccionado. Flag de cancelación:
   // si cambian de préstamo antes de que resuelva, se descarta la respuesta
@@ -167,7 +168,7 @@ export default function PaymentsPage() {
       active = false
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedLoanId])
+  }, [selectedLoanId, declarationVersion])
 
   const selectedLoan = loans.find((l) => l.id === selectedLoanId) ?? null
 
@@ -322,7 +323,7 @@ export default function PaymentsPage() {
                 <TableBody>
                   {filteredHistory.map(({ payment: p, loanRef: ref }) => {
                     const isOk = p.status === 'CONFIRMED'
-                    const isFailed = p.status === 'FAILED'
+                    const isFailed = p.status === 'FAILED' || p.status === 'REJECTED'
                     return (
                       <TableRow
                         key={p.id}
@@ -348,22 +349,7 @@ export default function PaymentsPage() {
                           </span>
                         </TableCell>
                         <TableCell className="px-5 py-3.5">
-                          {isFailed ? (
-                            <span className="inline-flex items-center gap-1 text-xs font-medium bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 px-2 py-0.5 rounded-full">
-                              <X className="h-3.5 w-3.5" aria-hidden="true" />
-                              Fallido
-                            </span>
-                          ) : isOk ? (
-                            <span className="inline-flex items-center gap-1 text-xs font-medium bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 px-2 py-0.5 rounded-full">
-                              <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                              Exitoso
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 text-xs font-medium bg-yellow-50 dark:bg-yellow-900/20 text-yellow-600 dark:text-yellow-400 px-2 py-0.5 rounded-full">
-                              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                              Pendiente
-                            </span>
-                          )}
+                          <PaymentStatusLabel payment={p} badge />
                         </TableCell>
                         <TableCell className="px-5 py-3.5 text-right">
                           <span
@@ -768,32 +754,46 @@ export default function PaymentsPage() {
                     </div>
                   )}
 
-                  <Button
-                    variant="default"
-                    size="default"
-                    onClick={handleSubmit}
-                    disabled={
-                      isProcessing || !selectedLoanId || paymentAmount <= 0 || isCustomTooLow
-                    }
-                    className="w-full mb-3"
-                  >
-                    {isProcessing ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                        Procesando...
-                      </>
-                    ) : (
-                      <>
-                        <Lock className="h-4 w-4" aria-hidden="true" />
-                        Pagar {paymentAmount > 0 ? formatCurrency(paymentAmount) : ''}
-                      </>
+                  <PaymentMethodSelector
+                    key={selectedLoanId}
+                    loanId={selectedLoanId}
+                    amount={paymentAmount}
+                    pendingPayment={payments.find(
+                      (payment) =>
+                        payment.origin === 'CLIENT_DECLARED' && payment.status === 'PENDING',
                     )}
-                  </Button>
+                    onDeclared={() => {
+                      useLoanStore.getState().invalidateLoan(selectedLoanId)
+                      setDeclarationVersion((version) => version + 1)
+                    }}
+                  >
+                    <Button
+                      variant="default"
+                      size="default"
+                      onClick={handleSubmit}
+                      disabled={
+                        isProcessing || !selectedLoanId || paymentAmount <= 0 || isCustomTooLow
+                      }
+                      className="w-full mb-3"
+                    >
+                      {isProcessing ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                          Procesando...
+                        </>
+                      ) : (
+                        <>
+                          <Lock className="h-4 w-4" aria-hidden="true" />
+                          Pagar {paymentAmount > 0 ? formatCurrency(paymentAmount) : ''}
+                        </>
+                      )}
+                    </Button>
 
-                  <p className="text-xs text-brand-text-muted text-center flex items-center justify-center gap-1">
-                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                    Pago seguro procesado por Culqi · Cifrado 256-bit
-                  </p>
+                    <p className="text-xs text-brand-text-muted text-center flex items-center justify-center gap-1">
+                      <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                      Pago seguro procesado por Culqi · Cifrado 256-bit
+                    </p>
+                  </PaymentMethodSelector>
                 </>
               )}
             </section>
@@ -848,69 +848,7 @@ export default function PaymentsPage() {
                   Sin pagos registrados aún.
                 </p>
               ) : (
-                <div className="space-y-3">
-                  {payments.slice(0, 5).map((payment) => {
-                    const isOk = payment.status === 'CONFIRMED'
-                    const isFailed = payment.status === 'FAILED'
-                    return (
-                      <div
-                        key={payment.id}
-                        className={`flex items-center justify-between p-3 rounded-lg border
-                        ${
-                          isFailed
-                            ? 'bg-red-50 dark:bg-red-900/20 border-red-100 dark:border-red-800/30'
-                            : 'bg-gray-50 dark:bg-brand-surface border-brand-border'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3">
-                          <div
-                            className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0
-                          ${
-                            isFailed
-                              ? 'bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400'
-                              : 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400'
-                          }`}
-                          >
-                            {isFailed ? (
-                              <X className="h-3 w-3" aria-hidden="true" />
-                            ) : (
-                              <Check className="h-3 w-3" aria-hidden="true" />
-                            )}
-                          </div>
-                          <div>
-                            <p className="text-brand-primary dark:text-white font-medium text-sm">
-                              {isFailed ? 'Pago Fallido' : 'Pago Exitoso'}
-                            </p>
-                            <p
-                              className={`text-xs ${isFailed ? 'text-red-500 dark:text-red-400' : 'text-gray-500 dark:text-gray-400'}`}
-                            >
-                              {isFailed ? 'Error al procesar' : formatDate(payment.paidAt)}
-                            </p>
-                          </div>
-                        </div>
-                        <div className="text-right">
-                          <p className="text-brand-primary dark:text-white font-bold text-sm">
-                            {formatCurrency(payment.amount)}
-                          </p>
-                          {isOk && (
-                            <Button
-                              variant="link"
-                              size="content"
-                              className="text-xs hover:underline flex items-center gap-1 justify-end mt-1"
-                            >
-                              <Download className="h-4 w-4" aria-hidden="true" /> Recibo
-                            </Button>
-                          )}
-                          {isFailed && (
-                            <Button variant="destructive" size="sm" className="mt-1">
-                              Reintentar
-                            </Button>
-                          )}
-                        </div>
-                      </div>
-                    )
-                  })}
-                </div>
+                <RecentPayments payments={payments} />
               )}
             </section>
           </div>
