@@ -126,6 +126,68 @@ Gestor de paquetes: **yarn**, nunca npm.
 | Hablar con el backend                 | El cliente de `shared/api/` que corresponda                |
 | Un cálculo de negocio                 | **En ningún sitio de este repositorio.** Pídelo al backend |
 
+## Hacia dónde va
+
+Esta sección es el objetivo, no el estado. El criterio para que algo entre aquí es uno solo:
+**qué cambio estructural habría evitado un fallo que este sistema produjo de verdad.**
+
+### Que no se equivoque
+
+**El contrato de la API en un solo sitio.** El backend define `PaymentMethod` en su dominio y
+este portal lo vuelve a escribir a mano en al menos tres sitios: el `METHOD_LABELS` de la
+pantalla de pagos, el `DeclarablePaymentMethod` de `entities/loan/model/types.ts` y los
+literales sueltos de los formularios. El panel hace lo mismo por su cuenta. Es el mismo valor
+escrito a mano en cuatro sitios de tres repositorios, y ya costó que una transferencia se
+pintara con su código crudo.
+
+El objetivo es que esa copia no exista: el backend publica el contrato (tipos generados, o un
+OpenAPI del que se generen) y este portal lo consume. Una desalineación pasa de ser una etiqueta
+rota en producción a un error de compilación.
+
+Es lo que más fallos evita y la única pieza que cruza los tres repositorios.
+
+**Que una cifra de negocio no se pueda calcular aquí.** La regla de oro lo dice, pero nada la
+impide: la pantalla de Pagos calculó su propio importe y cobraba la cuota entera en vez de lo que
+quedaba. El objetivo es que los tipos del contrato traigan las cifras ya calculadas y que no
+exista en el repositorio ninguna función que las derive, de modo que la regla deje de depender de
+que alguien la recuerde.
+
+**Un solo FSD para los dos frontends.** El panel tiene `views/` —que es como llamó a lo que FSD
+llama `pages/`— y no tiene `entities/`. Unificarlo convierte portar una pantalla en copiar, en
+vez de traducir. Es el cambio más barato de la lista.
+
+**Partir `app/(private)/payments/page.tsx`.** Las 921 líneas de la sección anterior no son solo
+incómodas: son la razón de que el error del importe pasara desapercibido. Repartirla en widgets y
+features como el resto del área privada es lo que hace revisable esa pantalla.
+
+### Que no se caiga
+
+**Las fronteras de error ya están, y hay que conservarlas.** Este repositorio tiene `error.tsx` y
+`loading.tsx` en los dos grupos de rutas, más un `global-error.tsx`. Es más de lo que tiene el
+panel, que no tiene ninguno. Cada grupo de rutas nuevo debería nacer con los suyos.
+
+**Que un backend lento no deje la pantalla en blanco.** Toda lectura necesita su estado de carga y
+su estado de fallo; toda acción que escribe, poder fracasar sin dejar la interfaz a medias. En el
+área privada esto es lo que separa «el servicio va lento» de «la aplicación está rota» a ojos del
+cliente.
+
+**Que el sitio público no dependa del backend para renderizar.** Las rutas de `(public)` son la
+cara comercial y se indexan. Lo ideal es que un backend caído degrade su contenido dinámico pero
+no impida que la landing, las tarifas y el blog se sirvan.
+
+### Lo que no haría
+
+- **Cambiar de gestor de estado ni de librería de datos.** Lo que hay cubre el caso.
+- **Añadir una capa de caché propia por delante del backend.** Multiplica los sitios donde una
+  cifra puede quedar vieja, que es justo el fallo que este portal ya tuvo.
+- **Mover lógica de negocio aquí para ahorrar una llamada.** Es el origen del bug del importe.
+
+### Orden
+
+Primero el contrato único, que es lo que evita la clase de fallo que este repositorio ya sufrió
+dos veces y se decide junto con el backend. Después partir la pantalla de pagos. El unificado de
+FSD es barato pero no urge, y hay que hacerlo a la vez en los dos frontends.
+
 ## Deuda conocida
 
 **`app/(private)/payments/page.tsx` es demasiado grande**: 921 líneas en un solo archivo.
