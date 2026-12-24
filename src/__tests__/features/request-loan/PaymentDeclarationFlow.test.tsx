@@ -1,6 +1,12 @@
+import { useState } from 'react'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PaymentMethodSelector } from '@/features/request-loan/ui/PaymentMethodSelector'
+import { DeclarePaymentStep } from '@/features/request-loan/ui/DeclarePaymentStep'
+import {
+  useCollectionAccounts,
+  type SelectablePaymentMethod,
+} from '@/features/request-loan/model/useCollectionAccounts'
 import { PaymentStatusLabel } from '@/features/request-loan/ui/PaymentStatusLabel'
 import type { CollectionAccount, Payment } from '@/entities/loan/model/types'
 import { paymentDeclarationRepository } from '@/features/request-loan/api/paymentDeclarationRepository'
@@ -31,14 +37,33 @@ const accounts: CollectionAccount[] = [
     currency: 'PEN',
   })),
 ]
-const mount = () =>
-  render(
-    <PaymentMethodSelector loanId="loan" amount={63.08} onDeclared={vi.fn()}>
-      <span>Checkout actual</span>
-    </PaymentMethodSelector>,
+// Monta las dos piezas como lo hace la pantalla: el selector vive en el resumen
+// y el paso de confirmación en la columna ancha.
+function PaymentHarness() {
+  const { error, accountsFor, availableMethods } = useCollectionAccounts()
+  const [method, setMethod] = useState<SelectablePaymentMethod>('CARD')
+  return (
+    <>
+      <PaymentMethodSelector method={method} methods={availableMethods} onChange={setMethod} />
+      {error && <p role="alert">{error}</p>}
+      {method === 'CARD' ? (
+        <span>Checkout actual</span>
+      ) : (
+        <DeclarePaymentStep
+          loanId="loan"
+          amount={63.08}
+          method={method}
+          accounts={accountsFor(method)}
+          onDeclared={vi.fn()}
+        />
+      )}
+    </>
   )
+}
 
-describe('Selector de medios de pago', () => {
+const mount = () => render(<PaymentHarness />)
+
+describe('Medios de pago y declaración con comprobante', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(paymentDeclarationRepository.listCollectionAccounts).mockResolvedValue(accounts)

@@ -25,6 +25,9 @@ import {
   usePaymentCheckout,
   EarlyPayoffCard,
   PaymentMethodSelector,
+  DeclarePaymentStep,
+  useCollectionAccounts,
+  type SelectablePaymentMethod,
 } from '@/features/request-loan'
 import { formatCurrency, formatDateTime, loanRef } from '@/shared/lib/utils'
 import {
@@ -75,6 +78,8 @@ export default function PaymentsPage() {
   const [balance, setBalance] = useState<LoanBalance | null>(null)
   const [payments, setPayments] = useState<Payment[]>([])
   const [declarationVersion, setDeclarationVersion] = useState(0)
+  const [method, setMethod] = useState<SelectablePaymentMethod>('CARD')
+  const { error: accountsError, accountsFor, availableMethods } = useCollectionAccounts()
   const [earlyPayoffQuote, setEarlyPayoffQuote] = useState<EarlyPayoffQuote | null>(null)
   const [isLoadingBalance, setIsLoadingBalance] = useState(true)
   const { pay, isProcessing, error } = usePaymentCheckout()
@@ -672,6 +677,33 @@ export default function PaymentsPage() {
                 </>
               )}
             </section>
+
+            {/* Step 3 - Declared payment: needs the wide column, not the sidebar */}
+            {method !== 'CARD' && selectedLoanId && (
+              <section className={`${cardCls} p-5`}>
+                <h2 className="text-sm font-semibold text-brand-primary dark:text-white flex items-center gap-2.5 mb-4">
+                  <span className="w-5 h-5 rounded-full bg-brand-primary/10 dark:bg-brand-secondary/20 text-brand-primary dark:text-brand-secondary flex items-center justify-center text-[10px] font-semibold shrink-0">
+                    3
+                  </span>
+                  Confirmar Pago
+                </h2>
+                <DeclarePaymentStep
+                  key={selectedLoanId}
+                  loanId={selectedLoanId}
+                  amount={paymentAmount}
+                  method={method}
+                  accounts={accountsFor(method)}
+                  pendingPayment={payments.find(
+                    (payment) =>
+                      payment.origin === 'CLIENT_DECLARED' && payment.status === 'PENDING',
+                  )}
+                  onDeclared={() => {
+                    useLoanStore.getState().invalidateLoan(selectedLoanId)
+                    setDeclarationVersion((version) => version + 1)
+                  }}
+                />
+              </section>
+            )}
           </div>
 
           {/* ── Right column ── */}
@@ -755,45 +787,51 @@ export default function PaymentsPage() {
                   )}
 
                   <PaymentMethodSelector
-                    key={selectedLoanId}
-                    loanId={selectedLoanId}
-                    amount={paymentAmount}
-                    pendingPayment={payments.find(
-                      (payment) =>
-                        payment.origin === 'CLIENT_DECLARED' && payment.status === 'PENDING',
-                    )}
-                    onDeclared={() => {
-                      useLoanStore.getState().invalidateLoan(selectedLoanId)
-                      setDeclarationVersion((version) => version + 1)
-                    }}
-                  >
-                    <Button
-                      variant="default"
-                      size="default"
-                      onClick={handleSubmit}
-                      disabled={
-                        isProcessing || !selectedLoanId || paymentAmount <= 0 || isCustomTooLow
-                      }
-                      className="w-full mb-3"
-                    >
-                      {isProcessing ? (
-                        <>
-                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                          Procesando...
-                        </>
-                      ) : (
-                        <>
-                          <Lock className="h-4 w-4" aria-hidden="true" />
-                          Pagar {paymentAmount > 0 ? formatCurrency(paymentAmount) : ''}
-                        </>
-                      )}
-                    </Button>
+                    method={method}
+                    methods={availableMethods}
+                    onChange={setMethod}
+                  />
 
-                    <p className="text-xs text-brand-text-muted text-center flex items-center justify-center gap-1">
-                      <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                      Pago seguro procesado por Culqi · Cifrado 256-bit
+                  {accountsError && (
+                    <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">
+                      {accountsError}
                     </p>
-                  </PaymentMethodSelector>
+                  )}
+
+                  {method === 'CARD' ? (
+                    <div className="mt-3">
+                      <Button
+                        variant="default"
+                        size="default"
+                        onClick={handleSubmit}
+                        disabled={
+                          isProcessing || !selectedLoanId || paymentAmount <= 0 || isCustomTooLow
+                        }
+                        className="w-full mb-3"
+                      >
+                        {isProcessing ? (
+                          <>
+                            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                            Procesando...
+                          </>
+                        ) : (
+                          <>
+                            <Lock className="h-4 w-4" aria-hidden="true" />
+                            Pagar {paymentAmount > 0 ? formatCurrency(paymentAmount) : ''}
+                          </>
+                        )}
+                      </Button>
+
+                      <p className="text-xs text-brand-text-muted text-center flex items-center justify-center gap-1">
+                        <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                        Pago seguro procesado por Culqi · Cifrado 256-bit
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="mt-3 text-sm text-brand-text-muted">
+                      Completa el paso 3 para enviar tu comprobante.
+                    </p>
+                  )}
                 </>
               )}
             </section>
