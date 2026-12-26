@@ -92,7 +92,27 @@ export interface LoanBalance {
   currentInstallment?: CurrentInstallment
 }
 
-export type PaymentStatus = 'PENDING' | 'CONFIRMED' | 'FAILED'
+export type PaymentStatus = 'PENDING' | 'CONFIRMED' | 'FAILED' | 'REJECTED'
+
+export type DeclarablePaymentMethod = 'BANK_TRANSFER' | 'YAPE' | 'PLIN'
+
+export interface CollectionAccount {
+  id: string
+  bankId: string
+  accountType: 'BANK' | 'WALLET'
+  holder: string
+  accountNumber?: string | null
+  cci?: string | null
+  phone?: string | null
+  currency: string
+}
+
+export interface PaymentDeclaration {
+  declarationId: string
+  status: 'PENDING'
+  amount: number
+  operationDate: string
+}
 
 export interface Payment {
   id: string
@@ -103,6 +123,9 @@ export interface Payment {
   status: PaymentStatus
   reference?: string
   paidAt: string
+  origin?: 'CLIENT_DECLARED' | 'BACK_OFFICE' | 'GATEWAY'
+  declaredAt?: string
+  rejectionReason?: string
 }
 
 export type InstallmentStatus = 'PENDING' | 'PAID' | 'OVERDUE' | 'RESTRUCTURED'

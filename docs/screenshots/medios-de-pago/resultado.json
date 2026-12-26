@@ -1,0 +1,11 @@
+{
+  "checkout": {
+    "loanId": "test-loan-123",
+    "amount": 63.08,
+    "paymentType": "regular",
+    "gateway": "culqi"
+  },
+  "multipartBoundary": true,
+  "errors": [],
+  "note": "Pantalla real local con respuestas de prueba; sin pagos reales."
+}
