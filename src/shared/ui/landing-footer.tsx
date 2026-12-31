@@ -21,9 +21,12 @@ import { CITIES } from '@/features/city-landing/lib/cities'
  * prestamos-en/[city]) so the SEO link graph is consistent across all
  * entry points and pre-rendered into the HTML for crawlers.
  *
+ * `showCredit` adds the site credit; only the landing sets it, to avoid a
+ * sitewide outbound link.
+ *
  * Server Component — zero client JS, just `<Link>` and `<a>` elements.
  */
-export function LandingFooter() {
+export function LandingFooter({ showCredit = false }: Readonly<{ showCredit?: boolean }>) {
   return (
     <footer
       data-surface="dark"
@@ -107,6 +110,16 @@ export function LandingFooter() {
             © {CURRENT_YEAR} Crevo. Todos los derechos reservados.
           </p>
           <div className="flex items-center gap-3">
+            {showCredit && (
+              <a
+                href="https://ekcora.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center text-gray-400 text-sm hover:text-brand-secondary transition-colors"
+              >
+                Sitio web por Ekcora
+              </a>
+            )}
             <a
               href="https://www.facebook.com/crevoperu"
               target="_blank"

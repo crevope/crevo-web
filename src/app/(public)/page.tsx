@@ -196,7 +196,7 @@ export default async function LandingPage() {
           a link from the home, and the home gets a link FROM every legal page
           via the "Volver al inicio" + cross-links — that's the link graph
           search engines reward. */}
-      <LandingFooter />
+      <LandingFooter showCredit />
     </div>
   )
 }
